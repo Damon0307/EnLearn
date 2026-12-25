@@ -1,17 +1,26 @@
 import { describe, expect, it } from 'vitest';
+import { CATEGORY_META } from '../../types/vocabulary';
 import { loadBuiltinSeedWords } from '../seedWords';
 
-describe('Pre-populated 1,000+ Software Engineering Lexicon', () => {
-  it('contains over 1,000 unique high-frequency engineering terms with US phonetics, usages, and >=3 workplace scenario examples', async () => {
+describe('Pre-populated Software Engineering & Embedded UI Lexicon', () => {
+  it('contains >= 1,140 unique high-frequency terms (including >= 120 embedded-ui) with valid categories, US phonetics, usages, and >=3 workplace scenario examples', async () => {
     const words = await loadBuiltinSeedWords();
-    expect(words.length).toBeGreaterThanOrEqual(1000);
+    expect(words.length).toBeGreaterThanOrEqual(1140);
 
+    const validCategories = new Set(Object.keys(CATEGORY_META));
     const seen = new Set<string>();
+    let embeddedUiCount = 0;
+
     for (const entry of words) {
       expect(entry.term.length).toBeGreaterThan(0);
       expect(entry.normalizedTerm.length).toBeGreaterThan(0);
       expect(seen.has(entry.normalizedTerm)).toBe(false);
       seen.add(entry.normalizedTerm);
+
+      expect(validCategories.has(entry.category)).toBe(true);
+      if (entry.category === 'embedded-ui') {
+        embeddedUiCount++;
+      }
 
       expect(entry.phonetic.length).toBeGreaterThan(0);
       expect(entry.generalMeaning.length).toBeGreaterThan(0);
@@ -25,5 +34,7 @@ describe('Pre-populated 1,000+ Software Engineering Lexicon', () => {
         expect(ex.zh.length).toBeGreaterThan(2);
       }
     }
+
+    expect(embeddedUiCount).toBeGreaterThanOrEqual(120);
   });
 });

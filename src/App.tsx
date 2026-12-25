@@ -41,6 +41,11 @@ import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 type NavTab = 'lookup' | 'lexicon' | 'saved' | 'review';
 
 const FEATURED_QUICK_TERMS = [
+  'framebuffer',
+  'vsync',
+  'screen tearing',
+  'bring-up',
+  'hmi',
   'bandwidth',
   'address',
   'push back',
@@ -48,10 +53,7 @@ const FEATURED_QUICK_TERMS = [
   'nit',
   'sanity check',
   'slip',
-  'unblock',
-  'caveat',
   'workaround',
-  'rollout',
   'trade-off',
 ];
 

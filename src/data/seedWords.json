@@ -33080,5 +33080,3877 @@
         "zh": "非常感谢客户工程团队在 TLS 1.1 废弃截止日前两周就主动联系了头部 API 合作伙伴完成升级对接！"
       }
     ]
+  },
+  {
+    "term": "framebuffer",
+    "normalizedTerm": "framebuffer",
+    "phonetic": "/ˈfreɪmˌbʌfər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "帧缓冲器；显存缓冲区",
+    "techMeaning": "帧缓冲（保存待输出到 LCD/OLED 屏幕的整帧像素数据的内存区域，如 MCU 上的片内 SRAM/外部 SDRAM 显存或 Linux `/dev/fb0` 设备）",
+    "usages": [
+      "allocate the framebuffer in external PSRAM (在外部 PSRAM 中分配帧缓冲)",
+      "flush the framebuffer via DMA2D (通过 DMA2D 硬件加速将帧缓冲刷到屏幕)",
+      "single vs. double framebuffer footprint (单缓冲与双缓冲显存占用对比)"
+    ],
+    "usageNote": "嵌入式 UI 评估 RAM 预算的第一笔账：例如 480×272 分辨率 RGB565 格式单帧需要 `480*272*2 ≈ 255 KB`，双缓冲翻倍。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I moved the full-screen framebuffer from internal SRAM into external SDRAM, freeing up 400 KB for the audio stack.",
+        "zh": "我把全屏帧缓冲从片内 SRAM 移到了外部 SDRAM，为音频协议栈腾出了 400 KB 内存。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Make sure the framebuffer start address is 32-byte aligned before enabling DMA transfers and data cache.",
+        "zh": "在启用 DMA 传输和数据缓存之前，请确保帧缓冲起始地址按 32 字节对齐。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can hardware confirm whether the new board revision supports dual 1080p framebuffers without starving the MCU bus?",
+        "zh": "硬件团队能否确认一下新板卡版本是否支持双路 1080p 帧缓冲而不会占满总线带宽？"
+      }
+    ]
+  },
+  {
+    "term": "double buffering",
+    "normalizedTerm": "double buffering",
+    "phonetic": "/ˈdʌbəl ˈbʌfərɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "双缓冲技术",
+    "techMeaning": "双缓冲机制（用前台缓冲送显、后台缓冲绘制，渲染完成后再交换指针，彻底避免边画边刷导致的画面闪烁或半帧撕裂）",
+    "usages": [
+      "enable double buffering in LVGL (在 LVGL 中启用双缓冲模式)",
+      "swap front and back buffers with double buffering (双缓冲下交换前后台显存指针)",
+      "memory trade-off of double buffering (双缓冲带来的内存翻倍权衡)"
+    ],
+    "usageNote": "与 `partial refresh`（局部小缓冲分块刷新）对比讨论时常用；MCU 内存紧张时常先试双小缓冲（two 1/10-screen buffers）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Enabling double buffering eliminated the menu flicker on the STM32H7 target board, so UX sign-off is unblocked.",
+        "zh": "开启双缓冲后，STM32H7 目标板上的菜单闪烁彻底消失，UX 验收不再受阻。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Since full double buffering eats 1.5 MB of SRAM, let's check if dual stripe buffers hit the same smoothness.",
+        "zh": "因为全屏双缓冲要吃掉 1.5 MB 的 SRAM，我们评估一下两条带状小缓冲能否达到同样流畅度。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "FYI: turning on double buffering increased peak RAM usage by 300 KB, but kept animations rock-solid at 60 FPS.",
+        "zh": "同步一下：开启双缓冲使峰值内存增加了 300 KB，但动画帧率稳在了 60 FPS。"
+      }
+    ]
+  },
+  {
+    "term": "triple buffering",
+    "normalizedTerm": "triple buffering",
+    "phonetic": "/ˈtrɪpəl ˈbʌfərɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "三缓冲技术",
+    "techMeaning": "三缓冲机制（在双缓冲基础上再加一块后备帧缓冲，使 GPU/CPU 不必干等 VSync 即可连续渲染下一帧，提升高刷新动画吞吐并消除卡顿）",
+    "usages": [
+      "switch from double to triple buffering (从双缓冲切换到三缓冲)",
+      "triple buffering on Wayland/DRM (在 Wayland/DRM 图形栈中启用三缓冲)",
+      "input latency overhead of triple buffering (三缓冲可能引入的一帧额外输入延迟)"
+    ],
+    "usageNote": "车载仪表与中控 Linux/Android 平台常聊 `triple buffering`；权衡点是更流畅但可能增加约 1 帧触控延迟。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Moving the Wayland compositor to triple buffering stopped our gauge sweep animation from dropping to 30 FPS.",
+        "zh": "将 Wayland 合成器切到三缓冲后，仪表盘指针扫动动画不再掉帧到 30 FPS 了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Before enabling triple buffering in Qt EGLFS, verify we still have enough CMA memory for camera preview.",
+        "zh": "在 Qt EGLFS 里开启三缓冲之前，先确认 CMA 连续内存池是否还够摄像头预览使用。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Triple buffering smoothed out heavy map pans, though we should measure touch-to-photon latency with the QA camera.",
+        "zh": "三缓冲让地图重负载拖拽顺滑了不少，不过我们还需要用测试高速相机测一下触控到屏幕显示的端到端延迟。"
+      }
+    ]
+  },
+  {
+    "term": "vsync",
+    "normalizedTerm": "vsync",
+    "phonetic": "/ˈviːsɪŋk/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "垂直同步信号（Vertical Synchronization 的缩写）",
+    "techMeaning": "垂直同步（将帧缓冲交换时机严格对齐屏幕刷新周期的垂直消隐期 VBlank，防止画面撕裂并控制渲染节拍）",
+    "usages": [
+      "sync buffer swaps to vsync (将缓冲交换对齐垂直同步信号)",
+      "wait for the TE/vsync interrupt (等待屏幕撕裂效应 TE 或垂直同步中断)",
+      "missed vsync deadline (错过垂直同步截止时间导致掉帧)"
+    ],
+    "usageNote": "嵌入式 SPI/MIPI 屏幕里常配合 `TE`（Tearing Effect）引脚信号实现硬件级 vsync。",
+    "pronunciationAlert": "读作字母 V 加 sync：/ˈviːsɪŋk/，不要把 sync 读成 /saɪnk/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Today I'm wiring the display panel's TE pin interrupt to lock our page swaps to vsync.",
+        "zh": "今天我在对接显示屏的 TE 引脚中断，把页面缓冲切换锁定在垂直同步周期上。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Our fragment shader takes 18 ms on a 60 Hz panel, so it misses the 16.6 ms vsync window every other frame.",
+        "zh": "我们的片元着色器在 60 Hz 屏上耗时 18 毫秒，因此每隔一帧就会错过 16.6 毫秒的垂直同步窗口。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could the BSP team confirm whether the vendor panel driver exposes a hardware vsync event via DRM?",
+        "zh": "BSP 团队能否确认一下原厂屏幕驱动是否已经通过 DRM 暴露了硬件垂直同步事件？"
+      }
+    ]
+  },
+  {
+    "term": "screen tearing",
+    "normalizedTerm": "screen tearing",
+    "phonetic": "/skriːn ˈterɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "画面撕裂",
+    "techMeaning": "屏幕撕裂现象（屏幕正在扫描输出上一帧时显存被新帧覆盖，导致上下半屏错位断层）",
+    "usages": [
+      "visible screen tearing during vertical scrolls (垂直滚动时出现明显的画面撕裂)",
+      "eliminate screen tearing with TE + double buffering (用 TE 信号配合双缓冲彻底消除撕裂)",
+      "diagonal screen tearing on SPI displays (SPI 屏幕上出现的斜向画面撕裂)"
+    ],
+    "usageNote": "注意 `tearing` 在此读作 `/ˈterɪŋ/`（撕裂，同 tear paper），而不是 `/ˈtɪrɪŋ/`（流泪）！",
+    "pronunciationAlert": "这里指“撕裂”，读作 /ˈterɪŋ/（元音同 air/hair），不要读成“眼泪”的 /ˈtɪrɪŋ/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "QA reported severe screen tearing on the fast settings scroll; switching to vsync-aligned swaps fixed it on Rev B.",
+        "zh": "测试反馈快速滑动设置页时画面撕裂严重；改用垂直同步对齐交换后在 Rev B 板卡上已修复。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Disabling direct framebuffer writes while the LTDC controller scans out should prevent screen tearing.",
+        "zh": "在 LTDC 显示控制器扫描输出期间禁止直接改写显存，可以防止画面撕裂。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "I uploaded a slow-mo clip showing horizontal screen tearing near the top status bar after today's firmware flash.",
+        "zh": "我上传了一段慢动作视频，展示了刷入今天固件后顶部状态栏附近出现的横向画面撕裂。"
+      }
+    ]
+  },
+  {
+    "term": "dirty rectangle",
+    "normalizedTerm": "dirty rectangle",
+    "phonetic": "/ˈdɜːrti ˈrektæŋɡəl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "脏矩形；变更区域",
+    "techMeaning": "脏矩形重绘优化（仅追踪并重绘本帧像素实际发生变化的矩形区域，极大降低低带宽 SPI/MCU 屏的刷新开销）",
+    "usages": [
+      "dirty rectangle tracking / invalidation (脏矩形追踪与区域失效标记)",
+      "merge overlapping dirty rectangles (合并相互重叠的脏矩形以减少刷屏次数)",
+      "cut SPI bus load using dirty rectangles (借助脏矩形大幅降低 SPI 刷屏总线负载)"
+    ],
+    "usageNote": "在 LVGL、TouchGFX、Embedded Wizard 等 MCU GUI 框架中是提升帧率与省电的核心手段。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Fixing our clock label's dirty rectangle invalidation stopped it from forcing a full-screen redraw every second.",
+        "zh": "修好时钟标签的脏矩形标记逻辑后，它不再每秒触发一次毫无必要的全屏重绘了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't call `lv_obj_invalidate(lv_scr_act())` for a blinking dot—only invalidate the indicator's dirty rectangle.",
+        "zh": "别为了一个闪烁小圆点去调用全屏失效，只需要标脏那个指示灯所在的局部矩形即可。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Because our smart watch panel uses a low-speed SPI link, keeping dirty rectangles small directly extends battery life.",
+        "zh": "由于手表屏幕走低速 SPI 总线，尽量缩小脏矩形重绘面积可以直接延长续航时间。"
+      }
+    ]
+  },
+  {
+    "term": "partial refresh",
+    "normalizedTerm": "partial refresh",
+    "phonetic": "/ˈpɑːrʃəl rɪˈfreʃ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "局部刷新",
+    "techMeaning": "局部更新刷屏（仅将屏幕发生变化的一小块区域通过显示总线发送到 LCD/OLED/墨水屏面板，而非整屏重载）",
+    "usages": [
+      "partial refresh buffer (局部刷新小缓冲区)",
+      "e-ink partial refresh vs. full refresh (墨水屏局部快刷与全屏消残影刷新)",
+      "enable partial refresh over QSPI (在 QSPI 屏接口上开启局部刷屏)"
+    ],
+    "usageNote": "谈论 e-ink（电子墨水屏）产品时，常配合 `full refresh` 周期性消除残影（ghosting）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Partial refresh is working on the thermostat dial now, bringing knob-turn update time down from 95 ms to 18 ms.",
+        "zh": "温控器表盘现已跑通局部刷新，旋钮转动时的屏幕更新耗时从 95 毫秒降到了 18 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "This panel IC requires X coordinates for partial refresh to be even numbers, so round the window bounds first.",
+        "zh": "这颗屏驱 IC 要求局部刷新窗口的 X 坐标必须是偶数，先把矩形边界对齐取整。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "On the e-ink SKU, should we trigger a full clear every ten partial refreshes to prevent faint text ghosting?",
+        "zh": "在墨水屏机型上，我们是否应该每做十次局部刷新就触发一次全刷来清除淡淡的文字残影？"
+      }
+    ]
+  },
+  {
+    "term": "refresh rate",
+    "normalizedTerm": "refresh rate",
+    "phonetic": "/rɪˈfreʃ reɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "刷新率",
+    "techMeaning": "屏幕物理刷新率（显示屏硬件每秒重新扫描更新整幅画面的次数，单位 Hz，如 30 Hz、60 Hz、120 Hz）",
+    "usages": [
+      "60 Hz native panel refresh rate (60 Hz 屏幕原生刷新率)",
+      "dynamic / variable refresh rate (动态可变刷新率，静态画面降频省电)",
+      "match UI animations to the display refresh rate (让 UI 动画周期对齐屏幕物理刷新率)"
+    ],
+    "usageNote": "务必区分 `refresh rate`（屏幕硬件每秒扫几遍，单位 **Hz**）和 `frame rate`（软件/GPU 每秒实际渲染出几帧，单位 **FPS**）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Dropping the standby display refresh rate from 60 Hz to 15 Hz cut panel power draw by 28% in idle mode.",
+        "zh": "待机时将屏幕刷新率从 60 Hz 降到 15 Hz 后，空闲模式下的屏幕功耗下降了 28%。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Hardcoding a 16 ms animation timer breaks on our 90 Hz OLED sample—query the panel refresh rate dynamically.",
+        "zh": "写死 16 毫秒的动画定时器在 90 Hz 的 OLED 样机上会节奏错乱——改成动态查询屏幕刷新率吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Even if the UI renders at 60 FPS, a panel limited to a 30 Hz refresh rate will still look choppy during swipes.",
+        "zh": "就算 UI 渲染能跑满 60 FPS，如果屏幕物理刷新率限制在 30 Hz，滑动时看起来依然会发涩卡顿。"
+      }
+    ]
+  },
+  {
+    "term": "frame rate",
+    "normalizedTerm": "frame rate",
+    "phonetic": "/freɪm reɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "帧率",
+    "techMeaning": "软件渲染帧率（UI 引擎或 GPU 每秒实际生成并提交的新画面帧数，单位 FPS）",
+    "usages": [
+      "maintain a steady 60 FPS frame rate (保持稳定的 60 FPS 渲染帧率)",
+      "frame rate cap / throttle (帧率上限限制以防芯片过热)",
+      "profile frame rate dips during transitions (分析页面切换时的帧率骤降)"
+    ],
+    "usageNote": "口语也常直接说 `FPS`（/ˌef piː ˈes/），汇报性能目标时常说 `locked at 60 FPS`（稳锁 60 帧）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "After caching the blurred backdrop bitmap, the home screen frame rate jumped from 24 FPS to a steady 58 FPS.",
+        "zh": "缓存住毛玻璃背景位图后，主界面的渲染帧率从 24 FPS 跃升到了稳定的 58 FPS。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Let's overlay a lightweight frame rate counter in debug builds so QA can spot sluggish screens immediately.",
+        "zh": "我们在调试版本里叠一个轻量帧率计数器吧，方便测试一眼看出哪些页面掉帧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could product confirm whether 30 FPS is acceptable for secondary diagnostic charts on the low-tier MCU?",
+        "zh": "产品侧能否确认一下，在低配 MCU 机型上二级诊断图表跑 30 FPS 是否可以接受？"
+      }
+    ]
+  },
+  {
+    "term": "frame drop",
+    "normalizedTerm": "frame drop",
+    "phonetic": "/freɪm drɑːp/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "掉帧；丢帧",
+    "techMeaning": "掉帧现象（某一帧渲染超时未能赶上下一次 VSync 刷新周期，导致屏幕上重复显示旧帧、肉眼感到顿挫）",
+    "usages": [
+      "noticeable frame drops during list scrolling (列表滑动时出现肉眼可见的掉帧)",
+      "eliminate startup frame drops (消除开机进首屏时的掉帧)",
+      "zero frame drops across the 10-minute stress test (十分钟压测全程零掉帧)"
+    ],
+    "usageNote": "作动词表达“掉帧”常说 `drop frames`（如 `The carousel drops frames whenever an image decodes on the UI thread.`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Moving PNG decoding off the UI thread cleared the frame drops we saw when opening the gallery page.",
+        "zh": "把 PNG 解码从 UI 主线程挪走后，打开图库页面时的掉帧问题彻底消失了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Allocating temporary strings inside `onPaint()` triggers GC pauses and causes random frame drops.",
+        "zh": "在 `onPaint()` 绘制回调里反复分配临时字符串会引发内存回收停顿，造成随机掉帧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We still see occasional frame drops on the weather widget when Bluetooth telemetry bursts arrive concurrently.",
+        "zh": "当蓝牙遥测数据包密集涌入时，天气小组件上仍能观察到偶发掉帧。"
+      }
+    ]
+  },
+  {
+    "term": "blitting",
+    "normalizedTerm": "blitting",
+    "phonetic": "/ˈblɪtɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "位块图像传输（BitBLT 的动名词形式）",
+    "techMeaning": "位块拷贝渲染（把源位图、图标或字体缓冲矩形快速搬运叠加到目标帧缓冲中的操作，常由 DMA2D/Chrom-ART/G2D 硬件加速器完成）",
+    "usages": [
+      "hardware-accelerated blitting via DMA2D (借助 DMA2D 实现硬件加速位块拷贝)",
+      "software blitting fallback (纯 CPU 软件位块拷贝兜底)",
+      "aligned blit region (内存地址对齐的位块传输区域)"
+    ],
+    "usageNote": "动词原形 `blit`（/blɪt/），源于 `BitBLT`（Bit Block Transfer），在 2D 嵌入式图形加速领域高频使用。",
+    "pronunciationAlert": "读作短音 /ˈblɪtɪŋ/（动词 blit /blɪt/，类似 bit 中间加 l），不是 /blaɪt/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I replaced the CPU pixel loop with STM32 DMA2D blitting, slashing icon draw time by 75%.",
+        "zh": "我用 STM32 的 DMA2D 硬件位块传输替换掉了 CPU 逐像素循环，图标绘制耗时直降 75%。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Guard against out-of-bounds destination coordinates before blitting, or we'll corrupt adjacent heap memory.",
+        "zh": "执行位块拷贝前请做好目标坐标越界保护，否则会写坏紧邻的堆内存。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Does our new i.MX RT1170 graphics accelerator support rotated blitting directly, or do we need pre-rotated assets?",
+        "zh": "我们新的 i.MX RT1170 图形加速器直接支持旋转位块拷贝吗，还是得提前准备旋转好的切图资源？"
+      }
+    ]
+  },
+  {
+    "term": "alpha blending",
+    "normalizedTerm": "alpha blending",
+    "phonetic": "/ˈælfə ˈblendɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "阿尔法透明度混合",
+    "techMeaning": "透明度混色叠加（根据前景色 Alpha 通道权重把半透明图层与背景像素合成为最终像素，无硬件加速时极耗 MCU 算力）",
+    "usages": [
+      "offload alpha blending to the GPU/DMA2D (将透明度混合卸载给 GPU 或 DMA2D 加速)",
+      "premultiplied alpha blending (预乘 Alpha 混合以减少计算并避免黑边)",
+      "avoid stacked full-screen alpha blending layers (避免多层全屏半透明叠加拖垮性能)"
+    ],
+    "usageNote": "嵌入式 UX 评审必备词：当设计师画了三层毛玻璃/渐变半透明遮罩时，可以直接沟通 `alpha blending cost`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Flattening the static translucent card shadows removed unnecessary alpha blending and recovered 12 FPS.",
+        "zh": "把静态半透明卡片阴影烘焙压平后，省去了多余的 Alpha 混合计算，帧率回升了 12 FPS。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check whether the PNG exporter uses premultiplied alpha blending—otherwise rounded icons show faint dark fringes.",
+        "zh": "确认一下 PNG 导出工具是否使用了预乘 Alpha 混合，否则圆角图标边缘会出现一圈淡淡的黑边。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Design requested a dimmed modal backdrop, so we'll enable hardware alpha blending rather than doing per-pixel math on the CPU.",
+        "zh": "设计侧要求加一层半透明变暗弹窗遮罩，我们会启用硬件 Alpha 混合来做，避免在 CPU 上逐像素算。"
+      }
+    ]
+  },
+  {
+    "term": "anti-aliasing",
+    "normalizedTerm": "anti-aliasing",
+    "phonetic": "/ˌænti ˈeɪliəsɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "抗锯齿；反走样",
+    "techMeaning": "抗锯齿平滑处理（通过过渡灰度/半透明像素消除字体边缘、斜线和圆形表盘指针的阶梯状锯齿感）",
+    "usages": [
+      "subpixel vs. grayscale anti-aliasing (次像素抗锯齿与灰度抗锯齿)",
+      "4-bpp anti-aliased bitmap font (4 位灰度抗锯齿位图字体，省 Flash 又清晰)",
+      "turn off anti-aliasing on small debug glyphs (调试小字号像素字体关闭抗锯齿保持锐利)"
+    ],
+    "usageNote": "美式发音重音在 `eɪliəsɪŋ`；在低分辨率屏上还要防字体太小开抗锯齿反而发虚（blurry）。",
+    "pronunciationAlert": "后半部分 aliasing 读作 /ˈeɪliəsɪŋ/（开头似 alias 别名），不要读成 /ˈælɪəsɪŋ/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Regenerating our numeric font with 4-bit anti-aliasing made the speedometer digits razor sharp without bloating Flash.",
+        "zh": "用 4 位灰度抗锯齿重新生成数字字体后，车速表数字边缘极其平滑清晰，Flash 体积也没有暴涨。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Enabling full MSAA anti-aliasing on this low-end GPU doubled tile-memory traffic—let's restrict it to the needle layer.",
+        "zh": "在这颗低端 GPU 上全屏开 MSAA 抗锯齿让瓦片显存带宽翻倍了——只针对指针图层开启吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "On a 1-bit monochrome LCD, anti-aliasing isn't available, so we asked Design for pixel-snapped icon variants.",
+        "zh": "在单色 1 位 LCD 屏上无法使用抗锯齿，所以我们请设计侧单独出了按像素对齐的图标版本。"
+      }
+    ]
+  },
+  {
+    "term": "color depth",
+    "normalizedTerm": "color depth",
+    "phonetic": "/ˈkʌlər depθ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "色深；颜色位数",
+    "techMeaning": "像素颜色位深（每个像素占用多少 bit 来表示颜色，如 16-bit RGB565、24-bit RGB888、32-bit ARGB8888，直接决定 RAM 和带宽消耗）",
+    "usages": [
+      "16-bit vs. 24-bit color depth (16 位与 24 位色深权衡)",
+      "halve RAM usage by lowering color depth (降低色深将显存占用直接减半)",
+      "color depth limitation of the LCD panel (LCD 屏幕面板本身的物理色深限制)"
+    ],
+    "usageNote": "很多工业与家电嵌入式屏实际只接了 RGB565（16 位色）或 18 位色排线，如果资产用 32 位存会白白浪费 Flash 与带宽。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Switching our background assets from 32-bit to 16-bit color depth trimmed 1.2 MB off the firmware image.",
+        "zh": "把背景图资源从 32 位色深切到 16 位后，固件镜像体积直接瘦身了 1.2 MB。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "This panel supports 18-bit color depth over RGB666, so rendering ARGB8888 wastes memory bandwidth unless we need alpha.",
+        "zh": "这块屏走 RGB666 只支持 18 位色深，除非需要透明通道，否则用 ARGB8888 纯属浪费显存带宽。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Before approving those dark navy gradients, keep in mind our production TFT uses 16-bit color depth.",
+        "zh": "在确认那套深蓝渐变视觉稿之前，请留意我们量产 TFT 屏幕是 16 位色深的。"
+      }
+    ]
+  },
+  {
+    "term": "pixel format",
+    "normalizedTerm": "pixel format",
+    "phonetic": "/ˈpɪksəl ˈfɔːrmæt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "像素格式",
+    "techMeaning": "像素通道排列与编码格式（如 `RGB565`、`BGR565`、`ARGB8888`、`NV12`、`YUV420`，字节序配错会导致红蓝颠倒或花屏）",
+    "usages": [
+      "RGB565 byte-swapped pixel format (需要高低字节交换的 RGB565 像素格式)",
+      "mismatch in pixel format causing swapped red/blue (像素格式不匹配导致红蓝通道互换偏色)",
+      "zero-copy YUV pixel format for camera overlay (摄像头预览叠加使用的零拷贝 YUV 像素格式)"
+    ],
+    "usageNote": "嵌入式点亮屏幕第一天常见乌龙：SPI 是大端字节序而 MCU 是小端，忘了 `LV_COLOR_16_SWAP` 整个 UI 全变成赛博紫绿色。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "All product photos looked strangely blue on the EVK because the asset packer output BGR instead of our RGB pixel format.",
+        "zh": "开发板上所有产品图都诡异发蓝，查出来是资源打包工具误输出了 BGR 而非我们需要的 RGB 像素格式。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Avoid converting the rear-camera NV12 stream to RGBA on the CPU—pass the native pixel format straight to the display plane.",
+        "zh": "别在 CPU 上把倒车影像的 NV12 流硬转成 RGBA——直接把原生像素格式送给硬件显示图层。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can you share the exact DRM fourcc pixel format expected by the new OLED bridge IC?",
+        "zh": "方便把新 OLED 桥接芯片要求的具体 DRM fourcc 像素格式发我一下吗？"
+      }
+    ]
+  },
+  {
+    "term": "color banding",
+    "normalizedTerm": "color banding",
+    "phonetic": "/ˈkʌlər ˈbændɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "色彩断层；色带效应",
+    "techMeaning": "色带断层现象（在低色深如 RGB565 屏幕上展示柔和渐变背景时，色彩过渡不连续而出现一圈圈明显的阶梯条纹）",
+    "usages": [
+      "noticeable color banding on dark gradients (深色渐变背景上出现明显色带断层)",
+      "reduce color banding with dithering (通过抖动算法减轻色带断层)",
+      "avoid subtle gradients that trigger color banding (避免使用容易引发色带断层的细微渐变)"
+    ],
+    "usageNote": "UI 设计师在 8-bit/10-bit Retina 显示器上看渐变很丝滑，一烧录到 16-bit 嵌入式小屏上就全是色带，沟通用 `color banding` 极其准确。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I applied ordered dithering to the boot wallpaper to eliminate the color banding we noticed during hardware demo.",
+        "zh": "我给开机壁纸加了有序抖动处理，消除了硬件演示时大家看到的明显色带断层。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Converting this radial glow to RGB565 introduced heavy color banding—let's keep it flat or enable dithering in our script.",
+        "zh": "把这圈径向光晕转成 RGB565 后出现了严重色带，要么改成纯色，要么在脚本里开启抖动转换。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "FYI for the design review: subtle charcoal gradients look great in Figma but exhibit color banding on our 16-bit LCD.",
+        "zh": "同步给设计评审会：细腻的深灰渐变在 Figma 里看着很高级，但在我们的 16 位 LCD 屏上会出现明显色带断层。"
+      }
+    ]
+  },
+  {
+    "term": "dithering",
+    "normalizedTerm": "dithering",
+    "phonetic": "/ˈdɪðərɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "抖动混色算法",
+    "techMeaning": "图像抖动算法（如 Floyd-Steinberg 或有序抖动，用人眼空间混合的细微噪点在有限色深屏幕上模拟出更平滑的渐变色）",
+    "usages": [
+      "Floyd-Steinberg error-diffusion dithering (弗洛伊德-斯坦伯格误差扩散抖动算法)",
+      "ordered Bayer dithering for RGB565 (用于 RGB565 屏幕的有序拜耳抖动)",
+      "spatial vs. temporal dithering (空间抖动与时间抖动 FRC)"
+    ],
+    "usageNote": "发音注意：字母 th 发浊辅音 `/ð/`（同 this），不发清音 `/θ/`。",
+    "pronunciationAlert": "th 发浊辅音 /ð/（类似 this/brother），读作 /ˈdɪðərɪŋ/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our asset pipeline now runs automatic Bayer dithering on hero banners before exporting RGB565 binaries.",
+        "zh": "我们的切图流水线现在会在导出 RGB565 二进制前，自动对主视觉横幅执行拜耳抖动处理。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep dithering disabled for solid flat icons, or the extra noise ruins LZ4 asset compression ratios.",
+        "zh": "纯色扁平图标千万别开抖动，否则多出来的噪点会把 LZ4 资源压缩率彻底拉垮。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Adding subtle dithering softened the sunset theme gradient nicely on the 16-bit smart appliance display.",
+        "zh": "加上轻度抖动处理后，日落主题的渐变色在 16 位家电屏幕上过渡柔和了许多。"
+      }
+    ]
+  },
+  {
+    "term": "compositor",
+    "normalizedTerm": "compositor",
+    "phonetic": "/kəmˈpɑːzɪtər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "合成器",
+    "techMeaning": "窗口/图层合成器（如 Weston/Wayland Compositor、Android SurfaceFlinger 或嵌入式硬件多层叠加器，负责把多个应用或视频图层合成成最终屏幕画面）",
+    "usages": [
+      "Wayland compositor (Weston) (Wayland 窗口合成器)",
+      "offload layer mixing to the hardware compositor (把图层混合下沉给硬件显示合成器)",
+      "compositor CPU/GPU overhead (合成器自身的 CPU/GPU 额外开销)"
+    ],
+    "usageNote": "嵌入式 Linux（Yocto + Qt/Wayland）开发高频词，常与 `DRM/KMS`、硬件 `plane/overlay` 并列讨论。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We got the custom Weston compositor running on Yocto yesterday, so the cluster and nav apps now render side by side.",
+        "zh": "昨天我们在 Yocto 系统上跑通了定制版 Weston 合成器，仪表和导航应用现在可以同屏渲染了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Let the hardware compositor blend the transparent HUD overlay instead of re-rendering the entire base surface.",
+        "zh": "让硬件显示合成器直接去叠加透明 HUD 图层吧，别再让底层主表面跟着整帧重绘。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can we launch the Qt app directly via EGLFS without a compositor to shave 400 ms off our boot time?",
+        "zh": "我们能不能跳过窗口合成器直接通过 EGLFS 启动 Qt 应用，把开机时间再砍掉 400 毫秒？"
+      }
+    ]
+  },
+  {
+    "term": "hardware acceleration",
+    "normalizedTerm": "hardware acceleration",
+    "phonetic": "/ˈhɑːrdwer ækˌseləˈreɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "硬件加速",
+    "techMeaning": "图形硬件加速（利用 SoC/MCU 集成的 GPU、OpenGL ES、DMA2D、PXP 或 VGLite 专用图形外设卸载绘制工作，释放主 CPU）",
+    "usages": [
+      "2D hardware acceleration via DMA2D / PXP / VGLite (通过专用 2D 引擎实现硬件加速)",
+      "fall back to software rendering without hardware acceleration (无硬件加速时回退至软件渲染)",
+      "verify GPU hardware acceleration is active (确认 GPU 硬件加速真正生效而非悄悄走了软解)"
+    ],
+    "usageNote": "调试中常见大坑：自以为开了 GPU 加速，结果某个滤镜不支持导致静默回退成了 CPU 软件渲染（software fallback）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Enabling VGLite hardware acceleration dropped CPU usage during dial animations from 82% to 19%.",
+        "zh": "启用 VGLite 2D 硬件加速后，表盘动画期间的 CPU 占用率从 82% 骤降到了 19%。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Using arbitrary drop shadows here forces Qt Quick to bypass hardware acceleration on this SoC—switch to pre-baked sprites.",
+        "zh": "这里用动态任意阴影会导致这颗 SoC 上的 Qt Quick 绕开硬件加速——改成预烘焙好的精灵贴图吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Remember to check vendor driver logs at boot to confirm GPU hardware acceleration actually initialized.",
+        "zh": "记得查一下开机时的原厂驱动日志，确认 GPU 硬件加速确实成功初始化生效了。"
+      }
+    ]
+  },
+  {
+    "term": "overlay",
+    "normalizedTerm": "overlay",
+    "phonetic": "/ˈoʊvərleɪ/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "覆盖层；叠加显示",
+    "techMeaning": "硬件/界面叠加层（如独立于主视频画面的状态栏、倒车辅助线、调试 FPS 浮层或 DRM Hardware Overlay Plane）",
+    "usages": [
+      "hardware overlay plane (独立硬件叠加图层)",
+      "debug FPS overlay (调试版 FPS 性能浮层)",
+      "transparent alert overlay (半透明告警弹窗叠加层)"
+    ],
+    "usageNote": "嵌入式车载/安防屏里，把 UI 菜单放到独立 hardware overlay 上叠加到摄像头视频流上方是最经典的高性能方案。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The reverse-camera guide lines now sit in a dedicated hardware overlay so they display even if the main HMI restarts.",
+        "zh": "倒车影像辅助线现在独立放在硬件叠加层里，即便主 HMI 界面重启也能正常显示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Gate this touch-point debug overlay behind `#ifdef DEBUG_UI` so it can never ship in release firmware.",
+        "zh": "把这个触控坐标调试浮层用 `#ifdef DEBUG_UI` 包起来，确保绝不会带进量产发布固件。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Safety review requires the low-battery warning overlay to stay legible over bright white map backgrounds.",
+        "zh": "安全评审要求低电量告警叠加浮层在纯白亮色地图背景上也必须清晰易读。"
+      }
+    ]
+  },
+  {
+    "term": "z-order",
+    "normalizedTerm": "z-order",
+    "phonetic": "/ˈziː ˌɔːrdər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "Z 轴层叠顺序",
+    "techMeaning": "界面元素或硬件图层的上下遮挡层级顺序（决定弹窗、下拉菜单、状态栏与 Toast 提示谁盖在谁上面）",
+    "usages": [
+      "explicitly set widget z-order (显式设置控件的层叠顺序)",
+      "z-order conflict hiding the error modal (层级冲突导致报错弹窗被遮挡)",
+      "bring the warning banner to the top z-order (把告警横幅置顶到最上层)"
+    ],
+    "usageNote": "美式英语字母 Z 读 `/ziː/`（英式读 `/zed/`）；Qt/QML 中常叫 `z` 属性，LVGL 中通过 `lv_obj_move_foreground` 调整。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I fixed the z-order bug where the Bluetooth pairing prompt rendered behind the active navigation drawer.",
+        "zh": "我修好了蓝牙配对弹窗渲染在导航抽屉后面的层级遮挡 Bug。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Rather than scattering magic `z-order` numbers like `9999`, define an enum of named UI layers.",
+        "zh": "与其到处写 `9999` 这种魔数层级值，不如统一定义一个命名 UI 图层枚举。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could you confirm the desired z-order when a critical thermal alarm and an incoming call toast fire together?",
+        "zh": "能否确认一下，当严重过热告警和来电提示同时弹出时，期望哪一个层级在最上面？"
+      }
+    ]
+  },
+  {
+    "term": "clipping",
+    "normalizedTerm": "clipping",
+    "phonetic": "/ˈklɪpɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "裁剪；截断",
+    "techMeaning": "绘制边界裁剪 / 文字被容器切掉（1. 图形引擎利用裁剪矩形跳过视口外像素绘制；2. 多语言长文本超出小屏固定框导致上下或右侧被生硬裁掉）",
+    "usages": [
+      "text clipping in German/Russian translations (德语/俄语译文过长导致文字被裁切)",
+      "enable clip-to-bounds / scissor clipping (开启边界裁剪避免子元素溢出父容器)",
+      "clipping mask on circular smartwatch displays (圆形手表屏上的圆形裁剪遮罩)"
+    ],
+    "usageNote": "做跨国出海设备多语言（i18n）走查时，`text clipping` 是 QA 提单最高频的 UI 缺陷词之一！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Localized German labels showed severe clipping inside the 320px settings tabs; I'm widening the rows today.",
+        "zh": "德语本地化文案在 320px 的设置标签栏里被严重裁掉了，我今天正在加宽行高和容器。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Turn on scissor clipping on this scrollable container so off-screen list items don't bleed over the header bar.",
+        "zh": "给这个可滚动容器开启裁剪矩形，防止滚出视口的列表项画到顶部标题栏外面去。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "On the round 1.3-inch dial screen, please keep corner padding generous to avoid icon clipping near the bezel.",
+        "zh": "在 1.3 寸圆形表盘屏上，请多留出一些四角边距，以免图标贴近边框时被圆角裁切。"
+      }
+    ]
+  },
+  {
+    "term": "rendering pipeline",
+    "normalizedTerm": "rendering pipeline",
+    "phonetic": "/ˈrendərɪŋ ˈpaɪplaɪn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "渲染管线",
+    "techMeaning": "图形渲染流水线（从 UI 布局测量、指令合批、着色计算、光栅化到最终写入帧缓冲送显的完整端到端链路）",
+    "usages": [
+      "profile the rendering pipeline stage by stage (分阶段剖析渲染管线瓶颈)",
+      "stall the rendering pipeline (造成渲染流水线停顿阻塞)",
+      "simplify the rendering pipeline for MCU targets (面向 MCU 目标平台精简渲染管线)"
+    ],
+    "usageNote": "性能优化汇报时说出瓶颈卡在渲染管线的哪一段（CPU layout vs. GPU raster vs. bus flush），显得极其专业。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Instrumenting each stage of the rendering pipeline revealed we spent 11 ms just flushing pixels over SPI.",
+        "zh": "给渲染管线各个阶段埋点计时后发现，光是通过 SPI 把像素刷出去就花掉了 11 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Avoid reading pixels back with `glReadPixels()` mid-frame—it drains and stalls the entire rendering pipeline.",
+        "zh": "切勿在渲染一帧中途调用 `glReadPixels()` 回读像素——这会把整条渲染管线强制排空卡死。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "I documented our updated rendering pipeline diagram showing where software fallback still occurs on legacy hardware.",
+        "zh": "我更新了渲染管线架构图，标出了老硬件平台上目前仍会触发软件回退的具体环节。"
+      }
+    ]
+  },
+  {
+    "term": "shader",
+    "normalizedTerm": "shader",
+    "phonetic": "/ˈʃeɪdər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "着色器",
+    "techMeaning": "GPU 着色器程序（运行在 OpenGL ES / Vulkan GPU 上的顶点或片元小程序，实现渐变、模糊、仪表光效或 3D 车模渲染）",
+    "usages": [
+      "fragment shader bottleneck (片元着色器成为渲染性能瓶颈)",
+      "precompile shaders at startup (启动时预编译着色器防止首次切换卡顿)",
+      "shader compilation stutter (着色器临时编译导致的首次卡顿)"
+    ],
+    "usageNote": "美式发音重音在首音节 `/ˈʃeɪdər/`（同 shade）；嵌入式 SoC 上写 shader 要特别注意避免过多分支和高精度浮点。",
+    "pronunciationAlert": "读作 /ˈʃeɪdər/（首音节同 shade 阴影），不要读成 /ˈʃædər/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Precompiling our custom GLSL shaders during boot removed the 300 ms hitch on the first trip-summary screen.",
+        "zh": "在开机阶段预编译自定义 GLSL 着色器后，首次打开行程总结页时的 300 毫秒卡顿彻底消除了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use `mediump` instead of `highp` in this fragment shader—our embedded GPU runs twice as fast at half precision.",
+        "zh": "这个片元着色器里改用 `mediump` 替代 `highp` 吧，这颗嵌入式 GPU 半精度跑起来快一倍。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The multi-pass blur shader looks slick on desktop simulation, but on target hardware it pegs GPU load at 98%.",
+        "zh": "多通道模糊着色器在桌面模拟器里看着很炫，但一上目标板 GPU 负载直接飙到 98%。"
+      }
+    ]
+  },
+  {
+    "term": "texture atlas",
+    "normalizedTerm": "texture atlas",
+    "phonetic": "/ˈtekstʃər ˈætləs/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "纹理图集",
+    "techMeaning": "纹理合图图集（把几十上百个小图标、按钮背景或字形打包拼进一张大图纹理，大幅减少 GPU 纹理切换和 Draw Call 次数）",
+    "usages": [
+      "pack UI icons into a single texture atlas (将 UI 图标打包合成为单张纹理图集)",
+      "texture atlas bleeding between adjacent icons (相邻图标采样越界导致的边缘渗色)",
+      "max texture atlas size limit (嵌入式 GPU 单张纹理尺寸上限，如 2048×2048)"
+    ],
+    "usageNote": "打包时务必加 1–2 px 透明边距（extrusion/padding），防止双线性插值产生 `texture bleeding`（边缘串色）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Combining 84 dashboard icons into one texture atlas cut GPU draw calls per frame from 90 down to 14.",
+        "zh": "把 84 个仪表图标合并成一张纹理图集后，每帧 GPU 绘制调用次数从 90 次降到了 14 次。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add 2-pixel padding around each icon in the texture atlas so linear filtering doesn't bleed neighboring pixels.",
+        "zh": "在纹理图集里每个图标周围加 2 像素边距吧，防止双线性过滤时把隔壁图标的像素渗进来。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our old SoC caps texture dimensions at 2048×2048, so please split the oversized texture atlas into two sheets.",
+        "zh": "老款 SoC 限制单张纹理最大为 2048×2048，麻烦把这张超大的纹理图集拆成两张。"
+      }
+    ]
+  },
+  {
+    "term": "bitmap",
+    "normalizedTerm": "bitmap",
+    "phonetic": "/ˈbɪtmæp/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "位图；点阵图",
+    "techMeaning": "点阵位图（逐像素存储颜色的图像或预渲染字库；在内存紧缺的 MCU 上常直接存进只读 Flash 通过 `const` 数组零拷贝读取）",
+    "usages": [
+      "convert PNGs to C-array bitmaps (将 PNG 切图转换为 C 语言常量数组位图)",
+      "1-bpp monochrome bitmap icon (单色 1 位点阵图标)",
+      "store bitmaps in external QSPI Flash (将大体积位图存放在外部 QSPI Flash 中)"
+    ],
+    "usageNote": "与 `vector graphics`（矢量图）相对；嵌入式界面常将静态大图标预先栅格化为 `bitmap` 换取极低 CPU 消耗。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I pre-rendered the complex gauge dial into an RGB565 bitmap in Flash instead of drawing 60 ticks every frame.",
+        "zh": "我把复杂的表盘底图预渲染成了存进 Flash 的 RGB565 位图，不再每帧现画 60 条刻度线。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Mark the generated bitmap array `const` so the linker places it in Flash ROM rather than consuming SRAM.",
+        "zh": "务必给生成的位图数组加上 `const` 修饰，让链接器把它放到 Flash 只读区而非白占 SRAM。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "If we plan to scale the UI across 4-inch and 7-inch screens later, let's check whether bitmaps stay crisp at both sizes.",
+        "zh": "如果后续还要适配 4 寸和 7 寸两种屏，先确认一下位图资源在两个尺寸下是否都足够清晰。"
+      }
+    ]
+  },
+  {
+    "term": "glyph",
+    "normalizedTerm": "glyph",
+    "phonetic": "/ɡlɪf/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "字形；刻符",
+    "techMeaning": "字体字形（字符在屏幕上具体的视觉轮廓或位图，嵌入式裁剪中文字库常按产品文案仅保留用到的 `glyph` 集合以节省 Flash）",
+    "usages": [
+      "subset font glyphs to fit Flash budget (裁剪字体字形子集以塞进 Flash 预算)",
+      "missing glyph / tofu box (`□`) (缺少对应字形导致的“豆腐块”方框乱码)",
+      "glyph cache hit rate (运行时动态字形缓存命中率)"
+    ],
+    "usageNote": "中国开发者极易读错词之一！读作单音节 `/ɡlɪf/`（y 发短音 /ɪ/，ph 发 /f/），切勿按“g-l-y”读成 /ɡlaɪf/！",
+    "pronunciationAlert": "单音节词，读作 /ɡlɪf/（元音同 gift/if），ph 发 /f/ 音。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Subsetting our CJK font to only the required UI glyphs reduced the Flash font footprint from 14 MB to 1.8 MB.",
+        "zh": "按 UI 实际文案裁剪中文字体字形子集后，Flash 字库占用从 14 MB 降到了 1.8 MB。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check the generated font range—the degree symbol `°` glyph is missing, so temperature readings render as boxes.",
+        "zh": "检查一下生成字库的字符范围——摄氏度符号 `°` 的字形漏掉了，现在温度读数显示成了方框。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Whenever Copywriting adds new Polish or Vietnamese strings, rerun the glyph-extractor CI job before cutting a build.",
+        "zh": "每次文案团队新增波兰语或越南语译文后，打包前请先重跑一遍字形子集提取任务。"
+      }
+    ]
+  },
+  {
+    "term": "vector graphics",
+    "normalizedTerm": "vector graphics",
+    "phonetic": "/ˈvektər ˈɡræfɪks/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "矢量图形",
+    "techMeaning": "矢量图（如 SVG/Lottie/Path 曲线，缩放不失真且体积小，但在无硬件矢量引擎 VGLite 的 MCU 上实时栅格化较吃 CPU）",
+    "usages": [
+      "SVG / Lottie vector graphics (SVG / Lottie 矢量动效图形)",
+      "rasterize vector graphics at build time (在构建期把矢量图预栅格化为位图)",
+      "GPU-accelerated vector graphics rendering (GPU 加速矢量图形渲染)"
+    ],
+    "usageNote": "沟通性能方案时常见取舍：高分辨率多 SKU 平台用矢量图省资源；小 MCU 平台则 `rasterize at build time` 换帧率。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our build script now converts Design's SVG vector graphics into crisp bitmaps at the exact panel DPI.",
+        "zh": "我们的构建脚本现在会按目标屏幕的精确 DPI，把设计的 SVG 矢量图转成清晰位图。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Rendering complex vector graphics with hundreds of Bezier curves every frame will bottleneck Cortex-M4.",
+        "zh": "每帧实时渲染带几百条贝塞尔曲线的复杂矢量图会把 Cortex-M4 算力彻底卡爆。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Using vector graphics for our charging animation lets the same asset ship across both 5-inch and 10-inch models.",
+        "zh": "充电动画采用矢量图实现后，同一套资源就能同时通用于 5 寸和 10 寸两款机型。"
+      }
+    ]
+  },
+  {
+    "term": "sprite",
+    "normalizedTerm": "sprite",
+    "phonetic": "/spraɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "精灵；小图像块",
+    "techMeaning": "精灵图 / 序列帧图像块（用于帧动画、旋转指针或高频移动图标的轻量级预绘制图像，避免重型矢量或 3D 实时绘制）",
+    "usages": [
+      "sprite sheet animation (雪碧图/精灵序列帧动画)",
+      "offscreen sprite canvas (离屏精灵缓冲画布)",
+      "blit a sprite at the updated coordinates (在新坐标位置快速拷绘精灵图)"
+    ],
+    "usageNote": "嵌入式动画秘技：把设计师给的 Lottie 复杂加载动画导出成 12–24 帧 `sprite sheet` 在 MCU 上播得又顺又省电。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Converting the coffee-brewing indicator into a 16-frame sprite sheet cut RAM usage in half.",
+        "zh": "把咖啡萃取进度动画转成 16 帧精灵序列图后，内存占用直接降了一半。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Clip each sprite frame tightly to remove transparent borders before packing to save precious SPI Flash space.",
+        "zh": "打包前先把每帧精灵图周围多余的透明留白裁紧，能省下不少宝贵的 SPI Flash 空间。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could UX export the Bluetooth pulse animation as a transparent sprite sheet at 20 FPS?",
+        "zh": "方便 UX 同学把蓝牙呼吸动效按 20 FPS 导出一份带透明通道的精灵序列图吗？"
+      }
+    ]
+  },
+  {
+    "term": "wayland",
+    "normalizedTerm": "wayland",
+    "phonetic": "/ˈweɪlənd/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "Wayland 显示服务器协议",
+    "techMeaning": "现代嵌入式 Linux 显示协议（全面替代陈旧的 X11，常配合 Weston 合成器与 QtWayland 管理多进程窗口与车载仪表/中控显示）",
+    "usages": [
+      "Wayland compositor and client (Wayland 合成器与客户端应用)",
+      "QtWayland shell integration (QtWayland 窗口管理协议集成)",
+      "migrate off X11 to Wayland (从 X11 迁移至 Wayland 图形栈)"
+    ],
+    "usageNote": "重音在第一音节 `/ˈweɪlənd/`；在车载 Linux、智能座舱与工业 HMI 面试和评审中几乎必提。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We completed the migration from X11 to Wayland on the i.MX8 platform and cut cold boot graphics init by 350 ms.",
+        "zh": "我们在 i.MX8 平台上完成了从 X11 到 Wayland 的迁移，开机图形初始化缩短了 350 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Remember that Wayland clients cannot query global window coordinates directly—use layer-shell rules instead.",
+        "zh": "注意 Wayland 客户端不能直接查询全局屏幕窗口坐标——改用 layer-shell 层级协议规则来控制位置。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Let's sync with the BSP team on whether the camera daemon will share buffers with Wayland via DMA-BUF.",
+        "zh": "我们和 BSP 团队对齐一下，摄像头守护进程后续是否通过 DMA-BUF 向 Wayland 零拷贝共享显存。"
+      }
+    ]
+  },
+  {
+    "term": "hmi",
+    "normalizedTerm": "hmi",
+    "phonetic": "/ˌeɪtʃ em ˈaɪ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "人机界面（Human-Machine Interface 的缩写）",
+    "techMeaning": "嵌入式人机交互界面（特指汽车座舱、工业控制屏、医疗仪器、智能家电中软硬件结合的显示屏 UI 与按键/语音交互系统）",
+    "usages": [
+      "automotive / industrial HMI (车载/工业级人机界面)",
+      "HMI spec / wireframe sign-off (HMI 交互规范评审签字确认)",
+      "decouple HMI logic from vehicle CAN signals (将 HMI 界面逻辑与底层总线信号解耦)"
+    ],
+    "usageNote": "在欧美汽车、医疗与工控团队里，大家几乎不说 'embedded frontend'，地道岗位与模块称谓一律叫 **HMI**（Human-Machine Interface）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The EV-charging HMI prototype passed customer review yesterday, so we're locking screens for v1.0.",
+        "zh": "充电桩 HMI 原型昨天通过了客户评审，我们现在锁定 v1.0 的全部界面。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep hardware fault-code parsing out of the HMI layer; publish normalized status structs over IPC instead.",
+        "zh": "别把底层硬件故障码解析塞进 HMI 层，通过进程间通信发布规整后的状态结构体吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Please loop in the HMI UX lead before altering any emergency-stop confirmation dialog flow.",
+        "zh": "在改动任何急停确认弹窗流程之前，请务必拉上 HMI 交互设计负责人一起确认。"
+      }
+    ]
+  },
+  {
+    "term": "lvgl",
+    "normalizedTerm": "lvgl",
+    "phonetic": "/ˌel viː dʒiː ˈel/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "轻量级开源嵌入式图形库",
+    "techMeaning": "Light and Versatile Graphics Library（MCU 与资源受限 Linux 设备最主流的开源 C 语言嵌入式 UI 图形库）",
+    "usages": [
+      "port LVGL to a new display driver (将 LVGL 移植适配到新屏幕驱动)",
+      "upgrade from LVGL v8 to v9 (从 LVGL v8 升级至 v9)",
+      "LVGL display flush callback (`flush_cb`) (LVGL 显示刷新回调函数)"
+    ],
+    "usageNote": "按四个字母逐个清晰朗读：`/ˌel viː dʒiː ˈel/`，不要试图拼读成单词。",
+    "pronunciationAlert": "逐字母读作 /ˌel viː dʒiː ˈel/（L-V-G-L）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I upgraded the thermostat firmware to LVGL v9 and wired up the parallel DMA flush callback.",
+        "zh": "我已将温控器固件升级到 LVGL v9，并接好了并行 DMA 刷屏回调。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Remember that LVGL APIs are not thread-safe—wrap calls from the BLE task with a UI mutex or timer.",
+        "zh": "注意 LVGL 接口不是线程安全的——蓝牙任务里调用它时务必加 UI 互斥锁或转投定时器。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Using LVGL's built-in PC simulator lets our UI engineers iterate before the Rev A boards arrive.",
+        "zh": "借助 LVGL 内置的 PC 模拟器，我们的 UI 工程师在 Rev A 样板到货前就能先行迭代。"
+      }
+    ]
+  },
+  {
+    "term": "qml",
+    "normalizedTerm": "qml",
+    "phonetic": "/ˌkjuː em ˈel/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "Qt 建模语言（Qt Modeling Language）",
+    "techMeaning": "Qt Quick 声明式界面描述语言（用于嵌入式 Linux/车载仪表/工控屏的高流畅度 UI 开发，通常与 C++ 后端逻辑绑定）",
+    "usages": [
+      "QML property binding (QML 属性响应式绑定)",
+      "expose a C++ backend model to QML (将 C++ 业务模型暴露给 QML 界面)",
+      "avoid heavy JavaScript loops in QML (避免在 QML 内编写重型 JS 循环)"
+    ],
+    "usageNote": "读作三个字母 Q-M-L（`/ˌkjuː em ˈel/`）；跨国 Qt 团队评审时，经常提醒 `keep business logic in C++, keep QML purely presentational`。",
+    "pronunciationAlert": "逐字母读作 /ˌkjuː em ˈel/（Q-M-L）；Qt 通常读作 cute /kjuːt/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Today I'm binding our live battery-telemetry C++ model to the new QML range-gauge component.",
+        "zh": "今天我正在把实时电池遥测 C++ 数据模型绑定到新的 QML 续航仪表组件上。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use a `Loader` in QML to lazy-load heavy diagnostic screens instead of instantiating them all at startup.",
+        "zh": "在 QML 中使用 `Loader` 懒加载重型诊断页面，不要在启动时把所有页面全实例化出来。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Watch out for QML binding loops—we saw console warnings flooding syslog after yesterday's layout refactor.",
+        "zh": "留意 QML 属性绑定死循环——昨天布局重构后我们看到系统日志被警告刷屏了。"
+      }
+    ]
+  },
+  {
+    "term": "widget",
+    "normalizedTerm": "widget",
+    "phonetic": "/ˈwɪdʒɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "小部件；界面控件",
+    "techMeaning": "嵌入式 UI 基础控件（按钮、滑块、旋钮盘、进度条、仪表表盘等可复用可视化交互组件，如 Qt Widgets / LVGL widgets）",
+    "usages": [
+      "build a custom gauge widget (开发自定义表盘控件)",
+      "reuse core UI widgets across SKUs (跨机型复用核心 UI 基础控件)",
+      "recycle widget instances to avoid heap churn (复用控件实例以避免堆内存抖动)"
+    ],
+    "usageNote": "嵌入式界面讨论组件时，比起 Web 开发者常说的 `component`，`widget` 在 Qt/LVGL/Android Automotive 语境下更常见。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I finished building the custom temperature-arc widget with smooth haptic ticks at every half degree.",
+        "zh": "我完成了自定义温度弧形控件的开发，现在每转动半度都会有细腻的触觉刻度反馈。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Destroy hidden modal widgets only if SRAM is tight; otherwise toggle visibility to prevent repeated allocation.",
+        "zh": "只有 SRAM 极度紧张时才销毁隐藏的弹窗控件，否则建议直接切换可见性以免反复申请内存。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Design wants the status-bar battery widget to pulse amber when charge drops below 15%.",
+        "zh": "设计侧希望电量低于 15% 时，状态栏电池控件能呈琥珀色呼吸闪烁。"
+      }
+    ]
+  },
+  {
+    "term": "scene graph",
+    "normalizedTerm": "scene graph",
+    "phonetic": "/siːn ɡræf/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "场景图",
+    "techMeaning": "图形渲染场景树（如 Qt Quick Scene Graph，用树状节点组织变换矩阵、透明度、纹理与绘制批次，以便 GPU 高效批量渲染）",
+    "usages": [
+      "Qt Quick Scene Graph render thread (Qt Quick 场景图独立渲染线程)",
+      "batch scene graph nodes to reduce draw calls (合批场景图节点以降低绘制调用)",
+      "keep scene graph updates lightweight (保持每帧场景图同步更新轻量迅速)"
+    ],
+    "usageNote": "`scene` 中的字母 c 静音不发音，读作 `/siːn/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Flattening nested opacity containers trimmed 120 redundant nodes from our dashboard scene graph.",
+        "zh": "拍平多层嵌套的透明度容器后，仪表盘场景图减少了 120 个冗余节点。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't read `QObject` properties directly from the scene graph render thread—copy state during `updatePaintNode()`.",
+        "zh": "不要在场景图渲染线程里直接读取 `QObject` 属性——请在 `updatePaintNode()` 同步阶段拷贝状态。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Profiling showed the scene graph sync phase spikes to 14 ms whenever the map tile layer rotates.",
+        "zh": "性能剖析显示，地图瓦片图层旋转时场景图同步阶段耗时飙升到了 14 毫秒。"
+      }
+    ]
+  },
+  {
+    "term": "state machine",
+    "normalizedTerm": "state machine",
+    "phonetic": "/steɪt məˈʃiːn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "状态机",
+    "techMeaning": "有限状态机（FSM，用明确的状态集合、事件触发与迁移规则管理嵌入式页面流转、按键长短按及设备运行模式，防止界面进入死锁或非法组合态）",
+    "usages": [
+      "UI navigation state machine (UI 页面导航状态机)",
+      "hierarchical state machine (HSM) (分层状态机)",
+      "invalid state transition in the state machine (状态机中的非法状态跳转)"
+    ],
+    "usageNote": "嵌入式 UI 面试与架构评审高频核心词：用清晰的状态机替代满屏嵌套的 `if/else` 布尔标志位（boolean soup）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I replaced six tangled charging boolean flags with an explicit state machine covering idle, charging, fault, and complete.",
+        "zh": "我用显式状态机替换掉了六个纠缠不清的充电布尔标志，清晰覆盖了空闲、充电中、故障与完成态。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "What happens in the UI state machine if a door-open interrupt fires mid-firmware-update?",
+        "zh": "如果在固件升级中途突然来了开门中断事件，UI 状态机当前会怎么转移处理？"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "I exported the updated pairing state machine diagram so QA can write edge-case tests for timeouts.",
+        "zh": "我导出了更新后的配对状态机流程图，方便测试团队补齐超时异常路径的用例。"
+      }
+    ]
+  },
+  {
+    "term": "splash screen",
+    "normalizedTerm": "splash screen",
+    "phonetic": "/splæʃ skriːn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "启动闪屏",
+    "techMeaning": "开机首帧品牌画面（设备上电后由 Bootloader 或内核极速亮屏显示的静态 Logo 图，用于在 Linux/UI 引擎初始化期间消除黑屏焦虑）",
+    "usages": [
+      "render the splash screen in the bootloader (在引导程序阶段极速点亮开机闪屏)",
+      "seamless handoff from splash screen to home UI (开机闪屏到主界面的无缝无闪切换)",
+      "splash screen blank gap (闪屏消失后到主 UI 出来前的黑屏闪断间隙)"
+    ],
+    "usageNote": "客户最在意的“开机体验”核心词：避免闪屏结束时黑屏半秒（black gap / flicker）再出主画面。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We got the static splash screen displaying inside U-Boot at 1.1 seconds after power-on.",
+        "zh": "我们已经实现上电 1.1 秒内在 U-Boot 阶段快速点亮静态开机 Logo 闪屏。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the bootloader splash screen framebuffer intact until the Qt app renders its first complete frame.",
+        "zh": "请保留 Bootloader 闪屏显存内容不要提前清屏，直到 Qt 应用画完首帧再切换。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Notice a brief white flash when transitioning out of the splash screen; checking backlight enable timing with BSP.",
+        "zh": "观察到从开机闪屏切出时闪了一下白屏，正在和 BSP 团队排查背光使能时序。"
+      }
+    ]
+  },
+  {
+    "term": "boot animation",
+    "normalizedTerm": "boot animation",
+    "phonetic": "/buːt ˌænɪˈmeɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "开机动画",
+    "techMeaning": "设备上电启动过程中的动态品牌过渡动画（如车机或智能家电上电时的 Logo 展开视频/序列帧）",
+    "usages": [
+      "play a 2-second boot animation during init (系统初始化期间播放 2 秒开机动画)",
+      "trim boot animation frames to save Flash (精简开机动画帧数以节省 Flash)",
+      "skip boot animation on warm resume (热唤醒恢复时跳过开机动画)"
+    ],
+    "usageNote": "与 `splash screen`（静态首帧 Logo）配合：先秒出静态 splash screen，再衔接动态 `boot animation`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Re-encoding the boot animation at 24 FPS trimmed 6 MB from the rootfs image while staying visually smooth.",
+        "zh": "把开机动画按 24 FPS 重新编码后，根文件系统镜像缩小了 6 MB，肉眼观感依然流畅。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Allow early cancellation of the boot animation if the driver shifts into reverse so the backup camera shows immediately.",
+        "zh": "当司机挂入倒挡时必须允许立即打断开机动画，确保倒车影像第一时间显示出来。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Does Marketing want the audio chime synchronized with the final frame of the boot animation?",
+        "zh": "市场团队是否希望开机提示音与开机动画最后一帧精确卡点同步？"
+      }
+    ]
+  },
+  {
+    "term": "backlight",
+    "normalizedTerm": "backlight",
+    "phonetic": "/ˈbæklaɪt/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "背光灯；屏幕背光",
+    "techMeaning": "LCD 屏幕背光源（通常通过 PWM 占空比控制亮度，是嵌入式带屏设备整机功耗的大头之一）",
+    "usages": [
+      "adjust backlight brightness via PWM (通过 PWM 调节屏幕背光亮度)",
+      "backlight bleed near the bezel (屏幕边框边缘漏光现象)",
+      "delay turning on the backlight until frame 1 is ready (等首帧像素画好再点亮背光，防止上电花屏)"
+    ],
+    "usageNote": "上电花屏（garbage pixels / static snow）最经典的工程解决方案就是：先清显存画首帧，最后才打开 `backlight`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Delaying backlight enable by 120 ms after LCD init completely hid the random snow pixels at power-up.",
+        "zh": "在 LCD 初始化完延迟 120 毫秒再开启背光，彻底遮住了上电瞬间的随机花屏雪花点。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ramp the backlight brightness linearly over 300 ms on wake-up so it doesn't blind users at night.",
+        "zh": "唤醒屏幕时让背光亮度在 300 毫秒内渐变亮起，避免夜间突然刺眼。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "At 100% backlight, the 7-inch display accounts for nearly 60% of the battery drain in our idle power trace.",
+        "zh": "开到 100% 背光亮度时，这块 7 寸屏在待机功耗曲线里占了将近 60% 的耗电。"
+      }
+    ]
+  },
+  {
+    "term": "dimming",
+    "normalizedTerm": "dimming",
+    "phonetic": "/ˈdɪmɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "调光；变暗",
+    "techMeaning": "屏幕自动/手动调光机制（包括空闲自动降亮省电、环境光传感器自适应调光、PWM 调光与 DC 直流调光防频闪）",
+    "usages": [
+      "PWM dimming vs. DC dimming (PWM 脉宽调光与 DC 调光)",
+      "auto-dimming timeout after 30s of inactivity (30 秒无操作自动变暗节能)",
+      "local dimming zones on mini-LED panels (Mini-LED 面板分区控光)"
+    ],
+    "usageNote": "低亮度出现肉眼可见条纹频闪或手机拍摄黑线时，可以排查 `PWM dimming frequency`（通常提高到 20 kHz 以上消除啸叫与频闪）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented smooth auto-dimming tied to the ambient light sensor so night-mode readability passes UX review.",
+        "zh": "我完成了联动环境光传感器的平滑自动调光，夜间模式可读性已通过 UX 评审。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add hysteresis around the lux threshold so cloud shadows don't cause constant screen dimming oscillations.",
+        "zh": "在照度阈值附近加上迟滞回差逻辑，免得云朵飘过阴影时屏幕亮度反复抖动跳变。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware bumped the backlight PWM dimming frequency to 25 kHz to eliminate audible coil whine at low brightness.",
+        "zh": "硬件把背光 PWM 调光频率拉高到了 25 kHz，彻底消除了低亮度下的电感啸叫。"
+      }
+    ]
+  },
+  {
+    "term": "burn-in",
+    "normalizedTerm": "burn-in",
+    "phonetic": "/ˈbɜːrn ɪn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "烧屏；老化烤机",
+    "techMeaning": "1. （OLED 屏幕）长期显示高亮静止 UI 元素导致像素衰减留下的永久性残影“烧屏”；2. （量产测试）出厂高温老化烤机测试",
+    "usages": [
+      "prevent OLED burn-in with pixel shifting (通过像素微偏移技术防止 OLED 烧屏)",
+      "permanent burn-in on static status icons (静态常驻状态图标导致永久烧屏)",
+      "72-hour factory burn-in test (72 小时出厂老化烤机测试)"
+    ],
+    "usageNote": "注意双语境：聊 OLED UI 防护时指“烧屏”，聊产线测试时 `burn-in test` 指“高温满载老化测试”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a 2-pixel periodic shift to the idle clock screen to mitigate OLED burn-in on bedside units.",
+        "zh": "我给床头设备的待机时钟界面加了周期性 2 像素位移，以缓解 OLED 烧屏风险。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Dim static warning badges after five minutes on OLED hardware rather than holding pure white at max brightness.",
+        "zh": "在 OLED 硬件上，静态警示角标五分钟后应适当降亮，不要一直以最大亮度显示纯白。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Factory QA completed the 48-hour thermal burn-in run with zero display anomalies across 50 pilot devices.",
+        "zh": "工厂 QA 已完成 50 台试产机的 48 小时高温老化烤机测试，屏幕全程零异常。"
+      }
+    ]
+  },
+  {
+    "term": "ghosting",
+    "normalizedTerm": "ghosting",
+    "phonetic": "/ˈɡoʊstɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "重影；残影",
+    "techMeaning": "屏幕残影拖影（LCD 低温响应变慢、墨水屏局刷后遗留的淡淡灰影，或液晶面板切换瞬间的暂时性拖尾残影，不同于永久烧屏 burn-in）",
+    "usages": [
+      "image ghosting at sub-zero temperatures (零下低温环境下 LCD 响应变慢引起的拖影)",
+      "clear e-ink ghosting with an inversion flash (墨水屏通过反白闪烁刷新清除残影)",
+      "temporary ghosting vs. permanent burn-in (暂时性残影与永久烧屏的区别)"
+    ],
+    "usageNote": "汇报屏幕视觉异常时，`ghosting`（可恢复拖影/残影）与 `burn-in`（不可逆老化烧屏）要分清，别把供应商吓坏。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Cold-chamber testing at -20 °C showed LCD ghosting on fast needle sweeps; we're slowing the easing curve in cold mode.",
+        "zh": "-20℃ 冷箱测试发现高速扫针时有 LCD 低温拖影，我们正在低温模式下放缓动画缓动曲线。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Trigger a full waveform refresh when returning to the home dashboard to wipe out accumulated e-ink ghosting.",
+        "zh": "切回主看板页面时触发一次全波刷新，用来擦掉累积的墨水屏残影。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The panel vendor confirmed the faint afterimage is temporary LCD ghosting, not permanent OLED burn-in.",
+        "zh": "屏厂确认那个淡淡的残影属于暂时性 LCD 响应滞留，而非不可逆的永久烧屏。"
+      }
+    ]
+  },
+  {
+    "term": "bezel",
+    "normalizedTerm": "bezel",
+    "phonetic": "/ˈbezəl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "屏幕外边框；表圈",
+    "techMeaning": "设备屏幕四周的物理边框/黑边（工业设计 ID、触控边缘手势和 UI 安全边距都要绕开物理 bezel 遮挡）",
+    "usages": [
+      "slim / narrow bezel display (窄边框屏幕)",
+      "touch dead zone near the bezel (贴近物理边框的触控死区/误触区)",
+      "keep critical text clear of the recessed bezel shadow (让关键文字避开凹陷边框投下的阴影)"
+    ],
+    "usageNote": "高频易读错词！读作 `/ˈbezəl/`（重音在第一音节，中间 z 发浊音 /z/，不是 /ˈbiːzəl/）。",
+    "pronunciationAlert": "读作 /ˈbezəl/（e 发短音 /e/，同 bell/bed），不要读成 /ˈbiːzəl/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I increased horizontal margin by 6 px so the recessed plastic bezel no longer shadows the left edge of numbers.",
+        "zh": "我把水平外边距加大了 6 像素，这样凹陷的塑料边框就不会给数字最左侧投阴影挡字了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ignore raw touch-down events within 4 mm of the outer bezel to avoid false hits while users grip the handheld.",
+        "zh": "忽略距离外边框 4 毫米以内的原始按下事件，防止用户手持机身时误触。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "ID updated the front bezel cutout radius by 2 mm; please check whether our corner icons still look centered.",
+        "zh": "工业设计把前盖边框圆角半径改大了 2 毫米，麻烦核对一下四个角的图标看着是否依然居中。"
+      }
+    ]
+  },
+  {
+    "term": "dead pixel",
+    "normalizedTerm": "dead pixel",
+    "phonetic": "/ded ˈpɪksəl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "坏点；死像素",
+    "techMeaning": "屏幕坏点（永远熄灭呈黑色的物理像素点；若恒亮呈红绿蓝单色则叫 `stuck pixel` 亮点/彩点）",
+    "usages": [
+      "check for dead pixels on the factory EOL screen (在产线终检测试页面排查屏幕坏点)",
+      "dead pixel tolerance policy (屏厂 A 规/B 规坏点验收标准)",
+      "solid RGB color cycle test for dead pixels (纯红绿蓝切屏坏点检测)"
+    ],
+    "usageNote": "很多嵌入式 UI 都需要给工厂做一套隐藏的 `manufacturing test menu`（产线测试菜单），红绿蓝纯白纯黑切屏就是查 `dead pixel` 的。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a solid R/G/B/white/black cycle screen to the factory test mode to streamline dead pixel inspection.",
+        "zh": "我在产线测试模式里加了红绿蓝黑白纯色循环切屏页，方便快速目检屏幕坏点。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the dead pixel test screen free of status overlays so operators can inspect every corner pixel cleanly.",
+        "zh": "坏点检测页不要叠加任何状态栏浮层，好让产线作业员看清屏幕四个角落的每个像素。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Two pilot units failed incoming QC with a single dead pixel near center; logging an RMA with the panel supplier.",
+        "zh": "两台试产机因屏幕正中附近有一个坏点未通过来料检，正在向屏厂提 RMA 退换货。"
+      }
+    ]
+  },
+  {
+    "term": "mipi dsi",
+    "normalizedTerm": "mipi dsi",
+    "phonetic": "/ˈmɪpi ˌdiː es ˈaɪ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "MIPI 显示串行接口",
+    "techMeaning": "主流高速差分显示屏通信总线（移动设备、中高端车载和工业 Linux/RTOS 屏最常用的低引脚高速视频接口）",
+    "usages": [
+      "4-lane MIPI DSI display interface (4 通道 MIPI DSI 显示接口)",
+      "MIPI DSI command mode vs. video mode (命令模式与视频模式——决定是否自带 GRAM)",
+      "verify MIPI DSI lane timing and init sequence (核对 MIPI DSI 通道时序与屏厂初始化序列)"
+    ],
+    "usageNote": "跟欧美硬件/BSP 工程师开会时，`MIPI` 通常读作 `/ˈmɪpi/`（连读），`DSI` 逐字母读 `/ˌdiː es ˈaɪ/`。",
+    "pronunciationAlert": "MIPI 通常连读为 /ˈmɪpi/，DSI 逐字母读 /ˌdiː es ˈaɪ/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "BSP finally brought up the 4-lane MIPI DSI link at 60 Hz, so I'm running the full Qt demo on the board today.",
+        "zh": "BSP 终于在 60 Hz 下点亮了 4 通道 MIPI DSI 链路，我今天正在板子上跑完整 Qt 演示程序。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Double-check the MIPI DSI panel init table against the vendor's latest Rev 1.3 datasheet—two porch timings changed.",
+        "zh": "对照屏厂最新 Rev 1.3 规格书再核对一遍 MIPI DSI 初始化序列，有两个前后肩消隐时序改过了。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Does this panel operate in MIPI DSI video mode or command mode with internal GRAM?",
+        "zh": "这块屏幕工作在 MIPI DSI 视频模式，还是带内置显存的命令模式？"
+      }
+    ]
+  },
+  {
+    "term": "display driver",
+    "normalizedTerm": "display driver",
+    "phonetic": "/dɪˈspleɪ ˈdraɪvər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "显示驱动程序",
+    "techMeaning": "屏幕底层驱动软件/IC（既指 Linux DRM/FB 或 MCU 下配置时序与刷屏接口的驱动代码，也常指绑定在玻璃基板上的 DDIC 屏驱芯片，如 ILI9341、ST7789）",
+    "usages": [
+      "port the ST7789 display driver (移植 ST7789 显示驱动)",
+      "display driver IC (DDIC) initialization sequence (屏驱芯片初始化寄存器序列)",
+      "Linux DRM display driver regression (Linux DRM 显示驱动回归缺陷)"
+    ],
+    "usageNote": "当与硬件沟通屏幕异常时，常先定界是 `UI app issue`、`display driver timing issue` 还是 `panel hardware defect`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Updating the display driver gamma table fixed the washed-out contrast on our sunlit outdoor display.",
+        "zh": "更新显示驱动的伽马校正表后，户外强光屏发白泛灰的对比度问题已修复。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the generic UI theme free of ST7789 quirks; encapsulate panel rotation offsets inside the display driver.",
+        "zh": "通用 UI 主题层别耦合 ST7789 的特殊怪癖，把屏幕旋转偏移封装进显示驱动层里。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The display driver probe succeeds on boot, so we're waiting for the vendor to clarify the sleep-out delay.",
+        "zh": "显示驱动开机探测已经成功，现在等原厂澄清退出休眠指令后的等待延时参数。"
+      }
+    ]
+  },
+  {
+    "term": "display controller",
+    "normalizedTerm": "display controller",
+    "phonetic": "/dɪˈspleɪ kənˈtroʊlər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "显示控制器",
+    "techMeaning": "芯片内部负责按像素时钟不断扫描显存并输出 RGB/MIPI/LVDS 信号给屏幕的硬件外设（如 STM32 LTDC、NXP eLCDIF、Linux DRM CRTC）",
+    "usages": [
+      "STM32 LTDC display controller (STM32 片上 LTDC 显示控制器)",
+      "display controller underrun error (显存带宽不足导致的显示控制器欠载黑闪/花屏)",
+      "dual-layer hardware blending inside the display controller (显示控制器内部的双图层硬件混合)"
+    ],
+    "usageNote": "当屏幕上偶尔横闪一下或者偏移错位时，第一嫌疑往往是 `FIFO underrun`（总线太忙喂不饱 display controller）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Raising the display controller's AHB bus priority cured the random flicker whenever Wi-Fi DMA ran heavily.",
+        "zh": "提高显示控制器的 AHB 总线优先级后，Wi-Fi 大流量 DMA 并发时的随机闪屏彻底治好了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Log a counter inside the display controller underrun interrupt so we catch memory-bandwidth contention in soak tests.",
+        "zh": "在显示控制器欠载中断里加个错误计数，方便长稳压测时捕捉显存总线带宽争用。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our selected MCU's display controller caps out at 800×480 at 60 Hz—confirming if that fits Product's panel choice.",
+        "zh": "所选 MCU 的显示控制器最高只支持 800×480 @ 60 Hz，麻烦确认产品选的屏幕是否在这个范围内。"
+      }
+    ]
+  },
+  {
+    "term": "touchscreen",
+    "normalizedTerm": "touchscreen",
+    "phonetic": "/ˈtʌtʃskriːn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "触摸屏",
+    "techMeaning": "嵌入式触控面板模块（通常与显示屏贴合为 LCM 模组，走 I2C/SPI 单独报告中断与坐标事件，如 Linux `evdev` / `libinput`）",
+    "usages": [
+      "optical bonding on the touchscreen (触摸屏全贴合工艺，减少反光视差)",
+      "glove-mode touchscreen sensitivity (工业/医疗设备戴手套触控灵敏度模式)",
+      "water-rejection touchscreen firmware (防水滴误触的触控固件)"
+    ],
+    "usageNote": "家电与医疗设备常见特殊需求：`wet-finger`（湿手操作）、`glove mode`（戴手套操作）和 `EMI immunity`（抗电源干扰）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The touchscreen vendor sent updated firmware tuned for thick nitrile gloves used in hospital labs.",
+        "zh": "触控厂商发来了新固件，专门针对医院实验室佩戴厚丁腈手套的场景调优了灵敏度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Mirror the touchscreen Y axis inside the input HAL rather than inverting coordinates inside every page.",
+        "zh": "在输入硬件抽象层里统一翻转触摸屏 Y 轴坐标，别在每个页面里单独取反。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Before choosing the 10-inch touchscreen SKU, check whether we need optical bonding to cut outdoor glare.",
+        "zh": "在敲定 10 寸触控屏规格前，评估一下是否需要全贴合工艺来降低户外反光眩光。"
+      }
+    ]
+  },
+  {
+    "term": "capacitive touch",
+    "normalizedTerm": "capacitive touch",
+    "phonetic": "/kəˈpæsətɪv tʌtʃ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "电容式触控",
+    "techMeaning": "投射式电容触控屏（支持多点触控、轻触即响应且透光率高，但在潮湿水珠、强电磁干扰下容易出现漂移或鬼点）",
+    "usages": [
+      "projected capacitive touch (PCAP) (投射式电容触控屏)",
+      "tune capacitive touch baseline thresholds (调优电容触控基线滤波阈值)",
+      "capacitive touch noise immunity (电容触控抗共模电磁干扰能力)"
+    ],
+    "usageNote": "重音在第二音节 `/kəˈpæsətɪv/`（同 capacity）；工控与家电规格书里常简称为 **PCAP**。",
+    "pronunciationAlert": "重音在第二音节 /kəˈpæsətɪv/（同 capacity 的发音节奏）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our new capacitive touch controller survived the EMC radiated-noise test without jumping coordinates.",
+        "zh": "新款电容触控芯片通过了 EMC 辐射抗扰度测试，没有再出现坐标乱跳。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Disable single-tap triggers on the cooktop UI until capacitive touch firmware filters out boiling-water splashes.",
+        "zh": "在电容触控固件能过滤沸水飞溅之前，先关掉灶具界面的单击即启触发逻辑。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can we ask the panel maker whether the capacitive touch overlay works through a 4 mm tempered cover glass?",
+        "zh": "能问一下屏厂这块电容触控层隔着 4 毫米钢化盖板玻璃还能正常灵敏响应吗？"
+      }
+    ]
+  },
+  {
+    "term": "resistive touch",
+    "normalizedTerm": "resistive touch",
+    "phonetic": "/rɪˈzɪstɪv tʌtʃ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "电阻式触控",
+    "techMeaning": "电阻式压感触控屏（成本低、抗水抗油污、可用触控笔或厚手套按压，但仅支持单点、需定期校准且表面易磨损）",
+    "usages": [
+      "4-wire / 5-wire resistive touch panel (四线/五线电阻式触控屏)",
+      "run 5-point calibration for resistive touch (对电阻屏执行五点坐标校准)",
+      "resistive touch stylus support (电阻屏支持硬质触控笔精确点选)"
+    ],
+    "usageNote": "重音在第二音节 `/rɪˈzɪstɪv/`；在老款工厂 HMI、POS 机和极端工业环境仍广泛存在。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We built the first-boot crosshair wizard required to calibrate the legacy resistive touch units.",
+        "zh": "我做好了首次开机十字准星校准向导，专门适配老款电阻触控屏机型。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Avoid pinch-to-zoom gestures on this SKU—its 4-wire resistive touch sensor only reports a single contact point.",
+        "zh": "这款机型别做双指缩放手势——它的四线电阻屏硬件上只能上报单点坐标。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Factory operators prefer resistive touch here because it works reliably with thick insulated safety gloves.",
+        "zh": "车间工人这里更偏好电阻屏，因为戴着厚绝缘安全手套按压依然非常可靠。"
+      }
+    ]
+  },
+  {
+    "term": "touch latency",
+    "normalizedTerm": "touch latency",
+    "phonetic": "/tʌtʃ ˈleɪtənsi/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "触控延迟",
+    "techMeaning": "触控到画面反馈的端到端延迟（从手指接触玻璃开始，经 IC 扫描、I2C 上报、UI 渲染到像素翻转亮起的总耗时，常也叫 `touch-to-photon latency`）",
+    "usages": [
+      "end-to-end touch latency under 60 ms (端到端触控反馈延迟控制在 60 毫秒内)",
+      "polling interval adding touch latency (低频轮询间隔平白增加触控延迟)",
+      "measure touch latency with a high-speed camera (用高速相机实测触控到显示延迟)"
+    ],
+    "usageNote": "和客户解释为什么“点上去觉得钝钝的”时，给出 `touch latency` 的实测毫秒数（如从 110 ms 降到 42 ms）最有说服力。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Switching the touch IC from 20 ms polling to hardware interrupt mode cut average touch latency by 35 ms.",
+        "zh": "把触控芯片从 20 毫秒轮询切到硬件中断模式后，平均触控延迟直接降低了 35 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Process raw touch events before kicking off heavy list reflow so perceived touch latency stays snappy.",
+        "zh": "先即时响应触控视觉按压反馈，再触发重型列表重排，让体感触控延迟保持清脆跟手。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "QA's high-speed video shows 92 ms touch latency on the slider; target for launch sign-off is under 50 ms.",
+        "zh": "测试拍的高速视频显示滑块触控延迟有 92 毫秒，上线验收标准要求压到 50 毫秒以内。"
+      }
+    ]
+  },
+  {
+    "term": "ghost touch",
+    "normalizedTerm": "ghost touch",
+    "phonetic": "/ɡoʊst tʌtʃ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "鬼点触控；虚假误触",
+    "techMeaning": "幽灵触控故障（没人碰屏幕却自己乱点乱跳，通常由电源纹波、接地不良、高温凝露或触控芯片滤波参数太敏感引起）",
+    "usages": [
+      "random ghost touch when plugged into a noisy charger (插上杂散干扰大的充电器时出现随机鬼点)",
+      "mitigate ghost touch in touch IC firmware (在触控芯片固件里调参抑制鬼点)",
+      "grounding issue causing ghost touches (设备接地不良导致幽灵误触)"
+    ],
+    "usageNote": "量产现场非常经典且令人头疼的客诉问题，也常叫 `phantom touch`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We reproduced the field ghost touch defect in the lab by running the high-voltage compressor nearby.",
+        "zh": "我们在实验室里通过在旁边启动高压压缩机，成功复现了现场上报的幽灵误触故障。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Require two consecutive contact samples above the confidence threshold before firing critical buttons to reject ghost touches.",
+        "zh": "关键危险按钮触发前要求连续两帧采样都高于置信度阈值，以过滤偶发的鬼点误触。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "If ghost touch only appears with the unshielded USB adapter, let's escalate grounding review to EE.",
+        "zh": "如果鬼点只在插着未屏蔽 USB 电源适配器时出现，我们把接地评审升级给硬件 EE 团队跟进。"
+      }
+    ]
+  },
+  {
+    "term": "palm rejection",
+    "normalizedTerm": "palm rejection",
+    "phonetic": "/pɑːm rɪˈdʒekʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "防手掌误触",
+    "techMeaning": "大面积误触抑制算法（当用户手掌、衣袖或湿布大面积贴靠在电容屏上时自动丢弃无效触点，避免误触发操作）",
+    "usages": [
+      "enable palm rejection on touch controller (在触控控制器上启用防误触抑制)",
+      "reject oversized contact area via palm rejection (通过触控面积阈值拦截手掌误触)",
+      "palm rejection tuning for wall-mounted panels (针对壁挂中控面板调优防误触参数)"
+    ],
+    "usageNote": "单词 `palm` 中的字母 l 完全静音，读作 `/pɑːm/`。",
+    "pronunciationAlert": "palm 中的字母 l 不发音，读作 /pɑːm/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Turning on hardware palm rejection stopped users from accidentally muting alarms while leaning near the kiosk.",
+        "zh": "开启硬件防手掌误触后，用户倚靠自助终端屏幕时再也不会误点静音告警了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Parse the `ABS_MT_TOUCH_MAJOR` size field from `evdev` so our app can apply backup palm rejection.",
+        "zh": "解析 `evdev` 上报的 `ABS_MT_TOUCH_MAJOR` 接触面积字段，让应用层也能做兜底防误触。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Do we have a palm rejection spec from UX for when users wipe down the medical monitor with disinfectant?",
+        "zh": "针对医护人员用消毒湿巾擦拭监护仪屏幕的场景，UX 那边有定义防误触锁定规范吗？"
+      }
+    ]
+  },
+  {
+    "term": "touch calibration",
+    "normalizedTerm": "touch calibration",
+    "phonetic": "/tʌtʃ ˌkælɪˈbreɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "触控校准",
+    "techMeaning": "触控坐标与显示像素的映射标定（计算仿射变换矩阵，确保手指点下去的位置与屏幕上光标/按钮像素完全重合）",
+    "usages": [
+      "persist touch calibration matrix in NVS/EEPROM (将触控校准矩阵持久化写入 NVS/EEPROM)",
+      "five-point touch calibration screen (五点触控校准十字靶界面)",
+      "trigger touch calibration from the service menu (从工程维护菜单重新进入触控校准)"
+    ],
+    "usageNote": "如果设备换了新屏模组后点左边按钮却响了右边，就是 `touch calibration` 或轴向映射丢失了。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The touch calibration matrix is now saved in CRC-protected flash so settings survive sudden power loss.",
+        "zh": "触控校准矩阵现已写入带 CRC 校验的 Flash 分区，突然断电也不会丢失。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Reject degenerate touch calibration taps where two crosshair samples land within 20 pixels of each other.",
+        "zh": "若用户把两个十字靶点点得距离不足 20 像素，应判定校准无效并提示重标。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Field techs asked for a hardware button combo to reset touch calibration if taps drift badly off-screen.",
+        "zh": "现场维修工程师希望提供一个物理组合键，在触控严重漂移没法点按钮时强制重置校准。"
+      }
+    ]
+  },
+  {
+    "term": "haptic feedback",
+    "normalizedTerm": "haptic feedback",
+    "phonetic": "/ˈhæptɪk ˈfiːdbæk/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "触觉震动反馈",
+    "techMeaning": "触觉马达震动反馈（通过 LRA/ERM 线性马达在用户点按触摸屏虚拟键、转动刻度或触发报错时提供模拟机械键感的短促震动）",
+    "usages": [
+      "crisp haptic feedback via an LRA actuator (通过 LRA 线性马达实现清脆触觉反馈)",
+      "pair button press visuals with haptic feedback (让按钮按压视觉变化与触觉震动同步)",
+      "toggle haptic feedback intensity in settings (在设置页中调节触觉反馈强度)"
+    ],
+    "usageNote": "发音注意首音节 `/ˈhæptɪk/`（同 happy）；常直接用作复数名词 `haptics`（如 `Let's fine-tune the haptics.`）。",
+    "pronunciationAlert": "重音在第一音节 /ˈhæptɪk/（元音同 happy/tap）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the I2C haptic driver to fire a 12 ms tick whenever users drag past a major dial detent.",
+        "zh": "我把 I2C 触觉马达驱动接好了，用户拖动旋钮每过一个主刻度都会触发 12 毫秒清脆震动。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Trigger haptic feedback on press-down rather than release so the virtual button feels responsive.",
+        "zh": "在按下瞬间而不是松手时触发触觉震动反馈，会让虚拟按键手感干脆利落很多。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Blind-use ergonomics testing confirmed drivers rely heavily on subtle haptic feedback when adjusting cabin climate.",
+        "zh": "盲操人机测试确认，驾驶员调节空调温度时非常依赖细微清晰的触觉震动反馈。"
+      }
+    ]
+  },
+  {
+    "term": "rotary encoder",
+    "normalizedTerm": "rotary encoder",
+    "phonetic": "/ˈroʊtəri ɪnˈkoʊdər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "旋转编码器",
+    "techMeaning": "物理旋转旋钮编码器（汽车中控、咖啡机、温控器与示波器常见输入件，按正反转脉冲步进与按压确认驱动 UI 焦点和数值调节）",
+    "usages": [
+      "quadrature rotary encoder detent (正交旋转编码器机械挡位刻度)",
+      "accelerate value changes on fast rotary encoder spins (快速旋转编码器时自动加速数值步进)",
+      "map rotary encoder events to focus navigation (将旋钮事件映射为界面焦点移动)"
+    ],
+    "usageNote": "很多嵌入式产品必须同时支持触摸屏 + `rotary encoder` 双模交互，所以 `focus ring` 和旋钮加速曲线很关键。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I tuned velocity scaling on the rotary encoder so turning slowly adjusts 0.5 °C while fast spins jump rapidly.",
+        "zh": "我调优了旋转编码器的速度映射，慢拧步进 0.5℃，快拧则可以快速跨档调节。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Filter quadrature contact bounce on the rotary encoder before pushing events into the LVGL input queue.",
+        "zh": "把事件送进 LVGL 输入队列前，先做好旋转编码器正交脉冲的硬件/软件消抖过滤。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Every screen in v2 must remain 100% operable via the rotary encoder alone in case users wear heavy gloves.",
+        "zh": "v2 的每个界面都必须能单靠旋转编码器 100% 完成操作，照顾戴厚手套的使用场景。"
+      }
+    ]
+  },
+  {
+    "term": "hardkey",
+    "normalizedTerm": "hardkey",
+    "phonetic": "/ˈhɑːrdkiː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "物理硬按键",
+    "techMeaning": "机身上的实体物理按键（如医疗监护仪、车载方向盘、工业面板上的电源键、返回键、菜单键与急停键，常与软键 softkey 相对）",
+    "usages": [
+      "map physical hardkeys to UI actions (将实体硬按键映射为界面动作)",
+      "long-press hardkey shortcut (物理硬按键长按快捷键)",
+      "backlit hardkey illumination synced with night mode (实体背光按键与夜间模式联动调暗)"
+    ],
+    "usageNote": "与 `softkey`（屏幕上随页面切换的虚拟功能软键）成对出现，是工控与车载 HMI 文档常用词。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "All six bezel hardkeys now route cleanly through our input dispatcher, including short- and long-press events.",
+        "zh": "边框上的六个实体硬按键现已全部接入输入分发器，完整支持短按和长按事件。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ensure the physical `HOME` hardkey dismisses open alert popups cleanly instead of leaving orphaned modal overlays.",
+        "zh": "确保按下实体 `HOME` 键时能顺带干净关闭当前弹窗，别留着孤立的遮罩层挂在顶层。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Regulatory rules require the alarm-silence action to have a dedicated hardkey, not just a touch softkey.",
+        "zh": "安规要求报警静音功能必须配备独立物理硬按键，不能只做屏幕触控软键。"
+      }
+    ]
+  },
+  {
+    "term": "softkey",
+    "normalizedTerm": "softkey",
+    "phonetic": "/ˈsɔːftkiː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "软按键；动态功能键",
+    "techMeaning": "上下文动态虚拟按键（显示在屏幕底栏或对应实体按键正上方、功能文字随当前页面动态变化的操作键，常见于仪器仪表和车载 HMI）",
+    "usages": [
+      "bottom softkey bar (底部动态软键栏)",
+      "context-sensitive softkey labels (随界面上下文变化的软键标签)",
+      "align physical buttons with on-screen softkeys (让机身物理键与屏幕上的对应软键位置严格对齐)"
+    ],
+    "usageNote": "示波器、万用表与医疗设备经常用“无字实体键 + 紧邻其旁的屏幕 `softkey` 标签”应对多国语言和复杂层级。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I aligned the four dynamic softkey labels to sit centered directly above each physical bezel switch.",
+        "zh": "我调整了四个动态软键标签的位置，确保它们严格居中对齐正下方的实体边框按键。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Disable the `Export` softkey visually when no USB drive is mounted rather than throwing a runtime error modal.",
+        "zh": "没插 U 盘时请直接把 `Export` 软键置灰禁用，别等用户点下去才弹报错窗。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Please cap softkey labels at 10 characters so translations don't collide on our 2.8-inch screen.",
+        "zh": "请把软键文案控制在 10 个字符以内，避免多语言翻译后在 2.8 寸屏上挤到一起。"
+      }
+    ]
+  },
+  {
+    "term": "long press",
+    "normalizedTerm": "long press",
+    "phonetic": "/lɔːŋ pres/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "长按操作",
+    "techMeaning": "长按触发交互（按住触摸屏元素或实体按键超过指定阈值如 800 ms–3 s 后触发，常用于关机、恢复出厂、防误触危险操作）",
+    "usages": [
+      "require a 3-second long press to unlock (需长按 3 秒方可解锁防误触)",
+      "suppress click event after a long press fires (长按触发后抑制松手时的普通点击事件)",
+      "visual progress ring during long press (长按期间显示环形填充倒计时反馈)"
+    ],
+    "usageNote": "写嵌入式按键/触控代码必查经典 Bug：长按已经触发了危险动作，结果手指一松开又触发了 `onRelease / onClick`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a circular fill animation for the 2-second long press on the boiler reset button.",
+        "zh": "我给锅炉复位按钮的 2 秒长按交互补上了一圈进度填充动画。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Consume the event flag once long press fires so releasing the finger doesn't also trigger a short tap.",
+        "zh": "长按事件一旦触发请立刻标为已消费，免得用户松手时又误触发一次短按点击。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Safety team requested switching factory-reset from a single tap to a 5-second power-button long press.",
+        "zh": "安全团队要求把恢复出厂设置从单击改为长按电源键 5 秒触发。"
+      }
+    ]
+  },
+  {
+    "term": "gesture recognition",
+    "normalizedTerm": "gesture recognition",
+    "phonetic": "/ˈdʒestʃər ˌrekəɡˈnɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "手势识别",
+    "techMeaning": "触控/隔空手势识别引擎（解析滑动 swipe、双指捏合 pinch、边缘返回等连续触点轨迹，或通过雷达/ToF 传感器识别挥手动作）",
+    "usages": [
+      "edge-swipe gesture recognition (屏幕边缘滑动手势识别)",
+      "disambiguate tap vs. scroll in gesture recognition (在手势识别中区分点击与拖拽滚动)",
+      "radar-based contactless gesture recognition (基于毫米波/ToF 的非接触隔空手势识别)"
+    ],
+    "usageNote": "嵌入式无菌医疗或智能厨电产品也越来越多用到 `touchless gesture recognition`（挥手切菜谱/静音）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Lowering the swipe velocity threshold made horizontal gesture recognition feel far more natural on the watch face.",
+        "zh": "调低滑动速度阈值后，表盘左右切换的手势识别手感自然顺畅了许多。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cancel pending gesture recognition timers whenever a multi-touch cancel event arrives from the driver.",
+        "zh": "一旦驱动发来多点触控取消事件，请立刻取消正在等待的手势识别定时器。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Touchless gesture recognition helps chefs mute the hood timer with messy hands without smudging the glass.",
+        "zh": "隔空挥手手势识别能让厨师沾着油水时无需弄脏玻璃屏幕就能直接关掉定时提醒。"
+      }
+    ]
+  },
+  {
+    "term": "pinch-to-zoom",
+    "normalizedTerm": "pinch-to-zoom",
+    "phonetic": "/pɪntʃ tə zuːm/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "双指捏合缩放",
+    "techMeaning": "双指多点触控缩放手势（在车载地图、安防回放或医疗波形查看器中根据两指间距动态缩放视图）",
+    "usages": [
+      "smooth pinch-to-zoom on vector maps (在矢量地图上实现顺滑双指捏合缩放)",
+      "disable pinch-to-zoom on single-touch hardware (在单点触控硬件上禁用双指缩放)",
+      "clamp zoom bounds during pinch-to-zoom (双指缩放时限制最大最小缩放倍率)"
+    ],
+    "usageNote": "嵌入式设备开需求评审时，若用电阻屏或只支持单点触摸的廉价 IC，第一时间就要提醒产品去掉 `pinch-to-zoom`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Pinch-to-zoom on the waveform viewer now anchors smoothly around the midpoint between both fingers.",
+        "zh": "波形查看器的双指捏合缩放现在能围绕双指中点平滑锚定缩放了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Guard against division by zero when both touch points report the exact same coordinates during pinch-to-zoom.",
+        "zh": "在双指缩放计算比例时做好除零保护，以防两个触点上报完全相同的坐标。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Product asked about pinch-to-zoom for the floorplan view, so let's verify our PCAP controller supports 2+ simultaneous points.",
+        "zh": "产品想在户型图页面加双指缩放，我们先确认一下这块电容触控 IC 支持两点及以上同时上报。"
+      }
+    ]
+  },
+  {
+    "term": "dead zone",
+    "normalizedTerm": "dead zone",
+    "phonetic": "/ded zoʊn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "死区；无响应区",
+    "techMeaning": "输入或触控死区（1. 摇杆/滑块/旋钮中心忽略微小抖动的阈值区间；2. 屏幕边缘或边框旁无法响应手指点击的失灵区）",
+    "usages": [
+      "joystick analog dead zone (摇杆模拟量中心防漂移死区)",
+      "edge touch dead zone near the enclosure (外壳边框旁的触控边缘无响应死区)",
+      "widen the drag dead zone to prevent jitter (适当放宽拖拽起始死区以消除误滑)"
+    ],
+    "usageNote": "在触控滑条（slider）和手柄摇杆（joystick）交互调优中，合适的 `dead zone` 直接决定手感稳不稳。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding a 5% dead zone around the joystick center stopped the camera gimbal from slowly drifting at rest.",
+        "zh": "给摇杆中心加上 5% 的死区阈值后，云台静止时不再自己缓慢漂移了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use an 8-pixel drag dead zone before treating touch movement as a swipe so slightly shaky taps still register as clicks.",
+        "zh": "把 8 像素以内的微小移动设为拖拽死区，这样手指轻微晃动时依然能准确判定为点击。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Users complained about a touch dead zone along the bottom 3 mm edge—checking whether the gasket presses the glass.",
+        "zh": "用户反馈屏幕底部 3 毫米边缘有触控失灵死区，正在排查是不是防水胶垫顶到了玻璃。"
+      }
+    ]
+  },
+  {
+    "term": "focus management",
+    "normalizedTerm": "focus management",
+    "phonetic": "/ˈfoʊkəs ˈmænɪdʒmənt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "焦点管理",
+    "techMeaning": "非触控/混合输入焦点管理（在使用实体方向键、遥控器或旋转编码器操作电视/工控/车载 UI 时，清晰维护当前选中焦点框与弹窗恢复路径）",
+    "usages": [
+      "keypad / encoder focus management (实体键盘与旋转编码器焦点管理)",
+      "restore focus after closing a modal dialog (弹窗关闭后精准还原之前的控件焦点)",
+      "focus trap inside a confirmation popup (将键盘/旋钮焦点锁定在当前确认弹窗内)"
+    ],
+    "usageNote": "做 TV、车载仪表、医疗仪器等非纯触控 UI 时，`focus management` 一旦出错用户就会“按旋钮找不到光标在哪”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I tightened focus management across all settings submenus so the rotary knob never jumps to a hidden row.",
+        "zh": "我理顺了所有设置子菜单的焦点管理，旋转旋钮再也不会跳到隐藏行上了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Save the invoking button before opening the warning dialog so focus management restores it properly on dismiss.",
+        "zh": "打开警告弹窗前先记下触发按钮，这样弹窗关闭时焦点管理能精准切回原处。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "QA logged three blocker bugs around broken focus management after dynamic list items disappear mid-scroll.",
+        "zh": "测试提了三个阻塞 Bug，都是列表项滚动途中动态消失后焦点管理丢失导致的。"
+      }
+    ]
+  },
+  {
+    "term": "scroll inertia",
+    "normalizedTerm": "scroll inertia",
+    "phonetic": "/skroʊl ɪˈnɜːrʃə/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "滚动惯性",
+    "techMeaning": "触控列表甩动惯性滑行（手指快速滑动松手后，列表按物理阻尼逐渐减速停下的丝滑手感；也叫 `momentum scrolling`）",
+    "usages": [
+      "tune scroll inertia friction / deceleration (调优列表滚动惯性的阻尼减速曲线)",
+      "overscroll bounce vs. hard stop (回弹边界效果与硬截停对比)",
+      "disable scroll inertia during low-FPS e-ink mode (在低帧率墨水屏模式下关闭滚动惯性)"
+    ],
+    "usageNote": "发音注意 `inertia` 读作 `/ɪˈnɜːrʃə/`（ti 读 /ʃ/ 音）；是决定产品“有没有智能手机质感”的核心手感参数。",
+    "pronunciationAlert": "inertia 读作 /ɪˈnɜːrʃə/（重音在 nɜːr，末尾 tia 读 /ʃə/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We adjusted scroll inertia damping on the playlist view so a quick flick glides smoothly over roughly six items.",
+        "zh": "我们微调了播放列表的滚动惯性阻尼，现在轻轻一甩能顺滑滑过大约六项。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Stop any active scroll inertia animation immediately when the user taps a row, rather than firing a click accidentally.",
+        "zh": "用户点击正在滑行的列表时，第一步应该先刹停惯性滚动而不是误触发该行点击事件。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "UX feels the current scroll inertia stops too abruptly on the 7-inch display—let's compare two deceleration curves tomorrow.",
+        "zh": "UX 觉得 7 寸屏现在的滚动惯性刹得太生硬，我们明天对比两条减速曲线。"
+      }
+    ]
+  },
+  {
+    "term": "easing curve",
+    "normalizedTerm": "easing curve",
+    "phonetic": "/ˈiːzɪŋ kɜːrv/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "缓动曲线",
+    "techMeaning": "动画插值速率曲线（如 `ease-out`、`cubic-bezier`、弹簧阻尼曲线，决定嵌入式弹窗、仪表指针与进度条的加减速自然感）",
+    "usages": [
+      "ease-out cubic easing curve (先快后慢的三次方减速缓动曲线)",
+      "lookup-table easing curve on MCUs (在 MCU 上用查表法实现零浮点开销的缓动曲线)",
+      "align easing curve duration with Figma prototype (与 Figma 动效原型的缓动时长和曲线对齐)"
+    ],
+    "usageNote": "没有硬件 FPU 的小 MCU 算 `sin/pow` 较慢，常直接预生成 256 点整数查表 `easing curve`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Switching the drawer transition from linear motion to an ease-out easing curve made the UI feel twice as polished.",
+        "zh": "把侧边抽屉过渡从匀速线性改成减速缓动曲线后，整个界面的精致感立马提升一倍。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use a precomputed fixed-point LUT for this easing curve so the Cortex-M0 doesn't pull in soft-float math.",
+        "zh": "给这条缓动曲线改用预计算的定点查表吧，免得 Cortex-M0 把软浮点数学库整个编进来。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could Motion Design send the exact cubic-bezier parameters for the toast slide-in easing curve?",
+        "zh": "方便动效设计师把 Toast 滑入动画精确的三次贝塞尔缓动曲线参数发我一下吗？"
+      }
+    ]
+  },
+  {
+    "term": "ellipsis",
+    "normalizedTerm": "ellipsis",
+    "phonetic": "/ɪˈlɪpsɪs/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "省略号（`…`）",
+    "techMeaning": "文本超长省略截断（当多语言译文或蓝牙设备名超过小屏固定宽度时自动在末尾显示 `...` 而非折行撑破布局）",
+    "usages": [
+      "truncate with ellipsis (`...`) (超长文本末尾自动显示省略号)",
+      "ensure the ellipsis glyph exists in the font subset (确保裁剪后的字库里包含了省略号字符)",
+      "middle ellipsis for long file names (长文件名中间省略，保留前后关键字符)"
+    ],
+    "usageNote": "重音在第二音节 `/ɪˈlɪpsɪs/`；别忘了把 Unicode `…` (`U+2026`) 加进嵌入式子集字库里！",
+    "pronunciationAlert": "重音在第二音节 /ɪˈlɪpsɪs/，注意区分于 ellipse（椭圆）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I enabled single-line ellipsis truncation on Bluetooth device names so long SSIDs stop pushing action icons off-screen.",
+        "zh": "我给蓝牙设备名称开启了单行省略号截断，这样超长名称再也不会把右侧操作图标挤出屏幕了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use middle ellipsis for firmware filenames like `fw_v2...bin` so users can still read the version suffix.",
+        "zh": "像 `fw_v2...bin` 这种固件文件名建议用中间省略，好让用户仍能看清末尾版本后缀。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Medical compliance forbids ellipsis truncation on critical alarm messages—wrap to two lines or scroll instead.",
+        "zh": "医疗安规严禁对严重告警信息做省略号截断——请改为双行换行或滚动展示。"
+      }
+    ]
+  },
+  {
+    "term": "marquee",
+    "normalizedTerm": "marquee",
+    "phonetic": "/mɑːrˈkiː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "跑马灯；滚动字幕条",
+    "techMeaning": "跑马灯循环滚动文本（小尺寸嵌入式屏上解决歌名、SSID 或多语言提示太长放不下时的横向平滑滚动模式）",
+    "usages": [
+      "circular marquee scrolling for long labels (超长文本启用循环跑马灯滚动)",
+      "pause briefly before starting marquee scroll (先停顿 1 秒让用户看清开头再启动跑马灯)",
+      "CPU cost of continuous marquee redraws (持续跑马灯重绘带来的 CPU 与耗电开销)"
+    ],
+    "usageNote": "法语借词，重音在第二音节 `/mɑːrˈkiː/`（ee 发长音 /iː/）！电池供电设备上要慎用常驻跑马灯以免一直阻止 CPU 休眠。",
+    "pronunciationAlert": "重音在第二音节 /mɑːrˈkiː/（尾音同 key），不要读成 /ˈmɑːrkwi/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I switched the song-title widget to marquee mode only when text overflows the 160 px header width.",
+        "zh": "我调整了歌名控件，仅在文字超过 160 像素标题宽度时才启动跑马灯滚动。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Stop the marquee timer whenever the screen dims into standby so the MCU can actually enter low-power sleep.",
+        "zh": "屏幕进入待机变暗时务必停掉跑马灯定时器，否则 MCU 根本进不去低功耗休眠。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "On the German UI build, would UX prefer a one-second delayed marquee or slightly smaller font size on the menu row?",
+        "zh": "在德语界面版本上，UX 更倾向菜单项延迟一秒跑马灯滚动，还是略微缩一号字体？"
+      }
+    ]
+  },
+  {
+    "term": "bi-directional text",
+    "normalizedTerm": "bi-directional text",
+    "phonetic": "/ˌbaɪ dəˈrekʃənəl tekst/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "双向文本（BiDi）",
+    "techMeaning": "从右向左与从左向右混排文本（出海设备支持阿拉伯语、希伯来语 RTL 与英文数字 LTR 混排时必须开启的 BiDi 排版引擎）",
+    "usages": [
+      "enable bi-directional text (BiDi) layout (启用双向文本混排引擎)",
+      "Arabic reshaping and bi-directional text (阿拉伯语连写变形与双向混排)",
+      "mirror horizontal icons for RTL locales (面向 RTL 语区镜像翻转方向箭头类图标)"
+    ],
+    "usageNote": "出海家电、车机与医疗设备销往中东时必碰的坑，口语常简称为 **BiDi**（/ˈbaɪ daɪ/）或 **RTL**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Turning on LVGL's bi-directional text engine fixed the reversed Arabic words mixed with English Wi-Fi SSIDs.",
+        "zh": "开启 LVGL 的双向文本引擎后，阿拉伯语与英文 Wi-Fi 名称混排倒序的问题终于修好了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep numeric units and version strings wrapped in LTR isolation marks inside bi-directional text strings.",
+        "zh": "在双向混排文案里，把数值单位和版本号包进从左向右隔离符里以免顺序颠倒。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Heads-up: our Middle East SKU launches in Q3, so we need bi-directional text and Arabic font shaping enabled soon.",
+        "zh": "提前提醒：中东版本三季度上市，我们需要尽快启用双向文本排版和阿拉伯语连字整形。"
+      }
+    ]
+  },
+  {
+    "term": "font fallback",
+    "normalizedTerm": "font fallback",
+    "phonetic": "/fɑːnt ˈfɔːlbæk/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "字体回退链",
+    "techMeaning": "缺失字形时的备用字体回退机制（主拉丁字体缺中文、韩文、emoji 或特殊符号时自动查备用字库渲染，防止出现方框乱码）",
+    "usages": [
+      "configure a multi-tier font fallback chain (配置多级字体回退链)",
+      "symbol font fallback for icons and units (针对特殊符号与物理单位挂载备用字库)",
+      "baseline misalignment in font fallback (主备字体混排时的基线高低不齐)"
+    ],
+    "usageNote": "嵌入式设备常把精简 ASCII 字体放片内 Flash 做高速渲染，把大体积 CJK 字体放外部 SPI Flash 作为 `font fallback`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I hooked up our external Flash CJK font as a font fallback behind Roboto so Bluetooth track titles stop showing tofu boxes.",
+        "zh": "我把外部 Flash 的中文字库挂在了 Roboto 后面的字体回退链上，蓝牙歌名不再显示方框乱码了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Verify matching ascender/descender metrics across primary and font fallback assets so mixed English-Chinese lines stay level.",
+        "zh": "核对主字体与回退字体的上下行度指标是否对齐，确保中英文混排时文字基线水平齐平。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "For Russian and Greek labels, let's share a single Cyrillic/Greek font fallback instead of duplicating glyphs per weight.",
+        "zh": "针对俄语和希腊语标签，我们共用一份备用字库，别在每种字重里各拷一份字形。"
+      }
+    ]
+  },
+  {
+    "term": "dpi scaling",
+    "normalizedTerm": "dpi scaling",
+    "phonetic": "/ˌdiː piː ˈaɪ ˈskeɪlɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "像素密度缩放",
+    "techMeaning": "按屏幕物理 PPI/DPI 进行界面尺寸自适应缩放（保证同一套 UI 代码在 4.3 寸低清屏和 10 寸高清屏上物理按钮尺寸与字号一致且清晰）",
+    "usages": [
+      "uniform DPI scaling across display SKUs (跨多尺寸屏幕机型保持一致的物理尺寸缩放)",
+      "fractional DPI scaling causing blurry lines (非整数倍缩放导致 1px 细线发虚)",
+      "minimum 9 mm touch target size under DPI scaling (缩放后保证物理触控靶区不小于 9 毫米)"
+    ],
+    "usageNote": "做平台化嵌入式产品（一套固件适配多块不同尺寸屏幕）时，`DPI scaling` 是核心架构议题。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our Qt layout now applies automatic DPI scaling so both the 7-inch and 10-inch panels meet ergonomic tap-size targets.",
+        "zh": "我们的 Qt 布局现已支持自动 DPI 缩放，7 寸和 10 寸两款屏幕都能满足人机触控尺寸标准。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Snap scaled border widths to whole integers, otherwise 1.5x DPI scaling makes thin dividers look muddy.",
+        "zh": "把缩放后的边框宽度取整对齐像素，否则 1.5 倍缩放会让细分割线看起来发糊。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware swapped the vendor panel from 120 DPI to 180 DPI—we'll update the board config's DPI scaling factor.",
+        "zh": "硬件将屏厂面板从 120 DPI 换成了 180 DPI，我们同步更新板级配置里的缩放系数。"
+      }
+    ]
+  },
+  {
+    "term": "aspect ratio",
+    "normalizedTerm": "aspect ratio",
+    "phonetic": "/ˈæspekt ˈreɪʃioʊ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "宽高比",
+    "techMeaning": "屏幕或摄像头画面的宽高比例（如 16:9、4:3、超宽车载带鱼屏 8:3、圆形屏 1:1；比例不匹配会出现黑边 letterboxing 或画面拉伸变形）",
+    "usages": [
+      "preserve aspect ratio when scaling video (缩放视频预览时严格锁定宽高比)",
+      "ultrawide automotive aspect ratio (车载超宽带鱼屏宽高比)",
+      "avoid stretched icons due to mismatched aspect ratio (避免因比例不匹配导致图标被拉扁)"
+    ],
+    "usageNote": "注意 `ratio` 读作 `/ˈreɪʃioʊ/`；摄像头画面叠到屏幕时若长宽比对不上，常选择 `crop-to-fill` 还是 `letterbox`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I updated the camera preview shader to preserve aspect ratio using center-crop instead of stretching the image.",
+        "zh": "我修改了摄像头预览着色器，改用居中裁剪保持原始宽高比，不再把画面拉扁。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use responsive flex anchors rather than fixed pixel widths so the dashboard adapts cleanly from 4:3 to 16:9 aspect ratios.",
+        "zh": "请用弹性锚点布局代替写死像素宽度，让仪表盘能干净适配从 4:3 到 16:9 的不同宽高比。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Confirming the aspect ratio on the second-source LCD: is it still 16:9 or 16:10?",
+        "zh": "确认一下二供备用 LCD 屏幕的宽高比：还是 16:9 吗，还是改成了 16:10？"
+      }
+    ]
+  },
+  {
+    "term": "orientation",
+    "normalizedTerm": "orientation",
+    "phonetic": "/ˌɔːriənˈteɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "方向；朝向",
+    "techMeaning": "屏幕显示横竖屏方向（如 `portrait` 竖屏 / `landscape` 横屏、倒装 180° 旋转，以及硬件排线走线导致的显示驱动 90° 旋转配置）",
+    "usages": [
+      "portrait vs. landscape orientation (竖屏与横屏方向切换)",
+      "handle 90-degree software orientation rotation (处理 90 度软件旋转渲染开销)",
+      "sync touch coordinates with display orientation (让触控坐标方向与屏幕旋转方向保持同步)"
+    ],
+    "usageNote": "嵌入式结构设计常把一块横屏 LCD 竖着装进机身里，因此刷屏扫描方向（scan direction）与触控轴翻转一定要在评审阶段确认！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I verified both portrait and landscape orientations on the handheld scanner, including touch axis remapping.",
+        "zh": "我已在手持扫码器上验证好横屏与竖屏两种朝向，触控轴向重映射也一并同步完成。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Doing a 90-degree orientation rotation in software kills our frame rate—configure the DDIC scan register instead.",
+        "zh": "用软件逐像素做 90 度旋转会把帧率拖垮——直接改屏驱芯片的扫描方向寄存器吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Note that the wall charger mounts upside-down in EU boxes; we need a 180-degree orientation toggle in installer mode.",
+        "zh": "注意欧规机箱里的壁挂充电桩需要倒置安装，工程安装模式里得提供一个 180 度翻转开关。"
+      }
+    ]
+  },
+  {
+    "term": "day-night mode",
+    "normalizedTerm": "day-night mode",
+    "phonetic": "/deɪ naɪt moʊd/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "日夜模式",
+    "techMeaning": "车载/工控/智能设备日间与夜间配色主题（不仅切换深浅底色，还常与大灯信号、环境光传感器及背光亮度联动切换）",
+    "usages": [
+      "smooth day-night mode palette transition (日夜模式配色方案平滑渐变切换)",
+      "switch day-night mode from headlight CAN signal (联动车灯 CAN 信号自动切换日夜模式)",
+      "verify contrast ratio in both day-night modes (验证日间强光与夜间低亮两种模式下的对比度)"
+    ],
+    "usageNote": "车载与航空 HMI 领域常直接说 `day-night mode` 或 `day/night theme`；夜间模式最忌刺眼的纯白边框和过亮蓝色。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the CAN headlight trigger to toggle day-night mode seamlessly with a 400 ms palette cross-fade.",
+        "zh": "我接好了大灯 CAN 信号联动，现在日夜模式能通过 400 毫秒配色渐变无缝切换。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Swap hardcoded hex colors for semantic theme tokens so every new popup honors day-night mode automatically.",
+        "zh": "把写死的十六进制色值换成语义主题令牌，这样每个新弹窗都能自动适配日夜模式。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Drivers noted the warning icon looks washed out in bright daylight; can UX boost saturation for day-night mode?",
+        "zh": "驾驶员反映告警图标在正午强光下发淡，UX 能不能把日间模式的图标饱和度再提一档？"
+      }
+    ]
+  },
+  {
+    "term": "infotainment",
+    "normalizedTerm": "infotainment",
+    "phonetic": "/ˌɪnfoʊˈteɪnmənt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "信息娱乐系统",
+    "techMeaning": "车载信息娱乐中控系统（简称 **IVI**，In-Vehicle Infotainment，涵盖导航、音频、空调控制、CarPlay/Android Auto 与车辆设置）",
+    "usages": [
+      "in-vehicle infotainment (IVI) head unit (车载信息娱乐中控主机)",
+      "separate safety-critical cluster from infotainment (将安全相关的液晶仪表与信息娱乐中控系统隔离)",
+      "infotainment boot readiness SLA (中控系统开机可用耗时指标)"
+    ],
+    "usageNote": "源自 `information + entertainment` 合成词，重音在 `-teɪn-`；汽车行业开发必知缩写 **IVI**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The infotainment home launcher now restores the user's last media source within two seconds after ignition.",
+        "zh": "中控信息娱乐桌面现在可在点火后两秒内恢复用户上次播放的音源。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Even if the infotainment OS crashes, the separate instrument cluster must keep displaying vehicle speed.",
+        "zh": "即使信息娱乐中控系统崩溃重启，独立的液晶仪表盘也必须持续显示车速。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We're aligning our Bluetooth audio metadata schema with the German infotainment supplier this Thursday.",
+        "zh": "我们本周四将与德国中控供应商对齐蓝牙音频元数据结构定义。"
+      }
+    ]
+  },
+  {
+    "term": "firmware",
+    "normalizedTerm": "firmware",
+    "phonetic": "/ˈfɜːrmwer/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "固件",
+    "techMeaning": "烧录在设备非易失 Flash 存储中的嵌入式软件镜像（在 MCU 上 UI 代码往往直接与应用逻辑打包进同一份 `firmware` 镜像中）",
+    "usages": [
+      "cut a new firmware release image (打出新的固件发布镜像包)",
+      "UI vs. core control firmware compatibility (UI 固件与底层控制板固件版本兼容性)",
+      "signed firmware binary (经过加密数字签名的安全固件二进制)"
+    ],
+    "usageNote": "不可数名词（千万别说 `a firmware` 或 `firmwares`，应说 `a firmware image / build / version`）。",
+    "pronunciationAlert": "不可数名词；美音读 /ˈfɜːrmwer/（后半部分同 wear，不读 /wɪər/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I uploaded firmware build `v1.4.2-rc1` with the updated French UI strings for pilot board testing.",
+        "zh": "我已上传包含最新法语文案的固件构建包 `v1.4.2-rc1`，供试产样板测试。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check the motor-control MCU protocol version at startup so mismatched UI firmware shows a clear warning.",
+        "zh": "开机时校验一下电机控制板协议版本，若 UI 固件与下位机不匹配则弹出清晰告警。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Please verify which firmware version is currently flashed on the lab unit before filing UI regression tickets.",
+        "zh": "提 UI 回归缺陷单之前，请先核实实验室那台机器当前烧录的是哪个固件版本。"
+      }
+    ]
+  },
+  {
+    "term": "bootloader",
+    "normalizedTerm": "bootloader",
+    "phonetic": "/ˈbuːtˌloʊdər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "引导加载程序",
+    "techMeaning": "上电启动引导程序（如 U-Boot、MCUboot，负责硬件基础时钟/SDRAM 初始化、安全验签、OTA 双分区 A/B 回滚切换，并常顺带极速点亮开机闪屏）",
+    "usages": [
+      "A/B dual-bank bootloader rollback (支持双分区失败自动回滚的引导程序)",
+      "hand off framebuffer from bootloader to app (把显存控制权从引导程序无缝交接给主应用)",
+      "bootloader firmware upgrade mode (进入引导升级救援模式)"
+    ],
+    "usageNote": "当设备变砖（bricked）或 OTA 失败时，最先确认是不是 `bootloader` 校验失败触发了自动回滚。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We trimmed U-Boot delay to zero and locked down the bootloader console on release builds.",
+        "zh": "我们把 U-Boot 等待延时压到了零，并在量产发布版里锁定了引导程序控制台。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Never erase the active partition header from the UI updater—let the bootloader swap slots atomically after CRC verification.",
+        "zh": "绝不要在 UI 升级器里直接抹掉当前运行分区头——让引导程序在 CRC 校验通过后原子切换分区。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "If the screen freezes on a blinking LED after power loss, hold both top keys to force bootloader recovery mode.",
+        "zh": "如果断电后屏幕黑屏只闪指示灯，同时按住顶部两个键即可强制进入引导救援模式。"
+      }
+    ]
+  },
+  {
+    "term": "bsp",
+    "normalizedTerm": "bsp",
+    "phonetic": "/ˌbiː es ˈpiː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "板级支持包（Board Support Package）",
+    "techMeaning": "面向特定硬件主板定制的底层驱动与操作系统适配包（涵盖内核配置、设备树、显示/触控驱动、GPU 库及交叉工具链）",
+    "usages": [
+      "wait for the updated BSP drop from the vendor (等待芯片原厂发布的新一版 BSP 包)",
+      "align UI app dependencies with the BSP team (与 BSP 团队对齐图形库依赖版本)",
+      "BSP device tree display timing patch (修改 BSP 设备树中的屏幕时序补丁)"
+    ],
+    "usageNote": "在跨国嵌入式公司里，负责 Linux 内核、设备树、显示/Wi-Fi 驱动的兄弟部门统称 **BSP team**。",
+    "pronunciationAlert": "逐字母清晰读作 /ˌbiː es ˈpiː/（B-S-P）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We're waiting on Friday's BSP drop to pick up the fixed GPU driver before benchmarking 3D gauge transitions.",
+        "zh": "我们在等周五的 BSP 版本发布，拿到修好的 GPU 驱动后再测 3D 表盘切换性能。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Instead of hacking around the flipped touch screen in QML, let's push a proper devicetree fix into the BSP layer.",
+        "zh": "与其在 QML 里打补丁强行翻转触控方向，不如向 BSP 层提交一份正规的设备树修复。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Heads-up BSP team: the new Wayland image ships Qt 6.8, so we'll need the matching GPU EGL backend library.",
+        "zh": "给 BSP 团队提个醒：新镜像要升到 Qt 6.8，我们得同步拿到配套版本的 GPU EGL 后端库。"
+      }
+    ]
+  },
+  {
+    "term": "hal",
+    "normalizedTerm": "hal",
+    "phonetic": "/hæl/ or /ˌeɪtʃ eɪ ˈel/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "硬件抽象层（Hardware Abstraction Layer）",
+    "techMeaning": "屏蔽底层芯片外设寄存器差异的抽象接口层（让上层 UI 逻辑无需改动即可同时跑在 PC 模拟器、STM32 与 NXP 板卡上）",
+    "usages": [
+      "mock the HAL in the desktop UI simulator (在桌面模拟器里用 Mock 实现替换硬件抽象层)",
+      "clean HAL boundary between UI and drivers (在 UI 与底层驱动间划清硬件抽象边界)",
+      "vendor HAL update broke pin mapping (原厂 HAL 库升级破坏了引脚映射)"
+    ],
+    "usageNote": "口语中读 `/hæl/`（类似电影里的 HAL 9000）或逐字母读 `/ˌeɪtʃ eɪ ˈel/` 都很常见。",
+    "pronunciationAlert": "既可读作 /hæl/（单音节，同 pal），也可逐字母读作 /ˌeɪtʃ eɪ ˈel/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Defining a clean display and sensor HAL let us swap from STM32 to ESP32-S3 with zero changes to screen logic.",
+        "zh": "得益于定义好了清晰的显示与传感器 HAL，从 STM32 切换到 ESP32-S3 时界面逻辑一行没改。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't `#include` vendor STM32 registers directly in view files—go through our `backlight_hal` interface.",
+        "zh": "别在视图代码里直接 `#include` 原厂 STM32 寄存器头文件，统一走 `backlight_hal` 抽象接口。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "By mocking the battery and heater HAL endpoints, QA can reproduce low-voltage warnings right on their laptops.",
+        "zh": "通过 Mock 模拟电池和加热器 HAL 接口，测试同学直接在笔记本电脑上就能复现欠压告警。"
+      }
+    ]
+  },
+  {
+    "term": "rtos",
+    "normalizedTerm": "rtos",
+    "phonetic": "/ˈɑːrtɑːs/ or /ˌɑːr tiː oʊ ˈes/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "实时操作系统（Real-Time Operating System）",
+    "techMeaning": "确定性硬/软实时嵌入式系统（如 FreeRTOS、Zephyr、ThreadX、QNX，通过任务优先级抢占确保电机控制、安全告警与 UI 刷新按期执行）",
+    "usages": [
+      "pin the UI task to a lower RTOS priority (给 UI 渲染任务分配较低的实时系统优先级)",
+      "FreeRTOS / Zephyr task stack sizing (RTOS 各任务栈空间精细配置)",
+      "inter-task queue between control loop and RTOS UI task (控制环与 UI 任务之间的线程安全队列)"
+    ],
+    "usageNote": "北美工程会议里常直接读成双音节词 **`/ˈɑːrtɑːs/`**（R-tos），逐字母读也可。",
+    "pronunciationAlert": "北美口语极常连读为 /ˈɑːrtɑːs/（R-toss），也可逐字母读 /ˌɑːr tiː oʊ ˈes/。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I lowered the RTOS UI thread priority below the motor-control loop so heavy animations never starve PID timing.",
+        "zh": "我把 RTOS 中 UI 线程的优先级调到了电机控制环之下，确保重动画绝不会抢占拖垮 PID 时序。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Never hold an RTOS mutex across a blocking flash erase while the UI thread waits to draw status updates.",
+        "zh": "绝不要在阻塞式 Flash 擦除期间一直霸占 RTOS 互斥锁，否则 UI 线程更新状态会被卡死。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We're evaluating Zephyr RTOS for the next product line because its LVGL integration works right out of the box.",
+        "zh": "我们正在为下一代产品线评估 Zephyr RTOS，因为它开箱即集成了 LVGL。"
+      }
+    ]
+  },
+  {
+    "term": "bare-metal",
+    "normalizedTerm": "bare-metal",
+    "phonetic": "/ber ˈmetəl/",
+    "pos": "adj.",
+    "category": "embedded-ui",
+    "generalMeaning": "裸机的",
+    "techMeaning": "无操作系统的裸机固件模式（主循环 `superloop` + 中断服务直接运行在微控制器上，内存开销极小但多任务并发与网络协议栈管理复杂度高）",
+    "usages": [
+      "bare-metal superloop firmware (裸机主循环架构固件)",
+      "migrate from bare-metal to FreeRTOS (从裸机架构迁移至 FreeRTOS)",
+      "bare-metal bring-up test binary (硬件首板裸机最小点亮测试程序)"
+    ],
+    "usageNote": "在超低成本家电小屏（如 64 KB SRAM 的 Cortex-M0）上，仍常见纯 `bare-metal` 跑轻量 UI。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding TLS and Wi-Fi OTA pushed us past the limits of our bare-metal loop, so we're moving to FreeRTOS.",
+        "zh": "加上 TLS 和 Wi-Fi OTA 后超出了裸机主循环的承载极限，我们正迁移到 FreeRTOS。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "In a bare-metal build, keep display flushes non-blocking via DMA so button scanning remains responsive.",
+        "zh": "在裸机工程里务必用 DMA 做非阻塞刷屏，保证按键扫描主循环始终及时响应。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware ran a minimal bare-metal test image overnight to verify SDRAM stability before handing the board to UI.",
+        "zh": "硬件连夜跑了一版极简裸机测试固件确认 SDRAM 稳定性，随后再把板子交给 UI 团队。"
+      }
+    ]
+  },
+  {
+    "term": "dma",
+    "normalizedTerm": "dma",
+    "phonetic": "/ˌdiː em ˈeɪ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "直接内存访问（Direct Memory Access）",
+    "techMeaning": "不占 CPU 的硬件高速搬运引擎（后台自动把帧缓冲像素通过 SPI/LTDC 送向屏幕，或完成图像 Alpha 混色搬运，是高帧率嵌入式 UI 的命脉）",
+    "usages": [
+      "non-blocking SPI display flush with DMA (使用 DMA 实现非阻塞 SPI 刷屏)",
+      "DMA completion callback / interrupt (DMA 传输完成中断回调)",
+      "cache coherency issue with DMA buffers (开启 D-Cache 后 DMA 缓冲的数据一致性花屏陷阱)"
+    ],
+    "usageNote": "带 D-Cache 的 Cortex-M7/A 芯片刷屏出现“横条雪花或局部旧画面”时，90% 是忘了 `clean/invalidate cache` 维护 DMA 一致性！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Wiring SPI DMA let the CPU start rendering the next UI stripe in parallel while the previous stripe shifts out.",
+        "zh": "接通 SPI DMA 后，CPU 可以在上一条像素带向外发送的同时并行渲染下一条。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Clean the D-Cache lines for the framebuffer slice before starting DMA, or stale lines will show up as noise.",
+        "zh": "启动 DMA 发送前务必先刷出这段帧缓冲对应的 D-Cache，否则陈旧缓存行会在屏幕上变成噪点横纹。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Heads-up: our audio DAC and LCD flush were competing for the same DMA channel until I reassigned stream priorities.",
+        "zh": "同步一下：音频 DAC 和屏幕刷新之前抢同一个 DMA 通道了，我刚重新分配了数据流优先级。"
+      }
+    ]
+  },
+  {
+    "term": "spi",
+    "normalizedTerm": "spi",
+    "phonetic": "/ˌes piː ˈaɪ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "串行外设接口（Serial Peripheral Interface）",
+    "techMeaning": "高频短距离全双工同步串行总线（广泛用于驱动小型 TFT/OLED 彩屏、外挂 NOR Flash 字库与触控芯片）",
+    "usages": [
+      "clock SPI up to 40 MHz for faster screen fills (将 SPI 时钟拉高至 40 MHz 以加速刷屏)",
+      "Quad-SPI (QSPI) XIP external Flash (四线 QSPI 外部 Flash 直接就地执行/读取字库)",
+      "SPI bus contention between LCD and Flash (屏幕与外挂 Flash 共用 SPI 总线引发的争用卡顿)"
+    ],
+    "usageNote": "嵌入式黄金排雷经验：千万别把**高频刷屏 LCD** 和**存放图片字库的外部 Flash** 挂在同一条 SPI 总线上，否则一边读图一边刷屏速度直接腰斩！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Bumping the LCD SPI clock from 16 MHz to 48 MHz cut full-screen redraw time from 90 ms down to 30 ms.",
+        "zh": "把屏幕 SPI 时钟从 16 MHz 提到 48 MHz 后，全屏重绘耗时从 90 毫秒压到了 30 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Guard the shared SPI bus with a mutex before toggling chip-select pins for the touch IC and external font flash.",
+        "zh": "在拉低片选引脚操作触控芯片和外置字库 Flash 之前，务必先用互斥锁保护好共享 SPI 总线。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "For Rev B, let's put the display and asset Flash on separate SPI peripherals so assets stream cleanly during animations.",
+        "zh": "在 Rev B 改版时，我们把屏幕和资源 Flash 拆到两条独立 SPI 外设上，避免动画期间读图阻塞刷屏。"
+      }
+    ]
+  },
+  {
+    "term": "i2c",
+    "normalizedTerm": "i2c",
+    "phonetic": "/ˌaɪ skwerd ˈsiː/ or /ˌaɪ tuː ˈsiː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "两线式集成电路间串行总线",
+    "techMeaning": "低速两线控制总线（仅需 SDA/SCL 两根线，常用于连接触控芯片、环境光传感器、触觉马达驱动与背光调光 IC）",
+    "usages": [
+      "I2C bus lockup / stuck SDA line (I2C 总线死锁/SDA 信号被从机拉死)",
+      "400 kHz Fast-mode I2C for touch polling (400 kHz 快速模式 I2C 读取触控坐标)",
+      "I2C slave address conflict (I2C 从机地址冲突)"
+    ],
+    "usageNote": "北美硬件工程师最常读作 **`/ˌaɪ skwerd ˈsiː/`**（I-squared-C），读 `I-two-C` 也能听懂。",
+    "pronunciationAlert": "欧美工程师最地道读法为 I-squared-C（/ˌaɪ skwerd ˈsiː/），也常读 I-two-C。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We recovered from rare touch freezes by clocking nine SCL pulses on boot to clear any stuck I2C bus.",
+        "zh": "开机时先打 9 个 SCL 时钟脉冲解锁卡死的 I2C 总线后，偶发触控失灵的问题彻底解决了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add a short timeout to every I2C read transaction so a noisy light sensor can never hang the UI loop forever.",
+        "zh": "给每次 I2C 读事务加上短超时，防止光线传感器异常干扰时把整个 UI 循环永久卡死。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Heads-up: both the ambient-light sensor and the new haptic IC default to I2C address `0x5A`—check the strap pin.",
+        "zh": "提醒一下：环境光传感器和新款触觉芯片默认 I2C 地址都是 `0x5A`——硬件查一下地址选择引脚。"
+      }
+    ]
+  },
+  {
+    "term": "uart",
+    "normalizedTerm": "uart",
+    "phonetic": "/ˈjuːɑːrt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "通用异步收发传输器",
+    "techMeaning": "最基础的串口调试与板间通信接口（TX/RX，常用于输出 UI 日志/崩溃堆栈、连接上位机与控制子板 MCU）",
+    "usages": [
+      "serial debug console over UART (通过 UART 串口查看调试日志与启动耗时)",
+      "UART framing error / baud rate mismatch (波特率不匹配引发的串口乱码帧错误)",
+      "UART bridge protocol between UI MCU and main board (显示板与主控板之间的串口通信协议)"
+    ],
+    "usageNote": "口语极常直接连读成 `/ˈjuːɑːrt/`（you-art），不要费力拆成四个字母读。",
+    "pronunciationAlert": "连读为双音节词 /ˈjuːɑːrt/（类似 you-art）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I parsed the new heater status packet over UART and wired live errors straight into the dashboard banner.",
+        "zh": "我完成了串口上新加热器状态报文的解析，现在实时报错能直接显示在顶部横幅上。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Avoid printing verbose frame timings over 115200-baud UART inside the draw loop—it blocks rendering directly.",
+        "zh": "别在绘制循环里通过 115200 波特率串口狂打耗时日志——串口发送会直接阻塞拖垮渲染。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could you capture the UART boot log from power-on until the UI freezes and attach it to the Jira ticket?",
+        "zh": "麻烦从上电开始抓一段直到界面卡死的 UART 串口启动日志并贴到 Jira 工单里吗？"
+      }
+    ]
+  },
+  {
+    "term": "gpio",
+    "normalizedTerm": "gpio",
+    "phonetic": "/ˌdʒiː piː aɪ ˈoʊ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "通用输入输出引脚（General-Purpose I/O）",
+    "techMeaning": "芯片可编程物理引脚（用于控制屏幕复位 `LCD_RST`、数据/命令选择 `DC`、背光开关、实体按键中断与板卡调试打点测帧耗时）",
+    "usages": [
+      "toggle a GPIO pin to profile frame time on a scope (在示波器/逻辑分析仪上翻转 GPIO 引脚精确测量渲染耗时)",
+      "active-low LCD reset GPIO (低电平有效的屏幕复位引脚)",
+      "configure internal pull-up on button GPIOs (为实体按键引脚配置内部上拉电阻)"
+    ],
+    "usageNote": "嵌入式 UI 性能剖析神器：渲染开始拉高一个测试 GPIO、结束拉低，接上逻辑分析仪就能看到零开销的微秒级真实帧耗时！",
+    "pronunciationAlert": "逐字母读作 /ˌdʒiː piː aɪ ˈoʊ/（G-P-I-O）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Toggling a spare GPIO pin around `flush_cb` let us measure exact DMA screen transfer times on the scope.",
+        "zh": "在 `flush_cb` 前后翻转一个空闲 GPIO 引脚，让我们直接在示波器上量出了精准的 DMA 刷屏耗时。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Hold the panel reset GPIO low for at least 10 ms per datasheet before firing initialization commands.",
+        "zh": "按照屏厂手册要求，发初始化指令前把屏幕复位 GPIO 拉低至少 10 毫秒。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Please confirm whether the Rev C schematic moved the touch-interrupt GPIO off pin PB4.",
+        "zh": "请确认一下 Rev C 原理图是不是把触控中断 GPIO 从 PB4 引脚挪到别处去了。"
+      }
+    ]
+  },
+  {
+    "term": "pwm",
+    "normalizedTerm": "pwm",
+    "phonetic": "/ˌpiː dʌbəljuː ˈem/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "脉宽调制（Pulse-Width Modulation）",
+    "techMeaning": "通过调节方波高电平占空比控制平均功率的技术（嵌入式 UI 最常用来无级调节 LCD 背光亮度、按键背光灯及蜂鸣器音调）",
+    "usages": [
+      "PWM duty cycle for backlight brightness (调节 PWM 占空比控制屏幕亮度)",
+      "gamma-corrected PWM brightness curve (经过人眼亮度感官伽马校正的 PWM 调光曲线)",
+      "invert PWM polarity in devicetree (在设备树中反转 PWM 极性)"
+    ],
+    "usageNote": "实用 UX 细节：人眼对亮度是非线性的，直接线性映射 10%–100% `PWM duty cycle` 会觉得低档太跳、高档变化不明显，通常要加 gamma 曲线。",
+    "pronunciationAlert": "逐字母读作 /ˌpiː dʌbəljuː ˈem/（P-W-M）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I mapped the brightness slider through a gamma 2.2 PWM lookup table so low-end dimming feels smooth to the eye.",
+        "zh": "我把亮度滑条接上了 Gamma 2.2 的 PWM 查表曲线，低亮度区间的调节观感平滑多了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Wait to clamp minimum PWM duty cycle at 5% so users can't accidentally turn the screen pitch-black and assume it died.",
+        "zh": "把最小 PWM 占空比保底钳位在 5%，防止用户误拉到零黑屏以为设备死机了。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The backlight driver polarity flipped on Rev B—100% PWM currently dims it off instead of full brightness.",
+        "zh": "Rev B 上背光驱动极性反了——现在给 100% PWM 反而是黑屏灭灯而不是最亮。"
+      }
+    ]
+  },
+  {
+    "term": "can bus",
+    "normalizedTerm": "can bus",
+    "phonetic": "/kæn bʌs/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "控制器局域网总线",
+    "techMeaning": "汽车、工程机械与储能设备的工业级差分通信总线（车载仪表与中控 UI 显示的车速、电量、挡位和故障灯均实时源自 CAN 报文）",
+    "usages": [
+      "decode DBC signals from the CAN bus (按 DBC 描述文件解析 CAN 总线信号)",
+      "CAN bus traffic flood / storm (CAN 总线高频报文洪泛导致 UI 线程积压)",
+      "replay recorded CAN bus logs in the simulator (在 UI 模拟器中回放实车录制的 CAN 日志)"
+    ],
+    "usageNote": "车载 HMI 面试和日常协作高频词：常配合 `.dbc` 矩阵文件和 `SocketCAN`（Linux）一起出现。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I hooked up `SocketCAN` replay logs so we can test the speed-limit alert banner on our desks without a car.",
+        "zh": "我接通了 `SocketCAN` 日志回放，大家直接在工位上不连实车也能测试超速告警横幅。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Coalesce incoming CAN bus speed updates to 60 Hz before notifying QML, or 500 Hz frames will thrash property bindings.",
+        "zh": "通知 QML 之前先把收到的 CAN 车速信号合并降频到 60 Hz，否则 500 Hz 报文会把属性绑定直接冲垮。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could Controls share the updated v2.3 DBC file? Two battery-warning CAN bus signal IDs appear to have shifted.",
+        "zh": "电控团队能发一下最新的 v2.3 DBC 协议文件吗？有两个电池告警 CAN 信号 ID 好像变了。"
+      }
+    ]
+  },
+  {
+    "term": "sram",
+    "normalizedTerm": "sram",
+    "phonetic": "/ˈes ræm/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "静态随机存取存储器",
+    "techMeaning": "MCU 片内超高速易失运行内存（容量通常仅几十 KB 至 1 MB，速度最快但最稀缺，常与栈、关键 DMA 缓冲及 LVGL 行缓冲争夺空间）",
+    "usages": [
+      "run out of internal SRAM at link time (链接阶段报片内 SRAM 溢出 `.bss/.data overflow`)",
+      "keep hot render buffers in fast internal SRAM (把高频渲染小缓冲留在高速片内 SRAM 中)",
+      "SRAM utilization map (检查 `.map` 文件查看各模块 SRAM 占用分布)"
+    ],
+    "usageNote": "做 MCU GUI 时，“每个按钮占几百字节 `SRAM`”都要精打细算；读作 `/ˈes ræm/`（S-ram）。",
+    "pronunciationAlert": "读作 /ˈes ræm/（字母 S 加单词 ram）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Enabling the BLE stack pushed our linker map 18 KB over internal SRAM, so I'm shrinking the UI scratch buffer today.",
+        "zh": "开启 BLE 协议栈后链接报片内 SRAM 超出了 18 KB，我今天正在精简 UI 临时缓冲区。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Move this static lookup table out of SRAM into Flash by adding `const`—it's wasting 24 KB of precious runtime RAM.",
+        "zh": "给这张静态查找表加上 `const` 移进 Flash 吧，它白白浪费了 24 KB 宝贵的运行时 SRAM。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Before approving animated chart overlays, remember we only have 64 KB of free SRAM left for peak allocations.",
+        "zh": "在确认动态图表叠加需求之前，请记住我们只剩 64 KB 空闲 SRAM 能扛峰值分配了。"
+      }
+    ]
+  },
+  {
+    "term": "psram",
+    "normalizedTerm": "psram",
+    "phonetic": "/ˈpiː es ræm/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "伪静态随机存取存储器",
+    "techMeaning": "低成本外挂扩展内存（如 ESP32-S3/RT10xx 外挂 4–16 MB Octal/Quad PSRAM，非常适合存放双全屏帧缓冲与图片解码缓存，但带宽略低于片内 SRAM）",
+    "usages": [
+      "allocate dual framebuffers in external PSRAM (在外部 PSRAM 中分配双全屏帧缓冲)",
+      "PSRAM bandwidth bottleneck during screen rotation (屏幕旋转时受制于外部 PSRAM 带宽瓶颈)",
+      "avoid putting interrupt stacks in PSRAM (切勿把高实时中断栈放进外部 PSRAM)"
+    ],
+    "usageNote": "ESP32 / 高性价比智能家电 UI 方案必谈芯片资源词；读作 `/ˈpiː es ræm/`（P-S-ram）。",
+    "pronunciationAlert": "读作 /ˈpiː es ræm/（P-S 加单词 ram）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We cached decoded JPEG album covers in external PSRAM, cutting page-flip load time down to 120 ms.",
+        "zh": "我们把解码后的 JPEG 专辑封面缓存在外部 PSRAM 里，翻页加载时间缩短到了 120 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the LVGL draw buffer in internal SRAM and leave only full framebuffers in PSRAM for peak fill speed.",
+        "zh": "把 LVGL 局部渲染画布留在高速片内 SRAM，仅把整屏帧缓冲放进 PSRAM 以兼顾填充速度。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Switching BOM from 2 MB to 8 MB PSRAM only adds $0.35 and completely unblocks smooth 480×480 animations.",
+        "zh": "BOM 物料把 PSRAM 从 2 MB 升到 8 MB 只贵 0.35 美元，就能彻底跑顺 480×480 动效。"
+      }
+    ]
+  },
+  {
+    "term": "flash memory",
+    "normalizedTerm": "flash memory",
+    "phonetic": "/flæʃ ˈmeməri/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "闪存（非易失存储器）",
+    "techMeaning": "掉电不丢失的程序与 UI 资源存储器（存放固件代码、字库、位图图片与多语言表，受容量上限与擦写寿命限制）",
+    "usages": [
+      "exceed the Flash memory budget (超出 Flash 存储容量预算)",
+      "external NOR Flash memory for UI assets (用于存放 UI 图片字库资源的外部 NOR Flash)",
+      "Flash memory wear leveling (Flash 擦写磨损均衡以延长寿命)"
+    ],
+    "usageNote": "口语常简称为 `Flash`；注意它和动词 `flashing`（烧录固件）以及配置存储区 `NVS` 的关联。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Compressing our UI icons with RLE reclaimed 900 KB of Flash memory, leaving room for OTA dual banking.",
+        "zh": "用 RLE 压缩 UI 图标后省出了 900 KB 的 Flash 空间，刚好够装下 OTA 双分区。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't write user preference changes straight to raw Flash memory on every slider tick—debounce writes for two seconds.",
+        "zh": "用户拖动滑条时别每跳一格就直写一次 Flash——防抖两秒再落盘保护擦写寿命。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can we check total Flash memory headroom before agreeing to ship high-res tutorial illustrations inside the firmware?",
+        "zh": "在答应把高清引导插画打进固件之前，我们先核一下剩余 Flash 空间还够不够。"
+      }
+    ]
+  },
+  {
+    "term": "heap fragmentation",
+    "normalizedTerm": "heap fragmentation",
+    "phonetic": "/hiːp ˌfræɡmənˈteɪʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "堆内存碎片化",
+    "techMeaning": "长期运行后动态堆内存被切割成大量不连续小碎片（虽然剩余总字节数够，但再也申请不到一块大的连续缓冲导致 UI 崩溃或 OOM）",
+    "usages": [
+      "prevent heap fragmentation on 24/7 devices (防止 7×24 小时常开设备发生堆内存碎片化)",
+      "avoid `malloc`/`free` churn to stop heap fragmentation (避免频繁动态分配释放引发碎片)",
+      "monitor largest contiguous free block for heap fragmentation (监控最大连续空闲块排查堆碎片)"
+    ],
+    "usageNote": "车载、医疗、工控设备要求连续运行数月不重启，因此 PR 评审对 `new/malloc` 极度敏感，必提 `heap fragmentation`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The 72-hour soak test caught gradual heap fragmentation caused by recreating settings dialogs on every screen switch.",
+        "zh": "72 小时稳定性烤机测试抓出了堆内存碎片化问题，原因是每次切页都在反复创建销毁设置弹窗。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Replace dynamic `std::string` allocations inside the telemetry formatter with a fixed-size stack buffer to avoid heap fragmentation.",
+        "zh": "把遥测格式化器里的动态字符串分配换成定长栈缓冲，避免日积月累产生堆碎片。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Total free heap still showed 40 KB before the crash—classic heap fragmentation when requesting a 16 KB image buffer.",
+        "zh": "崩溃前总空闲堆还有 40 KB——典型的堆碎片化，申请 16 KB 连续图片缓冲直接失败。"
+      }
+    ]
+  },
+  {
+    "term": "memory pool",
+    "normalizedTerm": "memory pool",
+    "phonetic": "/ˈmeməri puːl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "内存池",
+    "techMeaning": "预分配定长内存块池（在系统启动时一次性划好固定大小槽位供 UI 控件、事件消息或纹理缓冲复用，彻底消除碎片并保证 O(1) 确定性耗时）",
+    "usages": [
+      "allocate UI events from a fixed memory pool (从固定大小内存池分配 UI 事件对象)",
+      "zero-fragmentation static memory pool (零碎片静态内存池)",
+      "tune memory pool slab count (根据峰值并发调整内存池槽位数量)"
+    ],
+    "usageNote": "汽车功能安全（ISO 26262 / MISRA）与医疗软件（IEC 62304）规范中，往往禁止运行期无界 `malloc`，强制改用 `memory pool`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I moved all CAN-to-UI alert messages into a static memory pool and eliminated runtime heap allocations completely.",
+        "zh": "我把所有 CAN 到 UI 的告警消息都改到了静态内存池里，彻底清除了运行期堆分配。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Return an explicit error code when the memory pool is exhausted so we handle congestion gracefully without null dereference.",
+        "zh": "当内存池耗尽时明确返回错误码，好让上层优雅降级而不至于空指针解引用崩溃。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our ISO 26262 assessor specifically appreciated replacing dynamic dialog allocations with a preallocated memory pool.",
+        "zh": "ISO 26262 功能安全审计员特别赞赏我们用预分配内存池替代了弹窗动态申请。"
+      }
+    ]
+  },
+  {
+    "term": "zero-copy",
+    "normalizedTerm": "zero-copy",
+    "phonetic": "/ˈzɪroʊ ˈkɑːpi/",
+    "pos": "adj.",
+    "category": "embedded-ui",
+    "generalMeaning": "零拷贝的",
+    "techMeaning": "零拷贝缓冲共享（如 Linux `DMA-BUF` 或 MCU 直接传递显存指针，让摄像头解码、GPU 与屏幕控制器共享同一块物理内存，避免昂贵的 `memcpy`）",
+    "usages": [
+      "zero-copy DMA-BUF video-to-display pipeline (基于 DMA-BUF 的零拷贝视频上屏链路)",
+      "zero-copy asset read from memory-mapped Flash (从内存映射 Flash 零拷贝直读图片字库)",
+      "avoid hidden copies breaking zero-copy paths (避免隐式格式转换破坏零拷贝通路)"
+    ],
+    "usageNote": "做高分辨率嵌入式 UI（1080p/4K 车载倒车影像叠加或低 RAM MCU XIP 读图）最受推崇的性能优化词。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Implementing zero-copy DMA-BUF sharing between the decoder and Weston dropped 1080p camera CPU usage to 6%.",
+        "zh": "打通解码器与 Weston 之间的 DMA-BUF 零拷贝共享后，1080p 摄像头画面 CPU 占用降到了 6%。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Passing `const uint8_t*` directly from QSPI XIP Flash keeps bitmap rendering zero-copy without staging through SRAM.",
+        "zh": "直接传递 QSPI XIP Flash 上的常量指针，能让位图渲染全程零拷贝不绕道 SRAM。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can the media vendor confirm their GStreamer sink exports DMA-BUF handles for zero-copy Qt texture import?",
+        "zh": "多媒体供应商能否确认一下他们的 GStreamer 组件支持导出 DMA-BUF 句柄给 Qt 零拷贝导入纹理？"
+      }
+    ]
+  },
+  {
+    "term": "isr",
+    "normalizedTerm": "isr",
+    "phonetic": "/ˌaɪ es ˈɑːr/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "中断服务例程（Interrupt Service Routine）",
+    "techMeaning": "硬件中断处理函数（按键按下、触控 IC 拉低 INT、DMA 完成或定时器溢出时立即打断主程序执行的极短代码，严禁在内部直接画 UI 或做阻塞操作）",
+    "usages": [
+      "keep the ISR short and defer work to a task (保持中断函数极短，耗时工作推迟给任务处理)",
+      "never call UI drawing APIs from an ISR (绝不要在中断函数里直接调用 UI 绘图接口)",
+      "use `FromISR` RTOS queue helpers (在中断中使用专门的 `FromISR` 安全队列接口)"
+    ],
+    "usageNote": "嵌入式代码评审第一铁律：`'Don't block or allocate inside the ISR!'`（绝不在中断里阻塞、打日志或调用非可重入 UI API）。",
+    "pronunciationAlert": "逐字母清晰读作 /ˌaɪ es ˈɑːr/（I-S-R）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I moved all button debouncing and buzzer triggers out of the GPIO ISR into a dedicated RTOS input task.",
+        "zh": "我把按键消抖和蜂鸣器触发全挪出了 GPIO 中断函数，放进独立的 RTOS 输入任务处理。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Calling `printf` or `lv_label_set_text` inside this timer ISR will corrupt shared state and stall lower interrupts.",
+        "zh": "在这个定时器中断服务函数里调 `printf` 或 `lv_label_set_text` 会破坏共享状态并卡死低优先级中断。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We traced the random hard fault back to a touch ISR calling a non-`FromISR` queue push function.",
+        "zh": "我们追查出了随机 HardFault 崩溃的根因：触控中断里误调了非 `FromISR` 版本的入队函数。"
+      }
+    ]
+  },
+  {
+    "term": "watchdog",
+    "normalizedTerm": "watchdog",
+    "phonetic": "/ˈwɑːtʃdɔːɡ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "看门狗（监控复位定时器）",
+    "techMeaning": "硬件/软件看门狗定时器（简称 **WDT**，若 UI 线程或系统死锁超过超时时间未“喂狗”，会自动触发整机硬复位防止设备永远卡死在黑屏/白屏）",
+    "usages": [
+      "feed / kick / pet the watchdog timer (周期性喂狗复位看门狗计时器)",
+      "unexpected watchdog reset in the field (现场设备出现异常看门狗重启)",
+      "tie UI heartbeat into the software watchdog (将 UI 主循环心跳纳入软件看门狗监测)"
+    ],
+    "usageNote": "地道英文动词短语特别有趣：“喂狗”常说 **`feed the watchdog`**、**`kick the watchdog`** 或 **`pet the watchdog`**。",
+    "pronunciationAlert": "重音在首音节 /ˈwɑːtʃdɔːɡ/（注意读 watch + dog）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our OTA progress screen used to trip the 5-second watchdog during large Flash erases—fixed by feeding it per sector.",
+        "zh": "大块 Flash 擦除期间 OTA 进度页以前会误触发 5 秒看门狗重启——现已改为按扇区擦完即喂狗。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't feed the watchdog unconditionally inside a separate idle timer, or a frozen UI thread will never get caught.",
+        "zh": "别在独立空闲定时器里无条件傻喂狗，否则 UI 主线程真卡死了也永远抓不出来。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Telemetry from the beta unit shows reset reason `IWDG`, confirming a watchdog timeout rather than a brown-out.",
+        "zh": "内测机回传日志显示复位原因为 `IWDG`，确认是看门狗超时复位而不是掉电欠压。"
+      }
+    ]
+  },
+  {
+    "term": "tick rate",
+    "normalizedTerm": "tick rate",
+    "phonetic": "/tɪk reɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "系统节拍频率",
+    "techMeaning": "RTOS 或 UI 引擎内部心跳时钟频率（如 `1000 Hz` 表示 1 ms 一个 tick，决定延时、动画步进与防抖定时器的最小时间分辨率）",
+    "usages": [
+      "1 kHz RTOS tick rate (1 毫秒精度的 1 kHz 系统节拍)",
+      "tickless idle mode vs. high tick rate (低功耗无节拍空闲模式与高频节拍权衡)",
+      "UI animation tick rate (UI 引擎的动画推进节拍)"
+    ],
+    "usageNote": "如果客户说“进度条或动画走起来一顿一顿”，排查一下 `tick rate` 是不是设太低（如 100 Hz / 10 ms 粗糙步进）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Raising the RTOS tick rate from 100 Hz to 1 kHz made our touch debounce and animation pacing much smoother.",
+        "zh": "把 RTOS 系统节拍从 100 Hz 提到 1 kHz 后，触控消抖与动画节奏细腻流畅了很多。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Compute tick deltas with unsigned wrap-around math so UI timers stay safe when the 32-bit tick counter rolls over.",
+        "zh": "用无符号差值计算节拍间隔，确保 32 位 tick 计数器满量程回绕时 UI 定时器依然安全。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "On the battery-powered sensor SKU, keeping a high tick rate wakes the CPU too often—consider tickless idle.",
+        "zh": "在电池供电的传感器机型上，高频节拍唤醒 CPU 太频繁了——考虑启用无节拍空闲模式吧。"
+      }
+    ]
+  },
+  {
+    "term": "event loop",
+    "normalizedTerm": "event loop",
+    "phonetic": "/ɪˈvent luːp/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "事件循环",
+    "techMeaning": "GUI 单线程主事件分发循环（持续从队列取出触控、按键、定时器、串口/CAN 状态变更并驱动重绘，如 Qt `QEventLoop` / LVGL `lv_timer_handler`）",
+    "usages": [
+      "never block the main UI event loop (绝不要阻塞 UI 主事件循环)",
+      "dispatch worker results back to the event loop (把后台工作线程结果派发回 UI 事件循环)",
+      "event loop starvation under heavy sensor bursts (高频传感器数据洪峰导致事件循环饥饿)"
+    ],
+    "usageNote": "解释屏幕为什么“点按钮没反应、动画静止”时，最核心术语就是 `blocking the UI event loop`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Offloading TLS certificate parsing to a background task stopped it from stalling the UI event loop for 600 ms.",
+        "zh": "把 TLS 证书解析挪到后台任务后，不再卡死 UI 事件循环整整 600 毫秒了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Call `QMetaObject::invokeMethod` with `QueuedConnection` so hardware updates execute safely on the main event loop.",
+        "zh": "用 `QueuedConnection` 队列方式投递信号，确保硬件状态更新安全地在主事件循环上执行。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our rule of thumb is that no callback on the UI event loop should ever run longer than 4 ms.",
+        "zh": "我们的经验法则是：UI 事件循环里的任何单次回调耗时都绝不能超过 4 毫秒。"
+      }
+    ]
+  },
+  {
+    "term": "blocking call",
+    "normalizedTerm": "blocking call",
+    "phonetic": "/ˈblɑːkɪŋ kɔːl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "阻塞调用",
+    "techMeaning": "会挂起当前线程直至 I/O 或硬件完成的函数调用（如同步写 Flash、`sleep()`、等待 Wi-Fi 连接或同步读大文件，放在 UI 线程会瞬间冻结画面）",
+    "usages": [
+      "remove blocking calls from the render thread (清除渲染线程里的所有阻塞调用)",
+      "swap blocking call for async DMA / callback (将阻塞调用替换为异步 DMA 或回调)",
+      "hidden blocking call in vendor SDK (原厂 SDK 内部隐藏的阻塞等待调用)"
+    ],
+    "usageNote": "PR 评审中指出 `fsync()`、`delay_ms()`、`HAL_SPI_Transmit()` 卡死 UI 的标准话术。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I traced the intermittent Wi-Fi screen freeze to a blocking call inside the vendor DNS lookup helper.",
+        "zh": "我查明 Wi-Fi 设置页偶发卡死是原厂 DNS 查询辅助函数里藏了一个阻塞调用。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Writing settings straight to eMMC here is a blocking call that can hang the spinner for 200 ms—move it to the worker queue.",
+        "zh": "这里直接同步写 eMMC 是阻塞调用，可能把加载转圈卡住 200 毫秒——扔进后台工作队列吧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could we ask the BLE library maintainer if `connect()` offers a non-blocking mode instead of a 10-second blocking call?",
+        "zh": "能问问 BLE 库维护者 `connect()` 有没有非阻塞模式吗？现在一调就是 10 秒阻塞。"
+      }
+    ]
+  },
+  {
+    "term": "sleep mode",
+    "normalizedTerm": "sleep mode",
+    "phonetic": "/sliːp moʊd/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "休眠模式",
+    "techMeaning": "嵌入式低功耗待机/深睡模式（熄灭屏幕背光、关闭显示控制器或 GPU 时钟、甚至断电保持 RAM，仅留按键/触控中断或 RTC 定时唤醒）",
+    "usages": [
+      "enter deep sleep mode after screen timeout (息屏超时后进入深度休眠模式)",
+      "quiescent current draw in sleep mode (休眠模式下的微安级静态漏电电流)",
+      "display timer keeping the MCU out of sleep mode (未停掉的 UI 动画定时器阻止 MCU 进入休眠)"
+    ],
+    "usageNote": "低功耗 UI 调试常区分 `display-off standby`（仅熄屏）和 `deep sleep mode`（关外设进低功耗）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Putting the LCD controller and touch IC properly into sleep mode dropped standby current from 14 mA to 180 µA.",
+        "zh": "让屏幕控制器和触控 IC 正确进入休眠模式后，待机电流从 14 mA 骤降到了 180 µA。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cancel all repeating UI polling timers before requesting sleep mode, or they'll wake the SoC back up immediately.",
+        "zh": "申请进入休眠前先注销所有周期 UI 轮询定时器，否则马上又会把 SoC 叫醒。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should tapping the glass wake the thermostat directly from sleep mode, or only pressing the bezel knob?",
+        "zh": "温控器处于休眠模式时，轻点屏幕玻璃能直接唤醒吗，还是只允许按压边框旋钮唤醒？"
+      }
+    ]
+  },
+  {
+    "term": "wake-up",
+    "normalizedTerm": "wake-up",
+    "phonetic": "/ˈweɪk ʌp/",
+    "pos": "n. / adj.",
+    "category": "embedded-ui",
+    "generalMeaning": "唤醒",
+    "techMeaning": "从休眠/息屏状态快速恢复亮屏响应（常考核唤醒源配置如按键/抬腕/触控/CAN 报文，以及 `wake-up latency` 唤醒亮屏耗时）",
+    "usages": [
+      "fast wake-up latency under 250 ms (250 毫秒内快速唤醒亮屏)",
+      "wake-up source (touch INT, CAN frame, rotary twist) (唤醒源：触控中断、CAN 报文、拧旋钮)",
+      "false wake-up caused by floating GPIO / noise (浮空引脚或干扰引发的异常误唤醒)"
+    ],
+    "usageNote": "作名词/定语常带连字符 `wake-up`（wake-up source），作动词短语分开写 `wake up`（wake up the display）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We trimmed screen wake-up latency from 700 ms down to 190 ms by keeping fonts mapped in PSRAM during sleep.",
+        "zh": "休眠期间保持字库常驻映射在 PSRAM 后，屏幕唤醒亮屏延迟从 700 毫秒缩到了 190 毫秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Redraw the latest battery and clock values before turning the backlight back on at wake-up so stale data never flashes.",
+        "zh": "唤醒时先刷好最新电量和时间再重新点亮背光，绝不能先闪一下休眠前的旧画面。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "QA saw two spontaneous wake-ups overnight on the battery lock; checking whether ambient EMI tripped touch INT.",
+        "zh": "测试发现电池锁半夜自己亮屏误唤醒了两次，正在排查是不是环境干扰误触发了触控中断。"
+      }
+    ]
+  },
+  {
+    "term": "power budget",
+    "normalizedTerm": "power budget",
+    "phonetic": "/ˈpaʊər ˈbʌdʒɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "功耗预算",
+    "techMeaning": "整机允许消耗的电流/瓦数上限（电池穿戴、手持终端与汽车 12V 常电设备开发时，背光亮度、刷新率与动画复杂度必须卡在 `power budget` 内）",
+    "usages": [
+      "stay within the system power budget (严格控制在系统功耗预算之内)",
+      "exceed the display subsystem power budget (显示子系统超出功耗预算)",
+      "UI animation trade-offs for power budget (为了守住功耗预算对 UI 动效做减法)"
+    ],
+    "usageNote": "和海外硬件/PM 讨价还价砍掉耗电炫酷动效时，`power budget`（与 `RAM/Flash budget` 并称三大硬预算）最有权威性。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Dropping idle animation polling from 60 Hz to 1 Hz brought the display module back inside our 50 mW power budget.",
+        "zh": "把待机动画轮询从 60 Hz 降到 1 Hz 后，显示模组功耗终于回到了 50 毫瓦预算以内。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keeping a bright white background on OLED destroys our power budget—prefer dark surfaces for always-on screens.",
+        "zh": "在 OLED 上用大面积高亮白底会直接打爆功耗预算——常亮息屏界面请改用深色背景。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Here's the breakdown by subsystem: UI + backlight currently eat 42% of our total battery power budget.",
+        "zh": "这是各子系统功耗拆分：目前 UI 加上背光一共吃掉了整机电池功耗预算的 42%。"
+      }
+    ]
+  },
+  {
+    "term": "thermal throttling",
+    "normalizedTerm": "thermal throttling",
+    "phonetic": "/ˈθɜːrməl ˈθrɑːtlɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "温控降频保护",
+    "techMeaning": "芯片过热自动降频/降帧保护（封闭式无风扇车载屏、户外充电桩暴晒或高负载 GPU 渲染时触发，会导致 UI 突然明显变卡或背光自动降暗）",
+    "usages": [
+      "hit thermal throttling inside the sun-baked cabin (暴晒车厢内触发过热降频)",
+      "GPU thermal throttling dropping UI to 20 FPS (GPU 降频保护导致界面掉到 20 帧)",
+      "gracefully reduce visual effects during thermal throttling (触发温控时主动关闭非关键特效降发热)"
+    ],
+    "usageNote": "做户外阳光直晒（direct sunlight）或无风扇铝合金外壳设备时，一定要做 `thermal soak test` 验证 UI 不卡死。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "During the 55 °C chamber test, GPU thermal throttling kicked in after 20 minutes; simplifying map shaders kept us cool.",
+        "zh": "55℃ 高温箱测试 20 分钟后触发了 GPU 温控降频；精简地图着色器后温度稳住了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Subscribe to the thermal zone event so our HMI pauses 3D particle effects before hard thermal throttling kicks in.",
+        "zh": "监听一下芯片温区告警事件，在硬件强制降频前主动先停掉 3D 粒子特效降温。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Notice sluggish touch animations on field units in Arizona? Telemetry points to SoC thermal throttling above 85 °C.",
+        "zh": "看到亚利桑那州客户反馈动画发卡了吗？回传遥测显示 SoC 超过 85℃ 触发了过热降频。"
+      }
+    ]
+  },
+  {
+    "term": "bring-up",
+    "normalizedTerm": "bring-up",
+    "phonetic": "/ˈbrɪŋ ʌp/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "首板点亮；调试跑通",
+    "techMeaning": "新硬件板卡首次通电联调点亮（从上电查电压、跑通串口、拉起 DDR、点亮第一帧 LCD 到触控响应的里程碑阶段）",
+    "usages": [
+      "board bring-up / display bring-up (首板点亮 / 屏幕驱动首次点亮联调)",
+      "bring up the Rev A prototype (联调点亮 Rev A 工程样板)",
+      "bring-up blockers with hardware and BSP (与硬件及 BSP 协作排查点亮阻塞项)"
+    ],
+    "usageNote": "嵌入式最地道的高频里程碑词！作名词连写 `bring-up`（during board bring-up），作动词分开写 `bring up`（bring up the panel）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Display bring-up on the Rev B prototype wrapped up this morning—color bars and touch coordinates both look solid.",
+        "zh": "Rev B 样板的屏幕点亮今天上午搞定了——彩条测试画面和触控坐标都已正常。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep this minimal color-bar diagnostic target around so hardware can validate future panel lots during bring-up.",
+        "zh": "保留这个极简彩条诊断目标吧，方便硬件团队以后换屏批次点亮时快速验证。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We're flying an engineer to the Shenzhen factory next Tuesday to support EVT panel bring-up.",
+        "zh": "我们下周二会派一名工程师飞去深圳工厂支持 EVT 阶段的屏幕点亮联调。"
+      }
+    ]
+  },
+  {
+    "term": "cross-compile",
+    "normalizedTerm": "cross-compile",
+    "phonetic": "/ˌkrɔːs kəmˈpaɪl/",
+    "pos": "v.",
+    "category": "embedded-ui",
+    "generalMeaning": "交叉编译",
+    "techMeaning": "在开发主机（如 x86_64/Apple Silicon 电脑）上生成目标嵌入式芯片架构（如 ARM Cortex-M / AArch64 / RISC-V）可运行固件或二进制程序",
+    "usages": [
+      "cross-compile Qt/LVGL for ARM64 target (面向 ARM64 目标板交叉编译 Qt/LVGL 应用)",
+      "cross-compile inside a pinned Docker container (在锁定版本的 Docker 容器内统一交叉编译)",
+      "broken cross-compile flag pulling host headers (错误的交叉编译参数误引用了宿主机头文件)"
+    ],
+    "usageNote": "形容词/名词常用 `cross-compilation`（交叉编译流程）或 `cross-compiler`（交叉编译器）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I containerized our ARM64 cross-compile setup so every developer produces identical binaries on Linux and macOS.",
+        "zh": "我把 ARM64 交叉编译环境容器化了，现在大家在 Linux 和 macOS 上都能编出完全一致的二进制。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't hardcode `/usr/include` in `CMakeLists.txt`—it breaks when we cross-compile against the Yocto sysroot.",
+        "zh": "别在 `CMakeLists.txt` 里写死 `/usr/include`——对接 Yocto sysroot 交叉编译时会直接报错。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "CI now runs both the desktop simulator build and the Cortex-M7 cross-compile check on every PR.",
+        "zh": "CI 现在会在每个 PR 上同时跑桌面模拟器构建和 Cortex-M7 交叉编译检查。"
+      }
+    ]
+  },
+  {
+    "term": "toolchain",
+    "normalizedTerm": "toolchain",
+    "phonetic": "/ˈtuːltʃeɪn/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "工具链",
+    "techMeaning": "编译链接烧录全套工具集合（包括 GCC/Clang 交叉编译器、链接器、CMake 工具链文件、GDB 调试器与资源打包脚本）",
+    "usages": [
+      "CMake toolchain file (`arm-none-eabi.cmake`) (CMake 交叉编译工具链配置文件)",
+      "pin the exact toolchain version in CI (在 CI 中严格锁定工具链小版本号)",
+      "vendor SDK toolchain upgrade (原厂 SDK 与编译器工具链版本升级)"
+    ],
+    "usageNote": "避免“我电脑能编过你编不过”的黄金准则：`pin the exact GCC/Clang toolchain version`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Upgrading to the ARM GCC 13 toolchain trimmed 14 KB off our firmware `.text` code size automatically.",
+        "zh": "升级到 ARM GCC 13 工具链后，固件 `.text` 代码段体积自动缩小了 14 KB。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check the updated CMake toolchain file—new link-time optimization flags could change stack-overflow behavior.",
+        "zh": "留意一下更新后的 CMake 工具链文件——新加的 LTO 链接优化选项可能会影响栈溢出边界表现。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Please sync to toolchain image `v2.4` before building; the old compiler rejects C++20 designated initializers.",
+        "zh": "编译前请先同步到 `v2.4` 版工具链镜像；老编译器不支持 C++20 指定成员初始化语法。"
+      }
+    ]
+  },
+  {
+    "term": "sysroot",
+    "normalizedTerm": "sysroot",
+    "phonetic": "/ˈsɪsruːt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "系统根目录（交叉编译镜像）",
+    "techMeaning": "嵌入式交叉编译目标依赖库根目录（包含目标板精确版本的 Qt/Wayland/EGL/glibc 头文件与 `.so` 动态库，避免错连到 PC 宿主机库）",
+    "usages": [
+      "regenerate the Yocto SDK sysroot (重新导出配套的 Yocto SDK sysroot)",
+      "missing `libGLESv2` inside the sysroot (sysroot 里缺少 OpenGL ES 动态库)",
+      "point CMake `CMAKE_SYSROOT` to the target image (将 CMake 指向目标板 sysroot)"
+    ],
+    "usageNote": "读作 `/ˈsɪsruːt/`（sys + root）；在嵌入式 Linux + Qt 团队里，BSP 每升一次底层库都要同步刷新 `sysroot`。",
+    "pronunciationAlert": "读作 /ˈsɪsruːt/（sys 读 /sɪs/ 加单词 root /ruːt/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I pulled the updated Yocto sysroot from Artifactory and confirmed our QML app links cleanly against Qt 6.8.",
+        "zh": "我从制品库拉下了新版 Yocto sysroot，确认我们的 QML 应用已能顺利链接 Qt 6.8。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "A runtime symbol-mismatch crash usually means your local sysroot is older than the rootfs image flashed on the board.",
+        "zh": "运行时报符号不匹配崩溃，通常说明你本机的 sysroot 版本比板子上实际刷的根文件系统老。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could BSP publish a fresh sysroot tarball whenever you bump the GPU user-space driver?",
+        "zh": "以后 BSP 每次升级 GPU 用户态驱动时，麻烦同步打一个新的 sysroot 压缩包发布出来好吗？"
+      }
+    ]
+  },
+  {
+    "term": "flashing",
+    "normalizedTerm": "flashing",
+    "phonetic": "/ˈflæʃɪŋ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "烧录固件；刷机",
+    "techMeaning": "将编译好的 Bootloader、UI 固件镜像或资源 `.bin` 包写入目标板 Flash 存储器的过程（区别于屏幕视觉上的“闪烁 flicker”）",
+    "usages": [
+      "flashing over SWD / JTAG / USB DFU (通过 SWD/JTAG/USB 刷机烧录)",
+      "bricked board during interrupted flashing (烧录中途断电导致开发板变砖)",
+      "automated factory flashing jig (自动化产线烧录治具)"
+    ],
+    "usageNote": "动词原形 `flash`（如 `Flash the latest build onto EVK #3`）；说“屏幕一闪一闪”用 `flicker`，不要用 `flashing` 避免歧义。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding differential flashing for only the changed UI resource partition dropped our dev-loop flash time to six seconds.",
+        "zh": "改成只差分烧录有变动的 UI 资源分区后，我们日常调试刷机只要六秒钟。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Preserve the NVS calibration sector when running the erase step in our flashing script.",
+        "zh": "在烧录脚本执行擦除步骤时务必保留 NVS 校准扇区，别把触控校准参数抹掉了。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Before reporting that bug again, try flashing the full combined image—not just the app slot.",
+        "zh": "再次提这个 Bug 之前，先试试刷一遍完整合包镜像，不要只单独刷应用分区。"
+      }
+    ]
+  },
+  {
+    "term": "ota update",
+    "normalizedTerm": "ota update",
+    "phonetic": "/ˌoʊ tiː ˈeɪ ˈʌpdeɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "空中无线升级（Over-The-Air Update）",
+    "techMeaning": "设备在客户现场通过 Wi-Fi / 4G / 蓝牙自动下载并安装新固件及 UI 资源包（需具备进度 UI、断点续传、低电拦截及失败回滚保护）",
+    "usages": [
+      "rollback a failed OTA update automatically (OTA 升级失败时自动回滚旧版本)",
+      "block OTA update when battery is below 20% (电量低于 20% 时在界面拦截禁止升级)",
+      "delta / differential OTA update package (增量差分 OTA 升级包以省流量)"
+    ],
+    "usageNote": "嵌入式 UI 必做页面之一就是稳如磐石的 OTA 进度页（清晰显示请勿断电提示、百分比与重试报错）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We tested cutting power halfway through an OTA update ten times—the bootloader rolled back cleanly every single time.",
+        "zh": "我们在 OTA 升级中途拔电测试了十次——每一次引导程序都干净地自动回滚到了旧版本。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Lock out physical motor-start hardkeys and show a clear do-not-power-off banner while an OTA update is installing.",
+        "zh": "安装 OTA 升级期间必须锁死启动电机的物理按键，并展示醒目的切勿断电提示。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Splitting our font bundle out of the main image cut average OTA update download size by 65% over cellular.",
+        "zh": "把大字库从主固件镜像里拆出来后，蜂窝网络下的平均 OTA 升级包体积直降 65%。"
+      }
+    ]
+  },
+  {
+    "term": "jtag",
+    "normalizedTerm": "jtag",
+    "phonetic": "/ˈdʒeɪtæɡ/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "JTAG 硬件调试接口",
+    "techMeaning": "芯片级边界扫描与在线仿真调试标准接口（配合 J-Link / ST-Link 在板子上打断点、查寄存器、抓死锁堆栈与烧录固件）",
+    "usages": [
+      "attach a JTAG debugger to inspect the crash (连接 JTAG 调试器现场查看崩溃调用栈)",
+      "disable JTAG pins in production security lockdown (量产安全锁定时禁用 JTAG 调试口)",
+      "JTAG / SWD debug header on the PCB (PCB 主板上预留的 JTAG/SWD 调试排针)"
+    ],
+    "usageNote": "北美工程口语一律读作 **`/ˈdʒeɪtæɡ/`**（字母 J + 单词 tag），不要逐字母念 J-T-A-G。",
+    "pronunciationAlert": "读作 /ˈdʒeɪtæɡ/（J-tag），不逐字母拼读。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Attaching JTAG to the frozen test unit caught the exact mutex deadlock between audio and UI tasks.",
+        "zh": "用 JTAG 挂上那台卡死的测试机后，当场抓到了音频任务与 UI 任务之间的互斥锁死锁。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ensure the display backlight init doesn't reclaim the SWD/JTAG debug pins during debug builds.",
+        "zh": "确保屏幕背光初始化代码在调试构建版本里没有误复用占用 SWD/JTAG 调试引脚。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can EE depopulate or lock down the external JTAG header on PVT units before customer field trials?",
+        "zh": "在客户外场试用之前，硬件能否把 PVT 样机对外露出的 JTAG 排针去掉或加密锁死？"
+      }
+    ]
+  },
+  {
+    "term": "target board",
+    "normalizedTerm": "target board",
+    "phonetic": "/ˈtɑːrɡɪt bɔːrd/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "目标硬件板",
+    "techMeaning": "最终运行嵌入式 UI 的真实物理硬件板卡（区别于开发者电脑上的 PC 模拟器；UI 性能基准与色彩/触控验收一律以 `target board` 为准）",
+    "usages": [
+      "verify animations on the actual target board (在真实目标硬件板上验收动画流畅度)",
+      "target board vs. desktop simulator parity (目标板与桌面模拟器的表现一致性)",
+      "ship two Rev C target boards to the remote UI team (寄两块 Rev C 目标板给异地 UI 团队)"
+    ],
+    "usageNote": "口语也常直接简称为 `on target`（如 `Have you tested that transition on target yet?`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The carousel hits 60 FPS in simulation, and I'm profiling memory usage on the target board this afternoon.",
+        "zh": "轮播图在模拟器里稳跑 60 FPS，今天下午我会在真实目标板上实测内存占用。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Please attach a quick phone clip from the target board to the PR description for any visual shader tweaks.",
+        "zh": "凡是涉及着色器视觉调整的 PR，请在描述里附一段手机实拍目标板效果的短视频。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Heads-up: our two extra Rev B target boards cleared customs and arrive in Seattle tomorrow morning.",
+        "zh": "同步一下：多寄的那两块 Rev B 目标板已经清关，明天上午送到西雅图办公室。"
+      }
+    ]
+  },
+  {
+    "term": "dev kit",
+    "normalizedTerm": "dev kit",
+    "phonetic": "/dev kɪt/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "开发套件（Development Kit）",
+    "techMeaning": "芯片原厂官方评估开发板套件（常简称为 **DK** 或 **EVK**，用于在定制 PCB 还未打板出来前提前开发验证嵌入式 UI 框架）",
+    "usages": [
+      "prototype the HMI on an NXP EVK dev kit (在 NXP 官方评估开发套件上先行搭 HMI 原型)",
+      "keep CI HIL runners wired to official dev kits (把 CI 在环测试节点接到官方开发套件上)",
+      "order extra dev kits for new remote hires (给新入职的远程同事多买几套开发套件)"
+    ],
+    "usageNote": "常与 `EVK`（Evaluation Kit）互换；在项目初期板子没回来时，说 `We're unblocked on the vendor dev kit.` 很地道。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "While custom PCBs are still in fab, I ported the new navigation shell onto the STM32 discovery dev kit.",
+        "zh": "趁定制主板还在打板生产，我先在 STM32 官方开发套件上把新导航框架跑通了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Isolate dev kit pin definitions inside `board_evk.h` so switching to production hardware only changes one config.",
+        "zh": "把开发套件的引脚定义隔离到 `board_evk.h` 里，将来切到量产板只需改一个配置。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Who has a spare ESP32-S3 LCD dev kit they can lend to our new contractor for onboarding?",
+        "zh": "谁手头有多余的 ESP32-S3 带屏开发套件，能先借给新入项的外包同事熟悉环境吗？"
+      }
+    ]
+  },
+  {
+    "term": "ui simulator",
+    "normalizedTerm": "ui simulator",
+    "phonetic": "/ˌjuː ˈaɪ ˈsɪmjəleɪtər/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "界面模拟器",
+    "techMeaning": "运行在电脑上的嵌入式界面宿主机仿真环境（如 LVGL SDL2 Simulator / Qt Desktop Build，支持快速热迭代、自动化截图回归和多语言走查）",
+    "usages": [
+      "run screenshot regression tests on the UI simulator (在 UI 模拟器上跑自动化截图回归测试)",
+      "UI simulator vs. hardware timing gap (模拟器速度快但无法真实反映 MCU 掉帧的性能鸿沟)",
+      "share a runnable UI simulator build with UX (打包一份可直接双击运行的 UI 模拟器给设计师走查)"
+    ],
+    "usageNote": "做跨国远程 UI 协作的神器：每次评审会前直接发一份打包好的 `UI simulator`，海外产品经理不用硬件也能亲自点一遍全流程！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I shipped an updated macOS UI simulator build so the design team in Berlin can click through all new onboarding screens.",
+        "zh": "我发了一版最新的 macOS UI 模拟器，方便柏林的设计团队直接上手体验所有新引导页面。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Wrap `#ifdef SIMULATOR` around mock CAN generators cleanly so simulator code never leaks into release firmware.",
+        "zh": "把模拟 CAN 数据生成代码规整包进 `#ifdef SIMULATOR` 里，确保绝不会混进量产固件。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Keep in mind our UI simulator runs on a fast laptop CPU—always double-check animation smoothness on real hardware.",
+        "zh": "切记 UI 模拟器跑在高性能笔记本 CPU 上——动画顺滑度一定要回真实板子上复验。"
+      }
+    ]
+  },
+  {
+    "term": "hardware-in-the-loop",
+    "normalizedTerm": "hardware-in-the-loop",
+    "phonetic": "/ˈhɑːrdwer ɪn ðə luːp/",
+    "pos": "n. / adj.",
+    "category": "embedded-ui",
+    "generalMeaning": "硬件在环测试（简称 HIL）",
+    "techMeaning": "接通真实嵌入式板卡与屏幕的自动化闭环测试台架（自动注入 CAN/串口激励、控制电源上下电并用摄像头拍屏校验 UI 显示与帧率）",
+    "usages": [
+      "nightly hardware-in-the-loop (HIL) UI test rig (每晚自动跑真实板卡与摄像头拍屏的 HIL 测试台架)",
+      "automate touch injection on HIL benches (在 HIL 台架上自动化模拟触控输入)",
+      "HIL regression caught a black-screen boot bug (硬件在环回归测试抓住了开机黑屏缺陷)"
+    ],
+    "usageNote": "口语与文档中极常简称为 **`HIL`**（读作 `/hɪl/` 或逐字母读 `/ˌeɪtʃ aɪ ˈel/`）。",
+    "pronunciationAlert": "缩写 HIL 常连读为 /hɪl/（同 hill），也常逐字母读 H-I-L。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our CI hardware-in-the-loop rack caught a display initialization race condition before it ever reached QA.",
+        "zh": "我们的 CI 硬件在环测试架在问题流入测试团队前，就提前抓到了屏幕初始化竞态 Bug。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add a machine-readable status code log on screen transitions so the hardware-in-the-loop runner can verify flows reliably.",
+        "zh": "在页面跳转时打一行结构化状态日志，好让硬件在环测试机能稳定可靠地校验流程。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We're budgeting two extra camera-equipped hardware-in-the-loop benches to test cold-boot splash timing across SKUs.",
+        "zh": "我们计划多添置两台带相机的硬件在环测试台架，覆盖各机型冷启动闪屏耗时验证。"
+      }
+    ]
+  },
+  {
+    "term": "boot time",
+    "normalizedTerm": "boot time",
+    "phonetic": "/buːt taɪm/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "开机启动时间",
+    "techMeaning": "从上电复位到首帧可交互 UI 亮起的总耗时（家电/工控/车载 HMI 极其敏感的核心体验指标，如要求倒车影像 ≤ 2 秒、主界面 ≤ 3 秒）",
+    "usages": [
+      "time-to-first-frame boot time target (开机首帧亮屏时间目标)",
+      "shave 800 ms off embedded Linux boot time (将嵌入式 Linux 开机时间砍掉 800 毫秒)",
+      "defer non-critical services to speed up boot time (延后非核心服务启动以缩短开机时间)"
+    ],
+    "usageNote": "做嵌入式 Linux 优化时常精确拆分成 `bootloader time` + `kernel time` + `userspace/UI init time` 三段汇报。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Deferring Wi-Fi and analytics startup until after home renders cut perceived boot time from 4.6 s to 2.3 s.",
+        "zh": "把 Wi-Fi 和统计埋点挪到首页渲染出来之后再启动，体感开机时间从 4.6 秒缩短到了 2.3 秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Avoid scanning all local media folders synchronously in `main()`—it adds over a second to boot time.",
+        "zh": "别在 `main()` 启动路径里同步遍历所有本地媒体目录——那会白白拖慢一秒多开机时间。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Customer spec mandates a cold boot time under 3 seconds to interactive home screen; we're currently at 2.7 s.",
+        "zh": "客户规格书要求冷启动到主界面可交互必须小于 3 秒；我们目前实测为 2.7 秒。"
+      }
+    ]
+  },
+  {
+    "term": "cold boot",
+    "normalizedTerm": "cold boot",
+    "phonetic": "/koʊld buːt/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "冷启动",
+    "techMeaning": "完全断电后重新上电的首次完整启动（所有 RAM 与寄存器清零，需走完完整 Bootloader、内核/RTOS 初始化、屏驱上电与资源加载）",
+    "usages": [
+      "cold boot power-cycle stress test (冷启动反复断电上电压力测试)",
+      "cold boot vs. warm reboot behavior (冷启动与热重启行为差异)",
+      "show logo immediately on cold boot (冷启动上电后立刻点亮品牌 Logo)"
+    ],
+    "usageNote": "硬件偶发故障最喜欢只在 `cold boot` 出现（电源爬坡电容放电未尽或芯片复位延时不足），而热重启 `warm boot` 复现不了。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The automated relay ran 500 cold boot cycles overnight and caught a rare blank-screen glitch on cycle 312.",
+        "zh": "自动化继电器昨晚跑了 500 次断电冷启动循环，在第 312 次抓到了偶发黑屏故障。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Initialize every display config struct explicitly on cold boot instead of assuming zeroed external SDRAM.",
+        "zh": "冷启动时务必显式初始化每个显示配置结构体，不要假设外部 SDRAM 默认都是零。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "We only see the red-blue color swap after a full cold boot; a warm reset clears it—suspecting power-rail ramp timing.",
+        "zh": "红蓝偏色只在彻底断电冷启动后出现，热复位就会恢复——怀疑是供电上电爬坡时序问题。"
+      }
+    ]
+  },
+  {
+    "term": "warm boot",
+    "normalizedTerm": "warm boot",
+    "phonetic": "/wɔːrm buːt/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "热启动；软重启",
+    "techMeaning": "不断电情况下的软件触发复位或从挂起内存镜像快速恢复（如看门狗软重启、OTA 切换分区后重启或车机 ACC 钥匙快醒）",
+    "usages": [
+      "fast warm boot / resume from suspend (从挂起状态快速热唤醒启动)",
+      "re-init panel controller cleanly on warm boot (热重启时仍需完整复位屏幕控制器寄存器)",
+      "distinguish warm boot from cold boot via reset flags (通过复位原因寄存器区分热启动与冷启动)"
+    ],
+    "usageNote": "热启动最经典的坑：MCU 软复位了但外围屏幕/触控芯片**没断电**，还停留在半初始化旧状态，导致重启后白屏！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I toggled the hardware LCD reset pin at startup so warm boots never inherit stale gamma registers.",
+        "zh": "我在启动时显式拉了一把硬件屏幕复位脚，确保热重启不会残留之前的旧伽马寄存器状态。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Skip the 2-second splash animation on a watchdog warm boot so the operator regains pump controls immediately.",
+        "zh": "因看门狗触发的热重启请直接跳过 2 秒闪屏动画，让操作员第一时间恢复水泵控制界面。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could QA verify both cold boot (unplugged 30 s) and warm boot (OTA reboot) when signing off v1.5?",
+        "zh": "验收 v1.5 时，麻烦测试同事把冷启动（断电 30 秒）和热启动（OTA 重启）两种场景都测一遍好吗？"
+      }
+    ]
+  },
+  {
+    "term": "asset compression",
+    "normalizedTerm": "asset compression",
+    "phonetic": "/ˈæset kəmˈpreʃən/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "资源压缩",
+    "techMeaning": "UI 图片、动画序列与字库资源压缩（如 LZ4、RLE、PNG 量化或 GPU 压缩纹理 ETC2/ASTC，在有限 Flash 容量与实时解压速度之间做平衡）",
+    "usages": [
+      "LZ4 / RLE asset compression for Flash savings (用 LZ4/RLE 压缩 UI 资源以节省 Flash)",
+      "GPU-native ETC2 / ASTC texture compression (GPU 硬件直解的压缩纹理格式)",
+      "measure decompression overhead of asset compression (评估资源解压带来的 CPU 与首帧延迟开销)"
+    ],
+    "usageNote": "嵌入式资源优化两难：无损压缩省 Flash，但若每次切换图标都临时 CPU 解压又会拖慢 FPS，常采用 `decompress once into PSRAM cache`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Switching our icon packer to LZ4 asset compression cut the UI partition from 6.4 MB down to 2.1 MB.",
+        "zh": "把图标打包工具切换为 LZ4 压缩后，UI 资源分区体积从 6.4 MB 压到了 2.1 MB。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Leave small high-frequency icons uncompressed in Flash so fast list scrolls pay zero decompression CPU cost.",
+        "zh": "高频滚动的小图标在 Flash 里保持不压缩吧，这样快速滑列表时零解压 CPU 消耗。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Using ASTC asset compression lets us keep crisp 4K gauge backgrounds without exceeding our GPU RAM ceiling.",
+        "zh": "使用 ASTC 硬件压缩纹理后，既能保留锐利高清表盘背景，又不会撞爆 GPU 显存上限。"
+      }
+    ]
+  },
+  {
+    "term": "resource bundle",
+    "normalizedTerm": "resource bundle",
+    "phonetic": "/ˈriːsɔːrs ˈbʌndəl/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "资源包",
+    "techMeaning": "独立打包的 UI 资产镜像（如 Qt `.rcc`、LVGL 文件系统镜像或独立 Flash 分区包，将图片、字库、音效与多语言译文集中管理并支持独立 OTA）",
+    "usages": [
+      "separate UI resource bundle partition (将 UI 资源包拆到独立 Flash 分区)",
+      "CRC-verify the mounted resource bundle at boot (开机挂载资源包前先做 CRC/版本校验)",
+      "update translations via resource bundle OTA (仅推送更新语言资源包即可完成文案热修)"
+    ],
+    "usageNote": "大厂成熟做法：把高频变动的图片和译文做成版本化的 `resource bundle`，改个图标或错别字不必重新认证底层核心控制固件！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Splitting language files into a separate resource bundle lets Marketing fix typos without touching control firmware.",
+        "zh": "把多语言包拆成独立资源包后，市场团队改错别字再也不用动底层控制固件了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Verify the resource bundle magic header and schema version on boot, falling back to safe built-in defaults if corrupted.",
+        "zh": "开机时先校验资源包魔数头与版本号，如果损坏则优雅回退到内置保底界面。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "When dropping new Figma icons into git, please trigger the resource bundle rebuild script and commit the manifest hash.",
+        "zh": "往仓库合入新 Figma 图标时，请顺手重跑资源包构建脚本并提交最新的清单哈希。"
+      }
+    ]
+  },
+  {
+    "term": "factory reset",
+    "normalizedTerm": "factory reset",
+    "phonetic": "/ˈfæktəri ˈriːset/",
+    "pos": "n. / v.",
+    "category": "embedded-ui",
+    "generalMeaning": "恢复出厂设置",
+    "techMeaning": "一键清除用户个人数据、Wi-Fi 凭据与偏好设置并还原默认语言主题（但严禁误抹掉序列号、MAC 地址与出厂屏幕/传感器校准参数！）",
+    "usages": [
+      "trigger a factory reset via confirmation modal (通过二次确认弹窗触发恢复出厂设置)",
+      "preserve calibration data across factory reset (恢复出厂时严格保留硬件出厂校准数据)",
+      "factory reset physical pin-hole button (机身隐藏针孔物理复位键)"
+    ],
+    "usageNote": "硬件设备恢复出厂必防大雷：别把 `NVS factory partition`（出厂 MAC/触控校准/证书）和 `user settings` 混在同一分区里全擦了！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I verified factory reset clears Wi-Fi creds and paired phones while leaving serial number and touch calibration intact.",
+        "zh": "我已验证恢复出厂会清空 Wi-Fi 密码与已配对手机，同时完整保留序列号和触控校准数据。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Show a dedicated erasing-progress screen during factory reset so users don't yank power mid-format.",
+        "zh": "执行恢复出厂擦除期间请展示专门的进度页，防止用户以为死机中途拔电源。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Support requested a clear warning in the factory reset modal stating that saved brew recipes cannot be recovered.",
+        "zh": "客服团队要求在恢复出厂确认弹窗里醒目标注：已保存的自定义冲煮配方将无法找回。"
+      }
+    ]
+  },
+  {
+    "term": "field issue",
+    "normalizedTerm": "field issue",
+    "phonetic": "/fiːld ˈɪʃuː/",
+    "pos": "n.",
+    "category": "embedded-ui",
+    "generalMeaning": "现场故障；客诉线上问题",
+    "techMeaning": "量产设备交付到客户现场后暴露出的真实故障（对应互联网软件里的 `production bug`，常见如严寒暴晒屏幕异常、电网杂波误触或数月运行内存碎片）",
+    "usages": [
+      "escalated customer field issue (升级过来的高优客户现场故障)",
+      "reproduce a field issue on the lab bench (在实验室台架上复现客户现场问题)",
+      "ship an OTA patch for the field issue (为现场故障推送 OTA 修复补丁)"
+    ],
+    "usageNote": "在纯互联网公司说 `production bug / prod issue`，但在嵌入式硬件公司里欧美同事更常说 **`field issue` / `in the field`**！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I'm dedicating today to analyzing the field issue where displays stayed blank after voltage brown-outs in Europe.",
+        "zh": "我今天集中分析欧洲现场上报的那起故障：电网瞬间跌落后屏幕偶发黑屏不亮。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add a persistent ring buffer of the last 50 UI errors so we don't fly blind when triaging future field issues.",
+        "zh": "加一个掉电保留的 50 条 UI 错误环形日志缓冲，以后排查客户现场故障就不再两眼一抹黑了。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Because we can't reproduce the field issue with clean lab power, FAE is shipping the affected unit back to us.",
+        "zh": "因为实验室干净电源复现不了这起现场故障，现场应用工程师正把问题样机寄回给我们排查。"
+      }
+    ]
   }
 ]

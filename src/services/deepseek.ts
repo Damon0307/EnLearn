@@ -148,7 +148,7 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
         {
           role: 'system',
           content:
-            'Return ONLY a JSON object with fields: term, phonetic (US IPA), pos, category (project-progress|code-review|cross-team-comms|system-architecture|debugging-incident|backend-data|devops-cloud|frontend-product|engineering-verbs|analytical-nuance), generalMeaning (Chinese), techMeaning (Chinese software engineering meaning), usages (array of 3 English collocations with Chinese glosses), usageNote (Chinese workplace tip), pronunciationAlert (optional Chinese tip), examples (array of 3 objects with scenario, en, zh covering Standup & Progress, Code Review & Tech, and Slack & Email).',
+            'Return ONLY a JSON object with fields: term, phonetic (US IPA), pos, category (embedded-ui|project-progress|code-review|cross-team-comms|system-architecture|debugging-incident|backend-data|devops-cloud|frontend-product|engineering-verbs|analytical-nuance), generalMeaning (Chinese), techMeaning (Chinese software engineering meaning), usages (array of 3 English collocations with Chinese glosses), usageNote (Chinese workplace tip), pronunciationAlert (optional Chinese tip), examples (array of 3 objects with scenario, en, zh covering Standup & Progress, Code Review & Tech, and Slack & Email).',
         },
         {
           role: 'user',

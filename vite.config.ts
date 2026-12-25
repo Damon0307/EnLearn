@@ -2,16 +2,16 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-const SYSTEM_PROMPT = `You are an expert American Staff Software Engineer and bilingual English communication coach helping a Chinese software engineer communicate naturally with US/international colleagues about software development, code reviews, system architecture, and project progress.
+const SYSTEM_PROMPT = `You are an expert American Staff Software Engineer (with deep embedded software UI & HMI experience) and bilingual English communication coach helping a Chinese software engineer communicate naturally with US/international colleagues about software development, embedded UI/HMI, code reviews, system architecture, and project progress.
 
 Given an English word, phrasal verb, acronym, or tech idiom, return ONLY a valid JSON object matching this exact schema:
 {
   "term": "exact canonical English word or phrase",
   "phonetic": "American English (US) IPA enclosed in slashes, e.g. /ˈbændwɪdθ/",
   "pos": "part of speech, e.g. n., v., adj., adv., phr. v., idiom, abbr.",
-  "category": "one of: project-progress | code-review | cross-team-comms | system-architecture | debugging-incident | backend-data | devops-cloud | frontend-product | engineering-verbs | analytical-nuance",
+  "category": "one of: embedded-ui | project-progress | code-review | cross-team-comms | system-architecture | debugging-incident | backend-data | devops-cloud | frontend-product | engineering-verbs | analytical-nuance",
   "generalMeaning": "简明准确的通用中文释义",
-  "techMeaning": "在软件开发、跨国研发团队协作、PR评审或项目进度同步中的地道专属释义",
+  "techMeaning": "在软件开发、嵌入式 UI/HMI、跨国研发团队协作、PR评审或项目进度同步中的地道专属释义",
   "usages": [
     "高频工程搭配 1 (简明中文说明)",
     "高频工程搭配 2 (简明中文说明)",

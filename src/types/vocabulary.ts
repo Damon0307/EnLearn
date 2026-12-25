@@ -1,4 +1,5 @@
 export type EngineeringCategory =
+  | 'embedded-ui'
   | 'project-progress'
   | 'code-review'
   | 'cross-team-comms'
@@ -18,6 +19,12 @@ export interface CategoryMeta {
 }
 
 export const CATEGORY_META: Record<EngineeringCategory, CategoryMeta> = {
+  'embedded-ui': {
+    id: 'embedded-ui',
+    label: '嵌入式 UI 与 HMI',
+    enLabel: 'Embedded UI & HMI',
+    description: '帧缓冲、渲染管线、触控屏幕、Qt/LVGL、RTOS 与板级点亮调试',
+  },
   'project-progress': {
     id: 'project-progress',
     label: '项目进度与站会',
@@ -133,6 +140,7 @@ export interface MergeSummary {
 }
 
 export const PRESET_SCENARIO_TAGS = [
+  '嵌入式UI',
   '项目进度',
   'DailyStandup',
   'CodeReview',

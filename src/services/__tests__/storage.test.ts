@@ -4,8 +4,10 @@ import {
   clearAllLocalData,
   getAllCustomEntries,
   getAllSavedWords,
+  getSavedPhraseIds,
   importVocabularyData,
   saveOrUpdateWord,
+  toggleSavedPhraseId,
 } from '../storage';
 
 describe('Home & Office PC Smart Merge Storage', () => {
@@ -233,5 +235,40 @@ describe('Home & Office PC Smart Merge Storage', () => {
     const custom = await getAllCustomEntries();
     expect(custom).toHaveLength(1);
     expect(custom[0].normalizedTerm).toBe('air purifier');
+  });
+
+  it('exports and smart-merges saved communication phrase IDs across computers', async () => {
+    toggleSavedPhraseId('standup-concise-three-part');
+    toggleSavedPhraseId('hwui-explain-mcu-memory-budget');
+    expect(getSavedPhraseIds()).toEqual([
+      'standup-concise-three-part',
+      'hwui-explain-mcu-memory-budget',
+    ]);
+
+    const pkg = await buildSyncPackage('Home PC');
+    expect(pkg.savedPhraseIds).toEqual([
+      'standup-concise-three-part',
+      'hwui-explain-mcu-memory-budget',
+    ]);
+
+    const incoming = JSON.stringify({
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      deviceLabel: 'Office PC',
+      savedWords: [],
+      customEntries: [],
+      savedPhraseIds: [
+        'hwui-explain-mcu-memory-budget',
+        'async-no-hello-full-context',
+      ],
+    });
+
+    const summary = await importVocabularyData(incoming, 'merge');
+    expect(summary.addedPhrases).toBe(1);
+    expect(getSavedPhraseIds()).toEqual([
+      'standup-concise-three-part',
+      'hwui-explain-mcu-memory-budget',
+      'async-no-hello-full-context',
+    ]);
   });
 });

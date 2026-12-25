@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   KeyRound,
   Layers,
+  MessagesSquare,
   Moon,
   Search,
   Sparkles,
@@ -13,6 +14,8 @@ import {
 } from 'lucide-react';
 import './App.css';
 import { BOOTSTRAP_ENTRY, loadBuiltinSeedWords } from './data/seedWords';
+import { loadCommunicationPatterns } from './data/communicationPatterns';
+import type { CommunicationPattern } from './types/phrases';
 import {
   CATEGORY_META,
   type EngineeringCategory,
@@ -23,10 +26,12 @@ import {
 import {
   getAllCustomEntries,
   getAllSavedWords,
+  getSavedPhraseIds,
   removeSavedWord,
   saveCustomEntry,
   saveOrUpdateWord,
   toggleBookmarkWord,
+  toggleSavedPhraseId,
   updateWordMastery,
   updateWordNoteAndTags,
 } from './services/storage';
@@ -34,11 +39,12 @@ import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
 import { WordStudySheet } from './components/WordStudySheet';
 import { LexiconExplorerView } from './components/LexiconExplorerView';
+import { CommunicationPlaybookView } from './components/CommunicationPlaybookView';
 import { SavedNotebookView } from './components/SavedNotebookView';
 import { FlashcardReviewView } from './components/FlashcardReviewView';
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 
-type NavTab = 'lookup' | 'lexicon' | 'saved' | 'review';
+type NavTab = 'lookup' | 'lexicon' | 'phrases' | 'saved' | 'review';
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -69,10 +75,12 @@ export function App() {
   });
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
-  // Vocabulary & User Data State
+  // Vocabulary, Phrases & User Data State
   const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
   const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
   const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
+  const [communicationPatterns, setCommunicationPatterns] = useState<CommunicationPattern[]>([]);
+  const [savedPhraseIds, setSavedPhraseIds] = useState<string[]>(() => getSavedPhraseIds());
   const [selectedTermKey, setSelectedTermKey] = useState<string>('bandwidth');
 
   // Search & DeepSeek Lookup State
@@ -102,19 +110,24 @@ export function App() {
     const [saved, custom] = await Promise.all([getAllSavedWords(), getAllCustomEntries()]);
     setSavedWords(saved);
     setCustomEntries(custom);
+    setSavedPhraseIds(getSavedPhraseIds());
   }, []);
 
   useEffect(() => {
     let mounted = true;
-    Promise.all([loadBuiltinSeedWords(), getAllSavedWords(), getAllCustomEntries()]).then(
-      ([builtin, saved, custom]) => {
-        if (mounted) {
-          setBuiltinWords(builtin);
-          setSavedWords(saved);
-          setCustomEntries(custom);
-        }
+    Promise.all([
+      loadBuiltinSeedWords(),
+      loadCommunicationPatterns(),
+      getAllSavedWords(),
+      getAllCustomEntries(),
+    ]).then(([builtin, patterns, saved, custom]) => {
+      if (mounted) {
+        setBuiltinWords(builtin);
+        setCommunicationPatterns(patterns);
+        setSavedWords(saved);
+        setCustomEntries(custom);
       }
-    );
+    });
     return () => {
       mounted = false;
     };
@@ -279,6 +292,11 @@ export function App() {
     await reloadLocalData();
   };
 
+  const handleToggleSavePhrase = (phraseId: string) => {
+    const result = toggleSavedPhraseId(phraseId);
+    setSavedPhraseIds(result.ids);
+  };
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -315,6 +333,17 @@ export function App() {
               <Layers size={15} />
               <span>千词题库</span>
               <span className="nav-count">{allEntries.length}</span>
+            </button>
+
+            <button
+              type="button"
+              id="nav-tab-phrases"
+              className={`nav-tab ${activeTab === 'phrases' ? 'active' : ''}`}
+              onClick={() => setActiveTab('phrases')}
+            >
+              <MessagesSquare size={15} />
+              <span>沟通句式</span>
+              <span className="nav-count">{communicationPatterns.length}</span>
             </button>
 
             <button
@@ -575,6 +604,15 @@ export function App() {
             speed={speed}
             onSelectEntry={selectWordEntry}
             onToggleBookmark={handleToggleBookmark}
+          />
+        )}
+
+        {activeTab === 'phrases' && (
+          <CommunicationPlaybookView
+            patterns={communicationPatterns}
+            savedPhraseIds={savedPhraseIds}
+            speed={speed}
+            onToggleSavePhrase={handleToggleSavePhrase}
           />
         )}
 

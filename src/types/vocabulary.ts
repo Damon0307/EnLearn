@@ -137,6 +137,7 @@ export interface EnLearnSyncPackage {
   deviceLabel?: string;
   savedWords: SavedWordRecord[];
   customEntries: WordEntry[];
+  savedPhraseIds?: string[];
 }
 
 export interface MergeSummary {
@@ -144,6 +145,7 @@ export interface MergeSummary {
   updatedSaved: number;
   addedCustomEntries: number;
   skippedDuplicates?: number;
+  addedPhrases?: number;
   totalSavedAfter: number;
 }
 

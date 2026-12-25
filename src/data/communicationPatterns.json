@@ -1,0 +1,2162 @@
+[
+  {
+    "id": "standup-concise-three-part",
+    "category": "standup-progress",
+    "intent": "站会简洁高效地汇报昨天、今天和风险",
+    "pattern": "Yesterday I wrapped up [task A]. Today I'm focusing on [task B], and the only risk on my radar is [risk].",
+    "zhSummary": "昨天完成了 A，今天主攻 B，目前唯一需要留意的风险是 C。",
+    "tone": "direct",
+    "channel": "站会口语",
+    "avoidSaying": "Yesterday I did many things about the UI code, fixed some bugs, read some docs, and today I will continue working on it.",
+    "whyItWorks": "欧美站会极讲究高信息密度（30 秒内说清），用 `wrapped up` 明确交付结果、`the only risk on my radar` 主动暴露潜在风险，比流水账更能赢得主管和同事信任。",
+    "variations": [
+      "Quick update from my side: [task A] is done and merged. Next up is [task B]; no blockers for now.",
+      "Just to keep it brief: I'm [N]% through [task B] and still on track for [day]."
+    ],
+    "examples": [
+      {
+        "context": "嵌入式 UI 站会",
+        "en": "Yesterday I wrapped up the LVGL dial widget refactor. Today I'm focusing on DMA2D flush tuning, and the only risk on my radar is SRAM headroom once BLE enables.",
+        "zh": "昨天我收尾了 LVGL 表盘控件重构。今天主攻 DMA2D 刷屏调优，目前唯一需要关注的风险是开启 BLE 后的 SRAM 余量。"
+      },
+      {
+        "context": "家电固件迭代",
+        "en": "Quick update from my side: the descaling wizard UI is done and merged. Next up is wiring the water-hardness setup screen; no blockers for now.",
+        "zh": "我这边简要同步一下：除垢向导 UI 已完成并合入。下一步对接水质硬度设置页，目前没有阻塞项。"
+      }
+    ]
+  },
+  {
+    "id": "standup-flag-slip-early",
+    "category": "standup-progress",
+    "intent": "提前预警可能延期，避免临到截止日才爆雷",
+    "pattern": "Heads-up: [task] might slip by [duration] because [root reason]. To keep [milestone] safe, I'm [mitigation].",
+    "zhSummary": "提前同步一下：由于某原因，某任务可能顺延 X 天；为了保住主里程碑，我已在采取某个缓解动作。",
+    "tone": "diplomatic",
+    "channel": "站会 / Slack",
+    "avoidSaying": "I cannot finish this on Friday, it is too hard and the vendor SDK is bad.",
+    "whyItWorks": "海外团队不怕合理的延期，最怕“最后一刻惊喜”和只抱怨不给方案。加上 `Heads-up` 和主动缓解措施，体现的是资深工程师的担当（ownership）。",
+    "variations": [
+      "Just flagging a small risk early: we may need an extra [duration] on [task] due to [reason].",
+      "Right now [deadline] is looking tight unless we cut [secondary scope] or add a day for [reason]."
+    ],
+    "examples": [
+      {
+        "context": "热泵烘干机项目",
+        "en": "Heads-up: the cold-chamber defrost UI verification might slip by two days because Lab #2 is booked for UL testing. To keep PVT sign-off safe, I'm validating edge states in the HIL simulator first.",
+        "zh": "提前打个招呼：低温箱除霜 UI 验证可能顺延两天，因为 2 号实验室正在跑 UL 认证。为了保住 PVT 验收节点，我先在 HIL 模拟器上验证完边界状态。"
+      },
+      {
+        "context": "屏幕驱动联调",
+        "en": "Just flagging a small risk early: we may need an extra day on MIPI DSI timing because the panel vendor shipped an updated Rev 1.3 datasheet yesterday.",
+        "zh": "提前同步一个小风险：MIPI DSI 时序调试可能需要多花一天，因为屏厂昨天刚发来更新版 Rev 1.3 规格书。"
+      }
+    ]
+  },
+  {
+    "id": "standup-give-confident-eta",
+    "category": "standup-progress",
+    "intent": "给出有余量、不把自己逼死的靠谱预期时间",
+    "pattern": "I should have [deliverable] ready for [review/QA] by [time], assuming [assumption].",
+    "zhSummary": "在某前提成立的情况下，我预计在某时间点前把交付物准备好供评审/测试。",
+    "tone": "collaborative",
+    "channel": "站会 / Slack / 邮件",
+    "avoidSaying": "I promise I will 100% finish it before 5 PM.",
+    "whyItWorks": "工程开发总有未知变量。`should have... assuming...` 既给出了明确的时间锚点方便对方排期，又把隐含的前提条件摆在明面上，避免事后扯皮。",
+    "variations": [
+      "Ballpark ETA is [day/time] pending [dependency].",
+      "I'm aiming to put up a PR by EOD [day], and I'll ping you right away if anything shifts."
+    ],
+    "examples": [
+      {
+        "context": "咖啡机 UI PR",
+        "en": "I should have the dual-hopper selector ready for UX walkthrough by Thursday afternoon, assuming Design locks the icon SVGs today.",
+        "zh": "只要设计今天锁定 SVG 图标，我预计周四下午就能把双豆仓选择页准备好供走查。"
+      },
+      {
+        "context": "联调预估",
+        "en": "Ballpark ETA for the CAN bus replay tool is Wednesday EOD pending the updated DBC file from Controls.",
+        "zh": "CAN 总线回放工具大致预计周三下班前完成，前提是电控那边先发出最新 DBC 文件。"
+      }
+    ]
+  },
+  {
+    "id": "standup-report-partial-progress",
+    "category": "standup-progress",
+    "intent": "功能做了一大半还没全完时，精准表达完成度",
+    "pattern": "The happy path for [feature] is working end-to-end; what's left is [remaining items].",
+    "zhSummary": "主流程已经端到端跑通，剩下的就是收尾项/异常分支/测试了。",
+    "tone": "direct",
+    "channel": "站会口语",
+    "avoidSaying": "It is almost done, maybe 80% done.",
+    "whyItWorks": "“80% done”是项目经理最怕听到的虚数（最后 20% 往往拖两周）。直接说明“主流程已通 + 具体剩余清单”，听众瞬间清楚真实进度与风险。",
+    "variations": [
+      "Core functionality is in place on [target]. I'm now wrapping up [edge cases/tests].",
+      "I'm past the risky part of [task]; just cleaning up [polish items] before opening the PR."
+    ],
+    "examples": [
+      {
+        "context": "洗衣机预约界面",
+        "en": "The happy path for delay start is working end-to-end on the target board; what's left is handling power-loss recovery and German text overflow.",
+        "zh": "预约启动的主流程在目标板上已经端到端跑通，剩下断电恢复处理和德语文案溢出适配。"
+      },
+      {
+        "context": "固件 OTA 页面",
+        "en": "Core functionality is in place on the STM32 dev kit. I'm now wrapping up low-battery lockout checks and rollback toast copy.",
+        "zh": "核心功能已经在 STM32 开发套件上跑通了，我现在正在收尾低电量拦截校验和回滚提示文案。"
+      }
+    ]
+  },
+  {
+    "id": "standup-explain-detour",
+    "category": "standup-progress",
+    "intent": "说明原计划被打断去处理了更紧急的问题",
+    "pattern": "I paused [planned task] yesterday to jump on [urgent issue]; I'll pick [planned task] back up [when].",
+    "zhSummary": "我昨天暂停了原计划任务去处理紧急问题，预计某时间恢复推进原任务。",
+    "tone": "direct",
+    "channel": "站会口语",
+    "avoidSaying": "Sorry I didn't do my ticket yesterday because someone gave me another bug.",
+    "whyItWorks": "不显得被动和充满歉意，用 `paused... to jump on...` 清晰交代优先级调整的原因及复工节点，展现出主动掌控全局的节奏感。",
+    "variations": [
+      "Quick pivot yesterday—I spent the afternoon triaging [urgent issue], so [planned task] moved to today.",
+      "I got pulled into [urgent issue] for half a day, which pushed [planned task] out by a day."
+    ],
+    "examples": [
+      {
+        "context": "产线紧急缺陷",
+        "en": "I paused the night-mode theme polish yesterday to jump on the PVT factory ghost-touch issue; I'll pick the theme work back up after standup.",
+        "zh": "我昨天先暂停了夜间模式打磨，去抢修了 PVT 工厂的幽灵误触故障；站会后立刻恢复主题工作。"
+      },
+      {
+        "context": "线上热修同步",
+        "en": "Quick pivot yesterday—I spent the afternoon triaging a watchdog reset during OTA, so the settings refactor moved to today.",
+        "zh": "昨天临时调整了下重心，整个下午都在排查 OTA 看门狗复位问题，设置页重构挪到了今天。"
+      }
+    ]
+  },
+  {
+    "id": "standup-confirm-on-track",
+    "category": "standup-progress",
+    "intent": "简明报平安：按计划推进、一切正常",
+    "pattern": "We're still on track for [milestone] on [date], pending final [sign-off/QA pass].",
+    "zhSummary": "我们仍按计划推进某里程碑，只差最后的验收/测试放行。",
+    "tone": "formal",
+    "channel": "站会 / 邮件周报",
+    "avoidSaying": "Everything is fine and no problem.",
+    "whyItWorks": "相比空洞的“no problem”，点出 `still on track for [milestone]` 和唯一剩下的闸口 `pending final [sign-off]`，既报喜也严谨。",
+    "variations": [
+      "Everything is green for [date] release—just waiting on [final step].",
+      "No surprises on [feature]; tracking smoothly toward Friday's code freeze."
+    ],
+    "examples": [
+      {
+        "context": "洗碗机发版周报",
+        "en": "We're still on track for the EU firmware drop on Friday, pending final Energy Class A verification from the test lab.",
+        "zh": "我们周五的欧版固件发版仍按计划推进，目前只等测试实验室最终确认 A 级能效结果。"
+      },
+      {
+        "context": "代码冻结同步",
+        "en": "No surprises on the Wayland compositor upgrade; tracking smoothly toward Monday's code freeze.",
+        "zh": "Wayland 合成器升级进展顺利没有意外，正在稳步迈向周一的代码冻结。"
+      }
+    ]
+  },
+  {
+    "id": "standup-no-updates-smartly",
+    "category": "standup-progress",
+    "intent": "正在跑压测/等编译/没新进展时的得体同步",
+    "pattern": "Same focus as yesterday—letting [long task] finish and standing by to [next action] once results come in.",
+    "zhSummary": "和昨天焦点一致，正等某长任务出结果，一旦出来立刻推进下一步。",
+    "tone": "casual",
+    "channel": "站会口语",
+    "avoidSaying": "Nothing new today, still doing the same thing.",
+    "whyItWorks": "说“Nothing new”容易让人觉得你昨天一整天没产出；补充你正在盯什么后台结果及接下来的动作，显得高效且有计划。",
+    "variations": [
+      "Short update: I'm continuing to monitor the [soak test], and I'll post findings in [channel] by [time].",
+      "Nothing blocking me right now—just chewing through the remaining [items] from yesterday."
+    ],
+    "examples": [
+      {
+        "context": "稳定性烤机",
+        "en": "Same focus as yesterday—letting the 72-hour heap-fragmentation soak test finish on Rev B and standing by to inspect logs once it wraps.",
+        "zh": "今天重心和昨天一致，正等 Rev B 板卡上的 72 小时堆碎片烤机测试跑完，出来后马上分析日志。"
+      },
+      {
+        "context": "高低温箱验证",
+        "en": "Short update: I'm continuing to monitor the -20 °C LCD ghosting run, and I'll post clips in `#display-bringup` by 4 PM.",
+        "zh": "简短同步一下：我仍在盯零下 20℃ 的屏幕拖影测试，下午 4 点前会把实拍视频贴到 `#display-bringup` 频道。"
+      }
+    ]
+  },
+  {
+    "id": "standup-request-park-topic",
+    "category": "standup-progress",
+    "intent": "站会里遇到细节争论时，体面地把话题移到会后",
+    "pattern": "Good question on [topic]—let's take that offline right after standup so we don't hold up the rest of the team.",
+    "zhSummary": "好问题——咱们站会一结束就单独拉会聊，不占用其他同事时间。",
+    "tone": "collaborative",
+    "channel": "站会口语",
+    "avoidSaying": "Stop talking about this, standup is not the place.",
+    "whyItWorks": "先肯定对方的问题有价值（`Good question`），再点明动机是为了体谅全员时间（`so we don't hold up the team`），是欧美敏捷主持人最经典的控场句式。",
+    "variations": [
+      "Let's park this for the after-party—[name] and I can hash out the details in a quick huddle.",
+      "Can we circle back to this after standup? I want to make sure everyone else gets their turn."
+    ],
+    "examples": [
+      {
+        "context": "双人技术细节",
+        "en": "Good question on the RGB565 dithering artifact—let's take that offline right after standup so we don't hold up the rest of the team.",
+        "zh": "关于 RGB565 抖动伪影的问题问得很好——咱们站会后立刻单聊，免得耽误团队其他人。"
+      },
+      {
+        "context": "需求边界讨论",
+        "en": "Let's park the defrost icon wording for a five-minute huddle after standup; Sara and I will post the decision in Slack.",
+        "zh": "除霜图标文案先挂到站会后花 5 分钟拉个小会敲定，我和 Sara 会把结论发到 Slack。"
+      }
+    ]
+  },
+  {
+    "id": "standup-share-verified-win",
+    "category": "standup-progress",
+    "intent": "用客观数据克制地同步性能优化成果",
+    "pattern": "Quick win: [change] cut [metric] from [before] down to [after] on [environment].",
+    "zhSummary": "一个小进展：某改动在某环境下把某指标从 X 降到了 Y。",
+    "tone": "direct",
+    "channel": "站会 / Slack",
+    "avoidSaying": "I optimized the code and now it is much faster.",
+    "whyItWorks": "工程师沟通靠数字说话。“much faster”太主观，`from [before] down to [after]` 让人立刻感知成果分量，在绩效回顾（promo packet）里也非常加分。",
+    "variations": [
+      "Good news on performance—[metric] improved by [N]% after [change].",
+      "Just confirmed on [board]: [change] freed up [size] of [SRAM/Flash]."
+    ],
+    "examples": [
+      {
+        "context": "字库裁剪成果",
+        "en": "Quick win: subsetting our CJK glyphs cut Flash font usage from 14 MB down to 1.8 MB on the coffee-machine build.",
+        "zh": "一个小捷报：裁剪中文字形子集后，咖啡机固件的字库 Flash 占用从 14 MB 压到了 1.8 MB。"
+      },
+      {
+        "context": "待机功耗优化",
+        "en": "Just confirmed on target: dropping idle refresh to 15 Hz brought standby power from 0.72 W down to 0.43 W, clearing EU ErP.",
+        "zh": "刚在目标板上实测确认：待机降频到 15 Hz 后待机功耗从 0.72 W 降到了 0.43 W，已过欧盟 ErP 标准。"
+      }
+    ]
+  },
+  {
+    "id": "standup-hand-off-to-qa",
+    "category": "standup-progress",
+    "intent": "把做完的功能顺畅移交给测试团队，避免甩包感",
+    "pattern": "Build [version] is ready for QA in [location]. Key changes are [summary]; please watch out for [edge area].",
+    "zhSummary": "版本 X 已就绪可供测试，核心改动如下，请重点留意某个容易出问题的边界点。",
+    "tone": "collaborative",
+    "channel": "站会 / Slack / Jira",
+    "avoidSaying": "I finished it, please test.",
+    "whyItWorks": "帮测试省去“猜改了啥”和“哪容易挂”的成本，体现极佳的跨职能协作意识，测试自然会更愿意优先帮你验单。",
+    "variations": [
+      "Handing [feature] off to QA—build link is in the ticket, and I included a short demo clip.",
+      "This is ready for verification whenever you have bandwidth; happy to pair if anything looks odd."
+    ],
+    "examples": [
+      {
+        "context": "洗衣机多语言提测",
+        "en": "Build `v2.3.0-rc2` is ready for QA in Artifactory. Key changes are Arabic BiDi text and child-lock persistence; please watch out for mixed numbers inside RTL alerts.",
+        "zh": "构建包 `v2.3.0-rc2` 已传到制品库可测。主要改动是阿拉伯语双向排版和童锁断电记忆；请重点测一下 RTL 告警里混排的数字顺序。"
+      },
+      {
+        "context": "热泵固件交接",
+        "en": "Handing the smart-grid Boost badge off to QA—target image link is in the ticket, and I attached a short bench clip showing Mode 3 trigger.",
+        "zh": "智能电网光伏蓄热徽章已交接给测试——目标板镜像在工单里，我还附了一段台架触发 Mode 3 的短视频。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-offer-tradeoff",
+    "category": "pushback-scope",
+    "intent": "委婉拒绝临时加塞需求：不直接说 No，给出二选一权衡",
+    "pattern": "I'd love to help with [new request], though adding it this sprint means we'd need to push [current task] to [later]. Which one should we prioritize?",
+    "zhSummary": "我很乐意做这个新需求，但如果塞进当前迭代，原任务就得顺延。您看我们优先保哪个？",
+    "tone": "diplomatic",
+    "channel": "会议 / Slack",
+    "avoidSaying": "No, I have no time to do that this week.",
+    "whyItWorks": "职场拒绝最高心法叫 **“Yes, if...”**：不摆拒人千里之外的姿态，而是把有限排期的取舍权礼貌交还给产品经理/老板做决策，专业且让人无话可说。",
+    "variations": [
+      "We can definitely tackle [new request]—would you rather swap out [current task] or queue it for next sprint?",
+      "Happy to slot this in; just want to align on whether [milestone] stays fixed if we do."
+    ],
+    "examples": [
+      {
+        "context": "迭代临时插单",
+        "en": "I'd love to help with the custom holiday boot animation, though adding it this sprint means we'd need to push the Arabic BiDi fix to next sprint. Which one should we prioritize?",
+        "zh": "我很乐意做节日开机动画，但如果塞进本迭代，阿拉伯语双向排版修复就得推到下个迭代。您看优先保哪一个？"
+      },
+      {
+        "context": "产品经理加功能",
+        "en": "We can definitely add real-time kWh cost graphs—would you rather swap out the Matter QR onboarding screen or queue it for v1.2?",
+        "zh": "实时电费曲线完全可以做——您倾向替换掉 Matter 二维码配网页，还是排到 v1.2？"
+      }
+    ]
+  },
+  {
+    "id": "pushback-bandwidth-polite",
+    "category": "pushback-scope",
+    "intent": "排期已满时，礼貌而坚定地表达自己没精力接新活",
+    "pattern": "I'm pretty much at capacity through [date] with [current commitments]. Could this wait until [later], or should we check if [someone] has bandwidth?",
+    "zhSummary": "到某日前我手上这几件事已经排满了，这件事能等到 X 后做吗，或者看看哪位同事有空档？",
+    "tone": "diplomatic",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "I am very busy, find someone else.",
+    "whyItWorks": "用 `at capacity` 和 `bandwidth` 替代直白的 “I'm busy”，同时列出当下手上占满的真实承诺和可行出路（延后或转交），显得透明、靠谱、绝非推脱。",
+    "variations": [
+      "I don't have the bandwidth to give [request] proper attention this week without risking [current work].",
+      "My plate is full until [day]; happy to pick this up first thing [next day] if that timeline works."
+    ],
+    "examples": [
+      {
+        "context": "跨部门帮忙评审",
+        "en": "I'm pretty much at capacity through Wednesday with the UL dry-boil retest. Could this schematic review wait until Thursday, or should we check if Leo has bandwidth?",
+        "zh": "周三前我还要盯 UL 防干烧复测，排期已经满了。这份原理图评审能等到周四吗，还是先问问 Leo 是否有空档？"
+      },
+      {
+        "context": "临时排查请求",
+        "en": "My plate is full until Friday's release cut; happy to pick up the simulator cleanup first thing Monday if that timeline works.",
+        "zh": "周五发版前手上已经排满了；如果时间允许，周一早上我第一时间来接手模拟器清理。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-propose-mvp-phase",
+    "category": "pushback-scope",
+    "intent": "大需求来不及做完时，提议先上最小可行版 (MVP)",
+    "pattern": "To hit [deadline] safely, what if we ship [core v1] first and follow up with [nice-to-have] in [v1.1/next sprint]?",
+    "zhSummary": "为了稳稳守住发版日，我们先上核心第一版，锦上添花的部分放到后续版本迭代怎么样？",
+    "tone": "collaborative",
+    "channel": "需求评审 / Slack",
+    "avoidSaying": "That requirement is too big, you need to cut it.",
+    "whyItWorks": "用共同目标 `To hit [deadline] safely` 开场，把“砍需求”包装成“分阶段交付以保障按期上线”，产品经理接受度会高出一大截。",
+    "variations": [
+      "How about splitting this into two steps: get [basic version] out for [milestone], then iterate on [polish]?",
+      "If we scope v1 down to [core flow], we can hit launch with high confidence and still keep [extra] on the roadmap."
+    ],
+    "examples": [
+      {
+        "context": "咖啡机新界面",
+        "en": "To hit the Milan trade-show demo safely, what if we ship static drink cards first and follow up with 3D liquid steam shaders in v1.1?",
+        "zh": "为了稳稳保住米兰展会演示，我们先上静态饮品卡片，3D 蒸汽液体着色器放到 v1.1 跟进怎么样？"
+      },
+      {
+        "context": "洗衣机配网流程",
+        "en": "If we scope v1 down to QR-code pairing, we can hit launch with high confidence and still keep NFC tap-to-pair on the Q4 roadmap.",
+        "zh": "如果首版先聚焦二维码配网，我们就能很有把握按期上线，同时把 NFC 碰一碰配网留在四季度路线图。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-protect-quality",
+    "category": "pushback-scope",
+    "intent": "面对不合理压工期时，冷静指出压缩测试/质量的风险",
+    "pattern": "We could squeeze [feature] in by [date], but it would mean skipping [testing/safety check]. Given [stakes], I'd recommend giving it [extra time].",
+    "zhSummary": "硬塞的话也不是做不完，但就得砍掉测试/安全校验；考虑到上线风险，我建议多留 X 天。",
+    "tone": "direct",
+    "channel": "会议 / 正式邮件",
+    "avoidSaying": "If you force me to finish Friday, there will be many bugs.",
+    "whyItWorks": "听起来像客观的风险评估报告而非赌气威胁。既表明自己能想办法赶工，又用专业判断给出推荐选项，把责任和风险清晰留痕。",
+    "variations": [
+      "Rushing this without [soak test/QA pass] carries real risk of [impact]. Are we comfortable taking that trade-off?",
+      "I'm uncomfortable shipping [safety feature] without a full [test cycle]; here's a safer timeline."
+    ],
+    "examples": [
+      {
+        "context": "OTA 升级排期",
+        "en": "We could squeeze the differential OTA feature in by Friday, but it would mean skipping power-cut rollback testing. Given bricking risk in the field, I'd recommend giving it three extra days.",
+        "zh": "周五前硬塞差分 OTA 也能凑出来，但就得跳过中途断电回滚测试。考虑到现场变砖风险，我建议多留三天。"
+      },
+      {
+        "context": "门锁安全联锁",
+        "en": "Rushing the door-interlock rewrite without a full EMC soak test carries real risk of false unlocks. Are we comfortable taking that trade-off?",
+        "zh": "不跑完整 EMC 稳定性测试就匆忙上线门锁重写，存在误解锁隐患。我们确认要冒这个风险吗？"
+      }
+    ]
+  },
+  {
+    "id": "pushback-defer-out-of-scope",
+    "category": "pushback-scope",
+    "intent": "礼貌把顺手提出的“跑题小需求”挡在当前范围之外",
+    "pattern": "That makes sense as a separate improvement, though it's slightly outside the scope of this [PR/sprint]. Let's log a ticket so we don't lose track of it.",
+    "zhSummary": "这个改进很有道理，不过稍微超出当前 PR/迭代范围了。咱们建个工单记下来，免得丢掉。",
+    "tone": "collaborative",
+    "channel": "PR 评论 / 需求会",
+    "avoidSaying": "That is not my job and not in the spec.",
+    "whyItWorks": "既没有让对方下不来台（`makes sense`），也没有放任范围蔓延（scope creep），并用建工单（`log a ticket`）给出体面的善后动作。",
+    "variations": [
+      "Good idea—to keep this PR focused and easy to review, mind if we track it in a follow-up ticket?",
+      "Let's capture that in the backlog for now so we don't derail our current sprint goal."
+    ],
+    "examples": [
+      {
+        "context": "PR 范围控制",
+        "en": "Adding customizable buzzers makes sense as a separate improvement, though it's slightly outside the scope of this bugfix PR. Let's log a ticket so we don't lose track of it.",
+        "zh": "支持自定义蜂鸣器音色这个想法很好，但略微超出当前修 Bug PR 的范围了。我们建个工单记下来，避免遗漏。"
+      },
+      {
+        "context": "设计走查加改",
+        "en": "Let's capture the animated rain-drop background in the backlog for now so we don't derail Friday's freeze on the washing machine UI.",
+        "zh": "动态雨滴背景先记进需求池吧，免得打乱本周五洗衣机 UI 的代码冻结目标。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-challenge-with-curiosity",
+    "category": "pushback-scope",
+    "intent": "不赞同对方方案时，用好奇提问代替直接反驳",
+    "pattern": "Help me understand how [proposed approach] handles [edge case or constraint]—I'm wondering if [alternative] might be simpler.",
+    "zhSummary": "帮我理解一下这个方案会怎么处理某种边界情况——我在想另一个方案会不会更简单？",
+    "tone": "diplomatic",
+    "channel": "设计评审 / Slack",
+    "avoidSaying": "Your idea is wrong and will not work on our MCU.",
+    "whyItWorks": "经典的“苏格拉底式反问”：`Help me understand...` 把对立辩论瞬间转为并肩排查盲区，对方往往会自己意识到漏洞并欣然接受更优方案。",
+    "variations": [
+      "Curious what led us to [approach A] over [approach B]—have we factored in [constraint]?",
+      "One concern I have is [risk]. How do you see us mitigating that if we go this route?"
+    ],
+    "examples": [
+      {
+        "context": "MCU 内存讨论",
+        "en": "Help me understand how the full-screen Lottie animation handles our 256 KB SRAM budget—I'm wondering if a 16-frame sprite sheet might be simpler.",
+        "zh": "帮我理解一下全屏 Lottie 动画打算怎么塞进我们 256 KB 的 SRAM 预算——我在想 16 帧精灵序列图会不会更轻量简单？"
+      },
+      {
+        "context": "架构权衡",
+        "en": "Curious what led us to polling UART at 5 ms over interrupt-driven DMA—have we factored in battery standby current?",
+        "zh": "有点好奇为什么倾向 5 毫秒轮询 UART 而不是中断驱动 DMA——我们把待机功耗算进去了吗？"
+      }
+    ]
+  },
+  {
+    "id": "pushback-say-no-meeting",
+    "category": "pushback-scope",
+    "intent": "委婉拒绝非必要的跨时区深夜/凌晨会议",
+    "pattern": "Since that slot is [time] in my time zone, could we handle this async in a Slack thread first, or shift it to [better window]?",
+    "zhSummary": "那个时间段在我这边是深夜/凌晨，我们能先在 Slack 里异步讨论对齐，或者改到双方更方便的窗口吗？",
+    "tone": "diplomatic",
+    "channel": "日历回复 / Slack",
+    "avoidSaying": "Too late for me, I will not join.",
+    "whyItWorks": "跨国远程办公强调互相体谅时区（async-first 文化）。提出先异步解决并附上自己方便的替代窗口，显得职业且尊重自己的作息边界。",
+    "variations": [
+      "I won't be able to make that call live, so I'll leave my thoughts in the doc beforehand and catch the recording.",
+      "Is there an agenda we can review async first? Happy to hop on a quick call if anything stays unresolved."
+    ],
+    "examples": [
+      {
+        "context": "跨太平洋会议",
+        "en": "Since that slot is 11:30 PM in my time zone, could we handle the QML icon spec async in a Slack thread first, or shift it to 8:00 AM PT?",
+        "zh": "那个时间在我这边是晚上 11:30，我们能先在 Slack 讨论串里异步对齐 QML 图标规范，或者改到太平洋时间早 8:00 吗？"
+      },
+      {
+        "context": "减少无效会议",
+        "en": "Is there an agenda doc we can review async first? Happy to hop on a quick call if any trade-offs stay unresolved.",
+        "zh": "方便先发个议程文档异步过一下吗？如果有悬而未决的权衡点，随时约个短会聊。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-reject-friday-deploy",
+    "category": "pushback-scope",
+    "intent": "反对高风险的周五下午发版/全量 OTA 推送",
+    "pattern": "Given it's Friday afternoon and on-call coverage is thin over the weekend, I'd strongly prefer holding this [release/OTA] until Monday morning.",
+    "zhSummary": "考虑到周五下午且周末值班人力有限，我强烈建议把这次发布/推送留到周一早上。",
+    "tone": "direct",
+    "channel": "发版群 / 邮件",
+    "avoidSaying": "No, I don't want to work overtime on weekend.",
+    "whyItWorks": "把理由锚定在“客户体验与周末应急响应能力”上，而非个人不想加班——几乎所有成熟的海外研发主管都会支持“不乱在周五发大版本”的原则。",
+    "variations": [
+      "Since this isn't an urgent hotfix, can we bake it over the weekend in staging and roll out Monday?",
+      "If we want to ship Friday, we should limit it to a 5% canary with an easy rollback ready."
+    ],
+    "examples": [
+      {
+        "context": "家电全量 OTA",
+        "en": "Given it's Friday afternoon and support coverage is thin over the weekend, I'd strongly prefer holding the global heat-pump OTA wave until Monday morning.",
+        "zh": "鉴于现在是周五下午且周末客服人力偏少，我强烈建议把全球热泵 OTA 推送留到周一早上。"
+      },
+      {
+        "context": "非紧急版本",
+        "en": "Since this isn't an urgent safety hotfix, can we soak it over the weekend in our HIL rack and roll out Monday?",
+        "zh": "既然这不是紧急安全热修，不如周末先在 HIL 测试架上烤机观察，周一再正式推送？"
+      }
+    ]
+  },
+  {
+    "id": "pushback-need-more-context",
+    "category": "pushback-scope",
+    "intent": "需求还很模糊就让你报工期时，先稳住不乱拍胸脯",
+    "pattern": "It's a bit early to commit to a firm date before we clarify [missing details]. I can give you a rough range once we nail down [open question].",
+    "zhSummary": "在某几个关键细节没敲定前还很难承诺死日期；等把某问题理清，我就能给你靠谱的工期范围。",
+    "tone": "collaborative",
+    "channel": "需求评估会 / Slack",
+    "avoidSaying": "I don't know how long it will take, the PRD is unclear.",
+    "whyItWorks": "直接指责文档写得烂会引起产品抵触；点明缺少哪几个具体信息点才能估算，既保护了自己免受乱报工期反噬，又推进了需求澄清。",
+    "variations": [
+      "I'd rather not throw out a random number—give me a quick half-day spike to size the unknowns first.",
+      "Roughly speaking it looks like [X–Y days], though I'll tighten that estimate once we confirm [spec]."
+    ],
+    "examples": [
+      {
+        "context": "新屏分辨率未定",
+        "en": "It's a bit early to commit to a firm date before we clarify whether the second-source panel is SPI or MIPI. I can give you a rough range once hardware locks that down.",
+        "zh": "在确认二供屏幕到底是 SPI 还是 MIPI 接口前还不好拍死日期；等硬件定下来我就能给你靠谱范围。"
+      },
+      {
+        "context": "预研探针",
+        "en": "I'd rather not throw out a random number for Matter v1.3 energy reporting—give me a one-day spike to size the SDK gaps first.",
+        "zh": "对于 Matter v1.3 能耗上报我不想随便拍个数字——先给我一天时间做个预研，摸清 SDK 差距。"
+      }
+    ]
+  },
+  {
+    "id": "pushback-disagree-and-commit",
+    "category": "pushback-scope",
+    "intent": "充分表达异议后团队仍决定走另一条路，大度配合执行",
+    "pattern": "I still have a slight reservation about [risk], so let's keep an eye on [metric]. That said, I'm happy to disagree and commit to moving forward.",
+    "zhSummary": "我对某个风险仍保留一点顾虑，后续我们盯着某个指标就行。不过既然决定了，我全力配合推进。",
+    "tone": "collaborative",
+    "channel": "技术评审 / 会议",
+    "avoidSaying": "Fine, do whatever you want, don't blame me later.",
+    "whyItWorks": "`Disagree and commit` 是硅谷极受尊重的成熟协作文化：既不盲从也不赌气冷战，把顾虑转化为可观测的监控指标，格局拉满。",
+    "variations": [
+      "My preference is still [A] for [reason], but I see the urgency—I'm on board with giving [B] a shot.",
+      "Sounds good—I'll document the trade-off in the ADR and support the rollout."
+    ],
+    "examples": [
+      {
+        "context": "架构路线拍板",
+        "en": "I still have a slight reservation about shipping without a dedicated font fallback partition, so let's keep an eye on OTA binary size. That said, I'm happy to disagree and commit to moving forward.",
+        "zh": "我对不单独拆字库分区还是略有顾虑，后面咱们盯紧 OTA 包体积就行。不过既然拍板了，我全力配合推进。"
+      },
+      {
+        "context": "妥协推进",
+        "en": "My preference is still a physical hardkey for alarm silence, but I see the ID constraint—I'm on board with testing the 3-second softkey hold.",
+        "zh": "我个人仍倾向给静音做个实体硬键，但也理解工业设计的空间限制——我同意先打样测一下软键长按 3 秒方案。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-polite-first-nudge",
+    "category": "blocker-escalation",
+    "intent": "礼貌跟进催办尚未回复的评审或配合请求",
+    "pattern": "Hi [name], gentle bump on [item]—no rush if you're swamped, just checking if we're still aiming for [date] so I can plan [downstream work].",
+    "zhSummary": "温和顶一下某件事——忙的话不急，只是确认下咱们是不是仍按某天推进，方便我排后续工作。",
+    "tone": "diplomatic",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "Did you check my message? Why no reply?",
+    "whyItWorks": "跨国同事邮件和 Slack 消息很多，没回往往只是漏看了。用 `gentle bump` + 解释你为何需要时间点（为了排后续工作），不带指责情绪却极大提高回复率。",
+    "variations": [
+      "Friendly ping on [PR/ticket] whenever you have a spare moment—happy to answer any questions inline.",
+      "Just bubbling this back to the top of your inbox in case it got buried."
+    ],
+    "examples": [
+      {
+        "context": "催 PR 评审",
+        "en": "Hi Maya, gentle bump on the touch-calibration PR—no rush if you're swamped, just checking if we're still aiming to merge before Friday so QA can start bench tests.",
+        "zh": "嗨 Maya，温和顶一下触控校准那个 PR——你忙的话不急，主要是想确认能否周五前合入，好让测试排台架验证。"
+      },
+      {
+        "context": "催硬件规格书",
+        "en": "Just bubbling the Rev 1.4 display timing sheet request back to the top of your inbox in case it got buried.",
+        "zh": "把 Rev 1.4 屏幕时序表的请求轻轻顶回你收件箱最上面，以防之前被刷下去了。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-state-impact-clearly",
+    "category": "blocker-escalation",
+    "intent": "卡在外部依赖时，清晰说明阻塞对项目里程碑的实际影响",
+    "pattern": "We're currently blocked on [item] from [team]. Without it by [date], [downstream milestone] will likely slip day-for-day.",
+    "zhSummary": "我们目前被某团队的某项依赖卡住了；如果某日前拿不到，下游里程碑预计会按天顺延。",
+    "tone": "direct",
+    "channel": "站会 / Slack / 邮件",
+    "avoidSaying": "We cannot do anything because their team is too slow.",
+    "whyItWorks": "去掉对人/团队的指责，用事实词 `day-for-day`（卡一天晚一天）量化影响范围，让管理者一眼看懂该去帮哪个环节疏通。",
+    "variations": [
+      "Just for visibility: [milestone] is now gated on [dependency] from [team].",
+      "Once [blocker] clears, we need roughly [duration] to wrap up and hand off."
+    ],
+    "examples": [
+      {
+        "context": "等待 BSP 驱动",
+        "en": "We're currently blocked on the VGLite GPU library drop from the BSP team. Without it by Wednesday, our 60 FPS benchmark sign-off will likely slip day-for-day.",
+        "zh": "我们目前被 BSP 团队的 VGLite GPU 驱动包卡住了；如果周三前拿不到，60 FPS 基准验收估计会按天顺延。"
+      },
+      {
+        "context": "等待欧盟法务文案",
+        "en": "Just for visibility: the EU dryer firmware freeze is now gated on legal sign-off for the R290 refrigerant warning string.",
+        "zh": "同步给大家知晓：欧版烘干机固件冻结目前卡在法务对 R290 冷媒警告文案的签字批准上。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-ask-for-unblock-options",
+    "category": "blocker-escalation",
+    "intent": "请主管或对接负责人帮忙协调疏通卡点",
+    "pattern": "Would you mind helping us unblock [item] with [team]? Even a partial [mock/draft/workaround] would let us keep moving in parallel.",
+    "zhSummary": "能帮忙和某团队协调疏通一下某卡点吗？哪怕先给一版草稿/Mock/临时替代方案，我们就能并行往下推。",
+    "tone": "collaborative",
+    "channel": "Slack / 1:1 会议",
+    "avoidSaying": "Please tell them to hurry up and send it to me.",
+    "whyItWorks": "向上求助时带着“哪怕给个半成品就能并行推进”的灵活解法，既展现了主动推进能力，也给合作方留了缓冲余地。",
+    "variations": [
+      "Could we escalate [item] gently in tomorrow's cross-team sync? Happy to draft the context summary.",
+      "Is there a point of contact on [team] who could share a draft spec so frontend isn't sitting idle?"
+    ],
+    "examples": [
+      {
+        "context": "索取 DBC 协议草稿",
+        "en": "Would you mind helping us unblock the updated CAN signal list with Controls? Even a draft spreadsheet would let our HMI team keep moving in parallel.",
+        "zh": "能帮忙和电控协调一下新版 CAN 信号表吗？哪怕先给一版草稿表格，我们 HMI 组就能并行开发。"
+      },
+      {
+        "context": "申请实验室台架",
+        "en": "Could we gently raise lab-bench availability in tomorrow's sync? Happy to share our test queue if it helps prioritize.",
+        "zh": "明天的跨组同步会能温和提一下测试台架排期吗？需要的话我把测试队列整理出来辅助排优先级。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-request-quick-stamp",
+    "category": "blocker-escalation",
+    "intent": "PR 改动很小且很急，礼貌请同事抽空快速审批",
+    "pattern": "Tiny [N]-line PR to unblock [thing]—whenever you have two minutes, would really appreciate a quick look!",
+    "zhSummary": "一个只有几行的小改动 PR，合入就能解除阻塞——您抽两分钟帮忙看一眼就太感谢了！",
+    "tone": "casual",
+    "channel": "Slack 开发频道",
+    "avoidSaying": "Please approve my PR ASAP!",
+    "whyItWorks": "标明 `Tiny [N]-line` 瞬间降低评审心理阻力，解释合入目的（解除谁的阻塞）并使用 `would really appreciate`，比冷冰冰的 `ASAP` 友善十倍。",
+    "variations": [
+      "Ready for a quick stamp when you get a sec: [PR link] (just fixes [issue], tests green).",
+      "Dropping this small hotfix here since it blocks [staging/build]—no worries if someone else grabs it first."
+    ],
+    "examples": [
+      {
+        "context": "解除 CI 构建阻塞",
+        "en": "Tiny 4-line PR to unblock the nightly ARM64 build—whenever you have two minutes, would really appreciate a quick look!",
+        "zh": "一个只改 4 行的小 PR，用来解除每晚 ARM64 构建阻塞——有空抽两分钟瞄一眼太感谢了！"
+      },
+      {
+        "context": "紧急修复审批",
+        "en": "Ready for a quick stamp when you get a sec: PR #412 (just adds a null check for the coffee flow-meter callback, HIL green).",
+        "zh": "有空方便快速批一下吗：PR #412（只补了一行咖啡机流量计回调空值保护，HIL 测试已绿）。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-loop-in-owner",
+    "category": "blocker-escalation",
+    "intent": "需要拉第三方同事进群协助时，写清前因后果避免让对方摸不着头脑",
+    "pattern": "Looping in @[name] from [team] for context on [topic]—we're trying to decide [specific question] before [date].",
+    "zhSummary": "拉某团队的同事进来同步背景——我们正赶在某日前敲定一个具体问题。",
+    "tone": "collaborative",
+    "channel": "Slack / 邮件抄送",
+    "avoidSaying": "@Bob please read above and help.",
+    "whyItWorks": "拉人进讨论最怕丢句“看上面聊天记录”。一句话概括核心诉求和截止点，能帮被拉进来的人在 10 秒内精准作答。",
+    "variations": [
+      "Adding @[name] here since they own [component]—quick TL;DR: we need to confirm [question].",
+      "Moved @[name] to the To line—could you weigh in on whether [assumption] holds?"
+    ],
+    "examples": [
+      {
+        "context": "拉德国硬件对接",
+        "en": "Looping in @Stefan from Hardware for context on the backlight flicker—we're trying to confirm whether Rev C raises PWM dimming above 20 kHz before locking firmware.",
+        "zh": "拉硬件组的 @Stefan 进来对齐背光频闪背景——我们在锁定固件前想确认 Rev C 是否会把 PWM 调光提到 20 kHz 以上。"
+      },
+      {
+        "context": "抄送邮件求拍板",
+        "en": "Adding @Hannah here since she owns EU compliance—quick TL;DR: do we need the English fault code ID visible beside localized hints?",
+        "zh": "拉负责欧盟合规的 @Hannah 进来——一句话总结：本地化故障提示旁是否必须保留英文故障码编号？"
+      }
+    ]
+  },
+  {
+    "id": "blocker-escalate-without-blame",
+    "category": "blocker-escalation",
+    "intent": "确实需要升级给对方主管时，不伤和气、就事论事",
+    "pattern": "We've followed up a couple of times on [item] and still haven't landed a date. Could we align on priority together so both teams know what to expect?",
+    "zhSummary": "这件事我们已跟进过两次，目前还没敲定时间。咱们要不要一起对齐下优先级，好让两边团队心里都有数？",
+    "tone": "formal",
+    "channel": "邮件 / 跨组周会",
+    "avoidSaying": "I already asked your team three times and nobody replied so I am telling your manager.",
+    "whyItWorks": "把升级沟通 framed 成“为了对齐共同优先级与预期”，彻底抹去“告状”的火药味，即便抄送双方经理也显得极有风度。",
+    "variations": [
+      "Since this is on the critical path for [launch], I'm pulling in [leads] so we can find a realistic path forward together.",
+      "I want to avoid any surprise at [milestone]—can we carve out 10 minutes today to agree on next steps?"
+    ],
+    "examples": [
+      {
+        "context": "跨部门认证阻塞",
+        "en": "We've followed up a couple of times on the R290 leak-sensor spec and still haven't landed a date. Could we align on priority together so both teams know what to expect?",
+        "zh": "关于 R290 冷媒泄露传感器规范我们已跟进两次但还没定出时间。能否一起对齐一下优先级，好让双方团队有个明确预期？"
+      },
+      {
+        "context": "拉双方负责人",
+        "en": "Since the vendor touch firmware update is on our critical path for PVT, I'm pulling in @David and @Chen so we can find a realistic path forward together.",
+        "zh": "因为触控固件升级卡在 PVT 关键路径上，我拉上 @David 和 @Chen 一起商量一个切实可行的推进方案。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-give-heads-up-before-escalation",
+    "category": "blocker-escalation",
+    "intent": "在正式升级给主管前，先私下打招呼尊重对方",
+    "pattern": "Just a quick heads-up before the sync—I'll need to flag [blocker] as a schedule risk today, not to put pressure on you, just so leadership adjusts expectations.",
+    "zhSummary": "开会前私下通个气：待会我得把某卡点作为排期风险提一下，不是针对你催压力，只是好让管理层调整预期。",
+    "tone": "diplomatic",
+    "channel": "私信 Slack DM",
+    "avoidSaying": "(Directly surprise the colleague in front of their boss in a big meeting.)",
+    "whyItWorks": "跨国职场大忌是“在老板面前突然放冷枪（blindsiding）”。提前私信通气叫 `no surprises`，合作同事反而会感激你并提前准备回应。",
+    "variations": [
+      "Wanted to give you a quick ping before I mention [item] in the status email—let me know if I got any detail wrong.",
+      "Let me know how you'd like me to frame [delay] in tomorrow's readout so we're on the same page."
+    ],
+    "examples": [
+      {
+        "context": "会前私下通气",
+        "en": "Just a quick heads-up before the sync—I'll need to flag the missing German strings as a freeze risk today, not to put pressure on you, just so leadership adjusts expectations.",
+        "zh": "开会前跟你通个气：待会我得把缺失的德语文案标为冻结风险，不是给你施压，只是让管理层同步调整预期。"
+      },
+      {
+        "context": "邮件前核对",
+        "en": "Wanted to give you a quick ping before I mention the board revision delay in the Friday status email—let me know if I got any detail wrong.",
+        "zh": "周五发进度周报提板卡改版延期前先给你发个消息确认一下——如果哪处细节写得不准你告诉我。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-set-clear-deadline-fallback",
+    "category": "blocker-escalation",
+    "intent": "避免无限等待回复：设定默认推进方案（Default Action）",
+    "pattern": "If I don't hear any objections by [time], I'll move forward with [safe option] so we stay on schedule—happy to adjust later if needed.",
+    "zhSummary": "如果某时间前没有反对意见，我就先按某安全方案继续推进保住排期，后续有变化随时可调。",
+    "tone": "collaborative",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "Please reply immediately or I will wait forever.",
+    "whyItWorks": "异步跨时区协作里最强的反拖延神器！把“等别人点头才能动”改为“默认推进（bias for action）”，既尊重异议又绝不让项目停摆。",
+    "variations": [
+      "Unless anyone feels strongly otherwise by EOD [day], I'll go with Option A for now.",
+      "I'm going to proceed under the assumption that [assumption]—shout if that needs tweaking!"
+    ],
+    "examples": [
+      {
+        "context": "确认文案默认值",
+        "en": "If I don't hear any objections by EOD tomorrow, I'll move forward with `Normal Dry` as the US label so we stay on schedule—happy to adjust later if needed.",
+        "zh": "如果明天白天前没有异议，我就先按 `Normal Dry` 作为美区文案继续推进保住排期，后续有需要随时微调。"
+      },
+      {
+        "context": "接口默认方案",
+        "en": "Unless anyone feels strongly otherwise by noon PT, I'll go with Option B (500 ms setpoint debounce over MQTT) for the initial release.",
+        "zh": "除非太平洋时间中午前有人强烈反对，首版我就先按方案 B（MQTT 设定值 500 毫秒防抖）推进了。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-confirm-ownership",
+    "category": "blocker-escalation",
+    "intent": "灰色地带任务没人认领时，温和敲定具体负责人",
+    "pattern": "Just to make sure this doesn't fall through the cracks, who's the best person to own [task] moving forward?",
+    "zhSummary": "为了防止这件事漏掉没人管，咱们确认一下接下来哪位负责最合适？",
+    "tone": "collaborative",
+    "channel": "会议 / Slack",
+    "avoidSaying": "Why is nobody doing this task?",
+    "whyItWorks": "`fall through the cracks`（从缝隙里漏掉）是地道职场隐喻，客观提醒存在“三不管地带”而不指责任何个体，自然促成明确分工。",
+    "variations": [
+      "Can we put a name next to [action item] before we wrap up?",
+      "Happy to help draft it—just want to double-check whether [team A] or [team B] is driving the final call."
+    ],
+    "examples": [
+      {
+        "context": "跨组收尾任务",
+        "en": "Just to make sure this doesn't fall through the cracks, who's the best person to own updating the service diagnostic fault-code manual?",
+        "zh": "免得这件事最后漏掉没人管，咱们确认下后续更新售后故障码手册由哪位同学负责最合适？"
+      },
+      {
+        "context": "明确驱动方",
+        "en": "Happy to wire the UI side—just want to double-check whether Firmware or Hardware is driving the final EMI capacitor fix.",
+        "zh": "我很乐意配好 UI 侧改动——只是想再次确认最终的 EMI 电容方案是由固件还是硬件主导。"
+      }
+    ]
+  },
+  {
+    "id": "blocker-thank-and-close-loop",
+    "category": "blocker-escalation",
+    "intent": "阻塞解除后及时道谢并做闭环通报",
+    "pattern": "Thanks for the quick turnaround, @[name]! That unblocked [task]—I'll verify on [env] and update the ticket.",
+    "zhSummary": "感谢快速响应！这把某任务解堵了——我马上去某环境验证并更新工单。",
+    "tone": "casual",
+    "channel": "Slack / Jira",
+    "avoidSaying": "OK received.",
+    "whyItWorks": "只回 “OK” 太敷衍。一句真诚道谢 + 告诉对方你接下来要做的动作（closed-loop），会让跨国同事非常愿意下次继续第一时间帮你。",
+    "variations": [
+      "Awesome, appreciate you jumping on this so fast! We're back on track now.",
+      "Got it and confirmed working on my end—closing the loop here so everyone knows we're unblocked."
+    ],
+    "examples": [
+      {
+        "context": "BSP 修复到位",
+        "en": "Thanks for the quick turnaround, @Kenji! That unblocked our touchscreen calibration build—I'll verify on Rev B and update the ticket.",
+        "zh": "非常感谢快速搞定，@Kenji！这下触控校准构建解堵了——我去 Rev B 板卡上验证好就更新工单。"
+      },
+      {
+        "context": "闭环群消息",
+        "en": "Got the fresh Yocto sysroot and confirmed linking succeeds—closing the loop here so everyone knows CI is back to green.",
+        "zh": "新版 Yocto sysroot 已拿到并确认链接通过——在这里闭环同步一声，CI 已经恢复全绿。"
+      }
+    ]
+  },
+  {
+    "id": "review-prefix-nit-vs-blocking",
+    "category": "code-tech-review",
+    "intent": "在 PR 评审中清晰区分“小建议”和“必须修的阻塞项”",
+    "pattern": "[Nit / Optional]: [small suggestion]. Not blocking approval—feel free to take or leave it.",
+    "zhSummary": "小建议/可选优化：不阻塞合入审批，觉得合适就改，不改也没关系。",
+    "tone": "collaborative",
+    "channel": "PR 评审评论",
+    "avoidSaying": "Rename this variable. Remove this blank line.",
+    "whyItWorks": "使用 `nit:` / `non-blocking:` / `blocking:` 前缀标签是北美一线大厂 Code Review 礼仪标配，避免作者分不清轻重而卡住合入进度。",
+    "variations": [
+      "Non-blocking thought: we could simplify this with [helper], or leave it for a follow-up PR.",
+      "Blocking: this could cause [bug/crash] when [condition]—let's guard against it before merging."
+    ],
+    "examples": [
+      {
+        "context": "PR 非阻塞建议",
+        "en": "Nit: `tempVal` could be renamed to `boilerTempC` to make the unit explicit. Not blocking approval—feel free to take or leave it.",
+        "zh": "小建议：`tempVal` 可以改成 `boilerTempC` 让单位更明确。不阻塞批准，看你方便决定改不改。"
+      },
+      {
+        "context": "PR 阻塞缺陷",
+        "en": "Blocking: calling `lv_label_set_text` straight from this GPIO ISR can corrupt shared heap state—let's post to the UI queue before merging.",
+        "zh": "阻塞问题：在这个 GPIO 中断里直接调 `lv_label_set_text` 会破坏共享堆状态——合入前请改为投递 UI 队列。"
+      }
+    ]
+  },
+  {
+    "id": "review-phrase-feedback-as-question",
+    "category": "code-tech-review",
+    "intent": "委婉指出潜在代码 Bug，不带命令口吻",
+    "pattern": "What happens here if [edge case]? I'm wondering if we need [guard/check] just in case.",
+    "zhSummary": "如果遇到某种边界情况这里会怎么运行？我在想咱们要不要加个保护校验以防万一。",
+    "tone": "diplomatic",
+    "channel": "PR 评审评论",
+    "avoidSaying": "Wrong logic! You forgot to handle null.",
+    "whyItWorks": "留给对方解释的台阶——万一上层确实已经保证非空，你不会显得武断；若对方真漏了，他也会愉快地感谢你的细心提醒。",
+    "variations": [
+      "Quick sanity check: could [value] ever arrive as zero or negative here?",
+      "Would it be safer to add [check] here so we fail gracefully if [failure] happens?"
+    ],
+    "examples": [
+      {
+        "context": "咖啡机探头异常",
+        "en": "What happens here if the meat probe unplugs mid-roast? I'm wondering if we need a safe cutoff fallback just in case.",
+        "zh": "如果烘烤中途肉类探针拔掉了这里会怎样？我在想咱们要不要补一个安全停火兜底逻辑。"
+      },
+      {
+        "context": "除零保护提醒",
+        "en": "Quick sanity check: could compressor power ever read 0 W when computing live COP in this branch?",
+        "zh": "快速核对一下：走这个分支计算实时能效比 COP 时，压缩机功率有没有可能刚好读到 0 W？"
+      }
+    ]
+  },
+  {
+    "id": "review-ask-for-context-politely",
+    "category": "code-tech-review",
+    "intent": "看不懂对方为什么这么写时，礼貌求教而非直接质疑",
+    "pattern": "Mind sharing a bit of context on why we went with [approach]? Just want to make sure I follow the trade-off.",
+    "zhSummary": "方便补充一点背景为什么选了这种方式吗？我只是想确保自己理解了背后的权衡。",
+    "tone": "collaborative",
+    "channel": "PR 评审 / 设计文档",
+    "avoidSaying": "Why did you write it like this? This looks weird.",
+    "whyItWorks": "把焦点从“你写得奇怪”转向“我想理解背后权衡”，既尊重作者可能踩过你不知道的硬件/业务坑，也能顺势启发对方补一行关键注释。",
+    "variations": [
+      "TIL! I haven't seen this workaround before—could we drop a one-line comment explaining why it's needed?",
+      "Out of curiosity, did we try [simpler approach] before landing on this?"
+    ],
+    "examples": [
+      {
+        "context": "硬件时序怪癖",
+        "en": "Mind sharing a bit of context on why we wait 120 ms before enabling backlight? Just want to make sure I follow the trade-off—maybe worth a quick inline comment too!",
+        "zh": "方便补充一下为什么开背光前要等 120 毫秒的背景吗？确认下背后的考量——也许顺手加行注释更好懂！"
+      },
+      {
+        "context": "了解方案背景",
+        "en": "Out of curiosity, did we try using Qt's `Loader` lazy init before pre-instantiating all settings pages?",
+        "zh": "好奇问一下，在把设置页全部预实例化之前，我们试过用 Qt `Loader` 懒加载吗？"
+      }
+    ]
+  },
+  {
+    "id": "review-praise-good-code",
+    "category": "code-tech-review",
+    "intent": "评审时真诚赞扬写得漂亮的代码或重构，营造正向氛围",
+    "pattern": "Really clean [refactor/abstraction]—[specific benefit] is way easier to follow now!",
+    "zhSummary": "这次重构/抽象非常干净——某个点现在好读太多了！",
+    "tone": "casual",
+    "channel": "PR 评审评论",
+    "avoidSaying": "LGTM.",
+    "whyItWorks": "只留冷冰冰的 `LGTM` 往往让新人不知道自己哪里做得好。具体夸出“哪儿干净、带来什么好处”，能极大增强跨国团队凝聚力。",
+    "variations": [
+      "Love how you split this into atomic commits—made reviewing a breeze!",
+      "Nice catch on [edge case]—really glad we have a unit test covering it now."
+    ],
+    "examples": [
+      {
+        "context": "称赞状态机重构",
+        "en": "Really clean refactor—replacing those six charging booleans with an explicit state machine is way easier to follow now!",
+        "zh": "这次重构太清爽了——把那六个充电布尔标志换成显式状态机后，逻辑好读太多了！"
+      },
+      {
+        "context": "称赞原子提交",
+        "en": "Love how you split the formatting fix and the DMA cache-clean logic into separate atomic commits—made reviewing a breeze!",
+        "zh": "特别欣赏你把格式化和 DMA 清缓存拆成两个独立原子提交——审起来不要太丝滑！"
+      }
+    ]
+  },
+  {
+    "id": "review-accept-feedback-gracefully",
+    "category": "code-tech-review",
+    "intent": "虚心感谢别人的评审意见并确认已按建议修改",
+    "pattern": "Great catch! I missed [issue]—just pushed [commit/fix] to address this. Ready for another look when you have a moment.",
+    "zhSummary": "抓得太准了！我漏掉了某问题——刚推了修复提交，您方便时可以再看一眼。",
+    "tone": "collaborative",
+    "channel": "PR 评审回复",
+    "avoidSaying": "Okay I changed it.",
+    "whyItWorks": "积极回应评审者的付出（`Great catch!`）并明确告知已重新推送可复审，是跨国团队中最受欢迎的 PR 互动礼仪。",
+    "variations": [
+      "Makes total sense, thanks for the thorough review! Addressed in the latest commit.",
+      "Good point—fixed here and added a quick regression test so it can't sneak back in."
+    ],
+    "examples": [
+      {
+        "context": "回应评审修正",
+        "en": "Great catch! I missed the 32-byte DMA buffer alignment on the secondary screen—just pushed a fix to address this. Ready for another look!",
+        "zh": "抓得太准了！我漏掉了副屏 DMA 缓冲区的 32 字节对齐——刚推了修复提交，方便时可以再瞄一眼！"
+      },
+      {
+        "context": "补测试回应",
+        "en": "Good point—clamped the brightness floor at 5% PWM and added a quick unit test so the pitch-black bug can't sneak back in.",
+        "zh": "说得对——我把亮度下限保底钳位在 5% PWM，并补了个单测防止黑屏 Bug 悄悄回归。"
+      }
+    ]
+  },
+  {
+    "id": "review-defer-comment-to-followup",
+    "category": "code-tech-review",
+    "intent": "把合理但较大的 PR 评审建议拆到后续 PR 处理",
+    "pattern": "Agreed we should clean that up! To keep this PR focused on [current fix], mind if I handle it in a follow-up PR tracked by [ticket]?",
+    "zhSummary": "我也赞同这里值得清理！为了让当前 PR 保持聚焦，我能放到后续 PR 并建工单跟进吗？",
+    "tone": "collaborative",
+    "channel": "PR 评审回复",
+    "avoidSaying": "Too much work to change now, I will do it later maybe.",
+    "whyItWorks": "绝不敷衍说 “later maybe”，而是先赞同价值 + 保护当前 diff 可审查性 + 给出具体工单编号承诺闭环。",
+    "variations": [
+      "Love the idea—I filed [ticket] so we don't forget, and left a `TODO` pointing to it.",
+      "Since QA is waiting on this hotfix, would it be okay to land this as-is and refactor next?"
+    ],
+    "examples": [
+      {
+        "context": "拆分重构工作",
+        "en": "Agreed we should extract the NTC table into a shared module! To keep this PR focused on the E07 fix, mind if I handle it in a follow-up PR tracked by FW-842?",
+        "zh": "非常赞同把 NTC 分度表抽成公共模块！为了让这个 PR 聚焦修 E07 故障，我能建工单 FW-842 放后续 PR 处理吗？"
+      },
+      {
+        "context": "紧急合入协商",
+        "en": "Since factory QA is waiting on this touch-debounce hotfix, would it be okay to land this as-is and unify the enum names next?",
+        "zh": "因为工厂测试正等这个触控消抖热修，我们能先按现状合入，紧接着下一个 PR 再统一枚举命名吗？"
+      }
+    ]
+  },
+  {
+    "id": "review-decline-suggestion-rationale",
+    "category": "code-tech-review",
+    "intent": "礼貌不采纳对方的修改建议，摆出具体工程理由",
+    "pattern": "I looked into [suggestion], and it turns out [technical reason]. Keeping [current approach] seems safer for now—let me know what you think.",
+    "zhSummary": "我试/调研了你的建议，但发现有某个实际限制；目前保留现写法似乎更稳妥，你怎么看？",
+    "tone": "diplomatic",
+    "channel": "PR 评审回复",
+    "avoidSaying": "No, that's unnecessary.",
+    "whyItWorks": "表明你真的认真评估过对方的建议（`I looked into...`），而不是傲慢忽略，同时以开放姿态欢迎继续讨论。",
+    "variations": [
+      "Normally I'd agree, though on [constraint] doing [suggestion] triggers [side effect].",
+      "Good thought—I benchmarked it and it actually regressed [metric] by [N]%, so I kept the loop simple."
+    ],
+    "examples": [
+      {
+        "context": "保留简洁循环",
+        "en": "I looked into pre-computing rotated sprites, and it turns out that would eat 1.4 MB extra Flash. Keeping hardware DMA2D rotation seems safer for now—let me know what you think.",
+        "zh": "我算了一下预存旋转精灵图方案，发现会多吃 1.4 MB 的 Flash。目前还是走硬件 DMA2D 旋转更稳妥，你怎么看？"
+      },
+      {
+        "context": "实测反驳建议",
+        "en": "Good thought—I benchmarked `highp` shaders on the target SoC and they actually regressed frame rate by 18%, so I kept `mediump`.",
+        "zh": "好思路——不过我在目标 SoC 上实测 `highp` 着色器反而让帧率掉了 18%，所以还是保留 `mediump` 了。"
+      }
+    ]
+  },
+  {
+    "id": "review-approve-with-conditions",
+    "category": "code-tech-review",
+    "intent": "大体通过但留有一两处微调，先批准不卡对方上线",
+    "pattern": "Approving to unblock you—just please double-check [minor point] before hitting merge!",
+    "zhSummary": "先给你点批准解除阻塞——点合入前麻烦顺手再确认一下某一个小细节即可！",
+    "tone": "collaborative",
+    "channel": "PR 评审评论",
+    "avoidSaying": "(Withholding approval over a single typo while the author sleeps in another time zone.)",
+    "whyItWorks": "在跨时区团队中，“approve with minor comment” 能节省整整 24 小时的往返等待，是极度体贴高效的高阶评审习惯。",
+    "variations": [
+      "LGTM with one tiny nit below—no need to re-request review once fixed.",
+      "Stamp +1! Feel free to merge once CI turns green and [minor item] is addressed."
+    ],
+    "examples": [
+      {
+        "context": "跨时区信任放行",
+        "en": "Approving to unblock you overnight—just please double-check the `#ifdef SIMULATOR` guard around line 42 before hitting merge!",
+        "zh": "我先批掉以免耽误你那边白天合入——合入前麻烦再确认下第 42 行附近有 `#ifdef SIMULATOR` 包裹即可！"
+      },
+      {
+        "context": "高效放行",
+        "en": "LGTM with one tiny typo fix in the French `Descaling` string—no need to re-request review once updated.",
+        "zh": "整体很棒，只有法语 `Descaling` 文案有个小拼写要改——改完不用再点重新评审，直接合入吧。"
+      }
+    ]
+  },
+  {
+    "id": "review-summarize-adr-tradeoff",
+    "category": "code-tech-review",
+    "intent": "在架构方案评审中不偏不倚总结两个方案的利弊",
+    "pattern": "In short, Option A optimizes for [benefit A] at the cost of [trade-off A], whereas Option B prioritizes [benefit B]. Given [goal], I lean slightly toward [choice].",
+    "zhSummary": "简言之，方案 A 胜在 X 但代价是 Y，方案 B 优先保证 Z；结合当前目标我略倾向于某个方案。",
+    "tone": "formal",
+    "channel": "RFC / 技术方案评审",
+    "avoidSaying": "Option A is good and Option B is bad.",
+    "whyItWorks": "高级工程师从不把技术选型说成“绝对对错”，而是用清晰框架呈现 **trade-offs（权衡取舍）** 并表态自己的倾向（`lean slightly toward`），极易达成共识。",
+    "variations": [
+      "If our top constraint is [constraint], Option B wins hands down; if we care more about [flexibility], Option A is cleaner.",
+      "Both paths work—it really boils down to whether we optimize for [short-term speed] or [long-term maintainability]."
+    ],
+    "examples": [
+      {
+        "context": "图形框架选型",
+        "en": "In short, Option A (EGLFS) optimizes for boot speed at the cost of single-app rendering, whereas Option B (Wayland) prioritizes multi-process isolation. Given our 2-second backup-camera target, I lean slightly toward Option A.",
+        "zh": "简言之，方案 A（EGLFS）开机极快但仅限单应用渲染，方案 B（Wayland）强在多进程隔离；考虑到倒车影像 2 秒出画面指标，我略倾向于方案 A。"
+      },
+      {
+        "context": "资源存储权衡",
+        "en": "Both asset pipelines work—it really boils down to whether we optimize for Flash size via LZ4 or zero CPU decode latency during scrolls.",
+        "zh": "两套资源方案都能跑通——归根结底看我们更看重用 LZ4 省 Flash 空间，还是滚动时零解压 CPU 耗时。"
+      }
+    ]
+  },
+  {
+    "id": "review-call-out-test-coverage",
+    "category": "code-tech-review",
+    "intent": "请求对方补单元测试，强调防未来回归而非刁难",
+    "pattern": "Could we add a quick unit test covering [scenario] so we don't accidentally regress this during future refactors?",
+    "zhSummary": "能顺手补个覆盖某场景的单测吗，免得以后重构不小心改出回归问题？",
+    "tone": "collaborative",
+    "channel": "PR 评审评论",
+    "avoidSaying": "Where are your unit tests? Write tests.",
+    "whyItWorks": "强调保护团队共同利益（`so we don't accidentally regress this`），用“我们”替代指责性的“你”，对方非常乐意配合补充。",
+    "variations": [
+      "Mind adding a small regression test for [edge case]? It'll save us a headache next time we touch [module].",
+      "Even one table-driven test asserting [input -> output] would give us a lot more confidence here."
+    ],
+    "examples": [
+      {
+        "context": "防回归单测",
+        "en": "Could we add a quick unit test covering negative Celsius-to-Fahrenheit rounding so we don't accidentally regress freezer displays later?",
+        "zh": "能补一个小单测覆盖零下摄氏度转华氏度的取整逻辑吗，免得以后重构不小心把冷冻室显示改错？"
+      },
+      {
+        "context": "表驱动测试建议",
+        "en": "Even one table-driven test asserting `waterHardness` ppm conversions across `°dH` and `gpg` would give us a lot more confidence here.",
+        "zh": "哪怕只补一组表驱动测试断言德国度与美制硬度向 ppm 的换算，我们对这块代码也会踏实很多。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-jump-in-politely",
+    "category": "meeting-facilitation",
+    "intent": "在多人语音会议中自然礼貌地插话补充关键信息",
+    "pattern": "Sorry to jump in here — quick point on [topic] before we move on: [point].",
+    "zhSummary": "抱歉插一句——在进入下一个议题前，关于某点我快速补充一下。",
+    "tone": "diplomatic",
+    "channel": "语音会议",
+    "avoidSaying": "Wait, wait! Stop talking, I want to say something about the hardware.",
+    "whyItWorks": "远程会议有音频延迟，直接打断容易尴尬。用 `Sorry to jump in` 缓冲开场，并立刻说明是 `quick point` 且紧扣 `before we move on`，听众会觉得你是在帮大家节省返工时间。",
+    "variations": [
+      "If I could build on what [Name] just said for a second — [point].",
+      "Before we lock that in, can I add one small caveat about [topic]?"
+    ],
+    "examples": [
+      {
+        "context": "跨国周会",
+        "en": "Sorry to jump in here — quick point on the boot logo animation before we move on: we only have 120 KB of QSPI flash left on the base SKU.",
+        "zh": "抱歉插一句——在我们切下一个话题前快速补充下开机动画：基础款 SKU 的 QSPI Flash 只剩 120 KB 了。"
+      },
+      {
+        "context": "设计评审会",
+        "en": "If I could build on what Sarah just said for a second — adding a frost-free indicator also requires a new NTC sensor reading from the control board.",
+        "zh": "顺着 Sarah 刚才说的补充一秒钟——增加无霜指示灯还需要主控板额外传一个 NTC 温度传感器读数。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-ask-repeat-clarify",
+    "category": "meeting-facilitation",
+    "intent": "没听清对方语速或口音时体面地请对方重说或复述",
+    "pattern": "Sorry, the audio cut out for a second on my end — could you catch me back up on [part]?",
+    "zhSummary": "抱歉，我这边音频刚才卡了一下——能再简单重复下刚才关于某部分的内容吗？",
+    "tone": "casual",
+    "channel": "语音会议",
+    "avoidSaying": "What? Say again. I cannot understand your English.",
+    "whyItWorks": "把没听清归因于常见的远程音频抖动，同时精确指出漏掉的片段（而不是让对方从头讲），显得专业且尊重对方时间。也可以直接请对方把关键数字贴到聊天框。",
+    "variations": [
+      "Mind slowing down just a bit and repeating that last piece about [topic]? I want to make sure I get it right.",
+      "Just to make sure I heard you correctly — did you mean [paraphrase]?"
+    ],
+    "examples": [
+      {
+        "context": "欧美连线会议",
+        "en": "Sorry, the audio cut out for a second on my end — could you catch me back up on the new retry timeout for the espresso grinder?",
+        "zh": "抱歉，我这边声音刚才断了一下——能再说一遍意式咖啡机磨豆器的新重试超时时间吗？"
+      },
+      {
+        "context": "需求澄清会",
+        "en": "Just to make sure I heard you correctly — did you mean we should hide the steam-clean option on EU units or just lock it behind a child-lock prompt?",
+        "zh": "确认一下我没听错——你的意思是我们在欧版机型上隐藏蒸汽清洁选项，还是只在童锁提示后面锁住它？"
+      }
+    ]
+  },
+  {
+    "id": "meeting-parking-lot-drift",
+    "category": "meeting-facilitation",
+    "intent": "礼貌地把跑偏的技术细节讨论拉回主议程",
+    "pattern": "This is a really good thread — mind if we park [side topic] for a quick follow-up so we can finish [main agenda] in the last [N] minutes?",
+    "zhSummary": "这个讨论很有价值——介意我们先把它记入停车场待办，好在最后几分钟先把主议题敲定吗？",
+    "tone": "collaborative",
+    "channel": "会议控场",
+    "avoidSaying": "Stop talking about that, it's off topic and wasting our time.",
+    "whyItWorks": "先肯定对方的观点有价值（`really good thread`），再给出明确的替代安排（`park ... for a quick follow-up`）和时间理由（`in the last 10 minutes`），控场有力却不得罪人。",
+    "variations": [
+      "I want to be mindful of everyone's time — let's take [side topic] offline with [people] and circle back to [main topic].",
+      "Let's put a pin in [side topic] for now and come back to it once we agree on [decision]."
+    ],
+    "examples": [
+      {
+        "context": "发版评审会",
+        "en": "This is a really good thread — mind if we park the custom font kerning tweaks for a quick follow-up so we can lock down the DVT blocker list in the last ten minutes?",
+        "zh": "这个讨论确实很关键——介意我们先把自定义字体字距微调放进待办会后单独聊，好在最后十分钟先把 DVT 阻塞清单敲定吗？"
+      },
+      {
+        "context": "跨组对齐会",
+        "en": "I want to be mindful of everyone's time — let's take the Modbus register map cleanup offline with the firmware team and circle back to the launch checklist.",
+        "zh": "顾及大家时间——Modbus 寄存器表清理我们拉固件组会下单独对接，会议先回到上线检查清单上。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-check-quiet-stakeholder",
+    "category": "meeting-facilitation",
+    "intent": "在讨论僵持或有人一直沉默时主动邀请关键角色发言",
+    "pattern": "[Name], we haven't heard from the [role/team] angle yet — does [proposal] raise any red flags on your side?",
+    "zhSummary": "某同事，我们还没听到来自某团队视角的意见——这个方案在你们那边会有风险吗？",
+    "tone": "collaborative",
+    "channel": "语音会议",
+    "avoidSaying": "Why are you quiet? Do you agree or not?",
+    "whyItWorks": "把问题聚焦在专业视角（`angle`）和潜在风险（`red flags`）上，既给了内向同事体面的发言入口，也避免会后出现“没人提前告诉我”的返工。",
+    "variations": [
+      "Before we move on, I'd love a quick sanity check from [Name] on whether [proposal] affects [area].",
+      "Just looping [Name] in here — how does that timeline look from the QA side?"
+    ],
+    "examples": [
+      {
+        "context": "架构评审会",
+        "en": "Ken, we haven't heard from the hardware angle yet — does keeping the backlight at 80% during standby raise any thermal or power red flags on your side?",
+        "zh": "Ken，我们还没听到硬件这边的看法——待机时让背光保持在 80% 在温升或功耗方面会有隐患吗？"
+      },
+      {
+        "context": "迭代规划会",
+        "en": "Before we move on, I'd love a quick sanity check from Priya on whether moving the Wi-Fi pairing flow earlier affects your certification lab run.",
+        "zh": "在往下走之前，想请 Priya 快速核对一下，把 Wi-Fi 配网流程提前会不会影响你们的认证实验室排期。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-disagree-and-explore",
+    "category": "meeting-facilitation",
+    "intent": "不同意对方观点但不引发对抗，先对齐目标再抛担忧",
+    "pattern": "I see what you're aiming for with [goal]. My only hesitation with [approach] is [concern] — what if we tried [alternative] instead?",
+    "zhSummary": "我理解你这个方案想达到的目标；我唯一的顾虑是某点——要不要试试另一个方案？",
+    "tone": "diplomatic",
+    "channel": "会议 / 评审",
+    "avoidSaying": "No, that's a bad idea. It won't work in our firmware.",
+    "whyItWorks": "“复述目标 → 表达保留 → 提供替代方案”是欧美高层技术讨论的黄金三步法，把“我反对你”转换成“我们一起规避风险”。",
+    "variations": [
+      "I hear you on [benefit], though I'm worried [approach] might cause [trade-off]. How strongly do you feel about doing it this way?",
+      "One counter-point to consider before we commit: [concern]."
+    ],
+    "examples": [
+      {
+        "context": "交互方案讨论",
+        "en": "I see what you're aiming for with the full-screen video tutorial. My only hesitation with bundling MP4 assets is our boot time and flash cost — what if we tried a lightweight sprite animation instead?",
+        "zh": "我理解你做全屏视频教程是想降低上手门槛。我唯一的顾虑是塞进 MP4 资源会影响启动时间和 Flash 成本——要不要改用轻量的帧序列动画试试？"
+      },
+      {
+        "context": "技术决策会",
+        "en": "I hear you on keeping the polling loop simple, though I'm worried polling every 10 ms might keep the compressor MCU awake unnecessarily.",
+        "zh": "我理解你想让轮询逻辑保持简单，但我担心每 10 毫秒轮询一次会让压缩机 MCU 不必要地一直保持唤醒。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-buy-thinking-time",
+    "category": "meeting-facilitation",
+    "intent": "被突然点名问到没准备好的问题时，不慌乱地争取思考或查证时间",
+    "pattern": "Good question — I don't want to guess on [detail] without checking [source]. Let me verify and follow up in Slack by [time].",
+    "zhSummary": "好问题——我不想在没查证来源的情况下瞎猜，我核实后在某时间前发到 Slack 同步你。",
+    "tone": "direct",
+    "channel": "会议口语",
+    "avoidSaying": "Uh... I don't know. Maybe yes, maybe no.",
+    "whyItWorks": "在欧美工程文化里，“不瞎猜 + 承诺查证时间”远比含糊蒙混更显靠谱。`I don't want to guess` 直接把诚实转化成了严谨的专业度。",
+    "variations": [
+      "Give me two seconds to think through how that interacts with [component]...",
+      "Off the top of my head, it's roughly [estimate], though I'll double-check the exact number right after this call."
+    ],
+    "examples": [
+      {
+        "context": "客户项目周会",
+        "en": "Good question — I don't want to guess on the exact UL standby wattage limit without checking the compliance sheet. Let me verify and follow up in Slack by end of day.",
+        "zh": "好问题——没核对安规表格前我不想瞎猜 UL 待机功耗的确切上限，我确认后今天下班前在 Slack 里回你。"
+      },
+      {
+        "context": "技术方案会",
+        "en": "Off the top of my head, the spin-cycle RPM ramp takes roughly 45 seconds, though I'll double-check the exact motor table right after this call.",
+        "zh": "凭印象的话，脱水转速爬坡大约需要 45 秒，不过我散会后会马上再去核对一遍电机参数表。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-confirm-action-items",
+    "category": "meeting-facilitation",
+    "intent": "在散会前确认谁在什么时候做什么，防止各自理解不同",
+    "pattern": "Just to recap before we drop: I'll take [action A] by [time], [Name] is checking [action B], and we'll reconvene on [day]. Anything I missed?",
+    "zhSummary": "散会前快速对齐一下：我负责在某时间前完成 A，某人跟进 B，我们在某天再碰一次。还有漏的吗？",
+    "tone": "direct",
+    "channel": "会议收尾",
+    "avoidSaying": "Okay, meeting is over. Bye bye everyone.",
+    "whyItWorks": "英文会议最怕热热闹闹聊完却没人落地。主动花 20 秒 `recap before we drop` 并带上人名与时间点，不仅防甩锅，还体现极强的项目推进力。",
+    "variations": [
+      "Let me read back the owners quickly so nobody walks away with a different picture...",
+      "Did we actually decide on [decision], or is that still an open question?"
+    ],
+    "examples": [
+      {
+        "context": "联调对齐会",
+        "en": "Just to recap before we drop: I'll share the updated touch-calibration build by Thursday noon, Mike is checking the I2C pull-up resistor values, and we'll reconvene on Friday. Anything I missed?",
+        "zh": "散会前快速复盘一下：我周四中午前发出新版触控校准固件，Mike 排查 I2C 上拉电阻阻值，我们周五再对一次。还有我漏掉的吗？"
+      },
+      {
+        "context": "需求评审收尾",
+        "en": "Did we actually decide on the default water temperature for the Quick Wash cycle, or is that still an open question for Product?",
+        "zh": "快洗模式的默认水温我们刚才到底定下来了吗，还是依然留给产品经理待确认？"
+      }
+    ]
+  },
+  {
+    "id": "meeting-ask-for-screen-share",
+    "category": "meeting-facilitation",
+    "intent": "口头描述抽象问题效率太低时，自然提议共享屏幕看实物或波形",
+    "pattern": "Might be easier to show rather than describe — mind if I share my screen for a quick look at [artifact]?",
+    "zhSummary": "口头讲可能不太直观——介意我共享一下屏幕，快速带大家看眼某内容吗？",
+    "tone": "casual",
+    "channel": "语音 / 视频会议",
+    "avoidSaying": "Look at my computer now, I will show you.",
+    "whyItWorks": "比起在语音里磕磕巴巴解释寄存器、时序或 UI 偏移，一句轻快的 `easier to show rather than describe` 能立刻打破沟通卡顿，把注意力拉到共同上下文上。",
+    "variations": [
+      "Could you zoom in a little on [section]? It's a bit hard to read on a shared screen.",
+      "Let me pull up the trace so we're all looking at the same thing."
+    ],
+    "examples": [
+      {
+        "context": "问题定位会",
+        "en": "Might be easier to show rather than describe — mind if I share my screen for a quick look at the logic-analyzer capture of the SPI flicker?",
+        "zh": "直接看图可能比口头描述更快——介意我投屏带大家快速看一眼 SPI 闪屏的逻辑分析仪波形吗？"
+      },
+      {
+        "context": "Figma 评审",
+        "en": "Could you zoom in a little on the heat-pump eco chart? The axis labels are a bit hard to read on a shared screen.",
+        "zh": "能把热泵节能曲线图稍微放大一点吗？在共享屏幕上坐标轴标签看不太清。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-wrap-up-early",
+    "category": "meeting-facilitation",
+    "intent": "提前聊完议题时体面散会，或者到点了果断结束不拖堂",
+    "pattern": "Looks like we've covered everything on the agenda, so I'll give everyone [N] minutes back. Thanks, all!",
+    "zhSummary": "看起来议程上的事项都聊完了，剩下的几分钟还给大家。谢谢各位！",
+    "tone": "casual",
+    "channel": "会议收尾",
+    "avoidSaying": "We finished early, you can leave now.",
+    "whyItWorks": "`give everyone [N] minutes back` 是北美职场最受欢迎的一句话之一，轻松友好又显尊重时间；如果是到点拖堂，也有对应的优雅收尾句式。",
+    "variations": [
+      "I see we're at the top of the hour, so let's wrap here and carry the remaining items to Slack.",
+      "Thanks for making time today — I'll drop the summary notes in the channel shortly."
+    ],
+    "examples": [
+      {
+        "context": "研发周会",
+        "en": "Looks like we've covered everything on the agenda, so I'll give everyone twelve minutes back. Thanks, all!",
+        "zh": "看起来议程里的事项都对完了，把剩下的十二分钟还给大家。谢谢各位！"
+      },
+      {
+        "context": "跨时区晚会",
+        "en": "I see we're at the top of the hour, so let's wrap here and carry the remaining string-translation tweaks to Slack.",
+        "zh": "看时间已经整点了，我们先收到这里，剩下的多语言文案微调挪到 Slack 里继续。"
+      }
+    ]
+  },
+  {
+    "id": "meeting-summarize-in-simple-terms",
+    "category": "meeting-facilitation",
+    "intent": "向非技术同事（PM / 市场 / 领导）把底层原理翻译成人话",
+    "pattern": "The short version is: [plain-language impact]. We can go deeper into the firmware details afterward if helpful.",
+    "zhSummary": "简单概括就是：用大白话说明影响。如果有需要，会后我们可以再展开固件细节。",
+    "tone": "diplomatic",
+    "channel": "跨职能会议",
+    "avoidSaying": "You don't understand embedded C, let me explain DMA and interrupts.",
+    "whyItWorks": "避免把产品经理淹没在 DMA/PWM 术语里，先给他们真正关心的体验或排期影响（`The short version`），再留一个尊重技术好奇心的入口。",
+    "variations": [
+      "Without getting too deep into the weeds, the tradeoff basically comes down to [A] vs. [B].",
+      "To translate that into user impact: [outcome]."
+    ],
+    "examples": [
+      {
+        "context": "产品对齐会",
+        "en": "The short version is: smoothing out that rotary-knob bounce makes the display feel twice as responsive without touching the motor PCB. We can go deeper into the firmware debounce details afterward if helpful.",
+        "zh": "简单来说就是：把旋钮抖动滤掉后，不需要改电机板就能让屏幕跟手感提升一倍。需要的话我们会后再展开固件消抖细节。"
+      },
+      {
+        "context": "管理层汇报",
+        "en": "Without getting too deep into the weeds, the tradeoff basically comes down to smoother chart animations versus roughly $0.80 more BOM cost per unit.",
+        "zh": "不展开太多底层细节的话，这个权衡本质上就是：更顺滑的图表动画，还是每台增加大约 0.8 美元的 BOM 成本。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-explain-mcu-memory-budget",
+    "category": "hardware-ui-handoff",
+    "intent": "向设计师或产品解释 MCU RAM/Flash 有限，不能直接套用手机端动效",
+    "pattern": "I love the look of [design element], though on our [MCU/target] we're tight on [RAM/Flash] — [specific constraint]. Could we hit the same feel using [lighter option]?",
+    "zhSummary": "我很喜欢这个设计效果，但在我们这颗芯片上内存/闪存比较紧张；能不能改用更轻量的方案做出类似质感？",
+    "tone": "collaborative",
+    "channel": "设计与 UI 评审",
+    "avoidSaying": "This Figma is impossible for embedded! We don't have GPU like iPhone.",
+    "whyItWorks": "先肯定视觉意图，再给出具体硬指标（字节数/帧率/BOM 影响），最后抛一个工程可行但保留美感的替代方案（如帧序列、半透明降级或局部刷屏），设计师极易接受。",
+    "variations": [
+      "Full-screen alpha blur will push our framebuffer over the [N] KB RAM ceiling — what if we swap in a crisp solid scrim instead?",
+      "If we keep all [N] language font subsets uncompressed, we'll run out of Flash before OTA slots fit."
+    ],
+    "examples": [
+      {
+        "context": "嵌入式 UI 评审",
+        "en": "I love the look of the frosted-glass brew card, though on our STM32F4 target we're tight on SRAM — real-time Gaussian blur eats too many cycles. Could we hit the same feel using a pre-baked translucent PNG overlay?",
+        "zh": "我很喜欢这个毛玻璃萃取卡片的质感，但在 STM32F4 平台上 SRAM 比较紧，实时高斯模糊也太吃算力。我们能不能用预烘焙的半透明遮罩图做出接近的观感？"
+      },
+      {
+        "context": "多语言字库对齐",
+        "en": "If we keep all twelve language font subsets uncompressed at 48 px, we'll run out of Flash before the dual-bank OTA slot even fits. Can we restrict the large heading font to digits and Latin only?",
+        "zh": "如果把 12 种语言 48 像素的字库都无压缩放进去，连双区 OTA 分区都放不下 Flash 就爆了。大标题字体能只保留数字和拉丁字符吗？"
+      }
+    ]
+  },
+  {
+    "id": "hwui-frame-rate-vs-power",
+    "category": "hardware-ui-handoff",
+    "intent": "和硬件/产品权衡屏幕刷新率、触控跟手感与整机功耗/发热",
+    "pattern": "Holding [UI behavior] at [rate/brightness] keeps it silky smooth, but it bumps active draw by [mW/°C]. Are we okay with that, or should we throttle back when [idle condition]?",
+    "zhSummary": "保持这个刷新率/亮度确实很丝滑，但会让功耗或温升增加 X；我们是接受这个代价，还是在空闲时自动降档？",
+    "tone": "direct",
+    "channel": "跨部门对齐",
+    "avoidSaying": "The screen consumes too much power, I must reduce the frame rate to 15 fps.",
+    "whyItWorks": "把主观感受（“耗电高”“卡顿”）翻译成可拍板的量化权衡，并给出智能降档（idle throttle）这个两全选项。",
+    "variations": [
+      "Right now the UI drops to [fps] only during [heavy task] because the main core is busy running [control loop].",
+      "To pass the standby energy test, we'll need to drop LCD backlight to [N]% after [seconds] of inactivity."
+    ],
+    "examples": [
+      {
+        "context": "热泵温控面板",
+        "en": "Holding the thermostat chart animation at 60 fps keeps it silky smooth, but it bumps active draw by 180 mW and warms the ambient sensor enclosure. Are we okay with that, or should we throttle back to 20 fps when idle?",
+        "zh": "把温控曲线动画稳在 60 帧确实很顺滑，但会让运行功耗多出 180 mW，还会让环境温度传感器腔体稍微发热。我们是接受，还是空闲时降到 20 帧？"
+      },
+      {
+        "context": "洗衣机待机功耗",
+        "en": "To pass the EU standby energy limit, we'll need to dim the TFT backlight to zero after three minutes of inactivity and wake cleanly on the first capacitive touch.",
+        "zh": "为了过欧盟待机能耗认证，我们需要在无操作三分钟后把 TFT 背光灭掉，并在第一次电容触摸时干脆地唤醒。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-ask-hw-bringup-deps",
+    "category": "hardware-ui-handoff",
+    "intent": "向硬件工程师确认新板子点亮前所需的引脚图、驱动版本或示波器测试点",
+    "pattern": "Before I start bringing up [peripheral] on [board rev], could you confirm [pin/voltage/timing] and whether [test point] is populated?",
+    "zhSummary": "我在某版本板卡上开始点亮这个外设之前，能帮忙确认下引脚/电压/时序以及某个测试点有没有焊吗？",
+    "tone": "direct",
+    "channel": "硬件联调 / Slack",
+    "avoidSaying": "Send me the schematic, the LCD is not working on the new board.",
+    "whyItWorks": "精准列出驱动点亮（bring-up）的前置条件，既减少硬件来回翻图纸的成本，也能防止软件因为未焊上拉电阻或供电跳线错而白查半天代码。",
+    "variations": [
+      "I'm seeing [symptom] on Rev [X] boards — any chance the [resistor/cap] changed compared to the EVK?",
+      "Could we grab 15 minutes at the bench tomorrow to probe [signal] together?"
+    ],
+    "examples": [
+      {
+        "context": "EVT 屏点亮联调",
+        "en": "Before I start bringing up the capacitive touch controller on EVT Rev B, could you confirm the reset pin polarity and whether the I2C pull-ups are populated on this build?",
+        "zh": "我在 EVT Rev B 板子上开始点亮电容触控芯片前，能确认一下复位脚有效电平，以及这批板子上的 I2C 上拉电阻焊没焊吗？"
+      },
+      {
+        "context": "实验室台架排查",
+        "en": "I'm seeing faint horizontal banding at low brightness on Rev C boards — any chance the backlight PWM frequency changed compared to the EVK?",
+        "zh": "我在 Rev C 板子低亮度下看到轻微横向条纹——背光 PWM 频率跟开发板相比有改过吗？"
+      }
+    ]
+  },
+  {
+    "id": "hwui-explain-sensor-jitter-ux",
+    "category": "hardware-ui-handoff",
+    "intent": "说明传感器噪声或电机滞后需要 UI 平滑处理，避免用户误以为机器坏了",
+    "pattern": "Because [physical component] has natural [lag/noise], showing the raw reading makes the UI look jumpy. We added [hysteresis/smoothing] so the user sees a steady [value/state].",
+    "zhSummary": "因为物理器件存在天然滞后或噪声，直接上屏会显得数字乱跳；我们加了迟滞/平滑滤波，让用户看到稳定的状态。",
+    "tone": "collaborative",
+    "channel": "跨职能评审",
+    "avoidSaying": "The temperature sensor is bad, so I faked the number on screen.",
+    "whyItWorks": "明确区隔“欺骗用户”和“合理的工业级滤波/迟滞（hysteresis）”，同时体现嵌入式 UI 对真实物理世界的尊重。",
+    "variations": [
+      "On a real cycle, [metric] fluctuates by ±[N] — should we clamp the displayed value or add a subtle trend arrow?",
+      "The door lock latch takes about [ms] to disengage, so we hold a 'Cooling / Unlocking' state rather than snapping straight to Done."
+    ],
+    "examples": [
+      {
+        "context": "咖啡机温控显示",
+        "en": "Because the boiler thermoblock has natural overshoot right after a shot, showing the raw reading makes the UI look jumpy. We added a 0.5°C hysteresis filter so the user sees a steady brew temperature.",
+        "zh": "因为加热块在萃取刚结束时存在天然温度过冲，直接显示原始读数会让屏幕数字一直跳。我们加了 0.5°C 的迟滞滤波，让用户看到稳定的萃取温度。"
+      },
+      {
+        "context": "滚筒洗衣机门锁提示",
+        "en": "The door lock latch takes about two seconds to disengage after spin stops, so we hold an 'Unlocking...' state rather than snapping straight to Done and confusing the user.",
+        "zh": "脱水停稳后门锁插销大约需要两秒才会释放，所以我们保持“正在解锁…”状态，而不是直接跳到“完成”让用户误以为门打不开。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-align-safety-compliance-ux",
+    "category": "hardware-ui-handoff",
+    "intent": "因家电安规（UL / IEC / CE）限制必须修改交互流程时，礼貌而坚定地说明原因",
+    "pattern": "From a UX standpoint I'd prefer [ideal flow], too — however, [standard] requires [safety behavior] before we can certify. Let's make that warning as clean and frictionless as possible.",
+    "zhSummary": "从体验角度我也更喜欢那个流畅方案——但某安规强制要求先做这个安全动作才能过认证；我们尽量把提示文案和交互做得更简洁无感。",
+    "tone": "diplomatic",
+    "channel": "产品与法规对齐",
+    "avoidSaying": "We can't remove the popup because the safety law says no.",
+    "whyItWorks": "家电研发里安规是红线。既表达与 UX 的同理心，又清晰锚定合规边界（certification），最后主动提出把必需弹窗打磨得更优雅。",
+    "variations": [
+      "Flagging this before design freezes: [region] compliance requires a physical confirm or [N]-second hold for [action].",
+      "Even if the user taps Cancel on the display, the thermal cutoff stays enforced in the safety MCU."
+    ],
+    "examples": [
+      {
+        "context": "蒸汽烤箱/咖啡机安规",
+        "en": "From a UX standpoint I'd prefer one-tap steam purge, too — however, IEC 60335 requires a clear hot-surface confirmation step before venting pressurized steam. Let's make that dialog as clean and frictionless as possible.",
+        "zh": "从体验角度我也更希望一键排蒸汽——但 IEC 60335 认证要求在释放高压蒸汽前必须有清晰的高温防烫确认。我们尽量把这个弹窗做得简洁顺手。"
+      },
+      {
+        "context": "干衣机门开保护",
+        "en": "Flagging this before design freezes: UL compliance requires pausing the heating element and showing an explicit Resume prompt whenever the drum door opens mid-cycle.",
+        "zh": "设计冻结前提前标一下：UL 认证要求运行途中只要打开筒门，就必须切断加热器并显示明确的“继续运行”确认提示。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-ask-final-assets-specs",
+    "category": "hardware-ui-handoff",
+    "intent": "向 UI 设计师催要可直接烧录进工程的切图格式、色值或状态机边界图",
+    "pattern": "When you hand off [screen], could we get [format/states] exported at 1x for our [WxH] panel? Having [edge states] early saves us a lot of back-and-forth.",
+    "zhSummary": "交付这页设计稿时，能按我们这块屏幕的实际分辨率以 1x 导出某格式和边界状态吗？早点拿到能省很多返工。",
+    "tone": "collaborative",
+    "channel": "设计与研发交接",
+    "avoidSaying": "Your Figma export is wrong size and missing error pages.",
+    "whyItWorks": "明确列出目标屏幕分辨率、1x 倍率以及空/报错/超长德文文本等边界态（edge states），把“要东西”说成“帮彼此减少返工”。",
+    "variations": [
+      "Could you also share the German and French string lengths for [button]? Those usually wrap first on narrow screens.",
+      "Do we have an icon asset for the [error/offline] state, or should we reuse the generic alert glyph for now?"
+    ],
+    "examples": [
+      {
+        "context": "切图交接",
+        "en": "When you hand off the wash-cycle carousel, could we get crisp PNG icons exported at 1x for our 480×272 panel? Having the disabled and pressed states early saves us a lot of back-and-forth.",
+        "zh": "交付洗涤程序轮播页时，能按 480×272 屏幕分辨率以 1x 导出高清 PNG 图标吗？早点拿到禁用态和按压态可以省掉很多来回沟通。"
+      },
+      {
+        "context": "多语言排版提醒",
+        "en": "Could you also share the German and French translations for the 'Eco Heat Pump' badge? German labels are usually 30% longer and wrap first on our 2.4-inch strip.",
+        "zh": "能把“节能热泵”角标的德语和法语文案也一起同步过来吗？德语通常长 30%，在我们 2.4 寸条屏上最容易先换行。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-demo-on-real-hardware",
+    "category": "hardware-ui-handoff",
+    "intent": "提醒大家不要只看 PC 模拟器效果，邀约看真机屏幕观感与触控手感",
+    "pattern": "It looks sharp in the simulator, but [color/contrast/touch] feels noticeably different on the actual [panel/glass] — let's judge the final tweak on a real unit.",
+    "zhSummary": "模拟器上看着挺锐利，但真机屏和玻璃盖板上的色彩、对比度或触控手感差异挺明显的——最终微调我们还是看实机拍板。",
+    "tone": "direct",
+    "channel": "评审 / 汇报",
+    "avoidSaying": "Stop looking at the laptop, your monitor color is fake.",
+    "whyItWorks": "点出模拟器与实机（TN/IPS 视角、亚克力盖板反光、戴湿手触控）的客观差异，既防止无效像素扯皮，也显得极其懂产品交付。",
+    "variations": [
+      "I recorded a quick clip on the PVT unit under bright kitchen lighting so remote folks can see the real glare level.",
+      "Under wet-finger conditions, we bumped the touch hit-box up by [N] px to cut down missed taps."
+    ],
+    "examples": [
+      {
+        "context": "色彩与视角评审",
+        "en": "It looks sharp in the simulator, but subtle dark-gray dividers wash out noticeably on the actual matte-coated panel — let's judge the final contrast tweak on a real unit.",
+        "zh": "在模拟器里看着很锐利，但低对比度深灰分隔线在真机雾面屏上明显发虚——最终对比度微调我们还是拿实机拍板吧。"
+      },
+      {
+        "context": "远程实机演示",
+        "en": "I recorded a quick clip on the PVT washer unit under bright laundry-room lighting so remote folks can check viewing angles and capacitive response.",
+        "zh": "我在明亮洗衣房灯光下用 PVT 洗衣机实机录了段短视频，方便远程同事直接看可视角度和电容触控响应。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-firmware-protocol-contract",
+    "category": "hardware-ui-handoff",
+    "intent": "在 UI 层和主控固件/云端团队之间敲定通信协议字段，防止各写各的",
+    "pattern": "Before we both wire this up, let's freeze the [UART/MQTT/CAN] payload for [feature] — specifically [field/unit/error code] so UI and firmware stay in sync.",
+    "zhSummary": "在两边动手对接之前，咱们先把这个功能的通信报文格式冻结下来——特别是字段、单位和错误码，避免 UI 和固件各写一套。",
+    "tone": "collaborative",
+    "channel": "技术对接 / Slack",
+    "avoidSaying": "Please tell me your protocol, I cannot guess your bytes.",
+    "whyItWorks": "强调“双方开工前冻结契约（contract）”，特别点出家电联调中最常翻车的“单位（华氏/摄氏、bar/psi）”和“错误码”，能显著减少集成期扯皮。",
+    "variations": [
+      "Quick check on units: is `brew_temp` coming over the wire in tenths of a degree Celsius or whole degrees?",
+      "If the control board doesn't send a heartbeat for [N] seconds, the UI will gracefully fall back to the 'Reconnecting' banner."
+    ],
+    "examples": [
+      {
+        "context": "主控与显示板联调",
+        "en": "Before we both wire this up, let's freeze the UART payload for the steam-boost cycle — specifically pressure units, remaining seconds, and fault bitmasks so UI and firmware stay in sync.",
+        "zh": "两边开始写代码前，先把强力蒸汽模式的 UART 报文冻结下来——尤其是压力单位、剩余秒数和故障位掩码，保证 UI 和主控固件保持一致。"
+      },
+      {
+        "context": "单位确认",
+        "en": "Quick check on units: is the heat-pump evaporator temperature coming over Modbus in tenths of a degree Celsius or whole degrees? Just want to avoid another scaling bug.",
+        "zh": "快速核对下单位：热泵蒸发器温度通过 Modbus 传过来是 0.1°C 还是整数 °C？免得再出一个缩放系数 Bug。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-propose-graceful-degradation",
+    "category": "hardware-ui-handoff",
+    "intent": "当高配功能赶不上截止日或硬件缺料时，提议可先发版的优雅降级方案",
+    "pattern": "To keep [build/factory date] intact, we can ship [core flow] now and hide [optional feature] behind a feature flag until [dependency] lands.",
+    "zhSummary": "为了保住工厂试产/发版日期，我们可以先发布核心流程，把可选功能放在特性开关后面，等依赖到位后再放开。",
+    "tone": "direct",
+    "channel": "发版决策 / 周会",
+    "avoidSaying": "Feature B is not finished, maybe we delay the whole factory build.",
+    "whyItWorks": "家电一旦上产线（DVT/PVT），改期代价极高。用 `feature flag` 或隐藏入口把可选项剥离，既守住了出厂时间窗口，又清楚留出了后续 OTA 升级空间。",
+    "variations": [
+      "If the ambient light sensor misses EVT, we can default to fixed daytime brightness and enable auto-dimming in the OTA update.",
+      "Users won't see a broken button — the menu entry only appears when the control board reports [capability bit]."
+    ],
+    "examples": [
+      {
+        "context": "产线固件冻结",
+        "en": "To keep next week's PVT factory date intact, we can ship the full local brew workflow now and hide the cloud recipe sync behind a feature flag until the backend schema stabilizes.",
+        "zh": "为了保住下周 PVT 进厂日期，我们先发完整的本地萃取流程，等云端配方数据结构稳定后再通过特性开关打开云同步。"
+      },
+      {
+        "context": "多 SKU 共用固件",
+        "en": "Users on base models won't see a broken button — the Wi-Fi setup entry only appears when the power board reports the wireless module capability bit.",
+        "zh": "基础款用户不会看到点不动的按钮——只有电源板回报无线模块能力位时，Wi-Fi 配网入口才会显示。"
+      }
+    ]
+  },
+  {
+    "id": "hwui-field-repro-log-request",
+    "category": "hardware-ui-handoff",
+    "intent": "售后或测试反馈“机器偶现死机/花屏”，有条理地向对方要复现条件和日志",
+    "pattern": "To pin down this intermittent issue, could you share [model/fw version], the exact sequence leading up to it, and [log/video] if you catch it again?",
+    "zhSummary": "为了精准定位这个偶现问题，方便提供机型/固件版本、触发前的完整操作步骤，以及如果复现的话顺手拍视频或抓日志吗？",
+    "tone": "collaborative",
+    "channel": "缺陷工单 / Slack",
+    "avoidSaying": "I cannot reproduce your bug. Your report is useless.",
+    "whyItWorks": "家电和嵌入式偶现问题（如静电 ESD、掉电保存、温升复位）最难复现。语气友善且列清最小要素，能把抱怨式工单瞬间变成可排查线索。",
+    "variations": [
+      "Was the unit connected to [mains/Wi-Fi/app] when it froze, or running standalone?",
+      "If it happens on a bench unit, please don't power-cycle it right away — we'd love to grab the watchdog dump first."
+    ],
+    "examples": [
+      {
+        "context": "海外测试反馈",
+        "en": "To pin down this intermittent white-screen glitch, could you share the panel vendor lot, firmware build hash, and a quick phone video showing whether it happens right after waking from eco sleep?",
+        "zh": "为了定位这个偶现白屏，能提供一下屏幕供应商批次、固件版本号，以及方便的话拍一段从节能休眠唤醒瞬间的短视频吗？"
+      },
+      {
+        "context": "实验室死机现场",
+        "en": "If the washer UI freezes again on a lab unit, please don't unplug it right away — let me grab the watchdog core dump over SWD first.",
+        "zh": "如果实验室机器再出现界面卡死，麻烦先别急着拔电——让我先通过 SWD 把看门狗转储抓下来。"
+      }
+    ]
+  },
+  {
+    "id": "async-no-hello-full-context",
+    "category": "slack-async-comms",
+    "intent": "杜绝“Hi在吗”，一条消息把背景、问题和期望回复一次讲清",
+    "pattern": "Hi [Name] — quick question about [topic]: [context in 1 line]. Specifically, [question]? No rush, whenever you're back online.",
+    "zhSummary": "嗨，关于某事请教个小问题：一句话背景 + 具体想问什么 + 不急的话随时回。",
+    "tone": "casual",
+    "channel": "Slack / Teams",
+    "avoidSaying": "Hi. Are you there? Can I ask you a question?",
+    "whyItWorks": "跨时区团队最反感只发一个“Hi”干等对方回“yes”。遵循欧美知名的 `No Hello` 礼仪，让对方睡醒一眼就能给出完整答案，直接省掉一整天来回。",
+    "variations": [
+      "Hey [Name], dropping a quick async question here so you can answer whenever convenient: [question].",
+      "Jumping straight in with context so you don't have to ping back first: [context + question]."
+    ],
+    "examples": [
+      {
+        "context": "中美跨时区 Slack",
+        "en": "Hi Chris — quick question about the EU coffee machine build: the French spec doc lists two different auto-off timers (15 vs. 30 min). Specifically, which one should we ship for v2.1? No rush, whenever you're back online.",
+        "zh": "嗨 Chris，关于欧版咖啡机固件问个小问题：法语规格书里写了两个不同的自动关机时间（15 和 30 分钟）。请问 v2.1 应该以哪个为准？不急，你上线后看就行。"
+      },
+      {
+        "context": "跨组提问",
+        "en": "Jumping straight in with context so you don't have to ping back first: QA saw flash wear errors after 500 power-loss tests. Is the settings partition already using wear leveling in this branch?",
+        "zh": "直接带背景发问省得你再追问：测试在 500 次掉电测试后看到了 Flash 磨损报错。这个分支里的配置分区已经开启磨损均衡了吗？"
+      }
+    ]
+  },
+  {
+    "id": "async-bluf-tldr-first",
+    "category": "slack-async-comms",
+    "intent": "长消息或长邮件先亮结论（TL;DR / Bottom Line），方便忙人秒抓重点",
+    "pattern": "TL;DR: [one-line conclusion/ask]. Details below if you need the full context.",
+    "zhSummary": "省流结论：一句话说清结果或诉求。需要完整细节的话往下看。",
+    "tone": "direct",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "I spent three hours debugging yesterday, first I checked log A, then I flashed board B, then I called John... so please approve the delay.",
+    "whyItWorks": "主管和欧美同事通常扫邮件只有 15 秒。把核心结论或请求（Ask）置顶，细节折叠或放下面，读的人会瞬间觉得你条理清晰、体贴高效。",
+    "variations": [
+      "Bottom line up front: [decision needed] by [day] so we don't block [milestone].",
+      "Short answer: [yes/no + nuance]. Longer explanation below."
+    ],
+    "examples": [
+      {
+        "context": "状态同步长邮件",
+        "en": "TL;DR: The MIPI display flicker is fixed in build #418 and ready for QA smoke testing today. Details on the clock-phase root cause are below if you need the full context.",
+        "zh": "省流结论：MIPI 屏幕闪烁已在 #418 版本修复，今天可以给测试冒烟。时钟相位根因细节放在下面供按需查看。"
+      },
+      {
+        "context": "决策请求",
+        "en": "Bottom line up front: we need Product to pick Option A (faster boot) or Option B (richer welcome clip) by Wednesday so we don't block the UI freeze.",
+        "zh": "先说核心结论：我们需要产品在周三前拍板方案 A（更快开机）还是方案 B（更丰富的欢迎动画），避免卡住 UI 冻结节点。"
+      }
+    ]
+  },
+  {
+    "id": "async-timezone-handoff",
+    "category": "slack-async-comms",
+    "intent": "下班前把接力棒顺滑交到另一时区同事手里，避免对方第二天重新排查",
+    "pattern": "Wrapping up for the day on my side — here's the handoff: [done], [still open], and [exact next step / link]. Happy to sync when I'm back at [time].",
+    "zhSummary": "我这边今天准备收工了——交接一下：已完成什么、还剩什么、下一步直接点哪里。我明天某时间上线随时对齐。",
+    "tone": "collaborative",
+    "channel": "Slack 交接",
+    "avoidSaying": "I am going off work now, please continue my task tomorrow.",
+    "whyItWorks": "优秀的跨时区交接能让项目实现“24 小时接力（follow-the-sun）”。明确写出已完成、未完成和日志/分支链接，接手的人开电脑 5 分钟就能干活。",
+    "variations": [
+      "Passing the baton to the [US/EU] team: [status + link to branch/logs]. Ping me if anything looks off.",
+      "Signing off now — if [condition] passes overnight, feel free to merge without waiting on me."
+    ],
+    "examples": [
+      {
+        "context": "中美发版接力",
+        "en": "Wrapping up for the day on my side — here's the handoff: I flashed the updated heat-pump PID curve to Lab Unit #3, the overnight soak test is still running, and logs upload to `/soak/run-14`. Happy to sync when I'm back at 9 AM CST.",
+        "zh": "我这边先收工了——交接下进度：已把新版热泵 PID 曲线烧进 3 号实验室样机，通宵老化测试仍在跑，日志自动传到 `/soak/run-14`。我明天北京时间早 9 点上线随时对接。"
+      },
+      {
+        "context": "PR 合入授权",
+        "en": "Signing off now — if the CI build and memory-footprint check stay green, feel free to merge the washer font PR without waiting on me.",
+        "zh": "我先下线了——如果 CI 构建和内存占用检查都保持通过，不用等我可以直接合入洗衣机字体 PR。"
+      }
+    ]
+  },
+  {
+    "id": "async-summarize-call-in-writing",
+    "category": "slack-async-comms",
+    "intent": "口头聊完后在群里补一份简洁书面纪要，既留痕又防理解偏差",
+    "pattern": "Thanks for the quick chat! Dropping our key takeaways here so everyone's on the same page: [bullets]. Let me know if I misstated anything.",
+    "zhSummary": "谢谢刚才快速沟通！把关键结论贴在这里方便大家同步：要点列表。要是有我记偏的地方随时纠正。",
+    "tone": "collaborative",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "As we said just now, you promised to do it on Tuesday.",
+    "whyItWorks": "不是“抓把柄式追责”，而是以 `so everyone's on the same page` 为由温和留痕，并用 `Let me know if I misstated anything` 给对方纠正空间，高情商且极度实用。",
+    "variations": [
+      "Documenting what we just agreed on in this thread so we have a paper trail for next sprint:",
+      "Quick recap from our hallway/Zoom sync just now — shout if anything changed!"
+    ],
+    "examples": [
+      {
+        "context": "会后留痕",
+        "en": "Thanks for the quick chat! Dropping our key takeaways here so everyone's on the same page: (1) keep the espresso pre-infusion slider at 0–10 s, (2) defer custom sound packs to v2.2. Let me know if I misstated anything.",
+        "zh": "谢谢刚才快速碰了下！把结论贴在这里方便大家对齐：(1) 意式预浸泡滑条维持 0–10 秒；(2) 自定义音效包顺延到 v2.2。要是有我记漏或写偏的随时说。"
+      },
+      {
+        "context": "需求变更记录",
+        "en": "Documenting what we just agreed on in this thread so QA and hardware have a paper trail: we're switching the drying sensor threshold from 8% to 6% humidity for the wool cycle.",
+        "zh": "把这个线程里刚敲定的点写下来给测试和硬件留档：羊毛洗烘干模式的湿度阈值从 8% 调整为 6%。"
+      }
+    ]
+  },
+  {
+    "id": "async-signal-urgency-clearly",
+    "category": "slack-async-comms",
+    "intent": "恰当标注紧急程度，不把每件事都喊成“URGENT”消耗信任",
+    "pattern": "[Not urgent / Time-sensitive]: [request]. Would love to know by [time] if possible so we can [reason].",
+    "zhSummary": "非紧急 / 强时效：请求内容。方便的话希望能某时间前确认，以便我们推进后续某动作。",
+    "tone": "direct",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "URGENT!!! PLEASE REPLY ASAP!!!",
+    "whyItWorks": "明确标注 `[Not urgent]` 和真正的 `[Time-sensitive]`，能让你真正需要救火时所有人秒回。全大写 `URGENT ASAP` 往往让人反感且觉得情绪化。",
+    "variations": [
+      "Low priority whenever you have a spare minute — no need to pull away from release prep.",
+      "Genuinely time-sensitive: we need a thumbs-up before the [time] factory cutoff."
+    ],
+    "examples": [
+      {
+        "context": "非紧急咨询",
+        "en": "Not urgent at all: whenever you have a spare minute this week, could you share the latest vector logo for the startup splash screen?",
+        "zh": "完全不急：这周哪天有空的时候，方便发一下开机闪屏最新的矢量 Logo 吗？"
+      },
+      {
+        "context": "产线截单确认",
+        "en": "Time-sensitive: we need a thumbs-up on the updated child-lock warning string before the 4 PM factory image cutoff.",
+        "zh": "这个有时效要求：我们需要在下午 4 点产线镜像截单前拿到新版童锁提示文案的确认。"
+      }
+    ]
+  },
+  {
+    "id": "async-ask-yes-no-options",
+    "category": "slack-async-comms",
+    "intent": "把开放式大问题拆成“A 或 B 选一个 + 默认项”，极大提升回复率",
+    "pattern": "Could you let me know whether you prefer (A) [option A] or (B) [option B]? If I don't hear back by [time], I'll go with [default] to keep things moving.",
+    "zhSummary": "方便告知你更倾向 A 还是 B 吗？如果某时间前没收到反馈，为了不耽误进度我就先按默认方案推进。",
+    "tone": "diplomatic",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "What should we do about this screen? Please tell me your ideas.",
+    "whyItWorks": "选择题比简答题容易回答十倍；加上“无异议则默认执行（bias for action）”，既尊重决策权，又不会因为等一封邮件而整个团队空转。",
+    "variations": [
+      "Leaning toward [option A] for simplicity — shout if you'd rather go the [option B] route.",
+      "Quick yes/no whenever you get a chance: is it safe to drop [legacy behavior] in v2.0?"
+    ],
+    "examples": [
+      {
+        "context": "UI 细节决策",
+        "en": "Could you let me know whether you prefer (A) showing elapsed brew time or (B) a simple filling ring? If I don't hear back by Thursday, I'll go with Option A to keep the sprint moving.",
+        "zh": "方便告知你更倾向于 (A) 显示萃取计时还是 (B) 简洁进度圆环？如果周四前没收到反馈，我先按方案 A 推进避免卡迭代。"
+      },
+      {
+        "context": "兼容行为确认",
+        "en": "Quick yes/no whenever you get a chance: is it safe to hide the Fahrenheit toggle on China-market firmware?",
+        "zh": "方便时给个是/否就行：国内市场固件把华氏度切换开关隐藏掉没问题吧？"
+      }
+    ]
+  },
+  {
+    "id": "async-close-the-loop",
+    "category": "slack-async-comms",
+    "intent": "问题解决后主动在原线程“闭环汇报”，让帮过你的人安心",
+    "pattern": "Closing the loop here — [issue] is resolved after [action]. Thanks again for the quick pointer, [Name]!",
+    "zhSummary": "来闭环同步一下：通过某个操作，问题已经解决了。再次感谢你的快速指点！",
+    "tone": "casual",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "Never mind, fixed.",
+    "whyItWorks": "只说一句“没事了解决了”会让曾帮你排查的人一头雾水，也浪费了团队沉淀知识的机会。简洁写明原因并致谢（shout-out），极度加分。",
+    "variations": [
+      "Quick update: turns out it was [root cause]. Fix is merged — appreciate everyone chiming in!",
+      "All good now, false alarm on my end! It was just [simple mistake]."
+    ],
+    "examples": [
+      {
+        "context": "技术求助闭环",
+        "en": "Closing the loop here — the intermittent watchdog reset is resolved after increasing the UI task stack from 4 KB to 8 KB. Thanks again for the quick pointer, Alex!",
+        "zh": "来闭环一下——把 UI 任务栈从 4 KB 调到 8 KB 后，偶现看门狗复位已经解决。再次感谢 Alex 的快速提示！"
+      },
+      {
+        "context": "误报澄清",
+        "en": "All good now, false alarm on my end! Turns out the sample washer had the demo-mode jumper still installed. Appreciate you checking the logs anyway.",
+        "zh": "没问题了，是我这边的乌龙！原来那台样机的演示模式跳线还插着。还是谢谢你帮忙翻日志。"
+      }
+    ]
+  },
+  {
+    "id": "async-polite-thread-redirect",
+    "category": "slack-async-comms",
+    "intent": "有人私聊问本应公开透明的问题时，温和引导回公共频道以便信息共享",
+    "pattern": "Mind if we move this to #[channel] so the rest of the team has visibility (and [expert] can chime in too)?",
+    "zhSummary": "介意咱们把这个问题移到某个公共频道聊吗？这样团队其他人也能同步了解，而且相关专家也能一起补充。",
+    "tone": "collaborative",
+    "channel": "Slack 私聊",
+    "avoidSaying": "Don't DM me, ask in the public channel.",
+    "whyItWorks": "直接拒绝私聊太生硬；说明动机是为了团队透明（`visibility`）以及更快找到合适专家，大家会非常乐意配合。",
+    "variations": [
+      "Great question — let's keep the discussion in the thread on #[channel] so it's easy to find later.",
+      "Going to cross-post this to #[channel] in case anyone else runs into the same flashing error."
+    ],
+    "examples": [
+      {
+        "context": "避开信息孤岛",
+        "en": "Mind if we move this to #appliance-firmware so the QA and hardware folks have visibility (and Lena can chime in on the relay timing too)?",
+        "zh": "介意我们移步到 #appliance-firmware 频道聊吗？这样测试和硬件同事也能同步看到，Lena 也能一起看下继电器时序。"
+      },
+      {
+        "context": "沉淀常见坑",
+        "en": "Going to cross-post the fix to #embedded-ui in case anyone else hits the same LVGL font-cache assertion after upgrading.",
+        "zh": "我把解决办法同步发到 #embedded-ui 频道了，免得其他同事升级后也踩到同样的 LVGL 字体缓存断言报错。"
+      }
+    ]
+  },
+  {
+    "id": "async-ack-now-answer-later",
+    "category": "slack-async-comms",
+    "intent": "暂时腾不出手深度处理消息，但先给对方吃一颗定心丸",
+    "pattern": "Saw this! I'm tied up with [current priority] right now, so I'll take a proper look and reply by [time].",
+    "zhSummary": "看到了！我现在正忙着处理某高优事项，会在某时间前仔细看并回复你。",
+    "tone": "casual",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "[已读不回两小时]",
+    "whyItWorks": "跨国办公中“已读不回”最容易让对方焦虑升级。花 5 秒回一个 `Saw this` + 明确承诺时间，既保护了自己的专注块，又显得极度靠谱。",
+    "variations": [
+      "On my radar — digging into this right after my [meeting/task] wraps.",
+      "Quick ack: I received the logs and will inspect them first thing tomorrow morning."
+    ],
+    "examples": [
+      {
+        "context": "专注期回复",
+        "en": "Saw this! I'm tied up with the PVT regression build right now, so I'll take a proper look at the coffee-boiler fault log and reply by 3 PM.",
+        "zh": "看到了！我这会正卡在 PVT 回归打包上，下午 3 点前我会仔细看咖啡机锅炉故障日志并回复你。"
+      },
+      {
+        "context": "跨时区确认",
+        "en": "Quick ack: I received the German translation CSV and will diff the truncated labels first thing tomorrow morning.",
+        "zh": "先确认收到了：德语文案 CSV 我拿到了，明天早上第一件事我就对比检查会被截断的标签。"
+      }
+    ]
+  },
+  {
+    "id": "async-formal-status-email",
+    "category": "slack-async-comms",
+    "intent": "给客户或高层发结构清晰、不卑不亢的项目里程碑邮件",
+    "pattern": "Hi team — sharing a quick status update on [project]. We are currently [Green/Yellow/Red]: [summary], [key milestone], and [next check-in].",
+    "zhSummary": "各位好，同步一下某项目的状态：当前状态灯为绿/黄/红，附核心摘要、关键节点与下次同步时间。",
+    "tone": "formal",
+    "channel": "项目邮件",
+    "avoidSaying": "Everything is going okay, we are working very hard on the software.",
+    "whyItWorks": "用红黄绿状态（RAG status）开头是欧美项目管理标准动作，高层一眼能判断是否需要介入，比空喊“我们很努力”有效百倍。",
+    "variations": [
+      "Please find this week's snapshot below — no action needed on your side unless you have concerns about [item].",
+      "Happy to hop on a brief call if you'd like to walk through any of the open risks."
+    ],
+    "examples": [
+      {
+        "context": "客户周报邮件",
+        "en": "Hi team — sharing a quick status update on the Gen-3 Heat Pump Dryer HMI. We are currently Yellow: core cycle UI is complete, while cold-chamber sensor validation is slipping 2 days awaiting lab access. Next check-in is Thursday.",
+        "zh": "各位好，同步一下三代热泵烘干机 HMI 进展。当前状态为黄灯：核心程序界面已完成，但低温箱传感器验证因等实验室排期顺延两天。下次对齐定在周四。"
+      },
+      {
+        "context": "无须行动提醒",
+        "en": "Please find this week's milestone snapshot below — purely FYI, no action needed on your side unless you have concerns about the standby power margin.",
+        "zh": "本周里程碑快照见下方——仅作同步知会，除非您对目前待机功耗余量有顾虑，否则无需额外操作。"
+      }
+    ]
+  },
+  {
+    "id": "incident-calm-initial-ack",
+    "category": "incident-apology",
+    "intent": "发现线上故障或产线严重缺陷时，冷静第一时间发通告稳住局面",
+    "pattern": "Heads-up: we're actively investigating reports of [symptom] affecting [scope]. Current impact is [impact]; next update in [N] minutes.",
+    "zhSummary": "紧急同步：我们正在积极排查影响某范围的某异常。当前影响是 X，我将在 N 分钟后同步最新进展。",
+    "tone": "direct",
+    "channel": "故障群 / 邮件",
+    "avoidSaying": "Oh no! The system crashed and we don't know why yet, please wait!",
+    "whyItWorks": "危急时刻不需要情绪化或猜测原因，只需讲清三个事实：已知现象、影响范围、下次更新承诺时间（cadence）。这能让团队立刻安静下来各司其职。",
+    "variations": [
+      "We've confirmed the issue on [version/batch] and paused further rollout while we isolate the root cause.",
+      "Just confirming we're aware of [bug] — team is on it and I'll post status updates in this thread."
+    ],
+    "examples": [
+      {
+        "context": "OTA 升级事故",
+        "en": "Heads-up: we're actively investigating reports of smart washers getting stuck at 92% during OTA v2.4. Current impact is roughly 2% of EU units; rollout is paused and the next update is in 30 minutes.",
+        "zh": "紧急同步：我们正在排查智能洗衣机升级 OTA v2.4 时卡在 92% 的反馈。当前约影响 2% 的欧版设备；放量已暂停，30 分钟后同步下一步进展。"
+      },
+      {
+        "context": "产线烧录异常",
+        "en": "We've confirmed the touchscreen inversion issue on today's first pilot batch and paused flashing while firmware verifies the panel ID table.",
+        "zh": "我们已确认今天首批试产板存在触控坐标反转问题，目前固件组正在核对屏幕 ID 表，已暂停产线烧录。"
+      }
+    ]
+  },
+  {
+    "id": "incident-own-mistake-no-excuse",
+    "category": "incident-apology",
+    "intent": "确实是自己写错或漏测导致的问题，大方担责且不甩锅不自我贬低",
+    "pattern": "That one's on me — I missed [gap] in [PR/check]. I've already [immediate fix] and I'm adding [safeguard] so it can't slip through again.",
+    "zhSummary": "这个问题是我的疏漏——我在某个环节漏掉了检查。我已经做了紧急修复，并正在补上防护措施防止复发。",
+    "tone": "direct",
+    "channel": "Slack / 复盘会",
+    "avoidSaying": "I'm so stupid, I'm very sorry, but actually nobody told me to test that case.",
+    "whyItWorks": "过度道歉加甩锅是最差组合；资深工程师的典范是：坦然认领（`That one's on me`）→ 展示已止血 → 给出制度化防护（单测/检查单）。",
+    "variations": [
+      "Good catch — I overlooked that edge case when refactoring [module]. Putting up a patch and regression test now.",
+      "My mistake on the wrong [flag/string]; rolling back right now so everyone is unblocked."
+    ],
+    "examples": [
+      {
+        "context": "漏测边界条件",
+        "en": "That one's on me — I missed the negative-temperature clamp when formatting the heat-pump defrost badge. I've already put up a hotfix and I'm adding unit tests for -20°C to 60°C so it can't slip through again.",
+        "zh": "这个问题是我的疏漏——格式化热泵化霜角标时我漏掉了负温度裁剪。我已经提了热修复，同时正在补 -20°C 到 60°C 的单元测试避免再次漏出。"
+      },
+      {
+        "context": "快速回滚担责",
+        "en": "My mistake on flipping the wrong locale flag in yesterday's build; reverting right now so QA isn't blocked any longer.",
+        "zh": "昨天打包是我改错了多语言标志位，我这就回滚，免得继续卡住测试。"
+      }
+    ]
+  },
+  {
+    "id": "incident-apologize-for-delay",
+    "category": "incident-apology",
+    "intent": "因自己回复晚、交付慢或耽误别人而得体致歉（用 Thank you 替代过度 Sorry）",
+    "pattern": "Thanks for your patience on this — sorry for the lag in getting back to you. Here's [answer/update].",
+    "zhSummary": "感谢你的耐心等待——抱歉回晚了。这是最新回复/更新。",
+    "tone": "diplomatic",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "Sorry sorry sorry I am very late, please forgive me!",
+    "whyItWorks": "欧美职场倾向用 `Thanks for your patience` 把负面愧疚转化为正向感谢，再简洁道歉一次后立刻上干货，大方从容不卑微。",
+    "variations": [
+      "Appreciate you waiting on me — I finally got the numbers you asked for below.",
+      "Apologies for the delay getting this review out; I've left full notes directly on the PR."
+    ],
+    "examples": [
+      {
+        "context": "晚回复邮件",
+        "en": "Thanks for your patience on this — sorry for the lag in getting back to you. Here are the verified RAM numbers for the coffee-machine UI after enabling Italian and Spanish.",
+        "zh": "感谢耐心等待——抱歉回晚了。这是启用意大利语和西班牙语后，咖啡机 UI 实测的 RAM 占用数据。"
+      },
+      {
+        "context": "延迟完成评审",
+        "en": "Apologies for the delay getting this review out; I've tested the patch on hardware and left my notes directly on the PR.",
+        "zh": "抱歉这份评审给晚了；我已经在真机上验过补丁，把意见直接留在 PR 里了。"
+      }
+    ]
+  },
+  {
+    "id": "incident-blameless-root-cause",
+    "category": "incident-apology",
+    "intent": "复盘会中推动“无指责文化”，把焦点从追究个人转到修补系统漏洞",
+    "pattern": "Instead of pointing fingers at how [mistake] got merged, let's look at why our [process/CI/guardrail] didn't catch it automatically.",
+    "zhSummary": "与其追究这个错误是谁合进去的，不如一起看看为什么我们的流程、CI 或防护网没能自动拦住它。",
+    "tone": "collaborative",
+    "channel": "复盘会议 / 文档",
+    "avoidSaying": "Who wrote this buggy line? They need to be more careful next time.",
+    "whyItWorks": "“更小心一点（be more careful）”不是工程方案，人类一定会犯错。将讨论升级到自动化门禁、静态检查或台架回归，才是最具 Staff 格局的表达。",
+    "variations": [
+      "The root cause wasn't any single engineer missing a step — we lacked an automated check for [condition].",
+      "Good reminder that manual flashing checklists don't scale; what's the smallest guardrail we can add this week?"
+    ],
+    "examples": [
+      {
+        "context": "无指责复盘",
+        "en": "Instead of pointing fingers at how the oversized splash bitmap got merged, let's look at why our CI build didn't fail automatically when the Flash budget passed 90%.",
+        "zh": "与其追究那张超大的开机图是谁合进去的，不如看看为什么 Flash 占用超过 90% 时 CI 没自动报错拦截。"
+      },
+      {
+        "context": "流程反思",
+        "en": "The root cause wasn't anyone skipping QA — we just lacked a power-loss soak test on the EEPROM settings writer.",
+        "zh": "根因并不是谁偷懒跳过了测试——只是我们一直缺少针对 EEPROM 配置写入的掉电老化测试。"
+      }
+    ]
+  },
+  {
+    "id": "incident-mitigation-vs-permanent-fix",
+    "category": "incident-apology",
+    "intent": "清晰向外部区分“临时止血”和“永久根治”，避免误以为已经彻底好了",
+    "pattern": "Service/units are stable for now thanks to [mitigation]. Note that this is a temporary safeguard — the permanent fix is tracked in [ticket] targeting [date].",
+    "zhSummary": "靠临时措施目前已恢复稳定；注意这只是止血方案，永久根治已在某工单跟踪，目标在某日期完成。",
+    "tone": "formal",
+    "channel": "邮件 / 复盘通告",
+    "avoidSaying": "We fixed it by restarting, so it's all done now.",
+    "whyItWorks": "诚实区分止血（mitigation）与根治（permanent fix），既让管理层安心当下业务已恢复，也为排期争取到修复底层架构债的空间。",
+    "variations": [
+      "Short-term we rolled back to [stable version]; long-term we're refactoring [component] to eliminate the race condition.",
+      "Users shouldn't hit the crash anymore, though we're still monitoring [metric] closely for 48 hours."
+    ],
+    "examples": [
+      {
+        "context": "故障通告",
+        "en": "Connected dryers are stable for now thanks to rolling back the Wi-Fi retry config. Note that this is a temporary safeguard — the permanent fix for the TLS session leak is tracked in FW-812 targeting next Friday.",
+        "zh": "回滚 Wi-Fi 重试配置后，联网烘干机目前已恢复稳定。请注意这只是临时防护——TLS 会话泄漏的永久修复已在 FW-812 跟进，目标下周五合入。"
+      },
+      {
+        "context": "观察期同步",
+        "en": "Users shouldn't hit the blank-display freeze anymore after the watchdog tweak, though we're still watching field telemetry closely for 48 hours.",
+        "zh": "调整看门狗后用户应该不会再遇到黑屏死机了，不过我们接下来 48 小时还会继续紧盯现场上报数据。"
+      }
+    ]
+  },
+  {
+    "id": "incident-clarify-not-defensive",
+    "category": "incident-apology",
+    "intent": "被误解或被指责时，不带火气地用客观事实澄清责任边界",
+    "pattern": "Just to clarify the timeline without being defensive: [fact A], and [fact B]. Either way, happy to help get this unstuck right now.",
+    "zhSummary": "并非辩解，只是客观还原下时间线：事实 A 和事实 B。不管怎么说，我现在很乐意先一起把问题解开。",
+    "tone": "diplomatic",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "That's NOT my fault! I never touched that file, ask the backend guy!",
+    "whyItWorks": "用冷静事实（timeline/facts）替代情绪反击，末尾马上落脚到“现在先一起解决问题（get this unstuck）”，极大降低冲突并展示极强的职业成熟度。",
+    "variations": [
+      "Quick factual correction for the postmortem doc: the UI build shipped on Tuesday before [change] landed on Thursday.",
+      "Looks like there's a bit of mix-up on ownership — [team] owns [part], though I'm glad to pair on the fix."
+    ],
+    "examples": [
+      {
+        "context": "澄清时间线",
+        "en": "Just to clarify the timeline without being defensive: the UI font asset was frozen on Monday, and the compressor board baud rate switched on Wednesday afternoon. Either way, happy to help re-flash and get testing unstuck right now.",
+        "zh": "不是甩锅，只是客观同步下时间线：UI 字库周一就冻结了，压缩机板波特率是周三下午切换的。不管怎么说，我现在先配合重新烧录把测试卡点解开。"
+      },
+      {
+        "context": "修订复盘文档",
+        "en": "Quick factual correction for the postmortem doc: the thermal cutoff stayed enforced on the safety MCU the entire time; only the LCD warning banner failed to render.",
+        "zh": "给复盘文档补充一个事实订正：安全 MCU 的过温保护全程都是生效的，出问题的只是 LCD 警告横幅没渲染出来。"
+      }
+    ]
+  },
+  {
+    "id": "incident-ack-missed-requirement",
+    "category": "incident-apology",
+    "intent": "发现双方早期对需求理解不一致导致的遗漏，温和收束并向前看",
+    "pattern": "It looks like we had slightly different assumptions about [feature]. Rather than debating what got lost in translation, here's the quickest path forward: [plan].",
+    "zhSummary": "看起来咱们之前对这个功能的假设稍微有些偏差。与其纠结哪里沟通走样了，不如直接看眼下最快的解决路径。",
+    "tone": "collaborative",
+    "channel": "跨组对齐 / Slack",
+    "avoidSaying": "You didn't write it in Jira, so I didn't do it.",
+    "whyItWorks": "拿 `Jira` 当挡箭牌虽占理却破坏关系；用 `different assumptions` 和 `lost in translation` 柔和定性，立刻聚焦在“最小代价向前走（quickest path forward）”。",
+    "variations": [
+      "Good thing we caught this mismatch before PVT — let's align on the exact spec here and lock it in the ticket.",
+      "Seems I read that note differently; let me tweak it today and share a quick demo gif."
+    ],
+    "examples": [
+      {
+        "context": "跨国需求偏差",
+        "en": "It looks like we had slightly different assumptions about the espresso standby icon. Rather than debating what got lost in translation, here's the quickest path forward: I'll swap the pulsing ring for a dim amber dot this afternoon.",
+        "zh": "看起来我们之前对意式咖啡机待机图标的设想有些不一致。与其纠结当初哪里没对上，最快的方式是：我今天下午就把呼吸圆环换成暗琥珀色小点。"
+      },
+      {
+        "context": "及时止损",
+        "en": "Good thing we caught this metric-vs-imperial mismatch before PVT — let's lock the region-to-unit table in Jira right now.",
+        "zh": "幸亏在 PVT 前就发现公英制显示对不上了——咱们这就把地区-单位对照表锁进 Jira 工单。"
+      }
+    ]
+  },
+  {
+    "id": "incident-correct-earlier-info",
+    "category": "incident-apology",
+    "intent": "刚发出去的数据或结论发现有误，立刻坦诚勘误",
+    "pattern": "Quick correction to my earlier message: I said [wrong info], when it's actually [correct info]. Sorry for the confusion — please use the updated number.",
+    "zhSummary": "快速勘误一下我刚才的消息：刚才我错说成 A，实际应该是 B。不好意思造成混淆，请以最新数字为准。",
+    "tone": "direct",
+    "channel": "Slack / 邮件",
+    "avoidSaying": "[悄悄删消息假装没说过]",
+    "whyItWorks": "别人可能已经引用了你的旧数据！大大方方发一条 `Quick correction` 不仅展现极致诚信，还能帮团队避免基于错数据做出错误硬件/排期决策。",
+    "variations": [
+      "Flagging a typo in my chart above: the axis is in milliseconds, not microseconds.",
+      "Walking back my estimate from earlier — after checking the logs, it's closer to [real value]."
+    ],
+    "examples": [
+      {
+        "context": "内存数据勘误",
+        "en": "Quick correction to my earlier message: I said the new animation frees 40 KB of SRAM, when it's actually 40 KB of Flash. Sorry for the confusion — please use the updated spreadsheet.",
+        "zh": "快速更正一下刚才的消息：我刚才写新动画省了 40 KB SRAM，实际上省的是 40 KB Flash。抱歉造成误解，请以更新后的表格为准。"
+      },
+      {
+        "context": "更正时间预估",
+        "en": "Walking back my estimate from earlier — after checking the real I2C trace, the touch wake latency is closer to 140 ms, not 40 ms.",
+        "zh": "收回我刚才的估算——看了实测 I2C 波形后，触控唤醒延迟实际接近 140 毫秒，不是 40 毫秒。"
+      }
+    ]
+  },
+  {
+    "id": "incident-preventive-action-items",
+    "category": "incident-apology",
+    "intent": "在复盘结论里给出具体、有责任人、有时限的预防措施",
+    "pattern": "To make sure we don't repeat this, we're committing to two concrete actions: (1) [action + owner + date], and (2) [action + owner + date].",
+    "zhSummary": "为了防止重蹈覆辙，我们落地两项具体动作：(1) 事项+负责人+日期；(2) 事项+负责人+日期。",
+    "tone": "formal",
+    "channel": "复盘报告 / 邮件",
+    "avoidSaying": "Next time our team will communicate better and test more carefully.",
+    "whyItWorks": "空喊“以后加强沟通、认真测试”在复盘里毫无说服力。精确写出“自动化/可验证动作 + 负责人 + 截止日”，管理层和客户才会真正恢复信心。",
+    "variations": [
+      "Preventive work is now tracked as P1 tickets rather than vague promises — links attached below.",
+      "We'll review whether those guardrails actually caught anything in our retro two weeks from now."
+    ],
+    "examples": [
+      {
+        "context": "发版复盘报告",
+        "en": "To make sure we don't repeat this, we're committing to two concrete actions: (1) add an automated Flash-budget gate to CI (owner: Damon, by Jan 10), and (2) run a mandatory German truncation check before UI freeze (owner: QA, next sprint).",
+        "zh": "为避免重蹈覆辙，我们承诺落地两项具体改进：(1) 在 CI 增加 Flash 容量自动门禁（负责人 Damon，1 月 10 日前）；(2) UI 冻结前强制执行德语文案截断检查（负责人测试组，下个迭代）。"
+      },
+      {
+        "context": "追踪闭环",
+        "en": "Preventive work for the washer power-loss bug is now tracked as P1 tickets with automated HIL replay, rather than just a manual note in the wiki.",
+        "zh": "洗衣机掉电缺陷的预防措施已转为带自动化 HIL 回放的 P1 工单，不再只是 Wiki 里的一句口头提醒。"
+      }
+    ]
+  },
+  {
+    "id": "incident-thank-reporter-gracefully",
+    "category": "incident-apology",
+    "intent": "当别人挑出你的 Bug 或线上漏洞时，大方致谢而非感到丢脸",
+    "pattern": "Great catch, [Name] — really appreciate you flagging this before [milestone/users] saw it! Fix is on the way.",
+    "zhSummary": "抓得太准了，非常感谢你在影响客户/里程碑之前就标出来！修复已经在路上了。",
+    "tone": "collaborative",
+    "channel": "Slack / PR",
+    "avoidSaying": "Why are you always finding problems in my code?",
+    "whyItWorks": "高水平工程师把“被抓出 Bug”当成免费保险。真诚说一句 `Great catch` 不仅瞬间化解尴尬，还会让全组更愿意提前帮你盯雷。",
+    "variations": [
+      "Huge thanks for digging into that trace — you saved us a painful field recall.",
+      "Really glad you spoke up! That's much cheaper to fix now than after DVT."
+    ],
+    "examples": [
+      {
+        "context": "感谢测试提严重单",
+        "en": "Great catch, Hannah — really appreciate you flagging that uninitialized pump state before the customer demo unit shipped! Fix is on the way.",
+        "zh": "抓得太准了 Hannah——非常感谢你在客户演示机发出前发现那个未初始化的水泵状态！修复已经在路上了。"
+      },
+      {
+        "context": "感谢硬件/安规同事",
+        "en": "Really glad you spoke up during the safety review! Catching that child-lock timeout gap now is way cheaper than re-running UL testing.",
+        "zh": "真庆幸你在安规评审时提出来了！现在补上童锁超时漏洞，比重新跑一轮 UL 认证划算太多了。"
+      }
+    ]
+  }
+]

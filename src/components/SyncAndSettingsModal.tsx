@@ -76,7 +76,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     );
     setSyncMessage({
       type: 'success',
-      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词与 ${pkg.customEntries.length} 个扩展词条），可在另一台电脑一键导入合并。`,
+      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词、${pkg.customEntries.length} 个扩展词条与 ${pkg.savedPhraseIds?.length || 0} 条常用句式收藏），可在另一台电脑一键导入合并。`,
     });
   };
 
@@ -140,9 +140,13 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
       summary.skippedDuplicates && summary.skippedDuplicates > 0
         ? `，已自动跳过重复词条 ${summary.skippedDuplicates} 个`
         : '';
+    const phrasePart =
+      summary.addedPhrases && summary.addedPhrases > 0
+        ? `，新增常用句式收藏 ${summary.addedPhrases} 条`
+        : '';
     setSyncMessage({
       type: 'success',
-      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，新增完整词条 ${summary.addedCustomEntries} 个${skipPart}（当前生词本共 ${summary.totalSavedAfter} 词）。`,
+      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，新增完整词条 ${summary.addedCustomEntries} 个${phrasePart}${skipPart}（当前生词本共 ${summary.totalSavedAfter} 词）。`,
     });
   };
 
@@ -242,7 +246,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
             <div className="form-field">
               <span className="form-label">1. 导出当前电脑生词本与扩展词库</span>
               <p className="form-hint">
-                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏状态、场景标签、个人实战笔记及通过 DeepSeek 新查过的词卡。
+                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏状态、场景标签、个人实战笔记、常用沟通句式收藏及通过 DeepSeek 新查过的词卡。
               </p>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.25rem' }}>
                 <input

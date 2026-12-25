@@ -165,7 +165,53 @@ export async function saveCustomEntry(entry: WordEntry): Promise<WordEntry> {
   return normalized;
 }
 
+const SAVED_PHRASES_STORAGE_KEY = 'enlearn_saved_phrases_v1';
+let memorySavedPhrases: string[] = [];
+
+function hasLocalStorage(): boolean {
+  return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+}
+
+export function getSavedPhraseIds(): string[] {
+  if (!hasLocalStorage()) {
+    return [...memorySavedPhrases];
+  }
+  try {
+    const raw = window.localStorage.getItem(SAVED_PHRASES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.map((x) => String(x).trim()).filter(Boolean)));
+  } catch {
+    return [];
+  }
+}
+
+export function setSavedPhraseIds(ids: string[]): string[] {
+  const unique = Array.from(new Set(ids.map((x) => String(x).trim()).filter(Boolean)));
+  if (!hasLocalStorage()) {
+    memorySavedPhrases = unique;
+    return [...unique];
+  }
+  window.localStorage.setItem(SAVED_PHRASES_STORAGE_KEY, JSON.stringify(unique));
+  return unique;
+}
+
+export function toggleSavedPhraseId(id: string): { saved: boolean; ids: string[] } {
+  const clean = id.trim();
+  const current = getSavedPhraseIds();
+  if (current.includes(clean)) {
+    const next = current.filter((x) => x !== clean);
+    return { saved: false, ids: setSavedPhraseIds(next) };
+  }
+  return { saved: true, ids: setSavedPhraseIds([...current, clean]) };
+}
+
 export async function clearAllLocalData(): Promise<void> {
+  memorySavedPhrases = [];
+  if (hasLocalStorage()) {
+    window.localStorage.removeItem(SAVED_PHRASES_STORAGE_KEY);
+  }
   if (!hasIndexedDb()) {
     memorySaved.clear();
     memoryCustom.clear();
@@ -210,6 +256,7 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
     deviceLabel,
     savedWords,
     customEntries,
+    savedPhraseIds: getSavedPhraseIds(),
   };
 }
 
@@ -338,6 +385,7 @@ export async function importVocabularyData(
 
   let incomingSaved: SavedWordRecord[] = [];
   let incomingCustom: WordEntry[] = [];
+  let incomingPhraseIds: string[] = [];
   let skippedDuplicates = 0;
   const now = Date.now();
 
@@ -426,6 +474,11 @@ export async function importVocabularyData(
       if (Array.isArray(pkg.customEntries)) {
         incomingCustom = pkg.customEntries.filter((e) => e && typeof e.term === 'string');
       }
+      if (Array.isArray(pkg.savedPhraseIds)) {
+        incomingPhraseIds = pkg.savedPhraseIds
+          .map((id) => String(id).trim())
+          .filter(Boolean);
+      }
     }
   } else {
     // Plain text newline / comma separated list of terms
@@ -509,12 +562,25 @@ export async function importVocabularyData(
     }
   }
 
+  let addedPhrases = 0;
+  if (incomingPhraseIds.length > 0) {
+    const existingPhraseSet = new Set(getSavedPhraseIds());
+    for (const pid of incomingPhraseIds) {
+      if (!existingPhraseSet.has(pid)) {
+        existingPhraseSet.add(pid);
+        addedPhrases++;
+      }
+    }
+    setSavedPhraseIds(Array.from(existingPhraseSet));
+  }
+
   const finalSaved = await getAllSavedWords();
   return {
     addedSaved,
     updatedSaved,
     addedCustomEntries,
     skippedDuplicates,
+    addedPhrases,
     totalSavedAfter: finalSaved.length,
   };
 }

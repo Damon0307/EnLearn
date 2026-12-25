@@ -1,39 +1,37 @@
 @echo off
-chcp 65001 >nul
 setlocal
-
 cd /d "%~dp0"
 
 where node >nul 2>nul
-if %errorlevel% neq 0 (
-  echo 未检测到 Node.js。
-  echo 请先安装 Node.js ^(LTS 18+^):
-  echo   - 官网下载: https://nodejs.org/
-  echo   - PowerShell 命令: winget install OpenJS.NodeJS.LTS
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto :no_node
 
 where npm >nul 2>nul
-if %errorlevel% neq 0 (
-  echo 未检测到 npm。
-  echo 请先安装或重新安装 Node.js ^(LTS 18+^):
-  echo   - 官网下载: https://nodejs.org/
-  echo   - PowerShell 命令: winget install OpenJS.NodeJS.LTS
-  pause
-  exit /b 1
-)
+if errorlevel 1 goto :no_node
 
-if not exist "node_modules" (
-  echo 首次启动，正在安装项目依赖...
-  call npm install
-  if %errorlevel% neq 0 (
-    echo 依赖安装失败，请检查网络连接或 Node.js 环境后重试。
-    pause
-    exit /b 1
-  )
-)
+if exist "node_modules\.bin\vite.cmd" goto :run_dev
+echo [EnLearn] First run detected. Installing dependencies (npm install)...
+call npm install
+if errorlevel 1 goto :install_failed
 
-echo 正在启动 EnLearn 研发英语工作台并自动打开浏览器...
+:run_dev
+echo [EnLearn] Starting dev server and opening browser...
 call npm run dev -- --open
+if errorlevel 1 goto :run_failed
+goto :eof
+
+:no_node
+echo [EnLearn] Node.js or npm was not found.
+echo Please install Node.js LTS (18+): https://nodejs.org/
+echo Or run in PowerShell: winget install OpenJS.NodeJS.LTS
 pause
+exit /b 1
+
+:install_failed
+echo [EnLearn] npm install failed. Please check your network and retry.
+pause
+exit /b 1
+
+:run_failed
+echo [EnLearn] Dev server exited with an error.
+pause
+exit /b 1

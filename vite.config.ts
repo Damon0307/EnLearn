@@ -1,0 +1,229 @@
+import { defineConfig, loadEnv, type Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+const SYSTEM_PROMPT = `You are an expert American Staff Software Engineer and bilingual English communication coach helping a Chinese software engineer communicate naturally with US/international colleagues about software development, code reviews, system architecture, and project progress.
+
+Given an English word, phrasal verb, acronym, or tech idiom, return ONLY a valid JSON object matching this exact schema:
+{
+  "term": "exact canonical English word or phrase",
+  "phonetic": "American English (US) IPA enclosed in slashes, e.g. /ˈbændwɪdθ/",
+  "pos": "part of speech, e.g. n., v., adj., adv., phr. v., idiom, abbr.",
+  "category": "one of: project-progress | code-review | cross-team-comms | system-architecture | debugging-incident | backend-data | devops-cloud | frontend-product | engineering-verbs | analytical-nuance",
+  "generalMeaning": "简明准确的通用中文释义",
+  "techMeaning": "在软件开发、跨国研发团队协作、PR评审或项目进度同步中的地道专属释义",
+  "usages": [
+    "高频工程搭配 1 (简明中文说明)",
+    "高频工程搭配 2 (简明中文说明)",
+    "高频工程搭配 3 (简明中文说明)"
+  ],
+  "usageNote": "一句实用的语域/语气提示（如适用于站会口语、Slack异步沟通或正式邮件）或中式英语升级建议",
+  "pronunciationAlert": "若该词为中国程序员高频易读错词，给出美式发音提醒；否则留空字符串",
+  "examples": [
+    {
+      "scenario": "项目进度与站会 (Standup & Progress)",
+      "en": "Natural idiomatic US workplace English sentence reporting sprint progress, ETA, blockers, or timeline using the term.",
+      "zh": "地道自然的中文翻译"
+    },
+    {
+      "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+      "en": "Natural idiomatic US engineering sentence in a PR review, tech design, or debugging discussion using the term.",
+      "zh": "地道自然的中文翻译"
+    },
+    {
+      "scenario": "跨国异步沟通 (Slack & Email)",
+      "en": "Natural idiomatic US cross-team Slack or email sentence aligning specs, trade-offs, or collaboration using the term.",
+      "zh": "地道自然的中文翻译"
+    }
+  ]
+}
+
+Rules:
+- Every example sentence MUST sound like an authentic US software engineer at work and naturally contain the target term (or a grammatical inflection).
+- Provide at least 3 distinct scenario examples.`;
+
+function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', (chunk) => {
+      raw += chunk;
+      if (raw.length > 100_000) {
+        reject(new Error('Request payload too large'));
+      }
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch (err) {
+        reject(err);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res: ServerResponse, status: number, payload: unknown) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(payload));
+}
+
+async function fetchUsDictionaryAudio(term: string): Promise<{ audioUrl?: string; phonetic?: string }> {
+  if (term.includes(' ') || term.includes('/')) return {};
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 2500);
+  try {
+    const resp = await fetch(
+      `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(term.toLowerCase())}`,
+      { signal: controller.signal }
+    );
+    if (!resp.ok) return {};
+    const data = (await resp.json()) as Array<{
+      phonetic?: string;
+      phonetics?: Array<{ text?: string; audio?: string }>;
+    }>;
+    if (!Array.isArray(data) || data.length === 0) return {};
+    const phonetics = data.flatMap((entry) => entry.phonetics ?? []);
+    const usAudio =
+      phonetics.find((p) => p.audio && p.audio.includes('-us.mp3'))?.audio ||
+      phonetics.find((p) => p.audio && p.audio.endsWith('.mp3'))?.audio;
+    const usPhonetic =
+      phonetics.find((p) => p.audio?.includes('-us.mp3') && p.text)?.text ||
+      data[0]?.phonetic ||
+      phonetics.find((p) => p.text)?.text;
+    return { audioUrl: usAudio, phonetic: usPhonetic };
+  } catch {
+    return {};
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function deepseekProxyPlugin(env: Record<string, string>): Plugin {
+  const attachMiddleware = (middlewares: {
+    use: (fn: (req: IncomingMessage, res: ServerResponse, next: () => void) => void) => void;
+  }) => {
+    middlewares.use(async (req, res, next) => {
+      const url = req.url?.split('?')[0];
+      if (url === '/api/deepseek/status' && req.method === 'GET') {
+        const serverKey = env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API_KEY || '';
+        sendJson(res, 200, {
+          hasServerKey: Boolean(serverKey.trim()),
+          baseUrl: env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com',
+          model: env.DEEPSEEK_MODEL || 'deepseek-chat',
+        });
+        return;
+      }
+
+      if (url === '/api/deepseek/lookup' && req.method === 'POST') {
+        try {
+          const body = await readJsonBody(req);
+          const term = String(body.term ?? '').trim();
+          const clientKey = String(body.apiKey ?? req.headers['x-deepseek-api-key'] ?? '').trim();
+          const apiKey = clientKey || (env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API_KEY || '').trim();
+          const baseUrl = (
+            String(body.baseUrl ?? '').trim() ||
+            env.DEEPSEEK_BASE_URL ||
+            'https://api.deepseek.com'
+          ).replace(/\/+$/, '');
+          const model = String(body.model ?? '').trim() || env.DEEPSEEK_MODEL || 'deepseek-chat';
+
+          if (!term) {
+            sendJson(res, 400, { error: '请输入要查询的英文单词或短语。' });
+            return;
+          }
+          if (!apiKey) {
+            sendJson(res, 401, {
+              error: '尚未配置 DeepSeek API Key。请在右上角「设置」中填入密钥，或在项目根目录 .env.local 中配置 DEEPSEEK_API_KEY。',
+            });
+            return;
+          }
+
+          const [llmResp, dictMeta] = await Promise.all([
+            fetch(`${baseUrl}/chat/completions`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${apiKey}`,
+              },
+              body: JSON.stringify({
+                model,
+                temperature: 0.3,
+                response_format: { type: 'json_object' },
+                messages: [
+                  { role: 'system', content: SYSTEM_PROMPT },
+                  {
+                    role: 'user',
+                    content: `Analyze the English term or expression for a software engineer working with international colleagues: "${term}"`,
+                  },
+                ],
+              }),
+            }),
+            fetchUsDictionaryAudio(term),
+          ]);
+
+          if (!llmResp.ok) {
+            const errText = await llmResp.text();
+            sendJson(res, llmResp.status, {
+              error: `DeepSeek 接口请求失败 (HTTP ${llmResp.status}): ${errText.slice(0, 240)}`,
+            });
+            return;
+          }
+
+          const completion = (await llmResp.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+          const content = completion.choices?.[0]?.message?.content;
+          if (!content) {
+            sendJson(res, 502, { error: 'DeepSeek 返回内容为空，请重试。' });
+            return;
+          }
+
+          const parsed = JSON.parse(content) as Record<string, unknown>;
+          const canonicalTerm = String(parsed.term || term).trim();
+          const entry = {
+            term: canonicalTerm,
+            normalizedTerm: canonicalTerm.toLowerCase(),
+            phonetic: String(parsed.phonetic || dictMeta.phonetic || ''),
+            pos: String(parsed.pos || 'n.'),
+            category: String(parsed.category || 'cross-team-comms'),
+            generalMeaning: String(parsed.generalMeaning || ''),
+            techMeaning: String(parsed.techMeaning || ''),
+            usages: Array.isArray(parsed.usages) ? parsed.usages.map(String) : [],
+            usageNote: String(parsed.usageNote || ''),
+            pronunciationAlert: parsed.pronunciationAlert ? String(parsed.pronunciationAlert) : undefined,
+            examples: Array.isArray(parsed.examples) ? parsed.examples : [],
+            audioUrl: dictMeta.audioUrl,
+            source: 'deepseek',
+            createdAt: Date.now(),
+          };
+
+          sendJson(res, 200, { entry });
+        } catch (err) {
+          const message = err instanceof Error ? err.message : '未知错误';
+          sendJson(res, 500, { error: `查词解析异常: ${message}` });
+        }
+        return;
+      }
+
+      next();
+    });
+  };
+
+  return {
+    name: 'enlearn-deepseek-proxy',
+    configureServer(server) {
+      attachMiddleware(server.middlewares);
+    },
+    configurePreviewServer(server) {
+      attachMiddleware(server.middlewares);
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  return {
+    plugins: [react(), deepseekProxyPlugin(env)],
+  };
+});

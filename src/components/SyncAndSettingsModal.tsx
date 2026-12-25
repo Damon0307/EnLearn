@@ -1,0 +1,358 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Download, FileJson, FileSpreadsheet, FileText, KeyRound, Upload, X } from 'lucide-react';
+import type { MergeSummary, SavedWordRecord, WordEntry } from '../types/vocabulary';
+import {
+  buildSyncPackage,
+  formatMarkdownHandbook,
+  formatVocabularyCsv,
+  importVocabularyData,
+  triggerFileDownload,
+} from '../services/storage';
+import {
+  checkServerDeepSeekStatus,
+  loadDeepSeekConfig,
+  saveDeepSeekConfig,
+} from '../services/deepseek';
+
+interface SyncAndSettingsModalProps {
+  initialTab: 'sync' | 'deepseek';
+  savedWords: SavedWordRecord[];
+  dictionaryMap: Map<string, WordEntry>;
+  onClose: () => void;
+  onDataImported: () => Promise<void>;
+}
+
+export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
+  initialTab,
+  savedWords,
+  dictionaryMap,
+  onClose,
+  onDataImported,
+}) => {
+  const [activeTab, setActiveTab] = useState<'sync' | 'deepseek'>(initialTab);
+  const [deviceLabel, setDeviceLabel] = useState('公司电脑 / 家里电脑');
+  const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+  const [pasteWordsText, setPasteWordsText] = useState('');
+  const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(
+    null
+  );
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // DeepSeek Config State
+  const initialDs = loadDeepSeekConfig();
+  const [apiKey, setApiKey] = useState(initialDs.apiKey);
+  const [baseUrl, setBaseUrl] = useState(initialDs.baseUrl);
+  const [model, setModel] = useState(initialDs.model);
+  const [hasServerKey, setHasServerKey] = useState(false);
+  const [dsSavedMsg, setDsSavedMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    checkServerDeepSeekStatus().then((res) => {
+      setHasServerKey(res.hasServerKey);
+    });
+  }, []);
+
+  const handleExportJson = async () => {
+    const pkg = await buildSyncPackage(deviceLabel);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    triggerFileDownload(
+      `enlearn-sync-${dateStr}.json`,
+      JSON.stringify(pkg, null, 2),
+      'application/json;charset=utf-8'
+    );
+    setSyncMessage({
+      type: 'success',
+      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词与 ${pkg.customEntries.length} 个 DeepSeek 扩展词条），可在另一台电脑一键导入合并。`,
+    });
+  };
+
+  const handleExportMarkdown = () => {
+    const md = formatMarkdownHandbook(savedWords, dictionaryMap);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    triggerFileDownload(`enlearn-handbook-${dateStr}.md`, md, 'text/markdown;charset=utf-8');
+    setSyncMessage({
+      type: 'success',
+      text: `已导出 Markdown 学习手册（共 ${savedWords.length} 词，含全部场景例句与个人笔记）。`,
+    });
+  };
+
+  const handleExportCsv = () => {
+    const csv = formatVocabularyCsv(savedWords, dictionaryMap);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    triggerFileDownload(`enlearn-vocab-${dateStr}.csv`, csv, 'text/csv;charset=utf-8');
+    setSyncMessage({
+      type: 'success',
+      text: `已导出 CSV 表格（可直接用 Excel、Notion 或 Anki 打开）。`,
+    });
+  };
+
+  const applySummaryMessage = (summary: MergeSummary) => {
+    setSyncMessage({
+      type: 'success',
+      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，同步自定义 DeepSeek 词卡 ${summary.addedCustomEntries} 个（当前生词本共 ${summary.totalSavedAfter} 词）。`,
+    });
+  };
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const content = await file.text();
+      const summary = await importVocabularyData(content, importMode, dictionaryMap);
+      await onDataImported();
+      applySummaryMessage(summary);
+    } catch (err) {
+      setSyncMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : '导入失败，请检查文件格式。',
+      });
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handlePasteImport = async () => {
+    if (!pasteWordsText.trim()) return;
+    try {
+      const summary = await importVocabularyData(pasteWordsText, 'merge', dictionaryMap);
+      await onDataImported();
+      setPasteWordsText('');
+      applySummaryMessage(summary);
+    } catch (err) {
+      setSyncMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : '文本导入失败。',
+      });
+    }
+  };
+
+  const handleSaveDeepSeek = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveDeepSeekConfig({ apiKey, baseUrl, model });
+    setDsSavedMsg('DeepSeek 接口配置已保存在当前电脑本地浏览器中。');
+    setTimeout(() => setDsSavedMsg(null), 2600);
+  };
+
+  return (
+    <div
+      className="modal-backdrop"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-sync-settings-title"
+    >
+      <div className="modal-dialog">
+        <header className="modal-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <h2 id="modal-sync-settings-title" className="modal-title">
+              跨电脑数据同步与 DeepSeek 配置
+            </h2>
+          </div>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={onClose} aria-label="关闭弹窗">
+            <X size={18} />
+          </button>
+        </header>
+
+        <div style={{ padding: '0.75rem 1.4rem 0', borderBottom: '1px solid var(--border-subtle)' }}>
+          <div className="primary-nav" style={{ marginBottom: '0.75rem', width: 'fit-content' }}>
+            <button
+              type="button"
+              id="tab-modal-sync"
+              className={`nav-tab ${activeTab === 'sync' ? 'active' : ''}`}
+              onClick={() => setActiveTab('sync')}
+            >
+              <span>家里 / 公司电脑导入导出</span>
+            </button>
+            <button
+              type="button"
+              id="tab-modal-deepseek"
+              className={`nav-tab ${activeTab === 'deepseek' ? 'active' : ''}`}
+              onClick={() => setActiveTab('deepseek')}
+            >
+              <KeyRound size={14} />
+              <span>DeepSeek 接口配置</span>
+            </button>
+          </div>
+        </div>
+
+        {activeTab === 'sync' ? (
+          <div className="modal-body">
+            {syncMessage && (
+              <div className={`status-banner ${syncMessage.type}`}>{syncMessage.text}</div>
+            )}
+
+            <div className="form-field">
+              <span className="form-label">1. 导出当前电脑生词本与扩展词库</span>
+              <p className="form-hint">
+                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏状态、场景标签、个人实战笔记及通过 DeepSeek 新查过的词卡。
+              </p>
+              <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.25rem' }}>
+                <input
+                  type="text"
+                  id="input-device-label"
+                  className="form-input"
+                  style={{ flex: 1, fontSize: '0.84rem' }}
+                  value={deviceLabel}
+                  onChange={(e) => setDeviceLabel(e.target.value)}
+                  placeholder="标记来源设备（如：公司 Mac / 家里台式机）"
+                />
+                <button
+                  type="button"
+                  id="btn-export-json"
+                  className="btn btn-primary"
+                  onClick={handleExportJson}
+                >
+                  <FileJson size={15} />
+                  <span>导出 JSON 同步包</span>
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
+                <button type="button" id="btn-export-md" className="btn btn-sm" onClick={handleExportMarkdown}>
+                  <FileText size={14} />
+                  <span>导出 Markdown 讲义 (.md)</span>
+                </button>
+                <button type="button" id="btn-export-csv" className="btn btn-sm" onClick={handleExportCsv}>
+                  <FileSpreadsheet size={14} />
+                  <span>导出 Excel / Anki 表格 (.csv)</span>
+                </button>
+              </div>
+            </div>
+
+            <hr style={{ border: 'none', borderTop: '1px solid var(--border-subtle)', margin: 0 }} />
+
+            <div className="form-field">
+              <span className="form-label">2. 从另一台电脑导入同步包或词表文件</span>
+              <p className="form-hint">
+                推荐使用「智能增量合并」：自动合并两台电脑各自的收藏词、取标签并集、保留双方笔记并导入新查词条，不会覆盖丢失本机新增数据。
+              </p>
+
+              <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap', marginTop: '0.25rem' }}>
+                <select
+                  id="select-import-mode"
+                  className="form-input"
+                  style={{ fontSize: '0.84rem' }}
+                  value={importMode}
+                  onChange={(e) => setImportMode(e.target.value as 'merge' | 'replace')}
+                >
+                  <option value="merge">智能增量合并（推荐 · 双端不丢数据）</option>
+                  <option value="replace">全量覆盖本机数据</option>
+                </select>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  id="input-import-file"
+                  accept=".json,.txt,.csv"
+                  style={{ display: 'none' }}
+                  onChange={handleFileUpload}
+                />
+                <button
+                  type="button"
+                  id="btn-trigger-import-file"
+                  className="btn btn-primary"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload size={15} />
+                  <span>选择 .json / .txt 文件导入</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="textarea-batch-paste" className="form-label">
+                或者直接粘贴单词列表批量加入生词本（每行或逗号分隔）：
+              </label>
+              <textarea
+                id="textarea-batch-paste"
+                className="note-textarea"
+                value={pasteWordsText}
+                onChange={(e) => setPasteWordsText(e.target.value)}
+                placeholder="例如：bandwidth, push back, idempotent, sanity check"
+              />
+              {pasteWordsText.trim() && (
+                <button
+                  type="button"
+                  id="btn-batch-paste-import"
+                  className="btn btn-sm btn-primary"
+                  style={{ alignSelf: 'flex-start' }}
+                  onClick={handlePasteImport}
+                >
+                  <Download size={14} />
+                  <span>批量导入粘贴词条</span>
+                </button>
+              )}
+            </div>
+          </div>
+        ) : (
+          <form className="modal-body" onSubmit={handleSaveDeepSeek}>
+            <div className="status-banner info">
+              内置的 1,000+ 高频研发词条与 3,000+ 场景例句无需配置 API Key 即可离线秒查。配置 DeepSeek 接口后，可实时解析任意新词、长尾行话并自动缓存到本地。
+            </div>
+
+            {hasServerKey && (
+              <div className="status-banner success">
+                已检测到本地服务端环境变量 `DEEPSEEK_API_KEY`（配置于 `.env.local`），可直接调用 DeepSeek 查词。
+              </div>
+            )}
+
+            {dsSavedMsg && <div className="status-banner success">{dsSavedMsg}</div>}
+
+            <div className="form-field">
+              <label htmlFor="input-deepseek-key" className="form-label">
+                DeepSeek API Key（仅存储在当前电脑本地浏览器，不上传第三方）
+              </label>
+              <input
+                id="input-deepseek-key"
+                type="password"
+                className="form-input"
+                value={apiKey}
+                onChange={(e) => setApiKey(e.target.value)}
+                placeholder={hasServerKey ? '留空则默认使用 .env.local 中的密钥' : 'sk-...'}
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="input-deepseek-baseurl" className="form-label">
+                API Base URL
+              </label>
+              <input
+                id="input-deepseek-baseurl"
+                type="url"
+                className="form-input"
+                value={baseUrl}
+                onChange={(e) => setBaseUrl(e.target.value)}
+                placeholder="https://api.deepseek.com"
+              />
+            </div>
+
+            <div className="form-field">
+              <label htmlFor="input-deepseek-model" className="form-label">
+                模型名称 (Model)
+              </label>
+              <input
+                id="input-deepseek-model"
+                type="text"
+                className="form-input"
+                value={model}
+                onChange={(e) => setModel(e.target.value)}
+                placeholder="deepseek-chat"
+              />
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem' }}>
+              <button type="button" className="btn" onClick={onClose}>
+                关闭
+              </button>
+              <button type="submit" id="btn-save-deepseek-config" className="btn btn-primary">
+                保存配置
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+};

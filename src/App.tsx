@@ -1,0 +1,630 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeftRight,
+  Bookmark,
+  BookOpenCheck,
+  KeyRound,
+  Layers,
+  Moon,
+  Search,
+  Sparkles,
+  Sun,
+  X,
+} from 'lucide-react';
+import './App.css';
+import { BOOTSTRAP_ENTRY, loadBuiltinSeedWords } from './data/seedWords';
+import {
+  CATEGORY_META,
+  type EngineeringCategory,
+  type MasteryStatus,
+  type SavedWordRecord,
+  type WordEntry,
+} from './types/vocabulary';
+import {
+  getAllCustomEntries,
+  getAllSavedWords,
+  removeSavedWord,
+  saveCustomEntry,
+  saveOrUpdateWord,
+  toggleBookmarkWord,
+  updateWordMastery,
+  updateWordNoteAndTags,
+} from './services/storage';
+import { lookupWithDeepSeek } from './services/deepseek';
+import type { PlaybackSpeed } from './services/pronunciation';
+import { WordStudySheet } from './components/WordStudySheet';
+import { LexiconExplorerView } from './components/LexiconExplorerView';
+import { SavedNotebookView } from './components/SavedNotebookView';
+import { FlashcardReviewView } from './components/FlashcardReviewView';
+import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
+
+type NavTab = 'lookup' | 'lexicon' | 'saved' | 'review';
+
+const FEATURED_QUICK_TERMS = [
+  'bandwidth',
+  'address',
+  'push back',
+  'idempotent',
+  'nit',
+  'sanity check',
+  'slip',
+  'unblock',
+  'caveat',
+  'workaround',
+  'rollout',
+  'trade-off',
+];
+
+export function App() {
+  const [activeTab, setActiveTab] = useState<NavTab>('lookup');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('enlearn_theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
+    return 'light';
+  });
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
+
+  // Vocabulary & User Data State
+  const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
+  const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
+  const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
+  const [selectedTermKey, setSelectedTermKey] = useState<string>('bandwidth');
+
+  // Search & DeepSeek Lookup State
+  const [searchInput, setSearchInput] = useState('');
+  const [showDropdown, setShowDropdown] = useState(false);
+  const [highlightIdx, setHighlightIdx] = useState(0);
+  const [isLookingUpAi, setIsLookingUpAi] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+
+  // Modal & Review Deck State
+  const [modalState, setModalState] = useState<{ open: boolean; tab: 'sync' | 'deepseek' }>({
+    open: false,
+    tab: 'sync',
+  });
+  const [reviewDefaultDeck, setReviewDefaultDeck] = useState<'saved' | EngineeringCategory | undefined>(
+    undefined
+  );
+
+  const searchBoxRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    window.localStorage.setItem('enlearn_theme', theme);
+  }, [theme]);
+
+  const reloadLocalData = useCallback(async () => {
+    const [saved, custom] = await Promise.all([getAllSavedWords(), getAllCustomEntries()]);
+    setSavedWords(saved);
+    setCustomEntries(custom);
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    Promise.all([loadBuiltinSeedWords(), getAllSavedWords(), getAllCustomEntries()]).then(
+      ([builtin, saved, custom]) => {
+        if (mounted) {
+          setBuiltinWords(builtin);
+          setSavedWords(saved);
+          setCustomEntries(custom);
+        }
+      }
+    );
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setShowDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  // Combined Dictionary Map (Custom DeepSeek entries override or augment built-in 1,000+ entries)
+  const { allEntries, dictionaryMap } = useMemo(() => {
+    const map = new Map<string, WordEntry>();
+    for (const entry of builtinWords) {
+      map.set(entry.normalizedTerm, entry);
+    }
+    for (const custom of customEntries) {
+      map.set(custom.normalizedTerm, custom);
+    }
+    return {
+      allEntries: Array.from(map.values()),
+      dictionaryMap: map,
+    };
+  }, [builtinWords, customEntries]);
+
+  const savedMap = useMemo(
+    () => new Map(savedWords.map((item) => [item.normalizedTerm, item])),
+    [savedWords]
+  );
+
+  const currentEntry =
+    dictionaryMap.get(selectedTermKey) ||
+    builtinWords[0] ||
+    BOOTSTRAP_ENTRY;
+
+  const suggestions = useMemo(() => {
+    const q = searchInput.trim().toLowerCase();
+    if (!q) return [];
+    const exactOrPrefix: WordEntry[] = [];
+    const containsTerm: WordEntry[] = [];
+    const containsMeaning: WordEntry[] = [];
+
+    for (const item of allEntries) {
+      if (item.normalizedTerm === q || item.normalizedTerm.startsWith(q)) {
+        exactOrPrefix.push(item);
+      } else if (item.normalizedTerm.includes(q)) {
+        containsTerm.push(item);
+      } else if (
+        item.techMeaning.toLowerCase().includes(q) ||
+        item.generalMeaning.toLowerCase().includes(q)
+      ) {
+        containsMeaning.push(item);
+      }
+    }
+
+    exactOrPrefix.sort((a, b) => a.normalizedTerm.length - b.normalizedTerm.length);
+    return [...exactOrPrefix, ...containsTerm, ...containsMeaning].slice(0, 10);
+  }, [searchInput, allEntries]);
+
+  const selectWordEntry = (entry: WordEntry) => {
+    setSelectedTermKey(entry.normalizedTerm);
+    setActiveTab('lookup');
+    setShowDropdown(false);
+    setLookupError(null);
+  };
+
+  const handleDeepSeekLookup = async (rawTerm: string) => {
+    const clean = rawTerm.trim();
+    if (!clean) return;
+    setLookupError(null);
+    setIsLookingUpAi(true);
+    setShowDropdown(false);
+    try {
+      const entry = await lookupWithDeepSeek(clean);
+      await saveCustomEntry(entry);
+      await reloadLocalData();
+      setSelectedTermKey(entry.normalizedTerm);
+      setActiveTab('lookup');
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'DeepSeek 查词失败';
+      setLookupError(msg);
+    } finally {
+      setIsLookingUpAi(false);
+    }
+  };
+
+  const handleSearchSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const clean = searchInput.trim();
+    if (!clean) return;
+    const norm = clean.toLowerCase();
+
+    if (showDropdown && suggestions[highlightIdx] && highlightIdx > 0) {
+      selectWordEntry(suggestions[highlightIdx]);
+      return;
+    }
+
+    const exact = dictionaryMap.get(norm);
+    if (exact) {
+      selectWordEntry(exact);
+      return;
+    }
+
+    if (suggestions.length > 0 && suggestions[0].normalizedTerm === norm) {
+      selectWordEntry(suggestions[0]);
+      return;
+    }
+
+    if (/[\u4e00-\u9fff]/.test(clean) && suggestions.length > 0) {
+      selectWordEntry(suggestions[highlightIdx] ?? suggestions[0]);
+      return;
+    }
+
+    // Not in local 1,000+ bank -> invoke DeepSeek lookup!
+    await handleDeepSeekLookup(clean);
+  };
+
+  const handleToggleBookmark = async (entry: WordEntry) => {
+    const defaultTag = CATEGORY_META[entry.category]?.label
+      ? [CATEGORY_META[entry.category].label]
+      : [];
+    await toggleBookmarkWord(entry, defaultTag);
+    await reloadLocalData();
+  };
+
+  const handleChangeMastery = async (normalizedTerm: string, status: MasteryStatus) => {
+    await updateWordMastery(normalizedTerm, status, true);
+    await reloadLocalData();
+  };
+
+  const handleEnsureBookmarkedAndMark = async (entry: WordEntry, status: MasteryStatus) => {
+    const now = Date.now();
+    await saveOrUpdateWord({
+      normalizedTerm: entry.normalizedTerm,
+      term: entry.term,
+      masteryStatus: status,
+      tags: [CATEGORY_META[entry.category]?.label || '会前速刷'],
+      personalNote: '',
+      reviewCount: 1,
+      lastReviewedAt: now,
+      favoritedAt: now,
+      updatedAt: now,
+    });
+    await reloadLocalData();
+  };
+
+  const handleSaveNoteAndTags = async (
+    normalizedTerm: string,
+    updates: { personalNote?: string; tags?: string[] }
+  ) => {
+    await updateWordNoteAndTags(normalizedTerm, updates);
+    await reloadLocalData();
+  };
+
+  const handleRemoveSaved = async (normalizedTerm: string) => {
+    await removeSavedWord(normalizedTerm);
+    await reloadLocalData();
+  };
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand-group">
+            <div className="brand-mark" aria-hidden="true">
+              EN
+            </div>
+            <div className="brand-title-wrap">
+              <h1 className="brand-title">EnLearn 研发英语工作台</h1>
+              <span className="brand-subtitle">
+                跨国软件开发与项目进度沟通 · 美式发音 · 本地双端同步
+              </span>
+            </div>
+          </div>
+
+          <nav className="primary-nav" aria-label="主导航">
+            <button
+              type="button"
+              id="nav-tab-lookup"
+              className={`nav-tab ${activeTab === 'lookup' ? 'active' : ''}`}
+              onClick={() => setActiveTab('lookup')}
+            >
+              <Search size={15} />
+              <span>查词与解析</span>
+            </button>
+
+            <button
+              type="button"
+              id="nav-tab-lexicon"
+              className={`nav-tab ${activeTab === 'lexicon' ? 'active' : ''}`}
+              onClick={() => setActiveTab('lexicon')}
+            >
+              <Layers size={15} />
+              <span>千词题库</span>
+              <span className="nav-count">{allEntries.length}</span>
+            </button>
+
+            <button
+              type="button"
+              id="nav-tab-saved"
+              className={`nav-tab ${activeTab === 'saved' ? 'active' : ''}`}
+              onClick={() => setActiveTab('saved')}
+            >
+              <Bookmark size={15} />
+              <span>我的生词本</span>
+              <span className="nav-count">{savedWords.length}</span>
+            </button>
+
+            <button
+              type="button"
+              id="nav-tab-review"
+              className={`nav-tab ${activeTab === 'review' ? 'active' : ''}`}
+              onClick={() => setActiveTab('review')}
+            >
+              <BookOpenCheck size={15} />
+              <span>会前闪卡速刷</span>
+            </button>
+          </nav>
+
+          <div className="toolbar-actions">
+            <button
+              type="button"
+              id="btn-toggle-speed"
+              className="btn speed-pill"
+              onClick={() => setSpeed((s) => (s === 1.0 ? 0.8 : 1.0))}
+              title="切换美式英语发音语速（1.0x 会议常速 / 0.8x 慢速清晰跟读）"
+            >
+              US {speed.toFixed(1)}x
+            </button>
+
+            <button
+              type="button"
+              id="btn-open-sync"
+              className="btn"
+              onClick={() => setModalState({ open: true, tab: 'sync' })}
+              title="家里电脑与公司电脑导入/导出生词本"
+            >
+              <ArrowLeftRight size={15} />
+              <span>导入 / 导出</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-open-deepseek"
+              className="btn"
+              onClick={() => setModalState({ open: true, tab: 'deepseek' })}
+              title="配置 DeepSeek API 接口密钥"
+            >
+              <KeyRound size={15} />
+              <span>DeepSeek</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-toggle-theme"
+              className="btn btn-ghost"
+              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
+              aria-label="切换明暗主题"
+              title="切换明暗主题"
+            >
+              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="main-container">
+        {activeTab === 'lookup' && (
+          <>
+            <section className="lookup-search-panel" aria-label="研发英语查词搜索">
+              <div ref={searchBoxRef} style={{ position: 'relative' }}>
+                <form className="search-bar-row" onSubmit={handleSearchSubmit}>
+                  <div className="search-input-wrap">
+                    <Search size={18} className="search-icon" />
+                    <input
+                      id="input-word-lookup"
+                      type="text"
+                      className="search-input"
+                      value={searchInput}
+                      onFocus={() => setShowDropdown(true)}
+                      onChange={(e) => {
+                        setSearchInput(e.target.value);
+                        setHighlightIdx(0);
+                        setShowDropdown(true);
+                        if (lookupError) setLookupError(null);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowDown' && suggestions.length > 0) {
+                          e.preventDefault();
+                          setHighlightIdx((i) => (i + 1) % suggestions.length);
+                        } else if (e.key === 'ArrowUp' && suggestions.length > 0) {
+                          e.preventDefault();
+                          setHighlightIdx((i) => (i - 1 + suggestions.length) % suggestions.length);
+                        } else if (e.key === 'Escape') {
+                          setShowDropdown(false);
+                        }
+                      }}
+                      placeholder={`输入英文单词、短语或中文释义（内置 ${allEntries.length} 高频研发词秒查，未收录词自动调用 DeepSeek）...`}
+                      autoComplete="off"
+                    />
+                    {searchInput && (
+                      <button
+                        type="button"
+                        className="clear-search-btn"
+                        onClick={() => {
+                          setSearchInput('');
+                          setLookupError(null);
+                        }}
+                        aria-label="清空输入"
+                      >
+                        <X size={16} />
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    id="btn-submit-lookup"
+                    className="btn btn-primary"
+                    disabled={isLookingUpAi}
+                  >
+                    <Search size={16} />
+                    <span>{isLookingUpAi ? 'DeepSeek 解析中...' : '立即查词'}</span>
+                  </button>
+
+                  {searchInput.trim() && (
+                    <button
+                      type="button"
+                      id="btn-force-deepseek"
+                      className="btn"
+                      disabled={isLookingUpAi}
+                      onClick={() => handleDeepSeekLookup(searchInput)}
+                      title="直接调用 DeepSeek 生成全新研发语境解析与 3+ 场景例句"
+                    >
+                      <Sparkles size={15} />
+                      <span>AI 深度解析</span>
+                    </button>
+                  )}
+                </form>
+
+                {showDropdown && searchInput.trim() && (
+                  <div className="suggestions-dropdown" role="listbox">
+                    {suggestions.map((item, idx) => (
+                      <button
+                        key={item.normalizedTerm}
+                        type="button"
+                        className={`suggestion-item ${idx === highlightIdx ? 'highlighted' : ''}`}
+                        onClick={() => {
+                          setSearchInput(item.term);
+                          selectWordEntry(item);
+                        }}
+                      >
+                        <span className="suggestion-left">
+                          <span className="suggestion-term">{item.term}</span>
+                          {item.phonetic && (
+                            <span className="suggestion-phonetic">{item.phonetic}</span>
+                          )}
+                          <span className="word-pos">{item.pos}</span>
+                        </span>
+                        <span className="suggestion-meaning">{item.techMeaning}</span>
+                      </button>
+                    ))}
+
+                    <button
+                      type="button"
+                      className="suggestion-item"
+                      style={{ borderTop: suggestions.length > 0 ? '1px solid var(--border-subtle)' : 'none' }}
+                      onClick={() => handleDeepSeekLookup(searchInput)}
+                    >
+                      <span className="suggestion-left">
+                        <Sparkles size={14} style={{ color: 'var(--accent-text)' }} />
+                        <span className="suggestion-term" style={{ color: 'var(--accent-text)' }}>
+                          使用 DeepSeek 解析 “{searchInput.trim()}”
+                        </span>
+                      </span>
+                      <span className="suggestion-meaning">生成研发语境释义与 3+ 场景例句并缓存本地</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <div className="quick-chips-row">
+                <span className="quick-label">跨国协作高频热词：</span>
+                {FEATURED_QUICK_TERMS.map((term) => {
+                  const exists = dictionaryMap.get(term);
+                  return (
+                    <button
+                      key={term}
+                      type="button"
+                      className={`term-chip ${currentEntry?.normalizedTerm === term ? 'active' : ''}`}
+                      onClick={() => {
+                        if (exists) {
+                          setSearchInput('');
+                          selectWordEntry(exists);
+                        } else {
+                          setSearchInput(term);
+                          handleDeepSeekLookup(term);
+                        }
+                      }}
+                    >
+                      {term}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {lookupError && (
+                <div
+                  className="status-banner error"
+                  style={{
+                    marginTop: '0.9rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.75rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <span>{lookupError}</span>
+                  {lookupError.includes('Key') && (
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => setModalState({ open: true, tab: 'deepseek' })}
+                    >
+                      立即配置 DeepSeek Key
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {currentEntry && (
+              <WordStudySheet
+                key={`${currentEntry.normalizedTerm}:${savedMap.get(currentEntry.normalizedTerm)?.updatedAt ?? 0}`}
+                entry={currentEntry}
+                savedRecord={savedMap.get(currentEntry.normalizedTerm)}
+                speed={speed}
+                isRefreshingDeepSeek={isLookingUpAi}
+                onToggleBookmark={handleToggleBookmark}
+                onChangeMastery={handleChangeMastery}
+                onSaveNoteAndTags={handleSaveNoteAndTags}
+                onRefreshWithDeepSeek={handleDeepSeekLookup}
+              />
+            )}
+          </>
+        )}
+
+        {activeTab === 'lexicon' && (
+          <LexiconExplorerView
+            allEntries={allEntries}
+            savedMap={savedMap}
+            speed={speed}
+            onSelectEntry={selectWordEntry}
+            onToggleBookmark={handleToggleBookmark}
+          />
+        )}
+
+        {activeTab === 'saved' && (
+          <SavedNotebookView
+            savedWords={savedWords}
+            dictionaryMap={dictionaryMap}
+            speed={speed}
+            onSelectWord={(norm) => {
+              const entry = dictionaryMap.get(norm);
+              if (entry) {
+                selectWordEntry(entry);
+              } else {
+                const term = savedMap.get(norm)?.term || norm;
+                setActiveTab('lookup');
+                setSearchInput(term);
+                handleDeepSeekLookup(term);
+              }
+            }}
+            onChangeMastery={handleChangeMastery}
+            onRemoveSaved={handleRemoveSaved}
+            onOpenSyncModal={() => setModalState({ open: true, tab: 'sync' })}
+            onStartReviewSaved={() => {
+              setReviewDefaultDeck('saved');
+              setActiveTab('review');
+            }}
+          />
+        )}
+
+        {activeTab === 'review' && (
+          <FlashcardReviewView
+            allEntries={allEntries}
+            savedWords={savedWords}
+            dictionaryMap={dictionaryMap}
+            speed={speed}
+            defaultDeck={reviewDefaultDeck}
+            onMarkSavedMastery={handleChangeMastery}
+            onEnsureBookmarkedAndMark={handleEnsureBookmarkedAndMark}
+          />
+        )}
+      </main>
+
+      {modalState.open && (
+        <SyncAndSettingsModal
+          initialTab={modalState.tab}
+          savedWords={savedWords}
+          dictionaryMap={dictionaryMap}
+          onClose={() => setModalState((s) => ({ ...s, open: false }))}
+          onDataImported={reloadLocalData}
+        />
+      )}
+    </div>
+  );
+}
+
+export default App;

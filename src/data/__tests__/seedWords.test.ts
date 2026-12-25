@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { CATEGORY_META } from '../../types/vocabulary';
 import { loadBuiltinSeedWords } from '../seedWords';
 
-describe('Pre-populated Software Engineering & Embedded UI Lexicon', () => {
-  it('contains >= 1,140 unique high-frequency terms (including >= 120 embedded-ui) with valid categories, US phonetics, usages, and >=3 workplace scenario examples', async () => {
+describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', () => {
+  it('contains >= 1,230 unique high-frequency terms (including >= 120 embedded-ui and >= 90 home-appliances) with valid categories, US phonetics, usages, and >=3 workplace scenario examples', async () => {
     const words = await loadBuiltinSeedWords();
-    expect(words.length).toBeGreaterThanOrEqual(1140);
+    expect(words.length).toBeGreaterThanOrEqual(1230);
 
     const validCategories = new Set(Object.keys(CATEGORY_META));
     const seen = new Set<string>();
     let embeddedUiCount = 0;
+    let homeAppliancesCount = 0;
 
     for (const entry of words) {
       expect(entry.term.length).toBeGreaterThan(0);
@@ -18,9 +19,8 @@ describe('Pre-populated Software Engineering & Embedded UI Lexicon', () => {
       seen.add(entry.normalizedTerm);
 
       expect(validCategories.has(entry.category)).toBe(true);
-      if (entry.category === 'embedded-ui') {
-        embeddedUiCount++;
-      }
+      if (entry.category === 'embedded-ui') embeddedUiCount++;
+      if (entry.category === 'home-appliances') homeAppliancesCount++;
 
       expect(entry.phonetic.length).toBeGreaterThan(0);
       expect(entry.generalMeaning.length).toBeGreaterThan(0);
@@ -36,5 +36,6 @@ describe('Pre-populated Software Engineering & Embedded UI Lexicon', () => {
     }
 
     expect(embeddedUiCount).toBeGreaterThanOrEqual(120);
+    expect(homeAppliancesCount).toBeGreaterThanOrEqual(90);
   });
 });

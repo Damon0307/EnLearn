@@ -1,5 +1,6 @@
 export type EngineeringCategory =
   | 'embedded-ui'
+  | 'home-appliances'
   | 'project-progress'
   | 'code-review'
   | 'cross-team-comms'
@@ -24,6 +25,12 @@ export const CATEGORY_META: Record<EngineeringCategory, CategoryMeta> = {
     label: '嵌入式 UI 与 HMI',
     enLabel: 'Embedded UI & HMI',
     description: '帧缓冲、渲染管线、触控屏幕、Qt/LVGL、RTOS 与板级点亮调试',
+  },
+  'home-appliances': {
+    id: 'home-appliances',
+    label: '智能家电与控制',
+    enLabel: 'Smart Appliances',
+    description: '咖啡机、洗衣机、热泵烘干机、厨电温控、传感器与家电安规',
   },
   'project-progress': {
     id: 'project-progress',
@@ -136,11 +143,13 @@ export interface MergeSummary {
   addedSaved: number;
   updatedSaved: number;
   addedCustomEntries: number;
+  skippedDuplicates?: number;
   totalSavedAfter: number;
 }
 
 export const PRESET_SCENARIO_TAGS = [
   '嵌入式UI',
+  '智能家电',
   '项目进度',
   'DailyStandup',
   'CodeReview',

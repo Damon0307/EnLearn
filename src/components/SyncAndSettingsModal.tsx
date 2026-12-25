@@ -1,10 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Download, FileJson, FileSpreadsheet, FileText, KeyRound, Upload, X } from 'lucide-react';
+import {
+  Download,
+  FileJson,
+  FileSpreadsheet,
+  FileText,
+  KeyRound,
+  ListChecks,
+  Upload,
+  X,
+} from 'lucide-react';
 import type { MergeSummary, SavedWordRecord, WordEntry } from '../types/vocabulary';
 import {
   buildSyncPackage,
+  formatExistingWordsJson,
+  formatExistingWordsTxt,
   formatMarkdownHandbook,
   formatVocabularyCsv,
+  getRichImportTemplateJson,
   importVocabularyData,
   triggerFileDownload,
 } from '../services/storage';
@@ -32,6 +44,8 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   const [activeTab, setActiveTab] = useState<'sync' | 'deepseek'>(initialTab);
   const [deviceLabel, setDeviceLabel] = useState('公司电脑 / 家里电脑');
   const [importMode, setImportMode] = useState<'merge' | 'replace'>('merge');
+  const [skipDuplicates, setSkipDuplicates] = useState(true);
+  const [lexiconOnly, setLexiconOnly] = useState(true);
   const [pasteWordsText, setPasteWordsText] = useState('');
   const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(
     null
@@ -62,7 +76,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     );
     setSyncMessage({
       type: 'success',
-      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词与 ${pkg.customEntries.length} 个 DeepSeek 扩展词条），可在另一台电脑一键导入合并。`,
+      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词与 ${pkg.customEntries.length} 个扩展词条），可在另一台电脑一键导入合并。`,
     });
   };
 
@@ -86,10 +100,49 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     });
   };
 
-  const applySummaryMessage = (summary: MergeSummary) => {
+  const handleExportAllTermsTxt = () => {
+    const allEntries = Array.from(dictionaryMap.values());
+    const txt = formatExistingWordsTxt(allEntries);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    triggerFileDownload(`enlearn-existing-words-${dateStr}.txt`, txt, 'text/plain;charset=utf-8');
     setSyncMessage({
       type: 'success',
-      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，同步自定义 DeepSeek 词卡 ${summary.addedCustomEntries} 个（当前生词本共 ${summary.totalSavedAfter} 词）。`,
+      text: `已导出全量已有词目清单（共 ${allEntries.length} 词，TXT 纯文本，可直接发给 AI 做增量防重）。`,
+    });
+  };
+
+  const handleExportAllTermsJson = () => {
+    const allEntries = Array.from(dictionaryMap.values());
+    const json = formatExistingWordsJson(allEntries);
+    const dateStr = new Date().toISOString().slice(0, 10);
+    triggerFileDownload(
+      `enlearn-existing-words-${dateStr}.json`,
+      json,
+      'application/json;charset=utf-8'
+    );
+    setSyncMessage({
+      type: 'success',
+      text: `已导出全量已有词目防重索引（共 ${allEntries.length} 词，JSON 结构化格式）。`,
+    });
+  };
+
+  const handleDownloadTemplate = () => {
+    const tpl = getRichImportTemplateJson();
+    triggerFileDownload('enlearn-vocab-template.json', tpl, 'application/json;charset=utf-8');
+    setSyncMessage({
+      type: 'info',
+      text: '已下载完整词条导入 JSON 模板，请参照 docs/VOCAB_IMPORT_SPEC.md 填写音标、双层释义、常用搭配与至少 3 条场景例句后导入。',
+    });
+  };
+
+  const applySummaryMessage = (summary: MergeSummary) => {
+    const skipPart =
+      summary.skippedDuplicates && summary.skippedDuplicates > 0
+        ? `，已自动跳过重复词条 ${summary.skippedDuplicates} 个`
+        : '';
+    setSyncMessage({
+      type: 'success',
+      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，新增完整词条 ${summary.addedCustomEntries} 个${skipPart}（当前生词本共 ${summary.totalSavedAfter} 词）。`,
     });
   };
 
@@ -98,7 +151,10 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     if (!file) return;
     try {
       const content = await file.text();
-      const summary = await importVocabularyData(content, importMode, dictionaryMap);
+      const summary = await importVocabularyData(content, importMode, dictionaryMap, {
+        skipExistingEntries: skipDuplicates,
+        autoBookmarkRichEntries: !lexiconOnly,
+      });
       await onDataImported();
       applySummaryMessage(summary);
     } catch (err) {
@@ -219,14 +275,55 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
                   <span>导出 Excel / Anki 表格 (.csv)</span>
                 </button>
               </div>
+
+              <div
+                style={{
+                  marginTop: '0.65rem',
+                  paddingTop: '0.65rem',
+                  borderTop: '1px dashed var(--border-subtle)',
+                }}
+              >
+                <span className="form-label" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                  导出全量已有词目清单（增量防重 · 共 {dictionaryMap.size} 词）：
+                </span>
+                <div style={{ display: 'flex', gap: '0.45rem', marginTop: '0.35rem', flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    id="btn-export-all-terms-txt"
+                    className="btn btn-sm"
+                    onClick={handleExportAllTermsTxt}
+                  >
+                    <ListChecks size={14} />
+                    <span>已有词目表 (.txt)</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-export-all-terms-json"
+                    className="btn btn-sm"
+                    onClick={handleExportAllTermsJson}
+                  >
+                    <FileJson size={14} />
+                    <span>防重索引 (.json)</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-download-import-template"
+                    className="btn btn-sm"
+                    onClick={handleDownloadTemplate}
+                  >
+                    <Download size={14} />
+                    <span>下载导入模板 (.json)</span>
+                  </button>
+                </div>
+              </div>
             </div>
 
             <hr style={{ border: 'none', borderTop: '1px solid var(--border-subtle)', margin: 0 }} />
 
             <div className="form-field">
-              <span className="form-label">2. 从另一台电脑导入同步包或词表文件</span>
+              <span className="form-label">2. 导入同步包或完整词条包（含例句校验与防重）</span>
               <p className="form-hint">
-                推荐使用「智能增量合并」：自动合并两台电脑各自的收藏词、取标签并集、保留双方笔记并导入新查词条，不会覆盖丢失本机新增数据。
+                导入完整新词条 JSON 数组时会严格校验美式音标、双层释义、常用搭配及至少 3 条场景例句（规范见 `docs/VOCAB_IMPORT_SPEC.md`）。双电脑同步包支持「智能增量合并」。
               </p>
 
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap', marginTop: '0.25rem' }}>
@@ -258,6 +355,46 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
                   <Upload size={15} />
                   <span>选择 .json / .txt 文件导入</span>
                 </button>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.32rem', marginTop: '0.35rem' }}>
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.82rem',
+                    color: 'var(--text-secondary)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    id="chk-skip-duplicates"
+                    checked={skipDuplicates}
+                    onChange={(e) => setSkipDuplicates(e.target.checked)}
+                  />
+                  <span>自动跳过已有重复词条（增量防重）</span>
+                </label>
+
+                <label
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    fontSize: '0.82rem',
+                    color: 'var(--text-secondary)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <input
+                    type="checkbox"
+                    id="chk-lexicon-only"
+                    checked={lexiconOnly}
+                    onChange={(e) => setLexiconOnly(e.target.checked)}
+                  />
+                  <span>导入完整词条包时仅扩充词库（不自动全部加入生词本）</span>
+                </label>
               </div>
             </div>
 

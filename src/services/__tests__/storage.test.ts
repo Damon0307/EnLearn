@@ -126,4 +126,112 @@ describe('Home & Office PC Smart Merge Storage', () => {
     expect(summary.addedSaved).toBe(3);
     expect(summary.totalSavedAfter).toBe(3);
   });
+
+  it('rejects incomplete rich JSON entries with fewer than 3 scenario examples', async () => {
+    const invalidPack = JSON.stringify([
+      {
+        term: 'air purifier',
+        phonetic: '/er ˈpjʊrəfaɪər/',
+        pos: 'n.',
+        category: 'home-appliances',
+        generalMeaning: '空气净化器',
+        techMeaning: '带颗粒物传感器的智能空气净化设备',
+        usages: ['HEPA filter alert (滤网更换告警)', 'auto fan curve (自动风速曲线)'],
+        examples: [
+          {
+            scenario: '项目进度与站会 (Standup & Progress)',
+            en: 'I finished the PM2.5 ring animation for the air purifier display.',
+            zh: '我完成了空气净化器屏幕的 PM2.5 圆环动画。',
+          },
+        ],
+      },
+    ]);
+
+    await expect(importVocabularyData(invalidPack, 'merge')).rejects.toThrow(/至少 3 条完整场景例句/);
+  });
+
+  it('supports lexicon-only rich JSON import with duplicate skipping', async () => {
+    const builtinMap = new Map([
+      [
+        'heat pump',
+        {
+          term: 'heat pump',
+          normalizedTerm: 'heat pump',
+          phonetic: '/hiːt pʌmp/',
+          pos: 'n.',
+          category: 'home-appliances' as const,
+          generalMeaning: '热泵',
+          techMeaning: '热泵循环系统',
+          usages: ['heat pump dryer', 'defrost cycle'],
+          usageNote: 'test',
+          examples: [
+            { scenario: 'S1', en: 'Heat pump sentence one here.', zh: '例句一' },
+            { scenario: 'S2', en: 'Heat pump sentence two here.', zh: '例句二' },
+            { scenario: 'S3', en: 'Heat pump sentence three here.', zh: '例句三' },
+          ],
+        },
+      ],
+    ]);
+
+    const pack = JSON.stringify([
+      {
+        term: 'heat pump',
+        phonetic: '/hiːt pʌmp/',
+        pos: 'n.',
+        category: 'home-appliances',
+        generalMeaning: '热泵',
+        techMeaning: '重复词条应被跳过',
+        usages: ['heat pump dryer (热泵烘干机)', 'heat pump defrost (热泵化霜)'],
+        examples: [
+          { scenario: 'S1', en: 'Duplicate heat pump example one.', zh: '例句一' },
+          { scenario: 'S2', en: 'Duplicate heat pump example two.', zh: '例句二' },
+          { scenario: 'S3', en: 'Duplicate heat pump example three.', zh: '例句三' },
+        ],
+      },
+      {
+        term: 'air purifier',
+        phonetic: '/er ˈpjʊrəfaɪər/',
+        pos: 'n.',
+        category: 'home-appliances',
+        generalMeaning: '空气净化器',
+        techMeaning: '配备 PM2.5 与 HEPA 滤网监测的家用空气净化设备',
+        usages: [
+          'HEPA filter life alert (HEPA 滤网寿命提醒)',
+          'auto fan curve on air purifier (净化器自动风速曲线)',
+          'night sleep mode (夜间静音睡眠模式)',
+        ],
+        examples: [
+          {
+            scenario: '项目进度与站会 (Standup & Progress)',
+            en: 'I finished the PM2.5 ring animation for the air purifier display.',
+            zh: '我完成了空气净化器屏幕的 PM2.5 圆环动画。',
+          },
+          {
+            scenario: '代码评审与技术讨论 (Code Review & Tech)',
+            en: 'Clamp the air purifier fan speed in sleep mode so noise stays under 24 dBA.',
+            zh: '在睡眠模式下限制净化器风扇转速，让噪音保持在 24 分贝以下。',
+          },
+          {
+            scenario: '跨国异步沟通 (Slack & Email)',
+            en: 'QA asked whether the air purifier filter counter resets properly after a factory wipe.',
+            zh: '测试询问空气净化器滤网寿命计数器在恢复出厂后是否能正确清零。',
+          },
+        ],
+      },
+    ]);
+
+    const summary = await importVocabularyData(pack, 'merge', builtinMap, {
+      autoBookmarkRichEntries: false,
+      skipExistingEntries: true,
+    });
+
+    expect(summary.addedCustomEntries).toBe(1);
+    expect(summary.skippedDuplicates).toBe(1);
+    expect(summary.addedSaved).toBe(0);
+    expect(summary.totalSavedAfter).toBe(0);
+
+    const custom = await getAllCustomEntries();
+    expect(custom).toHaveLength(1);
+    expect(custom[0].normalizedTerm).toBe('air purifier');
+  });
 });

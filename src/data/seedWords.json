@@ -36952,5 +36952,2907 @@
         "zh": "因为实验室干净电源复现不了这起现场故障，现场应用工程师正把问题样机寄回给我们排查。"
       }
     ]
+  },
+  {
+    "term": "espresso machine",
+    "normalizedTerm": "espresso machine",
+    "phonetic": "/eˈspresoʊ məˈʃiːn/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "意式浓缩咖啡机",
+    "techMeaning": "意式咖啡机整机平台（涉及高压水泵、PID 控温、磨豆与冲煮头联动的复杂多外设家电产品线）",
+    "usages": [
+      "bean-to-cup espresso machine (全自动现磨意式咖啡机)",
+      "dual-boiler espresso machine (双锅炉高端意式咖啡机)",
+      "espresso machine brew UI flow (咖啡机冲煮界面交互流程)"
+    ],
+    "usageNote": "全球工程师最高频发音雷区：`espresso` 里绝对没有字母 **x**，必须读 `/eˈspresoʊ/`，千万别读成 `expresso`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I finalized the drink-carousel UI for the flagship espresso machine and flashed it onto EVT unit #4.",
+        "zh": "我完成了旗舰意式咖啡机的饮品轮播 UI，并已烧录到 4 号 EVT 工程样机上。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Block new brew commands whenever the espresso machine is already mid-rinse or entering descale lockout.",
+        "zh": "当意式咖啡机正在自动冲洗或处于除垢锁定状态时，必须拦截新的萃取指令。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could the Milan product team confirm which drink presets ship enabled on the EU espresso machine SKU?",
+        "zh": "米兰产品团队能否确认一下欧版意式咖啡机 SKU 默认预置启用哪几款饮品？"
+      }
+    ],
+    "pronunciationAlert": "espresso 中没有 x，读作 /eˈspresoʊ/，切勿读成 /ekˈspresoʊ/。"
+  },
+  {
+    "term": "brew group",
+    "normalizedTerm": "brew group",
+    "phonetic": "/bruː ɡruːp/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "冲煮器；萃取组件",
+    "techMeaning": "咖啡机核心可拆卸机械萃取总成（由步进/直流电机驱动压粉、密封、高压出水与排渣，UI 常需提示“冲煮器未装好/请清洁”）",
+    "usages": [
+      "removable brew group (可拆卸清洗的冲煮器组件)",
+      "brew group microswitch missing/open (冲煮器到位微动开关未闭合告警)",
+      "brew group lubrication reminder (冲煮器定期润滑保养提醒)"
+    ],
+    "usageNote": "也可叫 `brewing unit`；全自动咖啡机高频客诉就是渣盒或 `brew group` 没卡到位导致开机报错。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the brew group hall-sensor fault into a guided step-by-step animated error card.",
+        "zh": "我把冲煮器霍尔传感器未到位故障接进了分步动画引导报错卡片。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check motor current spikes before homing the brew group so jammed coffee grounds trigger a safe stall stop.",
+        "zh": "冲煮器归零复位前先检测电机电流尖峰，确保咖啡渣卡死时能安全堵转停机。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Support asked for a clearer icon showing how to latch the brew group back in after weekly rinsing.",
+        "zh": "客服希望换一张更直观的图示，教用户每周冲洗后如何把冲煮器卡扣装回原位。"
+      }
+    ]
+  },
+  {
+    "term": "grinder",
+    "normalizedTerm": "grinder",
+    "phonetic": "/ˈɡraɪndər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "研磨器；磨豆机",
+    "techMeaning": "内置磨豆电机总成（控制研磨时长/克重、卡豆堵转检测与空豆舱感知，是咖啡机噪声和电流监控重点部件）",
+    "usages": [
+      "integrated conical burr grinder (内置锥形刀盘磨豆机)",
+      "grinder stall / jam protection (磨豆机卡豆堵转保护)",
+      "dual-hopper grinder selection (双豆仓研磨切换)"
+    ],
+    "usageNote": "与 `bean hopper`（豆仓）和 `burr`（刀盘）常成组出现在咖啡机硬件规格与故障码文档中。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Tuning the grinder empty-bean current threshold stopped false out-of-beans alerts with light-roast beans.",
+        "zh": "调优磨豆机空仓电流阈值后，浅烘咖啡豆再也不会误报缺豆提醒了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Pause the grinder timeout counter if the user opens the bean hopper lid mid-dose.",
+        "zh": "如果用户在磨豆中途打开了豆仓盖，记得同步暂停磨豆计时器并停机。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware is testing a quieter brushless grinder motor for PVT; we'll verify updated RPM profiles next week.",
+        "zh": "硬件正在 PVT 阶段测试更静音的无刷磨豆电机，下周我们核对新转速曲线。"
+      }
+    ]
+  },
+  {
+    "term": "burr",
+    "normalizedTerm": "burr",
+    "phonetic": "/bɜːr/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "毛刺；磨豆刀盘",
+    "techMeaning": "研磨机精密合金/陶瓷磨芯刀盘（分锥刀 conical burr 与平刀 flat burr；咖啡机维护界面常提醒清理磨盘残粉或调整研磨刻度）",
+    "usages": [
+      "conical vs. flat steel burr (锥形磨盘与平刀钢制磨盘)",
+      "ceramic burr adjustment dial (陶瓷磨芯粗细调节拨盘)",
+      "zero-point burr calibration (磨盘零点校准)"
+    ],
+    "usageNote": "单音节词读作 `/bɜːr/`（同 bird 去掉 d 音），在工程图纸里 `burr` 也指注塑/钣金边缘“毛刺”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a burr cleaning reminder triggered every 500 ground shots on the maintenance screen.",
+        "zh": "我在保养界面加了一条每研磨 500 杯触发一次的磨豆刀盘清理提醒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Store the grinder burr zero-offset in factory NVS so users never lose calibration after a reset.",
+        "zh": "把磨盘零点偏移量存在出厂 NVS 分区，防止恢复出厂设置后丢失校准。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Barista QA warned that running the finest setting with empty hopper can make the steel burrs chirp and wear.",
+        "zh": "咖啡师测试提醒：空仓调到最细研磨档会让钢刀盘干磨发声加速磨损。"
+      }
+    ],
+    "pronunciationAlert": "读作 /bɜːr/（与 her/fur 押韵，卷舌清晰）。"
+  },
+  {
+    "term": "tamping",
+    "normalizedTerm": "tamping",
+    "phonetic": "/ˈtæmpɪŋ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "压实；捣平",
+    "techMeaning": "咖啡粉填压压饼工序（在全自动或半自动带助力压粉的咖啡机中，控制机械压粉力度与位置检测确保萃取阻力均匀）",
+    "usages": [
+      "automated tamping force sensor (自动压粉力度传感器)",
+      "consistent espresso tamping pressure (均匀稳定的浓缩粉饼压实压力)",
+      "tamping lever feedback screen (压粉手柄力度实时引导条)"
+    ],
+    "usageNote": "动词为 `tamp`（如 `tamp the coffee puck` 压实咖啡粉饼）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The assisted tamping screen now shows a live target bar in green once pressure hits 15–20 kg.",
+        "zh": "助力压粉引导页现在会在压力达到 15–20 公斤时实时点亮绿色目标条。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Apply a moving-average filter to the tamping load cell so brief mechanical jolts don't overshoot the gauge.",
+        "zh": "对压粉称重传感器做滑动平均滤波，避免机械瞬间震动让压力表指针跳变。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "UX wants to rename the 'Compacting' step string to 'Tamping' to match specialty coffee terminology.",
+        "zh": "UX 希望把界面步骤文案从“压紧”统一改成更专业的“Tamping（压粉）”。"
+      }
+    ]
+  },
+  {
+    "term": "extraction",
+    "normalizedTerm": "extraction",
+    "phonetic": "/ɪkˈstrækʃən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "提取；萃取",
+    "techMeaning": "咖啡高压萃取过程（监控泵压 Bar、水温、流速与出液克重，常区分 `under-extraction` 萃取不足与 `over-extraction` 过萃）",
+    "usages": [
+      "espresso extraction curve (意式萃取压力/流量实时曲线)",
+      "under-extraction vs. over-extraction hint (萃取不足与过萃的诊断提示)",
+      "target 25–30 second extraction window (25–30 秒目标萃取时间窗口)"
+    ],
+    "usageNote": "做带彩屏高端咖啡机 UI 时，“萃取计时 + 实时压力曲线图”是最核心卖点页面。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the live extraction timer and pressure curve chart running smoothly at 30 FPS on the round dial.",
+        "zh": "我完成了圆形表盘上的实时萃取计时器与压力曲线图，目前稳跑 30 FPS。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Trigger the extraction stop condition by cumulative flow-meter pulses rather than wall-clock seconds for accuracy.",
+        "zh": "按流量计累计脉冲数而非单纯秒数来停止萃取，出液杯量会精准得多。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "If extraction finishes under 18 seconds, our tuning tip should suggest dialing the grinder finer.",
+        "zh": "如果萃取不到 18 秒就结束了，界面调参提示应当建议用户把研磨度调细。"
+      }
+    ]
+  },
+  {
+    "term": "pre-infusion",
+    "normalizedTerm": "pre-infusion",
+    "phonetic": "/ˌpriː ɪnˈfjuːʒən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "预浸泡；预萃取",
+    "techMeaning": "咖啡低压预润湿阶段（正式 9 Bar 高压萃取前先以低压热水浸润粉饼几秒，防止通道效应并提升风味层次）",
+    "usages": [
+      "configurable pre-infusion duration (可调预浸泡时长，如 0–10 秒)",
+      "low-pressure pre-infusion phase (低压预浸泡润粉阶段)",
+      "display pre-infusion state before full pressure (加压前在界面清晰标注预浸泡阶段)"
+    ],
+    "usageNote": "写萃取状态机时通常拆为 `PREHEATING → PRE_INFUSION → EXTRACTION → PURGE` 四态。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I exposed the pre-infusion duration slider under Pro Brew Settings, synced over BLE with the companion app.",
+        "zh": "我在专业冲煮设置里放出了预浸泡时长滑条，并已与手机伴侣 App 蓝牙同步。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Transition cleanly from pre-infusion to full extraction pressure even if the user skips pre-infusion by setting 0 s.",
+        "zh": "即使用户把预浸泡设为 0 秒跳过，状态机也要能干净过渡到全压萃取。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should default pre-infusion stay at 3 seconds for espresso and disabled for Americano bypass recipes?",
+        "zh": "意式浓缩的默认预浸泡是保持 3 秒，而美式兑水配方默认关闭吗？"
+      }
+    ]
+  },
+  {
+    "term": "thermoblock",
+    "normalizedTerm": "thermoblock",
+    "phonetic": "/ˈθɜːrmoʊblɑːk/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "即热式铸铝加热块",
+    "techMeaning": "咖啡机瞬热式加热体（相比传统大锅炉升温极快、省水省电，但温度波动更敏感，需高频率 PID 控制与超温熔断保护）",
+    "usages": [
+      "fast-heating thermoblock unit (极速升温即热加热块)",
+      "dual thermoblock for simultaneous brew and steam (双加热块支持同时萃取与打奶泡)",
+      "thermoblock NTC over-temperature fault (加热块 NTC 超温保护报错)"
+    ],
+    "usageNote": "与传统 `boiler`（储水锅炉）相对，是现代家用全自动/半自动咖啡机最常见加热架构。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "After tuning the thermoblock PID gains, ready-to-brew warmup dropped to 22 seconds from cold power-on.",
+        "zh": "调优加热块 PID 参数后，冷机开机到可冲煮就绪耗时降到了 22 秒。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cut thermoblock heater relay power immediately if the NTC reading stays unchanged for 5 s while heating.",
+        "zh": "加热时若 NTC 温度连续 5 秒毫无上升，必须立刻切断加热块继电器防干烧失控。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our budget SKU uses a single thermoblock, so the UI must cool down briefly when switching from steam back to brew.",
+        "zh": "入门机型是单加热块方案，所以从蒸汽切回冲煮时界面必须展示短暂降温等待提示。"
+      }
+    ]
+  },
+  {
+    "term": "boiler",
+    "normalizedTerm": "boiler",
+    "phonetic": "/ˈbɔɪlər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "锅炉；加热水箱",
+    "techMeaning": "蓄水式密闭加热锅炉（高端咖啡机或商用蒸烤箱核心器件，温控热稳定性极佳，涉及水位探针防干烧、泄压安全阀及较长预热进度展示）",
+    "usages": [
+      "dual-boiler temperature control (双锅炉独立精确控温)",
+      "steam boiler pressure setpoint (蒸汽锅炉目标压力设定值)",
+      "boiler refill / air-bleed cycle (锅炉初次上水排气流程)"
+    ],
+    "usageNote": "在欧美暖通语境下，`boiler` 也常指家用燃气/电采暖锅炉（常拿来和 `heat pump` 热泵对比能耗）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The OLED screen now shows separate live temperatures for both the brew boiler and the steam boiler.",
+        "zh": "OLED 屏现已支持同时独立展示冲煮锅炉和蒸汽锅炉的实时温度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Never enable the steam boiler heater element until the high-level water probe reports filled.",
+        "zh": "在高水位探针确认锅炉注满之前，绝不允许给蒸汽锅炉加热管通电。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "When EU customers replace an old gas boiler with a heat pump, electricity tariff scheduling matters way more.",
+        "zh": "当欧洲客户把老燃气锅炉换成热泵时，联动电价谷峰调度就变得格外重要。"
+      }
+    ]
+  },
+  {
+    "term": "steam wand",
+    "normalizedTerm": "steam wand",
+    "phonetic": "/stiːm wɑːnd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "蒸汽棒",
+    "techMeaning": "咖啡机金属喷汽打奶管（高温烫伤风险高，固件需实现喷汽后自动吹扫防堵 `auto-purge`、温控截止及防烫安全提示）",
+    "usages": [
+      "auto-purge the steam wand after frothing (打完奶泡后自动喷汽吹扫蒸汽棒防奶垢堵塞)",
+      "steam wand temperature sensor (蒸汽棒牛奶测温探头)",
+      "descale and soak the steam wand tip (蒸汽棒喷头除垢浸泡提醒)"
+    ],
+    "usageNote": "注意 `wand` 读作 `/wɑːnd/`（a 发圆口音 /ɑː/，不要读成 /wænd/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the automatic steam wand purge countdown that triggers five seconds after flipping the wand upright.",
+        "zh": "我做完了蒸汽棒回位五秒后自动触发的高温吹扫防堵倒计时提示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the hot-surface warning icon lit until the steam wand temperature drops below 55 °C.",
+        "zh": "在蒸汽棒温度降到 55℃ 以下之前，必须持续点亮高温防烫警示图标。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "UX wants three presets on the auto steam wand screen: Latte, Cappuccino, and Flat White microfoam.",
+        "zh": "UX 希望在自动蒸汽棒界面上提供三档奶泡预设：拿铁、卡布奇诺与澳白微奶泡。"
+      }
+    ]
+  },
+  {
+    "term": "milk frother",
+    "normalizedTerm": "milk frother",
+    "phonetic": "/mɪlk ˈfrɔːθər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "打奶泡器",
+    "techMeaning": "自动奶泡系统组件（全自动咖啡机卡布奇诺牛奶管路模块，UI 需支持奶沫厚度调节、牛奶管路冲洗及防变质冷藏提醒）",
+    "usages": [
+      "integrated milk frother carafe (一体式可拆牛奶奶缸打泡器)",
+      "milk frother rinse reminder (牛奶管路定时冲洗卫生提示)",
+      "dairy vs. oat-milk frother profile (纯牛奶与燕麦奶专属打泡温度曲线)"
+    ],
+    "usageNote": "发音注意 `frother` 中 th 发**清音 `/θ/`**（同 think），重音在第一音节 `/ˈfrɔːθər/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added plant-milk temperature profiles to the milk frother menu so oat milk stops overheating past 60 °C.",
+        "zh": "我在打奶泡菜单里增加了植物奶温度档，燕麦奶打发时不再超过 60℃ 过热分层。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Remind users to run a hot-water flush through the milk frother whenever they finish a milk-based drink.",
+        "zh": "用户每次做完含奶饮品后，界面都应引导执行一次牛奶打泡器热水冲洗。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Food-safety testers flagged that the milk frother hygiene prompt shouldn't be dismissible permanently.",
+        "zh": "食品安全测试员指出，奶泡管路清洁卫生提醒不允许被用户设置为永久不再提示。"
+      }
+    ],
+    "pronunciationAlert": "frother 中的 th 发清音 /θ/（同 think），读作 /ˈfrɔːθər/。"
+  },
+  {
+    "term": "descaling",
+    "normalizedTerm": "descaling",
+    "phonetic": "/diːˈskeɪlɪŋ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "除水垢；除垢程序",
+    "techMeaning": "涉水家电除水垢保养流程（咖啡机、蒸汽烤箱、电热水壶与滚筒洗衣机根据水硬度与累计升数自动提醒并运行柠檬酸除垢循环）",
+    "usages": [
+      "guided descaling wizard (分步引导式除垢向导界面)",
+      "descaling interval based on water hardness (根据水质硬度动态计算的除垢周期)",
+      "mandatory descaling lockout after grace period (超出宽限杯数后的强制除垢锁定)"
+    ],
+    "usageNote": "动词为 `descale`（`descale the machine`）；咖啡机与蒸烤设备最核心的售后防堵维护词！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I rebuilt the seven-step descaling wizard with clearer tank-empty/refill animations based on usability testing.",
+        "zh": "结合可用性测试反馈，我重构了七步除垢向导界面，把倒空和加满水箱动画做得更直观。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Persist the current descaling step index in Flash so a power outage mid-cycle resumes safely with a rinse.",
+        "zh": "把当前除垢步骤序号实时写入 Flash，确保除垢中途断电后重启能安全续跑清水冲洗步骤。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Customers in hard-water regions like Munich asked whether they can postpone descaling by ten cups during guests' visits.",
+        "zh": "慕尼黑等高硬度水质地区的客户询问，家里来客人时能否先延迟十杯再执行除垢。"
+      }
+    ],
+    "pronunciationAlert": "重音在第二音节 /diːˈskeɪlɪŋ/（scale 同称重/刻度），切勿读成 /ˈdeskælɪŋ/。"
+  },
+  {
+    "term": "drip tray",
+    "normalizedTerm": "drip tray",
+    "phonetic": "/drɪp treɪ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "接水盘；沥水托盘",
+    "techMeaning": "咖啡机底部废液与冲洗水托盘（配备电极式或浮子式满水传感器，以及托盘拔出微动开关，UI 需及时拦截冲洗防止溢水）",
+    "usages": [
+      "empty the drip tray prompt (提示用户“请清空接水盘”)",
+      "drip tray full float/electrode sensor (接水盘满水浮子/电极检测传感器)",
+      "drip tray removed safety interlock (接水盘抽出时阻止自动冲洗的安全联锁)"
+    ],
+    "usageNote": "在除湿机和冰箱底部接化霜水的盘子也常用 `drip tray` 或 `drain pan`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Debouncing the drip tray full contacts for 1.5 s stopped false alarms when steam condensation briefly bridged the pins.",
+        "zh": "给接水盘满水电极增加 1.5 秒消抖后，蒸汽凝露短暂连线再也不会误报接水盘满了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Suppress the auto-rinse cycle on shutdown if the drip tray presence switch reads open.",
+        "zh": "如果关机时检测到接水盘已被抽走未插回，必须跳过自动冲洗以防污水直接流到台面。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "QA reported the 'Empty Drip Tray' alert stays stuck on screen for five seconds after reinserting the tray.",
+        "zh": "测试反馈重新插回接水盘后，“请清空接水盘”提示还在屏幕上滞留五秒才消失。"
+      }
+    ]
+  },
+  {
+    "term": "bean hopper",
+    "normalizedTerm": "bean hopper",
+    "phonetic": "/biːn ˈhɑːpər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "咖啡豆仓",
+    "techMeaning": "咖啡机顶部储豆料斗（常配红外/电容缺豆传感器、盖子开合霍尔检测，双豆仓机型还支持 UI 切换普通豆/低因豆）",
+    "usages": [
+      "bean hopper empty alert (咖啡豆仓缺豆告警)",
+      "dual bean hopper selection UI (双豆仓风味选择界面)",
+      "bean hopper lid interlock switch (豆仓盖开启即停磨豆安全联锁)"
+    ],
+    "usageNote": "工程中 `hopper` 泛指漏斗状加料仓（咖啡豆仓、制冰机储冰斗等）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added quick-toggle icons for the left and right bean hoppers so users can pick decaf with one tap.",
+        "zh": "我加上了左右双豆仓快速切换图标，用户点一下就能切换成低因咖啡豆。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Halt the grinder motor immediately when the bean hopper lid reed switch opens.",
+        "zh": "一旦检测到豆仓盖干簧管开关打开，必须立刻停掉磨豆电机防手指受伤。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Oily dark-roast beans tend to bridge inside the bean hopper—let's double-check our empty-bean retry logic.",
+        "zh": "出油多的深烘豆容易在豆仓壁架桥卡住——我们再复核一下缺豆提示后的重试逻辑。"
+      }
+    ]
+  },
+  {
+    "term": "water reservoir",
+    "normalizedTerm": "water reservoir",
+    "phonetic": "/ˈwɔːtər ˈrezərvwɑːr/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "储水箱",
+    "techMeaning": "家电内置可拆卸清水箱（咖啡机、蒸烤箱、加湿器与拖地机器人常见部件，带缺水检测与滤芯寿命追踪；也常叫 `water tank`）",
+    "usages": [
+      "refill the water reservoir banner (提示“请加满水箱”横幅)",
+      "water reservoir filter cartridge tracker (水箱净水滤芯寿命计数器)",
+      "capacitive low-level water reservoir sensor (电容式水箱低水位传感器)"
+    ],
+    "usageNote": "欧美说明书常用正式词 `water reservoir`；注意 `reservoir` 末尾读 `/vwɑːr/`，极易读错！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The OLED screen now pauses a brew mid-cup if the water reservoir runs dry and resumes once refilled.",
+        "zh": "现在若冲煮中途水箱没水，OLED 屏会暂停当前杯，用户加水放回后即可断点续萃。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Reset the water filter counter only after the user confirms replacing the cartridge inside the water reservoir.",
+        "zh": "只有在用户明确确认更换了水箱内的滤芯后，才允许清零滤芯寿命计数器。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "UX simplified the string from 'Replenish Water Reservoir' to 'Refill Water Tank' to fit smaller displays.",
+        "zh": "为了适配小屏宽度，UX 把文案从正式的“Replenish Water Reservoir”精简成了“Refill Water Tank”。"
+      }
+    ],
+    "pronunciationAlert": "读作 /ˈrezərvwɑːr/（重音在首音节 rez，末尾 -voir 读类似 vwar）。"
+  },
+  {
+    "term": "portafilter",
+    "normalizedTerm": "portafilter",
+    "phonetic": "/ˌpɔːrtəˈfɪltər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "咖啡手柄（带滤碗）",
+    "techMeaning": "半自动意式咖啡机可拆金属粉碗手柄（分单双杯粉碗、58 mm 商用口径，部分智能机带卡扣锁定检测传感器）",
+    "usages": [
+      "lock the portafilter into the group head (将咖啡手柄旋紧卡入冲煮头)",
+      "single vs. double basket portafilter (单杯与双杯粉碗手柄)",
+      "preheat the portafilter reminder (萃取前预热咖啡手柄引导提示)"
+    ],
+    "usageNote": "重音在 `fɪl` 或双音节均衡：`/ˌpɔːrtəˈfɪltər/`（源于 portable filter）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I updated the startup animation to remind beginners to flush hot water through the portafilter before brewing.",
+        "zh": "我更新了开机引导动画，提醒新手先放一点热水预热咖啡手柄再萃取。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Show a lock-icon warning if pressure extraction is requested before the portafilter twist sensor closes.",
+        "zh": "如果咖啡手柄旋转到位传感器尚未闭合就触发加压萃取，界面要立刻弹出锁头警示。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should the UI detect single- vs. double-shot portafilter baskets automatically, or ask users to tap 1x / 2x?",
+        "zh": "UI 这边是要自动识别单双杯手柄粉碗，还是让用户手动点选单份/双份？"
+      }
+    ],
+    "pronunciationAlert": "读作 /ˌpɔːrtəˈfɪltər/（porta + filter），不是 /pɔːrtˈfɪltər/。"
+  },
+  {
+    "term": "crema",
+    "normalizedTerm": "crema",
+    "phonetic": "/ˈkremə/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "意式浓缩金黄油脂层",
+    "techMeaning": "意式咖啡表面绵密的黄金泡沫油脂（衡量压力曲线、粉粗细与豆子新鲜度的视觉指标，常出现在咖啡机参数调节提示文案中）",
+    "usages": [
+      "rich golden crema (丰厚金黄的浓缩油脂层)",
+      "thin crema troubleshooting tip (油脂稀薄的排查调参建议)",
+      "crema preservation pressure profile (保留油脂的柔性降压萃取曲线)"
+    ],
+    "usageNote": "意大利语借词，美音读 **`/ˈkremə/`**（元音同 red/bread，绝不要读成英语单词 `cream` 的 `/kriːm/`！）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a brief crema troubleshooting hint inside the Brew Advisor popup for users pulling pale shots.",
+        "zh": "我在冲煮顾问弹窗里新增了一句关于咖啡油脂偏淡的排查调参小提示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the copy spellchecked as `crema` rather than `cream` across all coffee recipe descriptions.",
+        "zh": "检查所有咖啡配方文案，统一拼写为 `crema` 而不是普通单词 `cream`。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The sensory lab confirmed our 9-bar flat profile yields thicker crema than the old ramping curve.",
+        "zh": "感官测评实验室确认，新的恒定 9 Bar 萃取曲线比旧爬坡曲线打出的油脂更厚实。"
+      }
+    ],
+    "pronunciationAlert": "意大利语借词，读作 /ˈkremə/（e 发短音同 bread），不是 /kriːmə/。"
+  },
+  {
+    "term": "grind size",
+    "normalizedTerm": "grind size",
+    "phonetic": "/ɡraɪnd saɪz/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "研磨粗细度",
+    "techMeaning": "咖啡粉颗粒粗细挡位（从极细 espresso 到中粗 pour-over/French press；UI 中常与萃取时间联动推荐往细调还是往粗调）",
+    "usages": [
+      "dial in the optimal grind size (精调校准出最佳研磨粗细度)",
+      "electronic grind size selector (电动步进研磨粗细调节旋钮)",
+      "recommended grind size per bean roast (按烘焙度推荐的研磨粗细档位)"
+    ],
+    "usageNote": "咖啡机行业说“调整研磨度找对味道”地道动词短语是 **`dial in`**（如 `dial in the grind size`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a visual particle-scale graphic on the grind size picker so users see fine vs. coarse intuitively.",
+        "zh": "我在研磨粗细选择器上加了颗粒大小直观刻度图，用户一眼就能看懂细粉和粗粉。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Invert the dial mapping only in the hardware encoder driver so `grind size` index 1 always means finest.",
+        "zh": "只在编码器驱动里反转映射方向，确保应用层 `grind size` 索引 1 始终代表最细档。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "If shots choke below 0.5 ml/s, the UI guidance should nudge users two clicks coarser on grind size.",
+        "zh": "如果萃取流速堵到低于 0.5 ml/s，界面引导应该提醒用户把研磨度往粗调两格。"
+      }
+    ]
+  },
+  {
+    "term": "brew strength",
+    "normalizedTerm": "brew strength",
+    "phonetic": "/bruː streŋθ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "冲煮浓度",
+    "techMeaning": "咖啡浓淡设定挡位（界面上常以 1–5 颗咖啡豆图标表示，底层实际对应研磨粉量克重或水粉比例调整）",
+    "usages": [
+      "five-level brew strength selector (五档豆量浓度选择器)",
+      "save preferred brew strength to user profile (将偏好的浓度保存至个人饮品方案)",
+      "mild / regular / extra-strong brew strength (淡/标准/特浓三档浓度)"
+    ],
+    "usageNote": "发音注意 `strength` 结尾包含 `/ŋθ/`，读作 `/streŋθ/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We linked the five-bean brew strength widget directly to the grinder dose map in grams.",
+        "zh": "我把五颗豆浓度调节控件直接关联到了以克重为单位的磨豆出粉量表。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Clamp brew strength options dynamically for small ristretto cups so wet pucks don't overflow the chamber.",
+        "zh": "针对小杯浓萃配方动态限制最大粉量浓度，避免粉饼过满撑溢萃取腔。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should the machine remember the last selected brew strength per profile or reset to medium on reboot?",
+        "zh": "机器重启后是按个人账号记住上次选的浓度，还是统一复位回中等浓度？"
+      }
+    ]
+  },
+  {
+    "term": "rinse cycle",
+    "normalizedTerm": "rinse cycle",
+    "phonetic": "/rɪns ˈsaɪkəl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "漂洗 / 冲洗周期",
+    "techMeaning": "1. （咖啡机/洗碗机）开机或关机时的自动热水管路冲洗程序；2. （洗衣机）洗涤后排出洗涤剂泡沫的清水漂洗阶段",
+    "usages": [
+      "auto startup/shutdown rinse cycle (开关机自动管路冲洗程序)",
+      "extra rinse cycle for sensitive skin (面向敏感肌肤的额外强化漂洗模式)",
+      "skip rinse cycle prompt (可跳过的快捷冲洗提示)"
+    ],
+    "usageNote": "跨咖啡机、洗碗机与洗衣机三大品类通用的高频家电词；`rinse` 元音短促，读作 `/rɪns/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding a clear progress ring during the 12-second startup rinse cycle reduced premature cup placements in user tests.",
+        "zh": "在开机 12 秒自动冲洗期间加上进度环后，用户测试里过早放咖啡杯接废水的失误少了很多。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Allow users to add up to three extra rinse cycles on the allergy-care wash program without exceeding timer limits.",
+        "zh": "允许用户在抗过敏洗衣程序里额外叠加最多三次漂洗，同时不要超出总时长上限。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "EU energy testers checked how much cold water the auto rinse cycle consumes before certifying the eco badge.",
+        "zh": "欧盟能效测试机构在颁发环保标识前，专门核查了自动冲洗周期消耗多少冷水。"
+      }
+    ]
+  },
+  {
+    "term": "induction cooktop",
+    "normalizedTerm": "induction cooktop",
+    "phonetic": "/ɪnˈdʌkʃən ˈkʊktɑːp/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "嵌入式电磁灶",
+    "techMeaning": "高频电磁感应灶具（北美称 `induction cooktop`，欧洲称 `induction hob`，需支持锅具检测、滑条控温、童锁与防溢水关机 UI）",
+    "usages": [
+      "bridge two zones on an induction cooktop (电磁灶双烹饪区桥接联动)",
+      "pan-detection alert on induction cooktop (锅具移走/不匹配检测提醒)",
+      "power-boost mode on induction cooktop (大火力爆炒瞬时增压模式)"
+    ],
+    "usageNote": "记住美欧用词差异：北美团队说 **`cooktop`**，英国/欧洲同事常说 **`hob`**！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the swipe-slider power UI for all four cooking zones on the 36-inch induction cooktop.",
+        "zh": "我完成了 36 寸电磁灶四个加热区的滑动条火力控制 UI。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the residual-heat `H` indicator blinking on the induction cooktop until glass temperature drops under 60 °C.",
+        "zh": "在微晶玻璃面板温度降到 60℃ 以下之前，电磁灶余温烫手标识 `H` 必须持续亮起。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Spill-over tests showed soup boiling across the glass can mimic touches on the induction cooktop slider.",
+        "zh": "防溢测试表明沸汤漫过玻璃面板时，容易在电磁灶电容滑条上触发误触。"
+      }
+    ]
+  },
+  {
+    "term": "hob",
+    "normalizedTerm": "hob",
+    "phonetic": "/hɑːb/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "炉灶台面（英式/欧式）",
+    "techMeaning": "欧洲厨电团队（德/英/意）对燃气灶、电陶炉或电磁灶台面的统称（对应美式 `cooktop` 或 `stovetop`）",
+    "usages": [
+      "built-in induction hob (嵌入式电磁灶台面)",
+      "hob-to-hood wireless sync (灶具与油烟机无线烟灶联动)",
+      "hob zone timer buzzer (炉灶分区倒计时蜂鸣器)"
+    ],
+    "usageNote": "跟德国博世/西门子或英国客户协作时，规格书里满屏都是 `hob` 和 `hob-to-hood`，早知道秒懂！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "BLE hob-to-hood pairing now kicks the extractor fan up automatically whenever a zone hits Boost.",
+        "zh": "蓝牙烟灶联动现已跑通，任一灶头开启爆炒强档时油烟机会自动升档抽风。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use localization keys so UK English displays `Hob Locked` while US English renders `Cooktop Locked`.",
+        "zh": "通过本地化词条区分，英式英语显示 `Hob Locked`，美式英语显示 `Cooktop Locked`。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The Munich hardware team sent updated capacitive glass cutouts for the 60 cm induction hob.",
+        "zh": "慕尼黑硬件团队发来了 60 厘米电磁灶新版触控玻璃面板的开孔图纸。"
+      }
+    ],
+    "pronunciationAlert": "美音读作 /hɑːb/（与 job/rob 押韵）。"
+  },
+  {
+    "term": "convection oven",
+    "normalizedTerm": "convection oven",
+    "phonetic": "/kənˈvekʃən ˈʌvən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "热风对流烤箱",
+    "techMeaning": "内置循环热风风扇的烤箱（欧洲常简称为 `fan oven`；软件常需控制上下管、热风环绕、蒸汽辅助及精准温度曲线）",
+    "usages": [
+      "true European convection oven mode (带背部环绕发热管的热风对流烘烤模式)",
+      "convection oven door-open pause (烤箱开门即停风扇与加热保护)",
+      "multi-stage bake recipe on convection oven (烤箱多阶段复合烘烤菜谱曲线)"
+    ],
+    "usageNote": "与热泵、空调讨论的“对流 heat convection”同源；`oven` 读作 `/ˈʌvən/`（同 love）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I completed the multi-stage recipe editor allowing users to chain preheat, steam bake, and convection oven roast.",
+        "zh": "我做完了多段菜谱编辑器，用户可串联预热、蒸汽烘烤和热风烤三个阶段。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cut the convection oven fan immediately when the door switch opens so hot air doesn't blast the user's face.",
+        "zh": "炉门微动开关一断开必须立刻停掉热风风扇，防止滚烫热气扑面喷出。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should our convection oven auto-convert standard bake recipes down by 25 °F unless the user overrides it?",
+        "zh": "热风对流烤箱是否默认帮用户把普通烘烤菜谱温度自动调低 25 华氏度？"
+      }
+    ]
+  },
+  {
+    "term": "preheat",
+    "normalizedTerm": "preheat",
+    "phonetic": "/ˌpriːˈhiːt/",
+    "pos": "v. / n.",
+    "category": "home-appliances",
+    "generalMeaning": "预热",
+    "techMeaning": "烤箱/空气炸锅/蒸箱达到目标烘焙温度前的升温阶段（UI 需平滑展示当前实时腔温与预计还需几分钟就绪）",
+    "usages": [
+      "preheat progress bar to target setpoint (升温至目标设定温度的预热进度条)",
+      "skip preheat for frozen foods (冷冻食材可跳过预热直烤)",
+      "audible chime when preheat completes (预热到达温度后蜂鸣提示放菜)"
+    ],
+    "usageNote": "经典 UX 坑：当升温接近目标温度最后 5°C 变慢时，千万别让进度条卡在 99% 半天不动！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I smoothed the preheat progress arc against measured cavity temperatures so it never stalls at 99%.",
+        "zh": "我按实测腔体升温曲线平滑了预热进度弧，彻底避免了卡在 99% 不动的问题。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Require a subtle confirmation beep when exiting preheat, and transition into the holding timer automatically.",
+        "zh": "预热结束时鸣叫一声提醒用户，并自动进入恒温保温等待计时态。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Culinary team asked whether the rapid preheat option draws more peak current than a 15A US kitchen circuit allows.",
+        "zh": "烹饪团队问了一嘴：极速预热功能的峰值电流会不会超出北美家庭厨房 15A 插座上限？"
+      }
+    ]
+  },
+  {
+    "term": "air fryer",
+    "normalizedTerm": "air fryer",
+    "phonetic": "/er ˈfraɪər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "空气炸锅",
+    "techMeaning": "高速热风循环炸锅品类/烤箱内置模式（UI 高频交互包括翻面提醒 `shake reminder`、双炸篮同步完成 `smart finish`）",
+    "usages": [
+      "mid-cycle shake reminder in air fryer (空气炸锅中途摇晃翻面提醒)",
+      "dual-basket air fryer sync cook (双仓空气炸锅同步出锅倒计时)",
+      "auto-pause when pulling out the air fryer basket (抽出炸篮自动暂停加热与计时)"
+    ],
+    "usageNote": "双仓空气炸锅的“两边的菜时间不同但同时烤完出锅”地道英文叫 **`Sync Finish`** 或 **`Match Cook`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The dual-basket air fryer sync logic is now passing QA: Zone 2 delays automatically so both finish together.",
+        "zh": "双仓空气炸锅同步出锅逻辑现已通过测试：2 号仓会自动延时启动让两边同时完成。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Schedule the air fryer shake reminder at 50% remaining time only for fries, wings, and nuggets presets.",
+        "zh": "仅在薯条、鸡翅和鸡块这三个预设程序里，于剩余一半时间时触发翻面摇晃提醒。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Product wants the air fryer mode promoted onto the main oven dial since it's the #1 requested shortcut.",
+        "zh": "产品想把空气炸模式直接放到烤箱主旋钮首页，因为这是用户呼声最高的快捷功能。"
+      }
+    ]
+  },
+  {
+    "term": "broil",
+    "normalizedTerm": "broil",
+    "phonetic": "/brɔɪl/",
+    "pos": "v. / n.",
+    "category": "home-appliances",
+    "generalMeaning": "顶部炙烤；烧烤（美式）",
+    "techMeaning": "烤箱顶部高功率直辐射炙烤模式（北美叫 **`broil`**，英国/欧洲/澳洲叫 **`grill`**！UI 常配高/低两档及限时防烤焦保护）",
+    "usages": [
+      "high / low broil setting (强档/弱档顶部炙烤模式)",
+      "leave oven door slightly ajar or closed on broil (炙烤时炉门微开或闭合的安规差异)",
+      "auto-shutoff timer on broil mode (炙烤模式防忘关自动断电定时器)"
+    ],
+    "usageNote": "极高频美欧术语差异：北美烤箱写 **`Broil`**，欧版/英版烤箱写 **`Grill`**！读作 `/brɔɪl/`（双元音 /ɔɪ/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a safety max-duration cap of 30 minutes on the high broil mode to pass UL certification.",
+        "zh": "我给强档炙烤模式加上了最长 30 分钟的安全限时保护，以满足 UL 安规认证要求。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Map `MODE_TOP_RADIANT` to `Broil` in `en-US` and `Grill` in `en-GB` inside the string table.",
+        "zh": "在文案表里把顶部辐射烤模式在美区映射为 `Broil`，英区映射为 `Grill`。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Remind testers that the convection fan disables during broil on this cavity revision per thermal spec.",
+        "zh": "提醒测试同事，按热设计规范本版腔体开启炙烤时会自动关闭热风循环风扇。"
+      }
+    ],
+    "pronunciationAlert": "双元音读作 /brɔɪl/（与 oil/boil 同韵）。"
+  },
+  {
+    "term": "meat probe",
+    "normalizedTerm": "meat probe",
+    "phonetic": "/miːt proʊb/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "探针温度计；肉类测温针",
+    "techMeaning": "插入食材内部测芯温的有线/无线传感器（高端烤箱、慢煮机必备配件，UI 需支持目标芯温设定与到位自动停止保温）",
+    "usages": [
+      "wireless BLE meat probe integration (无线蓝牙测温探针接入)",
+      "core target temperature via meat probe (基于探针芯温自动停火控制)",
+      "meat probe unplugged fault handling (烹饪中途拔出探针的异常提示)"
+    ],
+    "usageNote": "规格书里也常叫 **`food probe`** 或 **`temperature probe`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Plugging in the wired meat probe now auto-switches the oven footer to display live core vs. target temperature.",
+        "zh": "现在插入有线探针后，烤箱底栏会自动切出实时食材芯温与目标温度对照显示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Switch from core-temp termination back to a safe fallback warning if the meat probe disconnects mid-roast.",
+        "zh": "若烘烤中途探针意外断开，切勿一直加热不停，应立刻回退到安全告警提示。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Don't forget both Celsius and Fahrenheit doneness presets for the meat probe on US/EU firmware builds.",
+        "zh": "欧美版固件别忘了同时配齐探针生熟度预设的摄氏与华氏两套温度表。"
+      }
+    ]
+  },
+  {
+    "term": "range hood",
+    "normalizedTerm": "range hood",
+    "phonetic": "/reɪndʒ hʊd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "抽油烟机（美式）",
+    "techMeaning": "厨房排风油烟机（北美叫 `range hood`，欧洲叫 `cooker hood` 或 `extractor hood`；涉及风速档位、延时关机、照明色温及滤油网清洗计时）",
+    "usages": [
+      "range hood grease filter wash alert (油烟机金属滤油网清洗计时提醒)",
+      "delayed shutoff mode on range hood (烹饪后延时低速排风自动关机)",
+      "hood-to-hob wireless ventilation control (烟灶联动自动调风速)"
+    ],
+    "usageNote": "注意 `range` 在美国厨电里指“炉灶烤箱一体机”，所以上方烟机叫 `range hood`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I completed the 4-speed touch slider and LED strip dimmer UI for the island range hood.",
+        "zh": "我完成了岛台抽油烟机的四档风速触控滑条与 LED 照明调光界面。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Count grease-filter hours weighted by fan speed so high-speed frying prompts range hood cleaning sooner.",
+        "zh": "按风速加权累计滤油网工作时长，爆炒强档用得越多越早提醒清洗油烟机滤网。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Building codes in Germany require locking out the range hood when a wood stove window sensor reads closed.",
+        "zh": "德国建筑规范要求：当壁炉门窗传感器处于闭合状态时，必须联动互锁禁止油烟机强抽。"
+      }
+    ]
+  },
+  {
+    "term": "dishwasher",
+    "normalizedTerm": "dishwasher",
+    "phonetic": "/ˈdɪʃˌwɑːʃər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "洗碗机",
+    "techMeaning": "家用/商用自动洗碗机平台（涉及预冲洗、主洗、高温漂洗、自动开门烘干 `auto-open dry`、地面投射剩余时间灯及盐/亮碟剂提示）",
+    "usages": [
+      "dishwasher auto-open door drying (洗碗机结束自动弹门散湿烘干)",
+      "floor-projected dishwasher time-remaining beam (洗碗机地面投影剩余时间灯)",
+      "dishwasher turbidity soil sensor (洗碗机光学浊度脏污传感器自动调时)"
+    ],
+    "usageNote": "全嵌入式洗碗机（fully integrated）把操作屏藏在门板顶边缘，开门操作完再关门启动是特色 UX 流程。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added the half-load toggle and soil-sensor time recalculation display to the dishwasher cycle screen.",
+        "zh": "我在洗碗机程序界面加上了半载节能开关和浊度重算剩余时长显示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Wait until the door stays closed for 4 seconds before starting the dishwasher drain and fill sequence.",
+        "zh": "检测到舱门稳定闭合 4 秒后，再正式启动洗碗机排水与进水流程。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "German UX asked whether our dishwasher Eco 50 °C display can show estimated kWh and liters alongside runtime.",
+        "zh": "德国 UX 询问洗碗机节能 50℃ 档界面能否在耗时旁边同步显示预估耗电度数与用水升数。"
+      }
+    ]
+  },
+  {
+    "term": "rinse aid",
+    "normalizedTerm": "rinse aid",
+    "phonetic": "/rɪns eɪd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "亮碟剂；漂洗助剂",
+    "techMeaning": "洗碗机专用表面活性助干剂（消除玻璃杯水渍并加速余热烘干；UI 需支持余量不足告警与 1–6 档投放量调节）",
+    "usages": [
+      "low rinse aid indicator icon (亮碟剂余量不足警示灯/图标)",
+      "adjust rinse aid dosage level (调节亮碟剂投放档位)",
+      "refill rinse aid dispenser prompt (提示加注亮碟剂)"
+    ],
+    "usageNote": "与洗碗机软水盐（`dishwasher salt` / `water softener salt`）常在洗碗机维护设置页成对出现。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I connected both the salt and rinse aid optical sensors to persistent low-level badges on the dishwasher home screen.",
+        "zh": "我已把软水盐与亮碟剂两个光学低液位传感器接到了洗碗机首页常驻角标上。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Suppress the low rinse aid icon during the active wash phase if the user toggled '3-in-1 tab' mode.",
+        "zh": "如果用户开启了“三合一洗碗块”模式，请隐藏亮碟剂余量不足提示。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Beta testers left cloudy glass complaints until we bumped default rinse aid dosage from level 2 to level 4.",
+        "zh": "内测用户一直反馈玻璃杯有水渍发雾，直到我们把默认亮碟剂投放量从 2 档调到了 4 档。"
+      }
+    ]
+  },
+  {
+    "term": "washing machine",
+    "normalizedTerm": "washing machine",
+    "phonetic": "/ˈwɑːʃɪŋ məˈʃiːn/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "洗衣机",
+    "techMeaning": "家用/商用洗衣机整机平台（分滚筒 front-loader 与波轮/搅拌顶开式 top-loader，涵盖洗涤程序、称重感应、水位控制与门锁安全联锁）",
+    "usages": [
+      "front-load vs. top-load washing machine (滚筒洗衣机与波轮/顶开式洗衣机)",
+      "washing machine cycle estimator (洗衣机剩余洗涤时间预估算法)",
+      "washer-dryer combo unit (洗烘一体机)"
+    ],
+    "usageNote": "口语与文档里常简称为 **`washer`**（与 `dryer` 成对出现）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wrapped up the rotary cycle selector UI for the 24-inch front-load washing machine and checked contrast under lab LEDs.",
+        "zh": "我完成了 24 寸滚筒洗衣机的旋钮程序选择 UI，并在实验室灯光下复核了屏幕对比度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ensure the washing machine pauses heating immediately if water intake drops below the low-pressure threshold.",
+        "zh": "如果进水压力跌破低水压阈值，洗衣机必须立刻暂停加热防干烧。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "European QA asked whether our washing machine UI complies with the latest energy-label Eco 40-60 naming rules.",
+        "zh": "欧洲测试同事问我们洗衣机 UI 是否符合最新能效标签上的 Eco 40-60 命名规范。"
+      }
+    ]
+  },
+  {
+    "term": "tumble dryer",
+    "normalizedTerm": "tumble dryer",
+    "phonetic": "/ˈtʌmbəl ˈdraɪər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "滚筒烘干机",
+    "techMeaning": "滚筒式干衣机（分直排式 vented、冷凝式 condenser 和高能效热泵式 heat pump 三大架构，核心控制含正反转防缠绕、湿度传感停机与滤网清理提示）",
+    "usages": [
+      "heat-pump tumble dryer (热泵式滚筒烘干机)",
+      "reversible drum rotation on tumble dryer (烘干机正反转防床单打结)",
+      "vented vs. condenser tumble dryer (直排式与冷凝式烘干机)"
+    ],
+    "usageNote": "北美日常常简称为 **`dryer`**，欧洲与澳洲工程规格书最常写 **`tumble dryer`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I updated the tumble dryer dashboard to display both condensate-tank fill reminders and lint-filter alerts.",
+        "zh": "我更新了滚筒烘干机主界面，现可分别提示冷凝水箱已满和毛屑滤网待清理。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Always trigger a 10-minute cool-down tumble at the end of a high-heat tumble dryer cycle before unlocking.",
+        "zh": "在高温烘干程序结束解锁前，务必执行 10 分钟冷风降温翻滚阶段以防烫手和起火风险。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "When pairing our washer with the tumble dryer over Wi-Fi, the dryer should pre-select the matching fabric cycle.",
+        "zh": "洗衣机与滚筒烘干机 Wi-Fi 联动时，烘干机应自动预选与刚洗完面料匹配的烘干程序。"
+      }
+    ]
+  },
+  {
+    "term": "wash cycle",
+    "normalizedTerm": "wash cycle",
+    "phonetic": "/wɑːʃ ˈsaɪkəl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "洗涤程序 / 洗涤周期",
+    "techMeaning": "洗衣机完整运行程序（如 Cotton 棉麻、Synthetics 化纤、Wool 羊毛、Delicates 轻柔，串联预洗、主洗、加热、漂洗与高速脱水阶段）",
+    "usages": [
+      "select a wash cycle via rotary knob (通过旋钮选择洗涤程序)",
+      "remaining wash cycle time update (实时更新洗涤程序剩余时间)",
+      "custom downloadable wash cycle (手机 App 推送的自定义云端洗涤程序)"
+    ],
+    "usageNote": "家电研发里 `cycle`（而非 `program` 或 `task`）是描述一整套洗衣/烘干/洗碗运行模式最地道的词！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "All 14 wash cycles now display live phase badges for filling, heating, washing, rinsing, and spinning.",
+        "zh": "全部 14 个洗涤程序现已能实时显示进水、加热、洗涤、漂洗与脱水阶段徽章。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Lock out incompatible spin-speed options when the Wool wash cycle is selected to prevent fabric shrinkage.",
+        "zh": "选中羊毛洗涤程序时必须锁定禁用高转速脱水选项，防止衣物缩水变形。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Product wants to trim the top-level wash cycle list from 18 down to 10 core icons to reduce clutter on the 4.3-inch LCD.",
+        "zh": "产品希望把一级洗涤程序从 18 个精简到 10 个核心图标，降低 4.3 寸屏的视觉拥挤感。"
+      }
+    ]
+  },
+  {
+    "term": "spin speed",
+    "normalizedTerm": "spin speed",
+    "phonetic": "/spɪn spiːd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "脱水转速",
+    "techMeaning": "洗衣机甩干滚筒转速（单位 RPM，如 `No Spin`、`400`、`800`、`1200`、`1400`、`1600 RPM`，直接决定残余含水率与振动噪声）",
+    "usages": [
+      "cap max spin speed for delicate fabrics (限制轻柔面料最高脱水转速)",
+      "ramp spin speed smoothly through resonance bands (平稳跳过共振频段逐步拉升脱水转速)",
+      "1400 RPM spin speed rating (1400 转/分钟最高甩干规格)"
+    ],
+    "usageNote": "如果测试说“高速甩干机身抖动剧烈”，要联合电控排查 `unbalanced load` 与 `spin speed ramp`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the dynamic RPM cap table so the UI disables 1400 RPM spin speed when Hand Wash is active.",
+        "zh": "我接好了动态转速上限表，选择手洗档时界面会自动屏蔽 1400 转脱水选项。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Step down spin speed automatically instead of aborting the wash if the drum hits a mild imbalance twice.",
+        "zh": "若内筒连续两次轻微偏心，应自动降一档脱水转速继续完成甩干，而不是直接报错停机。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Apartment customers in Tokyo value a quiet 800 RPM night mode that limits peak spin speed after 9 PM.",
+        "zh": "东京公寓用户非常看重静音夜间模式，晚上 9 点后自动限制最高脱水转速到 800 转。"
+      }
+    ]
+  },
+  {
+    "term": "drum",
+    "normalizedTerm": "drum",
+    "phonetic": "/drʌm/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "滚筒；内筒",
+    "techMeaning": "滚筒洗衣机/烘干机的不锈钢旋转内筒（UI 涉及 `drum light` 筒内照明灯控制、`drum clean` 筒自洁及停机时检测内筒完全停转再解锁门）",
+    "usages": [
+      "LED drum light auto-off timer (筒内 LED 照明灯自动熄灭计时)",
+      "drum stopped zero-speed lock check (内筒转速归零后才允许解锁仓门)",
+      "drum capacity rated in kg / cubic feet (滚筒额定洗涤容量：公斤/立方英尺)"
+    ],
+    "usageNote": "美式顶开波轮机常叫 `tub` 或 `basket`，滚筒洗烘机一律叫 **`drum`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The white LED drum light now fades on smoothly whenever the door latch opens during loading or unloading.",
+        "zh": "现在无论装衣还是取衣，只要打开门锁，白色 LED 筒内照明灯就会平滑渐亮。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Never release the door lock solenoid until the tachometer confirms the drum has been at zero RPM for two seconds.",
+        "zh": "在转速表确认内筒已停转归零满两秒之前，绝不允许释放电磁门锁。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Could Mechanical verify whether the new drum baffle geometry shifts the acoustic noise peak at 1200 RPM?",
+        "zh": "结构团队能否确认一下新版内筒提升筋形状是否会改变 1200 转时的噪声峰值？"
+      }
+    ]
+  },
+  {
+    "term": "agitator",
+    "normalizedTerm": "agitator",
+    "phonetic": "/ˈædʒɪteɪtər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "搅拌柱；波轮搅动器",
+    "techMeaning": "北美顶开式洗衣机中央高耸的竖向螺旋搅拌柱（洗净力强但占空间，区别于底部扁平旋盘 `impeller`）",
+    "usages": [
+      "dual-action center-post agitator (双动作中央搅拌柱洗衣机)",
+      "removable agitator top-load SKU (可拆卸搅拌柱顶开机型)",
+      "agitator reversal duty cycle (搅拌柱正反转动作占空比)"
+    ],
+    "usageNote": "北美顶开市场极其讲究 **`agitator` vs. `impeller`** 两条产品线，发音重音在首音节 `/ˈædʒɪteɪtər/`（gi 读 /dʒɪ/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our platform UI now detects the SKU flag at boot to display either the agitator or impeller load-fill guide.",
+        "zh": "我们的平台 UI 现在开机就能识别机型标志位，自动切换显示搅拌柱版或波轮盘版的放衣引导图。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Drop the agitator stroke angle when the water-level sensor indicates a light single-garment load.",
+        "zh": "当水位传感器判定只有极少量衣物时，自动减小搅拌柱摆动行程角。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "US retail partners requested highlighting our deep-clean agitator mode directly on the main cycle dial.",
+        "zh": "美国零售渠道要求把“强力搅拌深洗”模式直接摆上主旋钮一级入口。"
+      }
+    ],
+    "pronunciationAlert": "重音在第一音节 /ˈædʒɪteɪtər/，gi 读 /dʒɪ/（类似 agile）。"
+  },
+  {
+    "term": "impeller",
+    "normalizedTerm": "impeller",
+    "phonetic": "/ɪmˈpelər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "叶轮；扁平波轮盘",
+    "techMeaning": "1. （顶开式洗衣机）底部扁平旋转波轮盘（省空间、护衣、省水，区别于中央柱 `agitator`）；2. （水泵/风扇）排水泵或烘道风机叶轮",
+    "usages": [
+      "impeller wash plate (底部扁平波轮盘)",
+      "drain pump impeller blocked alert (排水泵叶轮被异物卡住告警)",
+      "impeller balance spin profile (波轮洗衣机防偏心匀布转速曲线)"
+    ],
+    "usageNote": "重音在第二音节 `/ɪmˈpelər/`；在洗衣机与洗碗机排水故障日志里常提到 `jammed pump impeller`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a quick illustrated card showing users how to clear a coin jamming the drain pump impeller.",
+        "zh": "我新增了一张图文引导卡片，教用户如何取出卡住排水泵叶轮的硬币等异物。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Run a brief reverse pulse on the impeller if drain current stalls before throwing a fatal pump error.",
+        "zh": "如果排水泵电流堵转，先尝试短暂反转脉冲抖脱异物，再决定是否报致命故障码。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Reminder for the top-load UI copy: impeller models need a gentler folding-load diagram than agitator models.",
+        "zh": "顶开洗衣机文案提醒：波轮盘款型的放衣演示图需要比搅拌柱款型更贴合“平放轻压”示意。"
+      }
+    ],
+    "pronunciationAlert": "重音在第二音节 /ɪmˈpelər/（pel 同 propel 推进）。"
+  },
+  {
+    "term": "detergent dispenser",
+    "normalizedTerm": "detergent dispenser",
+    "phonetic": "/dɪˈtɜːrdʒənt dɪˈspensər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "洗涤剂分配盒",
+    "techMeaning": "洗衣机/洗碗机洗涤液投放抽屉（分手动多格抽屉和自动投放泵盒，UI 需提醒余量不足、抽屉未推紧或切换浓缩液剂量）",
+    "usages": [
+      "bulk detergent dispenser drawer (大容量自动投放洗涤剂抽屉)",
+      "detergent dispenser empty alert (洗涤剂仓空液位告警)",
+      "clean the detergent dispenser reminder (定期清洗料盒残留提醒)"
+    ],
+    "usageNote": "注意 `detergent` 重音在第二音节 `/dɪˈtɜːrdʒənt/`；高端机常用 `i-DOS` / `auto-dosing` 描述自动投放料盒。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added separate fill-level bars for the main liquid and bleach bays inside the detergent dispenser view.",
+        "zh": "我在洗涤剂料盒界面里分别加上了主洗衣液仓和漂白剂仓的余量进度条。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Disable the auto-dose button immediately if the detergent dispenser reed switch reports the drawer is pulled open.",
+        "zh": "只要霍尔/干簧管检测到料盒抽屉处于拉出状态，必须立刻禁用自动投放开关。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Concentrated detergents vary wildly across regions, so let's default the detergent dispenser ratio to EU 30 ml/L.",
+        "zh": "各地区浓缩洗衣液浓度差异很大，我们默认先把料盒配比标定按欧标 30 ml/L 预设。"
+      }
+    ]
+  },
+  {
+    "term": "fabric softener",
+    "normalizedTerm": "fabric softener",
+    "phonetic": "/ˈfæbrɪk ˈsɔːfənər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "衣物柔顺剂",
+    "techMeaning": "最后一次漂洗时自动冲入的柔顺护衣液（在自动投放洗衣机 UI 上单独占一个槽位，且运动速干/毛巾等程序常默认关闭）",
+    "usages": [
+      "fabric softener compartment / tank (柔顺剂专属投放仓)",
+      "skip fabric softener for sportswear (运动速干衣程序自动禁用柔顺剂)",
+      "low fabric softener notification (柔顺剂余量偏低提醒)"
+    ],
+    "usageNote": "`softener` 中的字母 t **完全静音不发音**，读作 `/ˈsɔːfənər/`（同 soften）！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The new dual-tank setup screen lets users assign Compartment B to either fabric softener or a second detergent.",
+        "zh": "新的双仓配置页现在允许用户把 B 仓自由指定为柔顺剂或第二款洗衣液。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Default the fabric softener pump to OFF on the Outdoor/Waterproof cycle so breathable membranes stay intact.",
+        "zh": "冲锋衣防水透气程序默认必须关闭柔顺剂投放泵，以免堵塞衣物防水微孔。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Field service saw clogged siphons when users poured thick viscous fabric softener without dilution guidance.",
+        "zh": "售后反馈用户倒入高粘稠柔顺剂未稀释会导致虹吸管堵塞，建议界面补一句提示。"
+      }
+    ],
+    "pronunciationAlert": "softener 中的 t 不发音，读作 /ˈsɔːfənər/。"
+  },
+  {
+    "term": "auto-dosing",
+    "normalizedTerm": "auto-dosing",
+    "phonetic": "/ˈɔːtoʊ ˌdoʊsɪŋ/",
+    "pos": "n. / adj.",
+    "category": "home-appliances",
+    "generalMeaning": "自动精准投放",
+    "techMeaning": "智能洗衣机/洗碗机根据衣物重量、脏污程度与水硬度自动计算并泵入精确毫升数洗涤液的功能",
+    "usages": [
+      "auto-dosing peristaltic pump (自动投放蠕动泵)",
+      "calibrate auto-dosing viscosity / ml per shot (校准自动投放粘稠度与每泵毫升数)",
+      "override auto-dosing for powder detergent (倒洗衣粉时临时关闭自动投放)"
+    ],
+    "usageNote": "欧洲高端家电最火卖点词之一，相关界面常需提供“浓度档位 + 手动临时关闭本次投放”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The auto-dosing calibration screen is done, letting users dial dosage from 15 ml to 90 ml based on bottle labels.",
+        "zh": "自动投放校准页已完成，用户可按洗衣液瓶身说明设定 15–90 毫升基础用量。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Scale auto-dosing volume proportionally to both measured load weight and configured water hardness level.",
+        "zh": "自动投放剂量必须同时结合称重衣量与用户设定的水质硬度系数按比例折算。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Let's show an explicit badge when auto-dosing is bypassed so users don't forget to add detergent manually.",
+        "zh": "当用户手动跳过自动投放时请展示显眼角标，免得忘了往抽屉里加洗衣粉。"
+      }
+    ]
+  },
+  {
+    "term": "drain pump",
+    "normalizedTerm": "drain pump",
+    "phonetic": "/dreɪn pʌmp/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "排水泵",
+    "techMeaning": "洗衣机、洗碗机与热泵烘干机底部排出废水的电动水泵（最易发生硬币/毛发堵塞或排水管折弯超时报错）",
+    "usages": [
+      "drain pump timeout fault (排水超时故障码，如 E20/OE)",
+      "drain pump clean-out filter door (机身底部排水泵过滤器清理口)",
+      "pre-drain check before unlocking the door (解锁仓门前先确认排空水位)"
+    ],
+    "usageNote": "洗衣机高频售后故障码之一，界面文案一般引导检查 `drain hose`（排水管是否弯折）与 `pump filter`（右下角排污滤网）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I paired the E24 drain pump timeout code with a two-frame illustration showing how to clean the front coin trap.",
+        "zh": "我把 E24 排水泵超时故障码配上了两步插图，引导用户清理右下角杂物滤网。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Abort heating immediately and fire the drain pump if the pressure switch detects excess suds or overfill.",
+        "zh": "如果水位压力开关检测到过量泡沫或超高水位，立即断加热并强启排水泵排险。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Test team heard brief gurgling when the drain pump runs dry at cycle end; checking end-of-drain pressure cutoff.",
+        "zh": "测试反映程序末尾排水泵抽空时咕噜响声偏大，正在核查排空压力截止阈值。"
+      }
+    ]
+  },
+  {
+    "term": "inlet valve",
+    "normalizedTerm": "inlet valve",
+    "phonetic": "/ˈɪnlet vælv/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "进水电磁阀",
+    "techMeaning": "控制冷/热水流入洗衣机、洗碗机或咖啡机的电磁水阀（常用于检测水龙头未开、低水压进水超时及漏水保护关阀）",
+    "usages": [
+      "cold/hot dual water inlet valve (冷热水双路进水电磁阀)",
+      "inlet valve fill timeout error (进水阀注水超时报错，常见于水龙头未开)",
+      "AquaStop safety inlet valve (带防爆管截流阀的进水管)"
+    ],
+    "usageNote": "与 `outlet/drain valve`（排水阀）对应；北美常见冷热双进水管洗衣机，欧洲几乎全是单冷水进水靠机器内加热。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I built the 'Check Water Faucet' help dialog triggered when the inlet valve misses target level after 4 minutes.",
+        "zh": "我做好了“请检查水龙头是否开启”弹窗，在进水阀注水 4 分钟未达水位时弹出。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "De-energize the inlet valve immediately upon fault or watchdog reset via fail-safe hardware pull-down.",
+        "zh": "利用硬件下拉电阻保证故障或看门狗复位瞬间进水阀立即断电关闭，防淹水。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Confirming the EU variant only wires a single cold inlet valve while US keeps separate hot and cold feeds.",
+        "zh": "确认一下：欧版只接单路冷水进水阀，美版则保留冷热双路进水。"
+      }
+    ]
+  },
+  {
+    "term": "door interlock",
+    "normalizedTerm": "door interlock",
+    "phonetic": "/dɔːr ˈɪntərlɑːk/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "门安全联锁装置",
+    "techMeaning": "电控仓门防误开安全锁（滚筒洗衣机高水位/高温/高速甩干、烤箱高温自清洁及微波炉运行时强制锁死门钩防烫防甩伤）",
+    "usages": [
+      "PTC / solenoid door interlock (PTC 热敏延时锁 / 瞬时电磁门锁)",
+      "add-garment pause waits for door interlock release (中途添衣暂停需等待门锁安全解锁)",
+      "door interlock fault prevents cycle start (门锁故障阻止启动运行)"
+    ],
+    "usageNote": "欧洲与北美安规（IEC 60335 / UL）红线器件，涉及门锁 UI 状态灯（锁定中/解锁中/可打开）切忌抢先熄灭。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a pulsing padlock indicator while the door interlock waits for hot water temperature to cool below 50 °C.",
+        "zh": "当门安全联锁等待筒内热水降至 50℃ 以下期间，界面现会闪烁显示等待解锁图标。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Never show 'Ready to Open' until the door interlock feedback pin actually reads unlocked.",
+        "zh": "在门锁状态反馈引脚确实读到已解锁电平之前，绝不能提前显示“可以开门”。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Compliance requires the pyrolytic oven door interlock to stay engaged until cavity temp drops below 280 °C.",
+        "zh": "安规认证强制要求高温自清洁烤箱在腔体温度降到 280℃ 以下前保持门锁锁死。"
+      }
+    ]
+  },
+  {
+    "term": "child lock",
+    "normalizedTerm": "child lock",
+    "phonetic": "/tʃaɪld lɑːk/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "童锁",
+    "techMeaning": "防止儿童误触面板的按键/触控锁定模式（几乎所有家电 UI 必备功能，通常长按 3 秒开启/解除，且需在关机重启后按规范决定是否保持锁定）",
+    "usages": [
+      "long-press 3s to toggle child lock (长按 3 秒开启或解除童锁)",
+      "override child lock on power/emergency stop key (童锁生效时仍保留电源急停键可用)",
+      "locked-screen toast reminder when child lock is active (童锁期间点击屏幕弹出解锁指引)"
+    ],
+    "usageNote": "UX 常见好评细节：开启 `child lock` 后若用户误点了任意键，屏幕要闪一下“长按锁键 3 秒解锁”引导，而不是毫无反应让人以为死机。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Tapping any control while child lock is active now triggers a subtle wiggle and a 3-second hold hint.",
+        "zh": "童锁生效期间点击任何按键，界面现在会轻抖锁图标并弹出“长按 3 秒解锁”提示。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep child lock persisted across power cycles on the induction cooktop, per IEC household safety rules.",
+        "zh": "按照 IEC 家电安规，电磁灶的童锁状态在断电重新上电后必须依然保持锁定。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Should the mobile app be allowed to remotely disable child lock, or only enable it for safety?",
+        "zh": "出于安全考量，手机 App 是只允许远程开启童锁，还是也允许远程解除？"
+      }
+    ]
+  },
+  {
+    "term": "delay start",
+    "normalizedTerm": "delay start",
+    "phonetic": "/dɪˈleɪ stɑːrt/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "预约延时启动",
+    "techMeaning": "预约定时开洗/开烘功能（注意美欧 UX 差异：有的机型设“**几小时后开始** delay start”，有的设“**几小时后完成** finish in / end time”）",
+    "usages": [
+      "delay start up to 24 hours (支持最长 24 小时预约启动)",
+      "delay start vs. delay finish UX (预约开始时间与预约完成时间的交互差异)",
+      "cancel delay start upon opening the door (预约倒计时期间开门提示或暂停)"
+    ],
+    "usageNote": "做跨国洗衣机/洗碗机预约页时，务必跟 PM 确认是按 **Start in X hrs** 还是 **Finish in X hrs** 显示，避免用户早上收不到洗好的衣服！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the 30-minute step wheel for delay start, displaying both countdown hours and calculated finish time.",
+        "zh": "我完成了半小时步进的预约滚轮，同时展示倒计时小时数和预计完成时间。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Round delay start target times cleanly if the user swaps cycles whose duration exceeds the scheduled window.",
+        "zh": "如果用户在预约期间切了一个时长超出预约窗口的程序，记得自动往后顺延并重算完成时间。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "French customers prefer off-peak night tariffs, so delay start defaulting to 'Ready by 7:00 AM' tested super well.",
+        "zh": "法国家庭热衷夜间低谷电价，预约默认“早 7:00 洗完”在用户测试里反响极好。"
+      }
+    ]
+  },
+  {
+    "term": "unbalanced load",
+    "normalizedTerm": "unbalanced load",
+    "phonetic": "/ʌnˈbælənst loʊd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "偏心负载；衣物分布不均",
+    "techMeaning": "洗衣机甩干前内筒单侧偏重现象（比如单洗一床被套或一条大浴巾，导致加速剧烈晃动撞桶；固件会反复正反转抖散重试并延长 UI 显示时间）",
+    "usages": [
+      "unbalanced load redistributing phase (偏心自动抖散重分布阶段)",
+      "abort high spin on severe unbalanced load (严重偏心时取消高速甩干并报错提示)",
+      "show remaining-time hold during unbalanced load recovery (偏心重分布期间暂挂倒计时避免卡在 1 分钟)"
+    ],
+    "usageNote": "经典段子“洗衣机永远卡在最后 1 分钟”，最大元凶之一就是一直在反复处理 `unbalanced load`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Showing a subtle 'Rebalancing Load' label explains why the final spin stays paused instead of looking frozen.",
+        "zh": "新增“正在重新抖散平衡衣物”提示后，用户终于明白最后甩干没卡死而是在处理偏心。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cap unbalanced load retry attempts at three cycles before alerting the user to redistribute wet towels manually.",
+        "zh": "把偏心重分布重试次数上限设为三次，超过后再弹提示请用户手动摊匀湿毛巾。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "QA reproduced an unbalanced load loop washing a single heavy bath mat—Motor team is tuning the accelerometer trip threshold.",
+        "zh": "测试单洗一块厚浴室地垫复现了偏心死循环——电机团队正在调优加速度计触发阈值。"
+      }
+    ]
+  },
+  {
+    "term": "load sensing",
+    "normalizedTerm": "load sensing",
+    "phonetic": "/loʊd ˈsensɪŋ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "衣物称重感应",
+    "techMeaning": "洗衣/烘干机自动探测筒内负载重量与吸水量（通过电机电流反电动势估算或称重传感器，启动初期动态修正水位、洗涤液量与预计耗时）",
+    "usages": [
+      "automatic load sensing spin animation (开机初期衣物称重检测旋转动画)",
+      "adjust water and time after load sensing (称重感应完成后自动缩减用水与程序时长)",
+      "max recommended load capacity indicator (超出推荐负荷容量警示)"
+    ],
+    "usageNote": "启动后屏幕先显示旋转扫描条 `Sensing...` 的一两分钟就是 `load sensing` 阶段。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I built the animated 'Sensing Load...' ring so users understand why the timer updates downward after two minutes.",
+        "zh": "我做好了“称重感应中…”动画环，让用户理解为什么开机两分钟后剩余时间会自动缩短。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Smooth the load sensing duration jump over 3 seconds rather than snapping from 2:40 straight to 1:15.",
+        "zh": "预计时长从 2 小时 40 分调到 1 小时 15 分时用过渡动画衔接一下，避免看起来像跳变出错。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Motor team says the dry load sensing estimate is accurate to within ±0.5 kg on cotton loads above 2 kg.",
+        "zh": "电机团队表示 2 公斤以上的棉麻负载下，干衣称重估算精度能控制在 ±0.5 公斤以内。"
+      }
+    ]
+  },
+  {
+    "term": "lint filter",
+    "normalizedTerm": "lint filter",
+    "phonetic": "/lɪnt ˈfɪltər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "毛屑绒毛过滤网",
+    "techMeaning": "烘干机门框内收集衣物棉絮绒毛的滤网（堵塞会导致风道过热、烘干效率暴跌甚至起火，几乎所有烘干机每周期开始或结束都要提醒清理）",
+    "usages": [
+      "clean lint filter reminder after every dry cycle (每次烘干结束提示清理毛屑滤网)",
+      "dual-layer lint filter airflow warning (双层绒毛滤网风道堵塞压差告警)",
+      "lint filter missing interlock (滤网未装回禁止启动烘干保护)"
+    ],
+    "usageNote": "英式/澳洲常叫 `fluff filter`，北美与欧洲通用 **`lint filter`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a clear amber lint filter icon that stays lit post-cycle until the filter drawer switch toggles.",
+        "zh": "我加上了醒目的琥珀色毛屑滤网提醒图标，烘干结束后常亮直至用户抽插清理一次。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Use the NTC outlet-minus-inlet delta to detect a clogged lint filter even if the user dismissed the reminder.",
+        "zh": "即使用户关掉了提醒，也可用出进风口温差异常来主动检测毛屑滤网堵塞。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Safety team requested blocking heat-pump startups whenever the secondary lint filter presence switch is open.",
+        "zh": "安全团队要求二级绒毛滤网到位开关断开时，一律禁止启动热泵烘干。"
+      }
+    ]
+  },
+  {
+    "term": "condenser",
+    "normalizedTerm": "condenser",
+    "phonetic": "/kənˈdensər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "冷凝器",
+    "techMeaning": "烘干机/热泵/冰箱中将高温湿气或气态冷媒降温液化放热的换热器（冷凝式烘干机常需提醒清理积水盒与冷凝翅片）",
+    "usages": [
+      "self-cleaning condenser flush cycle (自清洁冷凝器冲淋保养功能)",
+      "condenser airflow blockage warning (冷凝器翅片积絮风道堵塞告警)",
+      "clean the condenser every 20 cycles (每烘干 20 次提醒清洗冷凝器)"
+    ],
+    "usageNote": "区分 `condenser`（散热液化冷凝器）与 `evaporator`（吸热汽化蒸发器）是理解热泵烘干机和冰箱的核心。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the condenser maintenance countdown card triggered every 15 heavy-lint drying runs.",
+        "zh": "我完成了每执行 15 次高毛屑烘干后触发的冷凝器保养倒计时提示卡片。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Lock out the condenser clean-rinse cycle if the condensate drain hose switch reads disconnected.",
+        "zh": "当检测到冷凝排水管未接妥时，拦截禁用冷凝器自清洁冲洗程序。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Users who plumbed the dryer directly to a floor drain shouldn't see the condenser water-tank full reminder.",
+        "zh": "已接直排水管的烘干机用户，界面上不应该再弹“请倒空冷凝水箱”提醒。"
+      }
+    ]
+  },
+  {
+    "term": "moisture sensor",
+    "normalizedTerm": "moisture sensor",
+    "phonetic": "/ˈmɔɪstʃər ˈsensər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "湿度/含水率传感器",
+    "techMeaning": "烘干机滚筒内壁的金属导电条或温湿度探头（实时测衣物接触电阻判断干湿程度，实现“衣干即停”而非傻定时烘焦缩水）",
+    "usages": [
+      "electrode strip moisture sensor (筒内双金属电极条接触式湿度传感器)",
+      "auto-terminate cycle via moisture sensor (依据湿度传感器读数自动衣干即停)",
+      "moisture sensor mineral buildup warning (柔顺剂残留包覆电极条导致误判干燥提醒)"
+    ],
+    "usageNote": "高频烘干机痛点：柔顺剂在电极条上结膜会骗 `moisture sensor` 提前误停机（衣服还是潮的！）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding a 15-minute minimum floor before honoring moisture sensor dry readings fixed premature shutoffs on small loads.",
+        "zh": "在采信湿度传感器判干信号前加了 15 分钟保底运行时长，修好了少衣提前误停机的问题。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Fall back to a timed dry estimate cleanly if the moisture sensor bar reads open-circuit throughout warmup.",
+        "zh": "如果预热全程湿度传感器读数都是开路状态，请平稳回退到定时烘干模式并记录诊断码。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Include a tip in the Care menu reminding owners to wipe the moisture sensor bars with vinegar every few months.",
+        "zh": "在保养菜单里补一句小提示，提醒用户每隔几个月用白醋擦拭一下筒内湿度感应金属条。"
+      }
+    ]
+  },
+  {
+    "term": "anti-crease",
+    "normalizedTerm": "anti-crease",
+    "phonetic": "/ˌænti ˈkriːs/",
+    "pos": "adj. / n.",
+    "category": "home-appliances",
+    "generalMeaning": "防皱（欧式）",
+    "techMeaning": "烘干/洗涤结束后的间歇轻柔翻滚防压皱功能（若用户没立刻取衣，机器每隔几分钟转一下抖散衣物避免压出死褶；美式多叫 `wrinkle guard`）",
+    "usages": [
+      "2-hour anti-crease tumbling option (结束后 2 小时防皱间歇抖散功能)",
+      "display remaining anti-crease status (显示正在执行防皱阶段)",
+      "unlock door freely during anti-crease (防皱期间随时可安全开门取衣)"
+    ],
+    "usageNote": "欧版洗衣机/烘干机常用 **`anti-crease`**，美版产品文案几乎都写 **`wrinkle guard` / `wrinkle prevent`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added the optional 60/120-minute anti-crease toggle to the end-of-cycle options drawer.",
+        "zh": "我在烘干程序附加选项抽屉里增加了 60/120 分钟可选防皱开关。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Display `Anti-Crease` instead of `0:00` while the post-dry drum flip timer is still active.",
+        "zh": "结束后的防皱间歇翻滚阶段仍在跑时，界面显示 `Anti-Crease` 而不是死板的 `0:00`。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Localization note: use `Anti-Crease` for `en-GB` and `Wrinkle Guard` for `en-US` across the laundry UI.",
+        "zh": "本地化说明：洗护 UI 在英区文案用 `Anti-Crease`，在美区文案用 `Wrinkle Guard`。"
+      }
+    ]
+  },
+  {
+    "term": "wrinkle guard",
+    "normalizedTerm": "wrinkle guard",
+    "phonetic": "/ˈrɪŋkəl ɡɑːrd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "防皱护衣（美式）",
+    "techMeaning": "北美市场洗衣机/烘干机对结束阶段周期性无热翻滚防起皱功能的标准营销与 UI 名称（对应欧式 `anti-crease`）",
+    "usages": [
+      "enable wrinkle guard on dress shirts (衬衫程序默认开启防皱护衣)",
+      "cancel wrinkle guard by opening the door (打开机门自动退出防皱等待)",
+      "wrinkle guard chime cadence (防皱期间静音或轻声提醒节奏)"
+    ],
+    "usageNote": "`wrinkle` 中的字母 w **静音不发音**，读作 `/ˈrɪŋkəl/`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "US testers loved seeing a subtle 'Wrinkle Guard Active' pulse on the screen after their shirts finished drying.",
+        "zh": "美国内测用户非常喜欢衬衫烘干结束后屏幕上显示柔和的“防皱护衣运行中”动效。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Suppress repeated end-of-cycle beeps during wrinkle guard if the user enabled nighttime quiet mode.",
+        "zh": "若用户开启了夜间静音模式，防皱护衣期间务必关闭反复结束提示音。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Does wrinkle guard count toward official Energy Star cycle power measurements if toggled off by default?",
+        "zh": "如果防皱护衣默认关闭，它是否不计入能源之星官方认证能耗测量？"
+      }
+    ],
+    "pronunciationAlert": "wrinkle 中的 w 静音，读作 /ˈrɪŋkəl/。"
+  },
+  {
+    "term": "dryness level",
+    "normalizedTerm": "dryness level",
+    "phonetic": "/ˈdraɪnəs ˈlevəl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "烘干干燥度等级",
+    "techMeaning": "烘干机核心目标含水率档位（如 `Iron Dry` 微潮熨烫干、`Cupboard Dry` 储藏即穿干、`Extra Dry` 强力全干）",
+    "usages": [
+      "Iron Dry / Cupboard Dry / Extra Dry dryness levels (熨烫干/即穿干/超干三档干燥度)",
+      "adjust dryness level offset for damp climates (针对潮湿气候微调干燥度偏移)",
+      "remember preferred dryness level per fabric cycle (按面料程序记忆上次干燥度)"
+    ],
+    "usageNote": "很多欧美烘干机不用“时间”而是用 `dryness level`（目标干燥程度）作为核心一级调节控件！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I built the four-step dryness level icon bar covering Damp, Iron Dry, Cupboard Dry, and Extra Dry.",
+        "zh": "我完成了四档烘干干燥度图标条，涵盖微湿、熨烫干、储藏干与超干。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Gray out the dryness level selector when Timed Dry is chosen since moisture cutoffs are bypassed.",
+        "zh": "切换到定时烘干模式时要置灰禁用干燥度选择器，因为定时模式不走湿度判干。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Customer feedback says 'Cupboard Dry' sounds unfamiliar in the US—use 'Normal Dry' for North American builds.",
+        "zh": "用户调研显示北美用户不太习惯“Cupboard Dry”这个欧式说法——美版改为“Normal Dry”。"
+      }
+    ]
+  },
+  {
+    "term": "steam refresh",
+    "normalizedTerm": "steam refresh",
+    "phonetic": "/stiːm rɪˈfreʃ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "蒸汽焕新除味",
+    "techMeaning": "无需水洗、向干衣筒内喷入高温微蒸汽以抚平褶皱并去除火锅/烟酒异味的短时护理程序（常见 15–25 分钟）",
+    "usages": [
+      "20-minute steam refresh cycle (20 分钟蒸汽免洗焕新除味程序)",
+      "no detergent required badge on steam refresh (在蒸汽焕新页明确提示无需加洗衣液)",
+      "steam generator water-fill check (蒸汽发生器注水检测)"
+    ],
+    "usageNote": "注意与 `sanitization`（高温杀菌洗）区分：`steam refresh` 侧重快节奏去味平皱。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a clear 'No Detergent Needed' callout card when users highlight the steam refresh cycle.",
+        "zh": "用户在选择蒸汽焕新程序时，界面会明确弹出“无需投放洗涤剂”提示卡。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cap load weight guidance at 2 kg for steam refresh so steam penetrates garments evenly without spotting.",
+        "zh": "在蒸汽焕新引导上注明最大 2 公斤衣物限制，防止蒸汽渗透不均留下水斑。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Make sure auto-dosing stays forced OFF during steam refresh—two QA testers accidentally got soapy blazers!",
+        "zh": "请务必在蒸汽焕新时强制锁关自动投放——已有两位测试不小心把西装打上洗衣液沫了！"
+      }
+    ]
+  },
+  {
+    "term": "tub clean",
+    "normalizedTerm": "tub clean",
+    "phonetic": "/tʌb kliːn/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "筒自洁程序",
+    "techMeaning": "洗衣机空筒高温高速冲洗内筒外壁霉菌与洗涤剂残留的定期维护模式（也叫 `drum clean`，通常每 30–40 次洗涤弹窗提醒）",
+    "usages": [
+      "every-40-cycles tub clean reminder (每洗 40 次触发筒自洁保养提醒)",
+      "run tub clean with an empty drum (空筒执行筒自洁提示)",
+      "reset tub clean counter on completion (仅在完整跑完自洁后清零计数)"
+    ],
+    "usageNote": "注意文案要提醒 `Remove all laundry before starting`（务必清空衣物再启动，防 90℃ 高温毁坏衣服）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I implemented the persistent tub clean reminder banner that triggers after every 30 cold-wash cycles.",
+        "zh": "我完成了每执行 30 次冷水洗后自动弹出的筒自洁保养提醒横幅。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Check the load-sensing weight before starting tub clean and warn the user if clothes appear to be left inside.",
+        "zh": "启动筒自洁前先做一次称重校验，若筒内疑似还留有衣物立即弹提示拦截。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can we rename 'Tub Clean' to 'Drum Clean' for our European front-load lineup to stay consistent with the manual?",
+        "zh": "欧版滚筒系列能把 `Tub Clean` 统一改成 `Drum Clean` 吗，好和说明书保持一致？"
+      }
+    ]
+  },
+  {
+    "term": "quick wash",
+    "normalizedTerm": "quick wash",
+    "phonetic": "/kwɪk wɑːʃ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "快洗模式",
+    "techMeaning": "针对少量轻脏衣物的 15–30 分钟短时快洗程序（UI 需提醒建议衣量上限如 2 kg 且减半投放洗涤剂）",
+    "usages": [
+      "15-minute express quick wash (15 分钟超快洗程序)",
+      "small-load limit badge on quick wash (快洗模式下提示限重 2 公斤)",
+      "cut auto-dose volume during quick wash (快洗程序自动减量投放洗衣液)"
+    ],
+    "usageNote": "北美与欧洲最常被用户放在旋钮 1 号位的使用频率冠军模式（也常叫 `Express 15` / `Speed Wash`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Quick wash now defaults to 30 °C and 1200 RPM with a concise 'Up to 2 kg' hint right below the timer.",
+        "zh": "快洗模式现在默认 30℃ / 1200 转，并在倒计时下方清晰标注“最多 2 公斤”。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Halve the auto-dosing pump pulse duration inside quick wash so excess suds don't prolong the rinse phase.",
+        "zh": "快洗模式下要把自动投放量减半，以免泡沫过多反而触发加时漂洗。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Retailers requested pinning quick wash directly beside Cotton on the dial because over 40% of washes use it.",
+        "zh": "渠道商要求把快洗直接排在棉麻旁边，因为超过四成的用户日常都在用它。"
+      }
+    ]
+  },
+  {
+    "term": "delicates",
+    "normalizedTerm": "delicates",
+    "phonetic": "/ˈdelɪkəts/",
+    "pos": "n. pl.",
+    "category": "home-appliances",
+    "generalMeaning": "轻柔娇贵衣物（洗护档位）",
+    "techMeaning": "针对真丝、蕾丝、针织等易勾丝变形衣物的低温轻柔洗涤/烘干档位（低摔打频率、低转速、高水位缓冲）",
+    "usages": [
+      "delicates wash/dry cycle (轻柔/精致衣物洗护程序)",
+      "recommend a mesh laundry bag on delicates (提示精致衣物装入洗衣袋护洗)",
+      "restrict temperature above 30 °C for delicates (轻柔档锁定最高水温不超过 30℃)"
+    ],
+    "usageNote": "注意复数名词形式 **`delicates`**，结尾读 `/kəts/` 而非 `/keɪts/`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I verified all temperature and spin constraints for the delicates cycle match the updated fabric-care matrix.",
+        "zh": "我核对完毕轻柔档的所有温控与转速约束，已与最新版面料护理矩阵完全一致。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Lock out the Steam Boost option whenever delicates is active so silk garments aren't exposed to high heat.",
+        "zh": "选中轻柔档时必须禁用蒸汽增压功能，避免高温损坏真丝等娇贵面料。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Spanish localization overflowed the `Delicates` tab label—can we test a tighter glyph tracking or wrap?",
+        "zh": "西班牙语翻译把 `Delicates` 标签页宽度撑爆了，要不要收紧点字距或允许换行？"
+      }
+    ],
+    "pronunciationAlert": "结尾 -cates 读弱音 /kəts/（/ˈdelɪkəts/），不要读成动词的 /keɪts/。"
+  },
+  {
+    "term": "sanitization",
+    "normalizedTerm": "sanitization",
+    "phonetic": "/ˌsænɪtəˈzeɪʃən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "高温除菌消毒",
+    "techMeaning": "洗碗机/洗衣机/烘干机/奶瓶消毒柜的高温杀菌程序（如维持 60–75℃ 达标时长以满足 NSF 除菌认证；UI 必须注明温度与达标结果）",
+    "usages": [
+      "NSF-certified sanitization cycle (通过 NSF 认证的高温除菌程序)",
+      "show sanitize pass/fail checkmark (显示本次除菌是否达标的对勾状态)",
+      "high-temp sanitization heating lockout (高温除菌阶段防烫门锁锁定)"
+    ],
+    "usageNote": "重音在 `-zeɪ-`：`/ˌsænɪtəˈzeɪʃən/`；常见简短按钮标签写作 **`Sanitize`**。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The dishwasher sanitization badge now lights green only if the final rinse holds above 68 °C for ten minutes.",
+        "zh": "现在只有末次漂洗在 68℃ 以上维持满十分钟，洗碗机除菌达标图标才会亮绿。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Clear the sanitization pass flag if the door opens mid-rinse and cavity temperature drops below the certified threshold.",
+        "zh": "如果漂洗中途开门导致水温跌破认证阈值，必须立即撤销本次除菌达标标记。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "NSF lab requested logging raw peak thermistor temperatures during sanitization to audit our 99.9% claim.",
+        "zh": "NSF 认证实验室要求记录除菌期间原始热敏温度曲线，以审核我们 99.9% 除菌宣称。"
+      }
+    ],
+    "pronunciationAlert": "重音在第四音节 /ˌsænɪtəˈzeɪʃən/；动词按钮形式为 sanitize /ˈsænɪtaɪz/。"
+  },
+  {
+    "term": "residual moisture",
+    "normalizedTerm": "residual moisture",
+    "phonetic": "/rɪˈzɪdʒuəl ˈmɔɪstʃər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "残余含水率",
+    "techMeaning": "甩干后或烘干后衣物内部仍保留的水分重量百分比（衡量滚筒甩干效率与热泵烘干耗能的核心工程指标）",
+    "usages": [
+      "44% residual moisture after 1400 RPM spin (1400 转甩干后衣物残余含水率 44%)",
+      "target residual moisture for Iron Dry (熨烫干档位对应的目标含水率)",
+      "lower residual moisture saves dryer energy (降低甩干残余含水率显著省烘干电费)"
+    ],
+    "usageNote": "重音在第二音节 `/rɪˈzɪdʒuəl/`；和欧洲能效实验室打交道时几乎每次报告都会出现。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Pairing our new washer's lower residual moisture output cut average heat-pump drying time by 18 minutes.",
+        "zh": "搭配新款低残余含水率洗衣机后，热泵烘干机平均烘干耗时缩短了 18 分钟。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Include the wash spin RPM in the Wi-Fi handoff payload so the dryer estimates initial residual moisture accurately.",
+        "zh": "在 Wi-Fi 洗烘联动报文里带上甩干转速，好让烘干机精准估算初始残余含水率。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Lab tests measured 53% residual moisture on Eco 40-60—let's verify the spin profile meets Class B requirements.",
+        "zh": "实验室测得 Eco 40-60 档残余含水率为 53%，核对一下是否满足 B 级能效标准。"
+      }
+    ]
+  },
+  {
+    "term": "water hardness",
+    "normalizedTerm": "water hardness",
+    "phonetic": "/ˈwɔːtər ˈhɑːrdnəs/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "水质硬度",
+    "techMeaning": "自来水中钙镁离子含量等级（单位常有德国度 °dH、美国 gpg 或 ppm；咖啡机、洗碗机、蒸烤箱首次开机引导页必选参数，直接影响除垢与加盐频率）",
+    "usages": [
+      "first-boot water hardness setup wizard (首次开机水质硬度设置向导)",
+      "adjust descaling schedule by water hardness (按水质硬度动态调整除垢提醒间隔)",
+      "soft / medium / hard water hardness test strip (随箱附赠软/中/硬水质检测试纸)"
+    ],
+    "usageNote": "做销往德国、英国和美国的涉水家电时，设置页最好兼容 `°dH`、`gpg` 与简明 1–4 格试纸色阶对照。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I built the four-block color strip selector in onboarding so users set water hardness right out of the box.",
+        "zh": "我在开机引导里做了四格试纸色块选择器，用户开箱就能轻松设好水质硬度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Convert regional `°dH` and `gpg` units internally into a single ppm scale when calculating water hardness intervals.",
+        "zh": "计算保养间隔时，把各地区的德国度 `°dH` 和美制 `gpg` 统一换算为内部 ppm 标准。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "London service logs show early heater scaling on units where customers skipped the water hardness step.",
+        "zh": "伦敦售后日志显示，凡是开箱跳过了水质硬度设置的机器，加热管都很容易提前结垢。"
+      }
+    ]
+  },
+  {
+    "term": "heat pump",
+    "normalizedTerm": "heat pump",
+    "phonetic": "/hiːt pʌmp/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "热泵（低耗能搬运热量的制冷/制热装置）",
+    "techMeaning": "热泵循环系统（广泛应用于高端烘干机、热水器及暖通空调，通过压缩机搬运余热替代纯电加热管，大幅降低功耗并需精细控制启停保护与化霜逻辑）",
+    "usages": [
+      "heat pump tumble dryer (热泵式烘干机)",
+      "heat pump defrost cycle control (热泵除霜周期控制策略)",
+      "compressor delay protection for heat pump (热泵压缩机延时启停保护)"
+    ],
+    "usageNote": "欧洲及北美能效新规下烘干机与采暖设备的核心卖点词，软件 UI 常需区分纯电加热（resistive）与热泵（heat pump）两种功耗估算和提示文案。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I updated the dryer's remaining-time estimator to reflect the heat pump's slower warm-up curve in cold garages.",
+        "zh": "我更新了烘干机的剩余时间预估算法，以匹配热泵在低温车库环境下更慢的升温曲线。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Enforce a minimum three-minute off-time before restarting the heat pump compressor to protect refrigerant pressure.",
+        "zh": "重启热泵压缩机前务必强制保留至少三分钟停机间隔，以保护冷媒压力平衡。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Marketing wants an eco-savings badge explaining why the heat pump cycle runs longer while using half the energy.",
+        "zh": "市场团队希望加一个节能徽章说明：为什么热泵模式耗时更长却只消耗一半电量。"
+      }
+    ]
+  },
+  {
+    "term": "compressor",
+    "normalizedTerm": "compressor",
+    "phonetic": "/kəmˈpresər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "压缩机",
+    "techMeaning": "冰箱、空调、热泵热水器与热泵烘干机的核心心脏器件（变频调速、防频繁启停延时保护 `anti-short-cycle` 及过流堵转保护是电控与 UI 常见议题）",
+    "usages": [
+      "variable-speed inverter compressor (变频压缩机)",
+      "compressor anti-short-cycle delay (压缩机防频繁启停延时保护)",
+      "compressor discharge temperature limit (压缩机排气温度上限保护)"
+    ],
+    "usageNote": "重音在第二音节 `/kəmˈpresər/`；重启保护倒计时期间 UI 最好显示“压缩机保护等待中”而不是静默不响应。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The heat-pump diagnostic screen now graphs live compressor RPM alongside target discharge temperature.",
+        "zh": "热泵工程诊断页现已支持同屏曲线绘制压缩机实时转速与目标排气温度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Honor the 180-second compressor restart delay even if a user toggles the Eco switch rapidly twice.",
+        "zh": "即便用户连续快速切换两次 Eco 开关，也必须强制守住 180 秒压缩机重启保护间隔。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware swapped to a dual-rotary compressor to reduce low-frequency cabinet hum at 30 Hz.",
+        "zh": "硬件切到了双转子压缩机，以降低 30 Hz 低频运行时的机身嗡鸣声。"
+      }
+    ]
+  },
+  {
+    "term": "evaporator",
+    "normalizedTerm": "evaporator",
+    "phonetic": "/ɪˈvæpəˌreɪtər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "蒸发器",
+    "techMeaning": "冷媒吸热汽化端换热器（在冰箱冷冻室与热泵外机中低温工作容易结霜结冰，因此需配合除霜加热丝或四通阀逆转除霜逻辑）",
+    "usages": [
+      "evaporator coil frost buildup (蒸发器翅片结霜结冰)",
+      "evaporator fan shutoff on door open (开门即停蒸发器风扇防冷气外泄)",
+      "evaporator inlet/outlet NTC sensors (蒸发器进出口温度探头)"
+    ],
+    "usageNote": "重音在第二音节 `/ɪˈvæpəˌreɪtər/`（va 读短音 /væ/）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the evaporator coil temperature sensor into our engineering view so field techs can spot frost buildup.",
+        "zh": "我把蒸发器盘管温度传感器接进了工程诊断页，方便现场工程师一眼发现结霜异常。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Pause the evaporator fan for 20 seconds after defrost ends so lingering water droplets don't blow into the cabin.",
+        "zh": "化霜结束后先停 20 秒再开蒸发器风扇，防止残余水滴吹进舱内。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Notice the fridge evaporator temp climbing slowly overnight? Let's verify the defrost heater relay isn't stuck open.",
+        "zh": "看到冰箱蒸发器温度半夜在缓慢爬升吗？核查一下化霜加热继电器是不是断开没吸合。"
+      }
+    ],
+    "pronunciationAlert": "重音在第二音节 /ɪˈvæpəˌreɪtər/（不是 /ˌiːvæp-/）。"
+  },
+  {
+    "term": "condenser coil",
+    "normalizedTerm": "condenser coil",
+    "phonetic": "/kənˈdensər kɔɪl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "冷凝盘管 / 散热翅片",
+    "techMeaning": "热泵烘干机、空调或冰箱散热排热铜管翅片阵列（积灰积絮后高压飙升、能效暴跌，UI 常设定期吸尘清洁提醒）",
+    "usages": [
+      "dust buildup on the condenser coil (冷凝盘管积灰堵塞散热不良)",
+      "clean condenser coil maintenance alert (定期清洁冷凝散热片提醒)",
+      "condenser coil over-pressure cutoff (冷凝盘管超压保护停机)"
+    ],
+    "usageNote": "烘干机用户常把“门口毛屑滤网 `lint filter`”和“底部散热片 `condenser coil`”搞混，引导插图务必区分清楚！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a clear 3D cutout hint showing owners where to vacuum the lower condenser coil fins.",
+        "zh": "我补上了一张清晰的剖面指引图，标出底部冷凝散热盘管应该用吸尘器在哪里清理。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Reduce compressor frequency proactively before the condenser coil temperature crosses the 68 °C safety limit.",
+        "zh": "在冷凝盘管温度撞上 68℃ 安全红线前，主动先降低压缩机运行频率。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Pet hair clogging the condenser coil accounted for 30% of overheating service calls last summer.",
+        "zh": "去年夏天三成的过热报修单，都是因为宠物毛发堵住了冷凝散热盘管。"
+      }
+    ]
+  },
+  {
+    "term": "refrigerant",
+    "normalizedTerm": "refrigerant",
+    "phonetic": "/rɪˈfrɪdʒərənt/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "制冷剂；冷媒",
+    "techMeaning": "热泵、空调、冰箱与热泵烘干机封闭循环管路中的换热工质（如环保低 GWP 可燃冷媒 **R290** 丙烷 / **R32**，涉及严格防爆安规与泄露检测）",
+    "usages": [
+      "R290 / R32 low-GWP refrigerant (环保低全球变暖潜值冷媒 R290/R32)",
+      "refrigerant leak pressure-drop detection (冷媒泄露压降检测告警)",
+      "refrigerant charge mass specification (冷媒额定充注克重规格)"
+    ],
+    "usageNote": "使用 R290（丙烷）冷媒的欧标热泵产品极其关注密封继电器防电火花与 `refrigerant leak` 报错保护；重音在第二音节 `/rɪˈfrɪdʒərənt/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our new EU heat pump switched to R290 refrigerant, so we added a lockout alert if the gas sensor trips.",
+        "zh": "新款欧标热泵切到了 R290 环保冷媒，因此我们增加了冷媒气体传感器报警即锁定停机界面。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Log both suction and discharge pressures so technicians can diagnose slow refrigerant leaks remotely.",
+        "zh": "同时记录吸气与排气压力，方便维修人员远程判断是否存在缓慢漏冷媒。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Compliance confirmed we must use solid-state relays on the R290 refrigerant SKU to avoid ignition arcs.",
+        "zh": "合规部门确认 R290 冷媒机型必须改用固态继电器，防止触点打火引燃。"
+      }
+    ],
+    "pronunciationAlert": "重音在第二音节 /rɪˈfrɪdʒərənt/（源自 refrigerate）。"
+  },
+  {
+    "term": "expansion valve",
+    "normalizedTerm": "expansion valve",
+    "phonetic": "/ɪkˈspænʃən vælv/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "膨胀阀",
+    "techMeaning": "制冷/热泵循环中的节流降压器件（现代变频系统常采用步进电机驱动的电子膨胀阀 **EEV**，由控制固件按过热度实时微调开度）",
+    "usages": [
+      "electronic expansion valve (EEV) (电子膨胀阀)",
+      "step-count homing for the expansion valve (上电时电子膨胀阀步数归零校准)",
+      "superheat control via expansion valve (通过调节膨胀阀控制蒸发过热度)"
+    ],
+    "usageNote": "热泵研发圈极常简称 **`EEV`**（Electronic Expansion Valve），诊断页面常显示其开度步数（如 `0–500 steps`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I exposed the live electronic expansion valve step position on the installer service screen.",
+        "zh": "我已在安装工程师维护菜单中放出了电子膨胀阀实时开度步数。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Home the expansion valve to zero steps once on cold boot before starting compressor PID control.",
+        "zh": "冷启动拉起压缩机 PID 控制前，先对电子膨胀阀执行一次归零校准。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Thermal team tweaked the expansion valve curve so COP holds steady down to -10 °C ambient.",
+        "zh": "热力学团队调优了电子膨胀阀开度曲线，使设备在零下 10℃ 环境下能效比依然稳定。"
+      }
+    ]
+  },
+  {
+    "term": "inverter",
+    "normalizedTerm": "inverter",
+    "phonetic": "/ɪnˈvɜːrtər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "变频器；逆变器",
+    "techMeaning": "家电中调节无刷压缩机/电机转速与功率的变频驱动板（让空调、冰箱、洗衣机与热泵平滑静音运行而非粗暴全开全关，显著节能降噪）",
+    "usages": [
+      "inverter drive fault / overcurrent code (变频驱动板过流/过温故障码)",
+      "brushless DC inverter motor (直流无刷变频电机)",
+      "solar-to-grid inverter communication (户用光伏逆变器能量联动)"
+    ],
+    "usageNote": "在欧美市场，凡是高端家电都会突出 **`inverter`** 技术；在储能/光伏系统里则译作“逆变器”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I integrated the UART protocol v2 for the new inverter board, surfacing IPM temperature inside Diagnostics.",
+        "zh": "我对接好了新版变频板 UART v2 协议，现可在诊断页实时查看 IPM 模块温度。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Surface clear retry status if the inverter trips an under-voltage brownout protection rather than exiting abruptly.",
+        "zh": "变频器触发欠压保护停机时，界面应清晰展示自动等待恢复状态，而非突然黑屏退出。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The inverter firmware team requested a 2-second heartbeat packet from the UI MCU to confirm alive state.",
+        "zh": "变频板固件团队要求 UI 主控每 2 秒发一次心跳包确认通信在线。"
+      }
+    ]
+  },
+  {
+    "term": "defrost cycle",
+    "normalizedTerm": "defrost cycle",
+    "phonetic": "/ˌdiːˈfrɔːst ˈsaɪkəl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "除霜/化霜周期",
+    "techMeaning": "热泵、空调与无霜冰箱定期融化蒸发器结霜的程序（运行期间热泵暂时停止供热或制冷，UI 必须显示化霜图标避免用户误以为故障）",
+    "usages": [
+      "demand-based defrost cycle (按温差智能按需触发化霜，而非死板定时)",
+      "show defrost cycle status icon (化霜期间点亮专属除霜雪花/水滴图标)",
+      "suppress low-output alarm during defrost cycle (化霜期间屏蔽出水温度偏低告警)"
+    ],
+    "usageNote": "冬季欧洲热泵客诉头号误会：“室外机冒白烟还不制热了！”——UI 清晰显示 `Defrosting` 状态能砍掉一半无效售后电话。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding a friendly 'Defrosting — resumes shortly' banner cleared confusion during our Nordic field trials.",
+        "zh": "加上温和的“正在化霜，稍后自动恢复制热”横幅后，北欧外场用户的困惑大幅减少了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Cap any single defrost cycle at 12 minutes so a failed coil sensor can't trap the heat pump permanently.",
+        "zh": "把单次化霜时长上限锁在 12 分钟，防止盘管传感器故障导致热泵永远卡死在化霜态。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Field logs showed unnecessary defrost cycles in humid coastal weather—switching to differential-temp triggers next release.",
+        "zh": "外场日志显示沿海高湿环境下误化霜偏频繁——下版改为按温差判据触发。"
+      }
+    ]
+  },
+  {
+    "term": "cop",
+    "normalizedTerm": "cop",
+    "phonetic": "/ˌsiː oʊ ˈpiː/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "能效性能系数（Coefficient of Performance）",
+    "techMeaning": "热泵制热量与耗电量之比（例如 `COP 4.2` 代表消耗 1 度电搬运出 4.2 度热量，是衡量热泵效率最核心的 KPI，与纯电加热 COP=1 对比）",
+    "usages": [
+      "seasonal COP (SCOP) rating (季节性综合能效比 SCOP)",
+      "optimize water flow for peak COP (优化水泵流量以达到最高能效比 COP)",
+      "real-time COP readout in energy monitor (在能耗监控界面实时显示 COP)"
+    ],
+    "usageNote": "在欧美暖通工程里几乎总是逐字母读 **`/ˌsiː oʊ ˈpiː/`**（C-O-P），不要读成警察那个单词 `/kɑːp/`！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The energy dashboard now shows live estimated COP alongside daily kWh consumption.",
+        "zh": "能耗看板现已支持在每日耗电度数旁边同步展示实时估算能效比 COP。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Guard against divide-by-zero when computing instantaneous COP while compressor power reads near 0 W.",
+        "zh": "压缩机刚停机功率接近 0 瓦时，瞬时 COP 计算必须做好除零保护并显示 `--`。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Raising domestic hot-water setpoint to 60 °C pulls heat-pump COP down from 4.1 to 2.9—flagging for UX tooltip.",
+        "zh": "把生活热水设定温度拉高到 60℃ 会让热泵 COP 从 4.1 掉到 2.9——建议 UX 在此加一句节能提示。"
+      }
+    ],
+    "pronunciationAlert": "热泵领域逐字母读作 /ˌsiː oʊ ˈpiː/（C-O-P），切勿读成警察 cop /kɑːp/。"
+  },
+  {
+    "term": "setpoint",
+    "normalizedTerm": "setpoint",
+    "phonetic": "/ˈsetpɔɪnt/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "目标设定值",
+    "techMeaning": "闭环控制系统追求的目标参数（如冰箱 4℃、烤箱 180℃、热泵供水 45℃、咖啡萃取 93℃），UI 必须清晰区分 `setpoint` 与实时测量值 `actual / ambient`",
+    "usages": [
+      "target temperature setpoint (目标设定温度)",
+      "clamp setpoint within min/max hardware bounds (将设定值钳位在硬件允许的上下限内)",
+      "step setpoint in 0.5 °C / 1 °F increments (按 0.5℃ 或 1℉ 步进调节设定值)"
+    ],
+    "usageNote": "控制工程和嵌入式 UI 最精准的专业词，比笼统说 `target number` 规范得多。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I separated the large target setpoint from the smaller measured room temperature on the thermostat dial.",
+        "zh": "我在温控器表盘上把醒目的大号目标设定值和较小号的当前室温清晰区分开了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Don't transmit intermediate setpoint updates over MQTT on every encoder click—debounce 500 ms after spinning stops.",
+        "zh": "拧旋钮调温度时别每跳半度就往 MQTT 上报一次——等停手防抖 500 毫秒再发送最终设定值。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Confirming the default freezer setpoint: should EU units boot at -18 °C and US units at 0 °F?",
+        "zh": "确认一下冷冻室默认设定温度：欧版开机默认 -18℃，美版默认 0℉ 吗？"
+      }
+    ]
+  },
+  {
+    "term": "hysteresis",
+    "normalizedTerm": "hysteresis",
+    "phonetic": "/ˌhɪstəˈriːsɪs/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "迟滞；滞后回差",
+    "techMeaning": "温控/液位/照度开关防抖动回差区间（例如目标 22℃、回差 ±1℃ 时，低于 21℃ 才启动加热、高于 23℃ 才关闭，防止继电器高频咔哒抖动烧触点）",
+    "usages": [
+      "±1 °C thermostat hysteresis band (±1℃ 温控回差带宽)",
+      "add hysteresis to prevent relay chatter (加入回差防继电器高频通断抖动)",
+      "sensor threshold hysteresis (亮度/湿度/液位传感器阈值迟滞)"
+    ],
+    "usageNote": "控制算法与家电开发必背高阶词！美音重音在第三音节 **`-riː-`**：`/ˌhɪstəˈriːsɪs/`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Widening the heating hysteresis from 0.2 °C to 1.0 °C stopped the heater relay from clicking every thirty seconds.",
+        "zh": "把加热温控回差从 0.2℃ 放宽到 1.0℃ 后，加热继电器不再每三十秒咔哒跳动一次了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add hysteresis around the ambient-lux night-mode cutoff so passing headlights don't strobe the screen.",
+        "zh": "在环境光日夜切换阈值附近加上回差迟滞，防止对面车灯扫过时屏幕跟着频闪。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can Controls share the recommended deadband hysteresis for the wine-cooler zone before we lock UI precision?",
+        "zh": "在我们锁定红酒柜温度显示精度前，控温团队能确认一下推荐的回差死区是多少吗？"
+      }
+    ],
+    "pronunciationAlert": "重音在第三音节 /ˌhɪstəˈriːsɪs/（中间 ee 发长音 /iː/）。"
+  },
+  {
+    "term": "thermostat",
+    "normalizedTerm": "thermostat",
+    "phonetic": "/ˈθɜːrməstæt/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "恒温器；温控器",
+    "techMeaning": "自动调节冷暖温度的控制器或机械温控开关（既指墙装智能温控器产品，也指家电内部独立于 MCU 的机械双金属超温保护开关）",
+    "usages": [
+      "smart wall-mounted thermostat (壁挂智能触控温控器)",
+      "bimetallic high-limit safety thermostat (机械双金属超温保护温控开关)",
+      "thermostat schedule setback mode (温控器离家节能降档排程)"
+    ],
+    "usageNote": "区别 `thermostat`（带控制决策/开关的恒温器）与 `thermistor`（仅测电阻随温度变化的传感器探头）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I completed the weekly setback schedule UI for the smart thermostat, supporting four periods per day.",
+        "zh": "我完成了智能温控器的周定时节能排程界面，每天支持设置四个时段。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Even if software hangs, the independent mechanical safety thermostat wired in series still cuts heater power at 110 °C.",
+        "zh": "即使软件彻底死机，串联在硬件回路里的独立机械温控开关仍会在 110℃ 时强制断电。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Homeowners asked for a one-tap Away button on the thermostat home screen that drops the setpoint by 4 °C.",
+        "zh": "业主们希望温控器主屏加一个一键“离家”按钮，直接把目标温度下调 4℃。"
+      }
+    ]
+  },
+  {
+    "term": "thermistor",
+    "normalizedTerm": "thermistor",
+    "phonetic": "/θərˈmɪstər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "热敏电阻",
+    "techMeaning": "阻值随温度敏锐变化的测温元件（家电里最常用廉价精准的 NTC 负温度系数热敏电阻，MCU 通过 ADC 采样查表转换为摄氏度）",
+    "usages": [
+      "thermistor open/short circuit detection (热敏电阻断路/短路故障诊断)",
+      "Steinhart-Hart thermistor lookup table (热敏电阻阻值-温度转换查表)",
+      "dual-thermistor redundancy check (双热敏探头互校防漂移)"
+    ],
+    "usageNote": "重音在第二音节 `/θərˈmɪstər/`（thermal + resistor 合成词）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Replacing floating-point Steinhart-Hart math with a 128-point thermistor LUT trimmed 6 KB of Flash on the MCU.",
+        "zh": "用 128 点查表法替换浮点热敏方程计算后，MCU 省出了 6 KB 代码 Flash。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Flag ADC counts below 30 or above 4065 as a shorted or unplugged thermistor fault immediately.",
+        "zh": "ADC 采样值低于 30 或高于 4065 时，立刻判定为热敏电阻短路或断线脱落故障。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Our thermal lab noted the cavity thermistor reads 3 °C hotter than center air during rapid convection warmup.",
+        "zh": "热力学实验室反馈快速热风升温阶段，腔壁热敏探头比中心空气温度偏高 3℃。"
+      }
+    ],
+    "pronunciationAlert": "重音在第二音节 /θərˈmɪstər/（读音似 ther-MISTER）。"
+  },
+  {
+    "term": "ntc sensor",
+    "normalizedTerm": "ntc sensor",
+    "phonetic": "/ˌen tiː ˈsiː ˈsensər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "负温度系数温度传感器",
+    "techMeaning": "Negative Temperature Coefficient 热敏探头（温度越高阻值越低，几乎覆盖所有咖啡机锅炉、洗衣机加热管、烘干机风道和热泵盘管）",
+    "usages": [
+      "10 kΩ / 100 kΩ NTC sensor curve (常用 10K 或 100K NTC 探头分度表)",
+      "stuck / drifted NTC sensor fault (NTC 探头阻值漂移或卡滞故障)",
+      "NTC sensor ADC oversampling (对 NTC 采样过采样滤波消除工频干扰)"
+    ],
+    "usageNote": "原理图、BOM 和错误码文档里直接喊 **`NTC`**（逐字母读 `/ˌen tiː ˈsiː/`）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I verified our new 100 kΩ NTC sensor table matches the oven cavity reference thermocouple within ±1 °C.",
+        "zh": "我确认了新版 100K NTC 分度表与烤箱参考热电偶的误差控制在 ±1℃ 以内。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Apply a 16-sample median filter to the exhaust NTC sensor so heater PWM switching noise doesn't jitter the readout.",
+        "zh": "对排风口 NTC 传感器加 16 次中值滤波，防止加热管 PWM 开关噪声让读数乱跳。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Fault E07 indicates an open NTC sensor harness—ask QA to double-check the white JST connector seating.",
+        "zh": "故障码 E07 代表 NTC 探头线束开路——请测试同学确认白色 JST 插座有没有插到位。"
+      }
+    ],
+    "pronunciationAlert": "NTC 逐字母读作 /ˌen tiː ˈsiː/。"
+  },
+  {
+    "term": "flow meter",
+    "normalizedTerm": "flow meter",
+    "phonetic": "/floʊ ˈmiːtər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "流量计",
+    "techMeaning": "水流/气流量脉冲传感器（咖啡机精准出液杯量、洗碗机/洗衣机按升定量进水与热泵实时测水流量算 COP 全靠它）",
+    "usages": [
+      "turbine Hall-effect flow meter (叶轮霍尔脉冲式流量计)",
+      "flow meter pulse-per-liter calibration (流量计每升水脉冲系数标定)",
+      "zero-flow timeout fault (无水流脉冲超时保护——防空抽与爆管)"
+    ],
+    "usageNote": "很多涉水设备报“缺水”，其实水箱满的只是 `flow meter` 叶轮卡住没出脉冲了！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Calibrating our Hall-effect flow meter at 9 bar tightened espresso cup-volume accuracy to within ±3 ml.",
+        "zh": "在 9 Bar 压力下重新标定霍尔流量计后，浓缩出液杯量精度收紧到了 ±3 毫升以内。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Trigger the refill-tank alert if the pump runs for 4 seconds with zero flow meter pulses arriving.",
+        "zh": "若水泵运转 4 秒仍未收到任何流量计脉冲，立即触发水箱缺水或管路进气告警。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "The thermal supplier noted our heat pump needs at least 12 L/min on the flow meter before allowing heating.",
+        "zh": "热泵供应商强调流量计至少达到 12 L/min 才能允许启动压缩机加热。"
+      }
+    ]
+  },
+  {
+    "term": "pressure sensor",
+    "normalizedTerm": "pressure sensor",
+    "phonetic": "/ˈpreʃər ˈsensər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "压力传感器",
+    "techMeaning": "水位静压或管路水压/冷媒压力变送器（如咖啡机实时 0–15 Bar 泵压表、洗衣机水位频率开关、热泵高低压保护开关）",
+    "usages": [
+      "brew pressure sensor gauge readout (咖啡萃取实时压力传感器表盘读数)",
+      "water-level pressure sensor calibration (洗衣机空筒水位压力传感器零点校准)",
+      "auto-zero the pressure sensor at boot (开机大气压下自动对压力传感器归零)"
+    ],
+    "usageNote": "注意区分数字频率输出水位开关（`pressure switch`）与连续模拟电压/I2C 输出的 `pressure sensor`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Smoothing the pressure sensor readout at 20 Hz eliminated jitter on the espresso bar needle.",
+        "zh": "按 20 Hz 对压力传感器采样做平滑滤波后，浓缩咖啡压力表指针不再抖动了。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Capture the empty-drum baseline frequency on the pressure sensor before filling to compensate for altitude changes.",
+        "zh": "进水前先记录空筒压力传感器基准值，以便自动补偿不同海拔地区的气压差异。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "High-altitude customers in Denver saw slightly wrong fill levels until we added boot-time pressure sensor tare.",
+        "zh": "丹佛高海拔地区用户此前水位略有偏差，加上开机压感自动去皮归零后就准确了。"
+      }
+    ]
+  },
+  {
+    "term": "solenoid valve",
+    "normalizedTerm": "solenoid valve",
+    "phonetic": "/ˈsoʊlənɔɪd vælv/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "电磁阀",
+    "techMeaning": "通电吸合切换水路/气路/冷媒的三通或两通执行器（咖啡机泄压切换热水蒸汽、洗衣机进水分配盒、冰箱制冰机供水与热泵四通阀均属此类）",
+    "usages": [
+      "3-way brew solenoid valve (咖啡机三通泄压电磁阀)",
+      "solenoid valve coil flyback diode (电磁阀线圈反向续流保护二极管)",
+      "actuate the solenoid valve on clean cycles (在清洁周期中按序动作电磁阀冲洗支路)"
+    ],
+    "usageNote": "工程高频易错发音：`solenoid` 读作 **`/ˈsoʊlənɔɪd/`**（首音节 soʊl，末尾 noid）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I sequenced the 3-way solenoid valve vents properly so spent coffee pucks drop dry instead of soupy.",
+        "zh": "我优化了三通电磁阀的泄压时序，现在咖啡渣饼排出来干爽成型不再稀烂。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Wait 150 ms after closing the detergent solenoid valve before shutting off the drain to prevent drip back.",
+        "zh": "关闭投放电磁阀后先保持 150 毫秒再停水，避免管路回滴。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Hardware added TVS diodes across the solenoid valve drivers after EMI scans spiked during valve release.",
+        "zh": "电磁阀关断瞬间 EMI 扫描超标，硬件已在驱动端补上了 TVS 浪涌抑制二极管。"
+      }
+    ],
+    "pronunciationAlert": "读作 /ˈsoʊlənɔɪd/（重音在首音节 soʊl，后接 -ə-noid）。"
+  },
+  {
+    "term": "heating element",
+    "normalizedTerm": "heating element",
+    "phonetic": "/ˈhiːtɪŋ ˈelɪmənt/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "加热元件；电热管",
+    "techMeaning": "直接发热执行器（如烤箱上下发热管、洗衣机底部加热棒、洗碗机即热盘管与电水壶发热底盘，是整机最大功率负载）",
+    "usages": [
+      "upper/lower oven heating element (烤箱上/下发热管)",
+      "open-circuit heating element fault (加热管烧断开路报错)",
+      "load-shed simultaneous heating elements (限制多路大功率发热管同时开启防跳闸)"
+    ],
+    "usageNote": "很多国家家用插座只有 10A/13A/15A，因此嵌入式固件里常常要做“双加热管互斥分时功率调度”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our power-limit manager now alternates the top and bottom heating elements so total draw stays below 1800 W.",
+        "zh": "我们的功率管理器现已支持上下发热管交替调度，确保整机总功耗不超过 1800 瓦。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Switch the heating element relay only at AC zero-crossings to curb voltage flicker and relay arcing.",
+        "zh": "在交流电过零点瞬间通断加热管继电器，减少电网闪变与触点拉弧烧蚀。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Field returns flagged slow heating—turn out the lower heating element relay had welded closed on two units.",
+        "zh": "售后返修排查发现加热异常——两台样机是下发热管继电器触点粘连常闭了。"
+      }
+    ]
+  },
+  {
+    "term": "thermal fuse",
+    "normalizedTerm": "thermal fuse",
+    "phonetic": "/ˈθɜːrməl fjuːz/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "一次性温度保险丝",
+    "techMeaning": "硬件级不可恢复超温熔断保护件（串联在加热管/电机供电主干路上，当软件跑飞且温控器失效时彻底熔断防起火）",
+    "usages": [
+      "non-resettable thermal fuse cutout (一次性不可自恢复温度熔断器)",
+      "blown thermal fuse symptom (温度保险丝熔断后的“能开机亮屏但不加热”现象)",
+      "thermal fuse UL/IEC safety margin (安规认证要求的温度保险丝余量)"
+    ],
+    "usageNote": "售后排查常见结论：“UI 屏幕好好的但死活不升温，量一下 `thermal fuse` 通不通”。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Lowered our peak dry-air cutoff by 8 °C so prolonged blocked vents never blow the thermal fuse.",
+        "zh": "把最高出风保护阈值下调了 8℃，确保风道长期堵塞时也不会轻易烧断温度保险丝。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the software over-temp alarm at least 15 °C below the hardware thermal fuse rating so units recover cleanly.",
+        "zh": "软件超温告警停机点必须至少比硬件温度保险丝低 15℃，避免动不动就把机器熔断报废。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Reliability lab tripped two thermal fuses during fault-injection testing with the cooling fan unplugged.",
+        "zh": "可靠性实验室在做拔掉散热风扇的故障注入测试时，熔断了两根温度保险丝。"
+      }
+    ]
+  },
+  {
+    "term": "dry-boil protection",
+    "normalizedTerm": "dry-boil protection",
+    "phonetic": "/draɪ bɔɪl prəˈtekʃən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "防干烧保护",
+    "techMeaning": "涉水加热家电缺水断电保护（电水壶、咖啡机锅炉、蒸箱、洗衣机与热水器在无水状态下立即切断加热器防烧毁起火）",
+    "usages": [
+      "trigger dry-boil protection cutoff (触发防干烧自动断电保护)",
+      "verify dry-boil protection recovery flow (验证防干烧冷却复位后的恢复流程)",
+      "UI warning after dry-boil protection trips (防干烧触发后的缺水冷却弹窗提示)"
+    ],
+    "usageNote": "也可简称为 `boil-dry protection`，是 UL 1082 / IEC 60335 必测安规项。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our steamer firmware passed all dry-boil protection certification tests on the first lab run.",
+        "zh": "我们的蒸箱固件在首轮认证实验室测试中一次性通过了全部防干烧保护项。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Require a deliberate user tap after refilling water to clear the latched dry-boil protection fault.",
+        "zh": "防干烧锁定报错后，即便用户重新加水也必须等其手动点击确认才能重启加热。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Check whether the heater slope spikes fast enough to trip dry-boil protection within 3 seconds at 240 V.",
+        "zh": "确认一下 240V 电压下干烧温升斜率是否足够快，能在 3 秒内触发防干烧保护。"
+      }
+    ]
+  },
+  {
+    "term": "overflow protection",
+    "normalizedTerm": "overflow protection",
+    "phonetic": "/ˈoʊvərfloʊ prəˈtekʃən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "防溢水保护",
+    "techMeaning": "涉水家电超高水位防漏保护（进水阀卡死或排水堵塞水位异常上涨时，自动关死进水阀并强制开启排水泵同时弹窗告警）",
+    "usages": [
+      "activate overflow protection pump-out (触发防溢水强制排水)",
+      "overflow protection fault blocks new cycles (防溢水报警锁定禁止新启动)",
+      "secondary high-level overflow switch (独立二级超高水位防溢开关)"
+    ],
+    "usageNote": "注意区分 `overflow protection`（筒内水位过高防溢）与 `leak detection`（机器底盘漏水检测）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I wired the high-water overflow protection alert to display a red persistent banner even while pumping out.",
+        "zh": "我已将高水位防溢保护告警接入界面，强制排水期间全程保持醒目红底横幅。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Ignore the Pause button during active overflow protection draining so water never spills onto the floor.",
+        "zh": "防溢水强制排水阶段必须屏蔽暂停按键，确保不会因为误按把水漫到地板上。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Does this washer platform still run the drain pump if the MCU enters overflow protection after a door-open event?",
+        "zh": "如果在开门状态下触发了防溢保护，这版洗衣机平台仍会继续启动排水泵吗？"
+      }
+    ]
+  },
+  {
+    "term": "leak detection",
+    "normalizedTerm": "leak detection",
+    "phonetic": "/liːk dɪˈtekʃən/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "漏水/泄露检测",
+    "techMeaning": "底盘积水浮子/电极检测或冷媒泄露监测（洗碗机、洗衣机底盘进水立即关阀锁死并报警提示联系售后，也用于热水器与 R290 热泵）",
+    "usages": [
+      "bottom-pan flood leak detection sensor (底盘防漏积水传感器)",
+      "send push notification on leak detection (检测到漏水立即同步推送手机告警)",
+      "shut AquaStop valve on leak detection (触发漏水检测立刻锁闭防爆进水阀)"
+    ],
+    "usageNote": "洗碗机常见故障码（如 `E15` / `F8`）多半就是触发了底盘 `leak detection`。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Our Matter bridge now forwards base-pan leak detection alarms straight to Apple Home and Google Home.",
+        "zh": "我们的 Matter 网关现已支持将底盘漏水告警实时推送到 Apple Home 和 Google Home。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep leak detection errors latched across reboots until the base tray dries out and passes service clear.",
+        "zh": "底盘漏水故障即使重启断电也要保持锁定，直至底盘彻底晾干并完成复位。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "One installer accidentally spilled water into the chassis during unboxing, tripping leak detection on first boot.",
+        "zh": "有位安装师傅开箱时不小心把水洒进了底盘里，导致首次开机直接触发了漏水保护。"
+      }
+    ]
+  },
+  {
+    "term": "standby power",
+    "normalizedTerm": "standby power",
+    "phonetic": "/ˈstændbaɪ ˈpaʊər/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "待机功耗",
+    "techMeaning": "家电关机插电但未运行时消耗的瓦数（欧盟 **ErP** 生态设计指令严格要求普通待机 ≤ 0.5 W、联网待机 ≤ 2.0 W！）",
+    "usages": [
+      "EU ErP 0.5 W standby power limit (欧盟 ErP 0.5 瓦待机功耗红线)",
+      "networked standby power with Wi-Fi active (保持 Wi-Fi 连网的待机功耗)",
+      "blank the TFT backlight to pass standby power (彻底熄屏断背光以通过待机功耗认证)"
+    ],
+    "usageNote": "出海欧洲必须死磕的数字：**`0.5 W` standby / `2.0 W` networked standby**，UI 常亮时钟在很多机型上会被砍掉就是因为卡不过这关！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Cutting LCD rail power and putting Wi-Fi into DTIM-10 got our standby power down to 0.42 W.",
+        "zh": "切断屏幕供电并将 Wi-Fi 调至 DTIM-10 低功耗监听后，待机功耗降到了 0.42 瓦。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Turn off the capacitive ring LEDs after 15 minutes idle so we don't blow our EU ErP standby power budget.",
+        "zh": "空闲 15 分钟后务必熄灭触控呼吸灯环，免得超出欧盟 ErP 待机功耗上限。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Product asked for an always-on night clock, so we flagged the 0.8 W standby power trade-off for ErP compliance.",
+        "zh": "产品想要常亮夜间时钟，我们提前同步了这会带来 0.8 瓦待机功耗、无法过欧标 ErP 的风险。"
+      }
+    ]
+  },
+  {
+    "term": "energy rating",
+    "normalizedTerm": "energy rating",
+    "phonetic": "/ˈenərdʒi ˈreɪtɪŋ/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "能效等级",
+    "techMeaning": "家电官方节能评级标签（欧洲 A–G 能效标签、北美 Energy Star 能源之星；UI 默认启动挡位与 ECO 文案往往严格受认证绑定）",
+    "usages": [
+      "EU Class A energy rating compliance (满足欧盟 A 级最高能效标准)",
+      "Energy Star certified energy rating (北美能源之星能效认证)",
+      "default cycle locked to preserve energy rating (为保住能效等级默认锁定 ECO 程序)"
+    ],
+    "usageNote": "欧洲新能效标签下，把默认开机档位改高温可能会直接导致整机 `energy rating` 从 A 掉到 B！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "We verified the Eco 40-60 defaults and heater limits required to achieve an EU Class A energy rating.",
+        "zh": "我们核对完毕取得欧盟 A 级能效标签所需的 Eco 40-60 默认参数与加热上限。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Add a subtle confirmation prompt when raising wash temp above 60 °C explaining the energy rating impact.",
+        "zh": "用户把水温调高到 60℃ 以上时，给出轻量提示说明能耗会显著上升。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Changing the default standby screen brightness could affect our official energy rating test numbers—let's retest before launch.",
+        "zh": "修改默认待机屏幕亮度可能会影响官方能效认证测试结果——发版前得重新测一遍。"
+      }
+    ]
+  },
+  {
+    "term": "eco mode",
+    "normalizedTerm": "eco mode",
+    "phonetic": "/ˈiːkoʊ moʊd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "节能环保模式",
+    "techMeaning": "家电低功耗运行挡位（通过更低加热温度、延长浸泡/换热时间或降背光亮度实现大幅省水省电）",
+    "usages": [
+      "default to eco mode on power-up (开机默认选中节能环保模式)",
+      "eco mode kWh/water savings summary (节能模式累计省水省电统计摘要)",
+      "trade longer cycle time for eco mode efficiency (以更长运行时间换取更高节能效率)"
+    ],
+    "usageNote": "美音中 `eco` 首音节读长音 **`/ˈiːkoʊ/`**（类似 ecology 的开音节 ee）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added a clean leaf badge and estimated kWh readout whenever users toggle eco mode on.",
+        "zh": "用户开启节能模式时，界面现会点亮简洁绿叶徽章并显示预估耗电度数。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Disable the rapid-boost heater option inside eco mode so peak wattage stays capped as advertised.",
+        "zh": "节能模式下必须禁用快速强加热选项，确保峰值功率符合宣传规格。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Users in surveys kept asking why eco mode takes 3 hours—let's add a one-line tooltip explaining soak-vs-heat savings.",
+        "zh": "调研里很多用户疑惑节能模式为什么跑 3 小时——建议加一行小字解释“慢泡低温比猛加热更省电”。"
+      }
+    ]
+  },
+  {
+    "term": "noise level",
+    "normalizedTerm": "noise level",
+    "phonetic": "/nɔɪz ˈlevəl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "运行噪声分贝水平",
+    "techMeaning": "家电工作声学分贝值（单位 dBA；洗衣机甩干、抽油烟机、热泵外机与咖啡机磨豆机夜间静音档 `quiet/silent mode` 都重点考核此指标）",
+    "usages": [
+      "rated noise level under 42 dBA (标称运行噪声低于 42 分贝)",
+      "quiet night mode caps noise level (夜间静音模式限制风机与压缩机转速以控噪)",
+      "acoustic noise level testing chamber (半消声室整机噪声测试)"
+    ],
+    "usageNote": "欧洲开放式厨房家电非常卷 `noise level`（例如洗碗机 ≤ 40 dBA、热泵外机夜间限噪）。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "Adding a Quiet Hours scheduler dropped heat-pump outdoor noise level below 38 dBA between 10 PM and 7 AM.",
+        "zh": "加上静音时段排程后，晚 10 点到早 7 点热泵外机噪声压到了 38 分贝以下。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Smoothly ramp the exhaust fan speed across 5 seconds so sudden step jumps don't spike perceived noise level.",
+        "zh": "风机换挡时用 5 秒平滑爬坡调速，避免转速阶跃突变带来明显噪音体感。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Can Acoustic Lab measure the piezo buzzer noise level at 1 meter? Nighttime beeps felt too piercing.",
+        "zh": "声学实验室能测一下 1 米处的蜂鸣器分贝吗？夜间结束提示音听着有点太刺耳了。"
+      }
+    ]
+  },
+  {
+    "term": "fault code",
+    "normalizedTerm": "fault code",
+    "phonetic": "/fɔːlt koʊd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "故障代码",
+    "techMeaning": "家电自诊断标准化报错编号（如 `E01`、`E15`、`F24`；优秀嵌入式 UI 不仅显示冷冰冰的数字码，还会展示可读原因与排查指引二维码）",
+    "usages": [
+      "severity-tiered fault code table (按严重等级划分的故障码映射表)",
+      "show QR troubleshooting link beside fault code (在故障码旁附排查指南二维码)",
+      "persist last 20 fault codes in ring buffer (在环形存储中保留最近 20 条历史故障码)"
+    ],
+    "usageNote": "也常叫 `error code`；在工业/车载/白电规范里用 **`fault code`** 更正式准确。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I mapped all 38 appliance fault codes to plain-English hints plus a QR code pointing to localized help pages.",
+        "zh": "我把全部 38 个家电故障码都映射成了通俗排查提示，并附上了多语言帮助页二维码。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Keep the raw alphanumeric fault code visible in the corner so telephone support can log the exact ID rapidly.",
+        "zh": "依然要在角落保留原始字母数字故障码，好让电话客服能快速记录准确编号。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Service asked whether fault code `F12` is auto-clearing once supply voltage stabilizes above 195 V.",
+        "zh": "售后团队问：`F12` 故障码在供电电压恢复到 195V 以上后是否会自动清除？"
+      }
+    ]
+  },
+  {
+    "term": "diagnostic mode",
+    "normalizedTerm": "diagnostic mode",
+    "phonetic": "/ˌdaɪəɡˈnɑːstɪk moʊd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "工程自检诊断模式",
+    "techMeaning": "隐藏在组合按键后的产线/售后维护界面（支持逐个手动点动水泵、阀门、继电器、背光全亮与读取各路 NTC/压力原始值，也叫 `service mode`）",
+    "usages": [
+      "enter diagnostic mode via hidden key combo (通过隐藏组合键进入工程诊断模式)",
+      "toggle actuators individually in diagnostic mode (在自检模式里逐一手动测试水泵/电磁阀)",
+      "factory self-test diagnostic mode (产线出厂自动自检模式)"
+    ],
+    "usageNote": "注意 `diagnostic` 读作 `/ˌdaɪəɡˈnɑːstɪk/`（首音节 /daɪ/）；家电量产前必须留好这套售后神兵利器。",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "The hidden diagnostic mode now lets factory operators toggle every valve, heater relay, and sensor readout individually.",
+        "zh": "隐藏工程诊断模式现已支持产线人员逐一手动点测每个电磁阀、加热继电器与传感器读数。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Auto-exit diagnostic mode after 15 minutes of inactivity so technicians never accidentally leave a customer machine stuck there.",
+        "zh": "诊断模式无操作 15 分钟后务必自动退出，防止维修师傅忘了退出让客户机器卡在工程页。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Let's document the new three-key entry sequence for diagnostic mode in the internal service manual only.",
+        "zh": "新的三键组合进入诊断模式方式，请只写入内部售后维修手册中，不要公开给终端用户。"
+      }
+    ]
+  },
+  {
+    "term": "smart grid",
+    "normalizedTerm": "smart grid",
+    "phonetic": "/smɑːrt ɡrɪd/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "智能电网",
+    "techMeaning": "动态电价与负荷响应电网接口（欧洲 **`SG Ready`** 认证热泵、充电桩与洗烘设备可在光伏过剩或低谷电价时段自动提前蓄热/启动）",
+    "usages": [
+      "SG Ready smart grid interface (欧洲 SG Ready 智能电网联动接口)",
+      "defer heavy heating cycles on smart grid signals (收到电网高峰限电信号时自动延后大功率加热)",
+      "solar surplus boost via smart grid (屋顶光伏余电充裕时自动提升热泵储热设定温度)"
+    ],
+    "usageNote": "在德国和北欧热泵、储能、洗碗机与烘干机项目中，**`SG Ready`** 和 **`smart grid`** 是绝对加分高频词！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I added the green 'Solar Boost' badge on the heat-pump home screen whenever smart grid input enters Mode 3.",
+        "zh": "当智能电网信号进入光伏余电 Mode 3 时，热泵主屏现会点亮绿色“光伏蓄热中”徽章。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Always let the user tap 'Run Now' to override a smart grid delay without fighting the schedule.",
+        "zh": "即使电网信号延后了启动，也要给用户保留一键“立即强制运行”的覆盖按钮。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Germany's updated energy rules mandate SG Ready smart grid support on all newly certified residential heat pumps.",
+        "zh": "德国最新能源法规强制要求所有新认证的家用热泵必须支持 SG Ready 智能电网接口。"
+      }
+    ]
+  },
+  {
+    "term": "matter protocol",
+    "normalizedTerm": "matter protocol",
+    "phonetic": "/ˈmætər ˈproʊtəkɑːl/",
+    "pos": "n.",
+    "category": "home-appliances",
+    "generalMeaning": "Matter 智能家居互联协议",
+    "techMeaning": "CSA 联盟主导的跨生态统一智能家居协议（让咖啡机、洗衣机、烘干机、热泵无缝同时接入 Apple Home、Google Home 与 Alexa，UI 常需展示配网二维码与 11 位配对码）",
+    "usages": [
+      "Matter protocol onboarding QR code screen (Matter 协议扫码配网界面)",
+      "Matter over Wi-Fi / Thread commissioning (基于 Wi-Fi 或 Thread 的 Matter 配网入网)",
+      "pass CSA Matter protocol certification (通过 CSA 联盟 Matter 协议认证)"
+    ],
+    "usageNote": "从 Matter 1.2/1.3/1.4 起已全面支持冰箱、洗衣机、烘干机、洗碗机、烤箱、热泵与扫地机等大家电设备类型！",
+    "examples": [
+      {
+        "scenario": "项目进度与站会 (Standup & Progress)",
+        "en": "I built the Matter protocol commissioning screen displaying both the scannable QR code and the 11-digit manual code.",
+        "zh": "我完成了 Matter 协议配网界面，同时支持扫码二维码和 11 位手动配对码。"
+      },
+      {
+        "scenario": "代码评审与技术讨论 (Code Review & Tech)",
+        "en": "Render the Matter protocol QR code at crisp high contrast with a full white quiet zone so phone cameras lock instantly.",
+        "zh": "渲染 Matter 配网二维码时务必保持高对比度和充足白边静区，确保手机相机秒扫识别。"
+      },
+      {
+        "scenario": "跨国异步沟通 (Slack & Email)",
+        "en": "Smart-home PM confirmed our next-gen heat pump dryer needs Matter protocol v1.3 energy-reporting support.",
+        "zh": "智能家居 PM 确认下一代热泵烘干机必须支持 Matter v1.3 能耗数据上报。"
+      }
+    ]
   }
 ]

@@ -46,15 +46,16 @@ const FEATURED_QUICK_TERMS = [
   'screen tearing',
   'bring-up',
   'hmi',
+  'heat pump',
+  'descaling',
+  'tumble dryer',
   'bandwidth',
   'address',
   'push back',
   'idempotent',
   'nit',
   'sanity check',
-  'slip',
   'workaround',
-  'trade-off',
 ];
 
 export function App() {

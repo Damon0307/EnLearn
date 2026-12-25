@@ -1,10 +1,12 @@
 import { openDB, type IDBPDatabase } from 'idb';
-import type {
-  EnLearnSyncPackage,
-  MasteryStatus,
-  MergeSummary,
-  SavedWordRecord,
-  WordEntry,
+import {
+  CATEGORY_META,
+  type EngineeringCategory,
+  type EnLearnSyncPackage,
+  type MasteryStatus,
+  type MergeSummary,
+  type SavedWordRecord,
+  type WordEntry,
 } from '../types/vocabulary';
 
 const DB_NAME = 'enlearn_local_db';
@@ -211,11 +213,124 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
   };
 }
 
+export interface ImportOptions {
+  autoBookmarkRichEntries?: boolean;
+  skipExistingEntries?: boolean;
+}
+
+const VALID_CATEGORY_IDS = new Set(Object.keys(CATEGORY_META) as EngineeringCategory[]);
+
+function isRichEntryCandidate(obj: Record<string, unknown>): boolean {
+  return (
+    'techMeaning' in obj ||
+    'examples' in obj ||
+    'generalMeaning' in obj ||
+    'usages' in obj ||
+    'phonetic' in obj
+  );
+}
+
+function validateRichWordEntry(obj: Record<string, unknown>, index: number): WordEntry {
+  const term = typeof obj.term === 'string' ? obj.term.trim() : '';
+  const label = term ? `「${term}」` : `第 ${index + 1} 条`;
+  const missing: string[] = [];
+
+  if (!term) missing.push('term（英文词条）');
+
+  const phonetic = typeof obj.phonetic === 'string' ? obj.phonetic.trim() : '';
+  if (!phonetic || !phonetic.startsWith('/')) {
+    missing.push('phonetic（须以 / 开头的标准美式 IPA 音标）');
+  }
+
+  const pos = typeof obj.pos === 'string' ? obj.pos.trim() : '';
+  if (!pos) missing.push('pos（词性，如 n. / v. / adj.）');
+
+  const generalMeaning = typeof obj.generalMeaning === 'string' ? obj.generalMeaning.trim() : '';
+  if (!generalMeaning) missing.push('generalMeaning（通用中文释义）');
+
+  const techMeaning = typeof obj.techMeaning === 'string' ? obj.techMeaning.trim() : '';
+  if (!techMeaning) missing.push('techMeaning（研发/工程场景专属释义）');
+
+  const rawUsages = Array.isArray(obj.usages)
+    ? obj.usages.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean)
+    : [];
+  if (rawUsages.length < 2) {
+    missing.push(`usages（至少 2 条高频工程搭配，当前 ${rawUsages.length} 条）`);
+  }
+
+  const rawExamples = Array.isArray(obj.examples) ? obj.examples : [];
+  const validExamples = rawExamples
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const ex = item as Record<string, unknown>;
+      const scenario = typeof ex.scenario === 'string' ? ex.scenario.trim() : '';
+      const en = typeof ex.en === 'string' ? ex.en.trim() : '';
+      const zh = typeof ex.zh === 'string' ? ex.zh.trim() : '';
+      if (!scenario || !en || !zh) return null;
+      return { scenario, en, zh };
+    })
+    .filter((x): x is { scenario: string; en: string; zh: string } => Boolean(x));
+
+  if (validExamples.length < 3) {
+    missing.push(
+      `examples（至少 3 条完整场景例句，均须含 scenario/en/zh，当前有效 ${validExamples.length} 条）`
+    );
+  }
+
+  let category: EngineeringCategory = 'cross-team-comms';
+  if (typeof obj.category === 'string' && obj.category.trim()) {
+    const candidate = obj.category.trim() as EngineeringCategory;
+    if (!VALID_CATEGORY_IDS.has(candidate)) {
+      missing.push(
+        `category（无效分类 "${candidate}"，可选值：${Array.from(VALID_CATEGORY_IDS).join(' / ')}）`
+      );
+    } else {
+      category = candidate;
+    }
+  }
+
+  if (missing.length > 0) {
+    throw new Error(
+      `词条 ${label} 不符合完整导入规范，缺失或无效字段：${missing.join('；')}。请参考 docs/VOCAB_IMPORT_SPEC.md 补充后再导入。`
+    );
+  }
+
+  const normalizedTerm = (
+    typeof obj.normalizedTerm === 'string' && obj.normalizedTerm.trim()
+      ? obj.normalizedTerm.trim()
+      : term
+  ).toLowerCase();
+
+  return {
+    term,
+    normalizedTerm,
+    phonetic,
+    pos,
+    category,
+    generalMeaning,
+    techMeaning,
+    usages: rawUsages,
+    usageNote: typeof obj.usageNote === 'string' ? obj.usageNote.trim() : '',
+    pronunciationAlert:
+      typeof obj.pronunciationAlert === 'string' && obj.pronunciationAlert.trim()
+        ? obj.pronunciationAlert.trim()
+        : undefined,
+    examples: validExamples,
+    audioUrl:
+      typeof obj.audioUrl === 'string' && obj.audioUrl.trim() ? obj.audioUrl.trim() : undefined,
+    source: 'custom',
+    createdAt: typeof obj.createdAt === 'number' ? obj.createdAt : Date.now(),
+  };
+}
+
 export async function importVocabularyData(
   rawText: string,
   mode: 'merge' | 'replace' = 'merge',
-  builtinLookup?: Map<string, WordEntry>
+  builtinLookup?: Map<string, WordEntry>,
+  options?: ImportOptions
 ): Promise<MergeSummary> {
+  const autoBookmarkRichEntries = options?.autoBookmarkRichEntries ?? true;
+  const skipExistingEntries = options?.skipExistingEntries ?? false;
   const trimmed = rawText.trim();
   if (!trimmed) {
     throw new Error('导入文件内容为空。');
@@ -223,6 +338,7 @@ export async function importVocabularyData(
 
   let incomingSaved: SavedWordRecord[] = [];
   let incomingCustom: WordEntry[] = [];
+  let skippedDuplicates = 0;
   const now = Date.now();
 
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
@@ -234,7 +350,9 @@ export async function importVocabularyData(
     }
 
     if (Array.isArray(parsed)) {
-      for (const item of parsed) {
+      const seenBatchKeys = new Set<string>();
+      for (let i = 0; i < parsed.length; i++) {
+        const item = parsed[i];
         if (typeof item === 'string' && item.trim()) {
           const term = item.trim();
           const norm = term.toLowerCase();
@@ -249,31 +367,55 @@ export async function importVocabularyData(
             favoritedAt: now,
             updatedAt: now,
           });
-        } else if (item && typeof item === 'object' && 'term' in item) {
+        } else if (item && typeof item === 'object') {
           const obj = item as Record<string, unknown>;
-          const term = String(obj.term || '').trim();
-          if (!term) continue;
-          const norm = term.toLowerCase();
-          if ('techMeaning' in obj || 'examples' in obj) {
-            incomingCustom.push({
-              ...(obj as unknown as WordEntry),
-              term,
+          if (isRichEntryCandidate(obj)) {
+            const validated = validateRichWordEntry(obj, i);
+            if (seenBatchKeys.has(validated.normalizedTerm)) {
+              skippedDuplicates++;
+              continue;
+            }
+            seenBatchKeys.add(validated.normalizedTerm);
+            incomingCustom.push(validated);
+            if (autoBookmarkRichEntries) {
+              incomingSaved.push({
+                normalizedTerm: validated.normalizedTerm,
+                term: validated.term,
+                masteryStatus:
+                  obj.masteryStatus === 'learning' || obj.masteryStatus === 'mastered'
+                    ? obj.masteryStatus
+                    : 'new',
+                tags: Array.isArray(obj.tags)
+                  ? obj.tags.map(String)
+                  : [CATEGORY_META[validated.category]?.label || '批量导入'],
+                personalNote: typeof obj.personalNote === 'string' ? obj.personalNote : '',
+                reviewCount: typeof obj.reviewCount === 'number' ? obj.reviewCount : 0,
+                favoritedAt: typeof obj.favoritedAt === 'number' ? obj.favoritedAt : now,
+                updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : now,
+              });
+            }
+          } else if ('term' in obj) {
+            const term = String(obj.term || '').trim();
+            if (!term) continue;
+            const norm = term.toLowerCase();
+            incomingSaved.push({
               normalizedTerm: norm,
+              term,
+              masteryStatus:
+                obj.masteryStatus === 'learning' || obj.masteryStatus === 'mastered'
+                  ? obj.masteryStatus
+                  : 'new',
+              tags: Array.isArray(obj.tags) ? obj.tags.map(String) : ['批量导入'],
+              personalNote: typeof obj.personalNote === 'string' ? obj.personalNote : '',
+              reviewCount: typeof obj.reviewCount === 'number' ? obj.reviewCount : 0,
+              favoritedAt: typeof obj.favoritedAt === 'number' ? obj.favoritedAt : now,
+              updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : now,
             });
+          } else {
+            throw new Error(
+              `JSON 数组第 ${i + 1} 项缺少 term 字段。导入完整词条请参考 docs/VOCAB_IMPORT_SPEC.md。`
+            );
           }
-          incomingSaved.push({
-            normalizedTerm: norm,
-            term,
-            masteryStatus:
-              obj.masteryStatus === 'learning' || obj.masteryStatus === 'mastered'
-                ? obj.masteryStatus
-                : 'new',
-            tags: Array.isArray(obj.tags) ? obj.tags.map(String) : ['批量导入'],
-            personalNote: typeof obj.personalNote === 'string' ? obj.personalNote : '',
-            reviewCount: typeof obj.reviewCount === 'number' ? obj.reviewCount : 0,
-            favoritedAt: typeof obj.favoritedAt === 'number' ? obj.favoritedAt : now,
-            updatedAt: typeof obj.updatedAt === 'number' ? obj.updatedAt : now,
-          });
         }
       }
     } else if (parsed && typeof parsed === 'object') {
@@ -319,13 +461,22 @@ export async function importVocabularyData(
   const existingCustomMap = new Map(existingCustomList.map((e) => [e.normalizedTerm, e]));
 
   let addedCustomEntries = 0;
+  const skippedKeys = new Set<string>();
   for (const entry of incomingCustom) {
     const key = (entry.normalizedTerm || entry.term).trim().toLowerCase();
     if (!key) continue;
-    const prev = existingCustomMap.get(key);
-    if (!prev || (entry.createdAt || 0) >= (prev.createdAt || 0)) {
+    const prevCustom = existingCustomMap.get(key);
+    const existsInBuiltin = Boolean(builtinLookup?.has(key));
+
+    if (skipExistingEntries && (prevCustom || existsInBuiltin)) {
+      skippedDuplicates++;
+      skippedKeys.add(key);
+      continue;
+    }
+
+    if (!prevCustom || (entry.createdAt || 0) >= (prevCustom.createdAt || 0)) {
       await saveCustomEntry({ ...entry, normalizedTerm: key });
-      if (!prev) addedCustomEntries++;
+      if (!prevCustom) addedCustomEntries++;
     }
   }
 
@@ -334,7 +485,7 @@ export async function importVocabularyData(
 
   for (const inc of incomingSaved) {
     const key = (inc.normalizedTerm || inc.term).trim().toLowerCase();
-    if (!key) continue;
+    if (!key || skippedKeys.has(key)) continue;
     const normalizedIncoming: SavedWordRecord = {
       ...inc,
       normalizedTerm: key,
@@ -363,8 +514,115 @@ export async function importVocabularyData(
     addedSaved,
     updatedSaved,
     addedCustomEntries,
+    skippedDuplicates,
     totalSavedAfter: finalSaved.length,
   };
+}
+
+export function formatExistingWordsTxt(allEntries: WordEntry[]): string {
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const sortedTerms = Array.from(
+    new Set(allEntries.map((e) => (e.normalizedTerm || e.term).trim().toLowerCase()))
+  ).sort();
+
+  const byCategory = new Map<EngineeringCategory, WordEntry[]>();
+  for (const entry of allEntries) {
+    const list = byCategory.get(entry.category) ?? [];
+    list.push(entry);
+    byCategory.set(entry.category, list);
+  }
+
+  const lines: string[] = [
+    `# EnLearn 已有全量词目清单（增量导入防重参考）`,
+    `# 导出日期: ${dateStr}`,
+    `# 词条总数: ${sortedTerms.length}`,
+    ``,
+    `## 一、按字母顺序排列的全量词目（可直接粘贴给 AI 做去重）`,
+    ...sortedTerms,
+    ``,
+    `## 二、按专题分类汇总`,
+  ];
+
+  for (const catId of Object.keys(CATEGORY_META) as EngineeringCategory[]) {
+    const items = byCategory.get(catId) ?? [];
+    lines.push(``);
+    lines.push(`### ${CATEGORY_META[catId].label} (${catId}) — ${items.length} 词`);
+    const names = items
+      .map((e) => e.term)
+      .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    lines.push(names.join(', '));
+  }
+
+  return lines.join('\n') + '\n';
+}
+
+export function formatExistingWordsJson(allEntries: WordEntry[]): string {
+  const categories: Record<string, number> = {};
+  for (const catId of Object.keys(CATEGORY_META) as EngineeringCategory[]) {
+    categories[catId] = 0;
+  }
+  const terms = [...allEntries]
+    .sort((a, b) => a.normalizedTerm.localeCompare(b.normalizedTerm))
+    .map((e) => {
+      categories[e.category] = (categories[e.category] || 0) + 1;
+      return {
+        term: e.term,
+        normalizedTerm: e.normalizedTerm,
+        category: e.category,
+        pos: e.pos,
+        techMeaning: e.techMeaning,
+      };
+    });
+
+  return JSON.stringify(
+    {
+      totalCount: terms.length,
+      generatedAt: new Date().toISOString(),
+      categories,
+      terms,
+    },
+    null,
+    2
+  );
+}
+
+export function getRichImportTemplateJson(): string {
+  const template: WordEntry[] = [
+    {
+      term: 'example term',
+      normalizedTerm: 'example term',
+      phonetic: '/ɪɡˈzæmpəl tɜːrm/',
+      pos: 'n.',
+      category: 'home-appliances',
+      generalMeaning: '简明的通用中文含义',
+      techMeaning: '在嵌入式 UI、智能家电或软件开发协作中的具体含义（必填）',
+      usages: [
+        'common collocation 1 (高频搭配 1 中文解释)',
+        'common collocation 2 (高频搭配 2 中文解释)',
+        'common collocation 3 (高频搭配 3 中文解释)',
+      ],
+      usageNote: '语域/语气提示、发音注意或跨部门沟通避坑建议',
+      pronunciationAlert: '（可选）若为中国工程师易读错词，在此填写美音提示',
+      examples: [
+        {
+          scenario: '项目进度与站会 (Standup & Progress)',
+          en: 'Replace this with a realistic standup update sentence using the example term naturally.',
+          zh: '替换为真实的站会进度汇报中文翻译。',
+        },
+        {
+          scenario: '代码评审与技术讨论 (Code Review & Tech)',
+          en: 'Replace this with a realistic PR review or firmware discussion using the example term.',
+          zh: '替换为真实的代码评审或技术讨论中文翻译。',
+        },
+        {
+          scenario: '跨国异步沟通 (Slack & Email)',
+          en: 'Replace this with a realistic cross-team Slack or email message using the example term.',
+          zh: '替换为真实的跨国异步沟通中文翻译。',
+        },
+      ],
+    },
+  ];
+  return JSON.stringify(template, null, 2);
 }
 
 export function formatMarkdownHandbook(

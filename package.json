@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "export:wordlist": "node scripts/export-existing-words.mjs",
+    "import:vocab": "node scripts/import-vocab.mjs"
   },
   "dependencies": {
     "idb": "^8.0.4",

@@ -1,0 +1,1281 @@
+# EnLearn 已有全量词目清单（增量导入防重参考）
+# 导出日期: 2026-12-25
+# 词条总数: 1237
+# 使用方式: 可将下方「一、全量词目」直接发给 DeepSeek / AI 作为禁重清单，确保新生成的词条 0 重复。
+
+## 一、按字母顺序排列的全量词目（normalizedTerm，每行一词）
+a/b test
+abstraction
+accelerate
+acceptance criteria
+access token
+accessibility
+accountable
+acid
+acknowledge
+action item
+actionable
+ad hoc
+adaptive layout
+address
+adjacent
+affordance
+agenda
+aggregate
+aggregation
+agitator
+agnostic
+ahead of schedule
+air fryer
+air-gapped
+albeit
+alert
+alert fatigue
+align
+alignment
+all-hands
+allocation
+alpha blending
+ambiguity
+ambiguous
+amend
+analytics
+anomaly
+ansible
+anti-aliasing
+anti-crease
+anti-pattern
+api gateway
+api key
+arbitrary
+archive
+arguably
+aria label
+asap
+aspect ratio
+assert
+assertion
+assess
+asset compression
+asset fingerprint
+assign
+assumption
+async update
+asynchronous
+atomic commit
+audit
+audit log
+audit trail
+auditable
+authenticate
+authentication
+authorization
+authorize
+auto-dosing
+auto-remediation
+auto-scaling
+automate
+availability
+availability zone
+backburner
+backlight
+backlog
+backport
+backpressure
+backup
+backward compatibility
+backward compatible
+backward-compatible
+bad gateway
+bad request
+ball is in your court
+ballpark
+ballpark figure
+band-aid
+bandwidth
+bandwidth check
+bandwidth constraint
+bare-metal
+base image
+bastion host
+batch processing
+battle-tested
+bean hopper
+behind schedule
+benchmark
+bespoke
+best practice
+bezel
+bi-directional text
+bird's-eye view
+bisect
+bitmap
+blameless
+blast radius
+blitting
+blocker
+blocker resolution
+blocking call
+blocking comment
+blue-green deployment
+boiler
+boilerplate
+boilerplate-heavy
+bona fide
+bookmark
+boot animation
+boot time
+bootloader
+bootstrap
+bottleneck
+bottleneck analysis
+bottom line
+bounded context
+brainstorm
+breadcrumb
+breaking change
+breakpoint
+brew group
+brew strength
+bring up to speed
+bring-up
+brittle
+broil
+bsp
+buffer
+buffer overflow
+buffer time
+build artifact
+build cache
+bulk insert
+bundle size
+burn-in
+burndown
+burnout
+burr
+buy-in
+bypass
+cache busting
+cache eviction
+cache hit
+cache invalidation
+cache miss
+caching
+cadence
+can bus
+canary release
+canonical
+capacitive touch
+capacity
+capacity planning
+carryover
+cast
+caveat
+certificate renewal
+change management
+changelog
+channel
+chaos engineering
+checklist
+checkpoint
+checksum
+checksum verification
+cherry-pick
+child lock
+chime in
+choreography
+churn
+ci/cd pipeline
+circle back
+circuit breaker
+circumvent
+clarification
+clarify
+clean architecture
+clean up
+clipping
+close out
+cluster
+coarse-grained
+cob
+code coverage
+code freeze
+code smell
+code splitting
+codify
+coerce
+cognitive load
+cohesion
+cohort
+cold boot
+cold start
+collaborate
+collectively exhaustive
+color banding
+color depth
+commit
+compensating transaction
+compile
+compliance
+compliant
+component library
+composite index
+composition
+compositor
+comprehensive
+compress
+compressor
+compromise
+concatenate
+concise
+concurrency
+concurrent
+condenser
+condenser coil
+configuration drift
+configure
+confirmation
+connection pool
+consecutive
+consensus
+consensus algorithm
+consolidate
+constructive feedback
+container
+container image
+container registry
+containerize
+content delivery network
+contention
+contingency
+continuous delivery
+continuous deployment
+continuous integration
+convection oven
+conversely
+conversion rate
+convoluted
+cookie
+coordinate
+cop
+core dump
+core web vitals
+corner case
+correlate
+correlation id
+cors
+cost optimization
+cost-effective
+counterintuitive
+cpu bound
+cqrs
+credential
+crema
+critical path
+cron job
+cross-browser
+cross-compile
+cross-cutting
+crunch
+csrf
+cursor
+cutover
+cycle time
+cyclomatic complexity
+daemon
+dark mode
+dashboard
+data corruption
+data lake
+data pipeline
+data retention
+data warehouse
+database migration
+database transaction
+day-night mode
+de facto
+dead code
+dead pixel
+dead tuple
+dead zone
+dead-letter queue
+deadline
+deadlock
+debounce
+decentralized
+declarative
+decode
+decommission
+decompress
+decouple
+decrypt
+deduplicate
+deep dive
+defer
+definitive
+defrost cycle
+delay start
+delegate
+delicates
+deliverable
+denormalize
+denylist
+dependency
+dependency graph
+deprecate
+deprecation header
+deprioritize
+derive
+descaling
+deserialization
+design system
+design token
+destructure
+detergent dispenser
+deterministic
+dev kit
+diagnose
+diagnostic mode
+diff
+digest
+dimming
+direct message
+dirty read
+dirty rectangle
+disaster recovery
+discoverability
+dishwasher
+dispatch
+display controller
+display driver
+distributed lock
+distributed tracing
+dithering
+dma
+dns propagation
+docstring
+domain-driven design
+door interlock
+double buffering
+double-check
+downstream
+downtime
+dpi scaling
+drain pump
+drastic
+drawer
+drip tray
+drum
+dry principle
+dry run
+dry-boil protection
+dryness level
+duplication
+early return
+easing curve
+eco mode
+edge case
+edge computing
+edge scenario
+edge-case
+effectively
+egress
+egress cost
+elaborate
+elasticity
+ellipsis
+emit
+empirical
+empty state
+emulate
+encapsulate
+encapsulation
+encode
+encrypt
+encryption
+end-to-end
+end-to-end test
+endpoint
+energy rating
+enforce
+enumerate
+environment variable
+eod
+ephemeral
+epic
+ergonomic
+error boundary
+error budget
+escalate
+escape
+espresso machine
+essentially
+estimate
+eta
+etl
+evaluate
+evaporator
+event loop
+event sourcing
+event-driven
+eventual consistency
+exhaustive
+expansion valve
+expectation
+expedite
+expiration
+explicit
+exploit
+exponential backoff
+extensibility
+extensibility point
+extensible
+extraction
+extrinsic
+fabric softener
+facilitate
+factory reset
+failback
+failover
+fallback ui
+false negative
+false positive
+fan-in
+fan-out
+fast-track
+fault code
+fault injection
+fault tolerance
+feasible
+feature flag
+federated
+fetch
+field issue
+filter chain
+fine-grained
+firewall
+firmware
+first contentful paint
+flaky test
+flame graph
+flash memory
+flashing
+flatten
+flicker
+flow meter
+focus management
+focus trap
+follow up
+follow-through
+follow-up pr
+font fallback
+forbidden
+foreign key
+form validation
+formatting
+forward compatible
+fragile
+frame drop
+frame rate
+framebuffer
+freeze window
+friction
+frictionless
+full table scan
+funnel
+future-proof
+fyi
+garbage collection
+gateway timeout
+general availability
+gesture recognition
+get the ball rolling
+ghost touch
+ghosting
+gitops
+glyph
+go-live
+gossip protocol
+gpio
+graceful degradation
+granular
+graphql
+greenlight
+grind size
+grinder
+grooming
+grpc
+guard clause
+hacky
+hal
+handoff
+handover
+handshake
+happy path
+haptic feedback
+hard deadline
+hard delete
+hard stop
+hardcode
+hardkey
+hardware acceleration
+hardware-in-the-loop
+hash
+heads-up
+health check
+heap fragmentation
+heap snapshot
+heartbeat
+heat pump
+heating element
+heavyweight
+helm chart
+helper function
+heuristic
+hexagonal architecture
+high availability
+high contrast
+high-level
+high-priority
+hmi
+hob
+hold off
+holistic
+hook
+horizontal scaling
+hotfix
+hybrid cloud
+hydration
+hydration mismatch
+hypercare
+hypothetically
+hysteresis
+i2c
+idempotency
+idempotency key
+idempotent
+idiomatic
+idiosyncratic
+immutable
+immutable infrastructure
+impeller
+imperative
+implement
+implementation detail
+implicit
+in scope
+incident
+incident commander
+increment
+incremental
+indentation
+indexeddb
+induction cooktop
+infer
+infinite loop
+infinite scroll
+infotainment
+infrastructure as code
+ingestion
+ingress
+inherent
+inherit
+inheritance
+initialize
+inlet valve
+inline comment
+instantiate
+instrument
+instrumentation
+integrate
+integration test
+intercept
+interceptor
+interface
+interim
+intermittent
+internal server error
+internationalization
+interpolate
+intrinsic
+intuitive
+inverter
+invoke
+io bound
+isolate
+isolation level
+isr
+iterate
+iteration
+jank
+jeopardize
+jitter
+json schema
+jtag
+jump box
+keep in the loop
+key takeaway
+keyboard navigation
+kickoff
+kudos
+largest contentful paint
+latency
+launch window
+layered
+layout shift
+lazy loading
+lead time
+leader election
+leak detection
+least privilege
+legacy
+leverage
+lgtm
+liaison
+lightweight
+lint filter
+linter
+liveness probe
+load balancer
+load sensing
+load shedding
+load test
+loading state
+local storage
+localization
+lock contention
+lockfile
+log aggregation
+log level
+long polling
+long press
+loop in
+loose coupling
+loosely coupled
+low-hanging fruit
+low-priority
+lvgl
+magic number
+maintainability
+maintainable
+maintenance window
+major version
+manifest
+marginal
+marquee
+marshal
+materialized view
+matter protocol
+mean time to recovery
+meat probe
+meeting minutes
+memoization
+memory footprint
+memory leak
+memory pool
+mention
+merge conflict
+message queue
+metric
+microservice
+middle ground
+middleware
+migrate
+milestone
+milk frother
+minify
+minimal reproducible example
+minor version
+mipi dsi
+miscommunication
+mission-critical
+mitigate
+mitigation
+mock
+mockup
+modal
+modular
+modular monolith
+modularize
+moisture sensor
+monitor
+monolith
+mount
+multi-factor authentication
+multi-region
+multi-stage build
+multi-tenant
+mutable
+mutate
+mute
+mutually exclusive
+mvp
+n+1 query
+namespace
+naming convention
+nat gateway
+negligible
+network policy
+nit
+nitpick
+nitpicking
+nitty-gritty
+noise level
+non-blocking
+non-deterministic
+non-trivial
+normalize
+not found
+ntc sensor
+nuanced
+null check
+null pointer
+oauth
+obfuscate
+observability
+observability stack
+observable
+obsolete
+off-by-one error
+off-the-shelf
+offboard
+offline-first
+offset
+olap
+oltp
+on the same page
+on track
+on-call
+on-premise
+onboard
+one-on-one
+openapi
+opinionated
+optimistic locking
+optimistic update
+orchestrate
+orchestration
+orientation
+orthogonal
+ota update
+out of office
+out of scope
+out-of-the-box
+outage
+over-engineering
+overarching
+overcommit
+overflow protection
+overhaul
+overhead
+overlap
+overlay
+overload
+override
+overrun
+ownership
+pad
+pager
+pagination
+pain point
+pair programming
+palm rejection
+parallelism
+parse
+partial refresh
+partitioning
+patch
+patch version
+payload
+peer feedback
+peer review
+per se
+permanent fix
+persist
+persistent volume
+persona
+personally identifiable information
+pessimistic locking
+phantom read
+phased rollout
+pilot
+pin
+pinch-to-zoom
+ping
+pinpoint
+pixel format
+pixel-perfect
+placeholder
+playbook
+plugin architecture
+pod
+point of contact
+poison pill
+polyfill
+polymorphism
+popover
+port
+port forwarding
+portafilter
+post-launch
+postmortem
+postpone
+power budget
+pragmatic
+pragmatically
+pre-infusion
+prefetch
+preheat
+preliminary
+premature optimization
+prerequisite
+pressure sensor
+presumably
+primary key
+prioritize
+proactive
+proactively
+product spec
+production
+production-ready
+profiler
+profiling
+progressive enhancement
+progressive web app
+proof of concept
+prop drilling
+propagate
+pros and cons
+protobuf
+prototype
+provision
+provisional
+provisioning
+psram
+pto
+pub-sub
+pull in
+pull request
+pure function
+purge
+push back
+push out
+pushback
+pwm
+qml
+quantify
+query plan
+quick wash
+quick win
+quorum
+quota
+race condition
+ramp up
+range hood
+rate limit
+rate limiting
+re-render
+reactive
+read replica
+readability
+readiness
+readiness probe
+reassign
+rebase
+recap
+reconcile
+redundancy
+redundant
+reentrant
+refactor
+refinement
+refresh rate
+refresh token
+refrigerant
+registry
+regression
+regression test
+reiterate
+release note
+release train
+remediation
+rendering pipeline
+reopen
+replication
+replication lag
+reprioritize
+repro steps
+reproduce
+reproducible
+reproducible build
+request changes
+reserved instance
+residual moisture
+resilience
+resilient
+resistive touch
+resolve
+resource bundle
+resource contention
+resource quota
+responsive
+responsive design
+rest api
+restore
+retention policy
+retroactively
+retrospective
+retry
+reusability
+revamp
+reverse proxy
+reverse tunnel
+revert
+revoke
+right-sizing
+right-to-left
+rinse aid
+rinse cycle
+roadmap
+robust
+role-based access control
+roll forward
+rollback
+rolling update
+rollout
+root cause
+root cause analysis
+rotary encoder
+rotation
+rtos
+rubber stamp
+rule of thumb
+run by
+runbook
+saga pattern
+salt
+sandbox
+sanitization
+sanitize
+sanity check
+sanity test
+sbom
+scaffold
+scalability
+scalable
+scene graph
+scheduler
+schema
+scope
+scope creep
+screen reader
+screen tearing
+scroll inertia
+seamless
+secret management
+secret rotation
+seed data
+segfault
+self-contained
+self-explanatory
+self-healing
+semantic versioning
+separation of concerns
+serialization
+server-side rendering
+serverless
+service degradation
+service discovery
+service mesh
+service unavailable
+service worker
+session
+session storage
+setpoint
+severity
+shader
+shadow
+sharding
+shelve
+shout-out
+side effect
+sidecar
+sign off
+sign-off
+silent failure
+simulate
+single point of failure
+single responsibility
+single sign-on
+skeleton screen
+skip-level
+sla
+sleep mode
+sli
+slip
+slo
+smart grid
+smoke test
+snapshot
+snooze
+soak test
+soft deadline
+soft delete
+softkey
+solenoid valve
+span
+spearhead
+spi
+spike
+spin speed
+splash screen
+split-brain
+spot instance
+sprint
+sprite
+sql injection
+squash
+sram
+stabilization
+stack overflow
+stack trace
+staging environment
+stakeholder
+standardize
+standby power
+standup
+starvation
+stash
+state machine
+state management
+stateful
+stateless
+static site generation
+status code
+status page
+status quo
+steam refresh
+steam wand
+step through
+stop-the-world
+stored procedure
+story point
+storybook
+straightforward
+streaming
+streamline
+stress test
+stretch goal
+strict mode
+strip
+strong consistency
+stub
+subnet
+subscribe
+subsequent
+substantial
+suggestion
+sunset
+supersede
+suppress
+swagger
+swallow
+symptom
+sync up
+synchronize
+sysroot
+tag
+take offline
+tamping
+target board
+target date
+tbd
+teardown
+tech debt
+telemetry
+tenant isolation
+tentative
+tentatively
+terraform
+test fixture
+test harness
+test suite
+testable
+texture atlas
+thermal fuse
+thermal throttling
+thermistor
+thermoblock
+thermostat
+thrashing
+thread
+thread-safe
+threshold
+throttle
+throttling
+throughput
+tick rate
+tightly coupled
+time to interactive
+time to live
+time zone
+time-sensitive
+timebox
+timeline
+timeout
+tldr
+tls certificate
+toast notification
+toggle
+toolchain
+tooltip
+topology
+touch base
+touch calibration
+touch latency
+touchscreen
+town hall
+trackable
+trade-off
+traffic spike
+transform
+transparency
+transpile
+transpiler
+traverse
+tree-shaking
+triage
+triage meeting
+trigger
+triple buffering
+trivial
+truncate
+truncation
+tub clean
+tumble dryer
+turnkey
+two-phase commit
+two-way binding
+type safety
+typo
+uart
+ubiquitous language
+ui simulator
+unambiguous
+unassign
+unauthorized
+unbalanced load
+unblock
+underestimate
+underlying
+unhandled exception
+unidirectional data flow
+unique constraint
+unit test
+unmarshal
+unreachable code
+unsubscribe
+unwrap
+upsert
+upstream
+upstream dependency
+uptime
+upward compatible
+usability testing
+user onboarding
+user retention
+user story
+utility
+utilization
+utilize
+vacuum
+validate
+validation
+vector graphics
+velocity
+vendor lock-in
+verbose
+verbose logging
+verify
+vertical scaling
+veto
+viable
+vice versa
+viewport
+virtual dom
+virtual private cloud
+virtualization
+virtually
+vis-a-vis
+visibility
+vsync
+vulnerability
+vulnerability scan
+wake-up
+walk through
+war room
+warm boot
+warm-up
+wash cycle
+washing machine
+watchdog
+water hardness
+water reservoir
+wayland
+web worker
+webhook
+whiteboard
+whitelist
+whitespace
+widget
+wip
+wireframe
+workaround
+workaround fix
+worker node
+wrap up
+wrapper
+wrinkle guard
+xss
+z-order
+zero-copy
+zero-day
+zero-downtime
+
+## 二、按专题分类汇总
+
+### 嵌入式 UI 与 HMI (embedded-ui) — 120 词
+alpha blending, anti-aliasing, aspect ratio, asset compression, backlight, bare-metal, bezel, bi-directional text, bitmap, blitting, blocking call, boot animation, boot time, bootloader, bring-up, bsp, burn-in, can bus, capacitive touch, clipping, cold boot, color banding, color depth, compositor, cross-compile, day-night mode, dead pixel, dead zone, dev kit, dimming, dirty rectangle, display controller, display driver, dithering, dma, double buffering, dpi scaling, easing curve, ellipsis, event loop, factory reset, field issue, firmware, flash memory, flashing, focus management, font fallback, frame drop, frame rate, framebuffer, gesture recognition, ghost touch, ghosting, glyph, gpio, hal, haptic feedback, hardkey, hardware acceleration, hardware-in-the-loop, heap fragmentation, hmi, i2c, infotainment, isr, jtag, long press, lvgl, marquee, memory pool, mipi dsi, orientation, ota update, overlay, palm rejection, partial refresh, pinch-to-zoom, pixel format, power budget, psram, pwm, qml, refresh rate, rendering pipeline, resistive touch, resource bundle, rotary encoder, rtos, scene graph, screen tearing, scroll inertia, shader, sleep mode, softkey, spi, splash screen, sprite, sram, state machine, sysroot, target board, texture atlas, thermal throttling, tick rate, toolchain, touch calibration, touch latency, touchscreen, triple buffering, uart, ui simulator, vector graphics, vsync, wake-up, warm boot, watchdog, wayland, widget, z-order, zero-copy
+
+### 智能家电与控制 (home-appliances) — 90 词
+agitator, air fryer, anti-crease, auto-dosing, bean hopper, boiler, brew group, brew strength, broil, burr, child lock, compressor, condenser, condenser coil, convection oven, cop, crema, defrost cycle, delay start, delicates, descaling, detergent dispenser, diagnostic mode, dishwasher, door interlock, drain pump, drip tray, drum, dry-boil protection, dryness level, eco mode, energy rating, espresso machine, evaporator, expansion valve, extraction, fabric softener, fault code, flow meter, grind size, grinder, heat pump, heating element, hob, hysteresis, impeller, induction cooktop, inlet valve, inverter, leak detection, lint filter, load sensing, matter protocol, meat probe, milk frother, moisture sensor, noise level, ntc sensor, overflow protection, portafilter, pre-infusion, preheat, pressure sensor, quick wash, range hood, refrigerant, residual moisture, rinse aid, rinse cycle, sanitization, setpoint, smart grid, solenoid valve, spin speed, standby power, steam refresh, steam wand, tamping, thermal fuse, thermistor, thermoblock, thermostat, tub clean, tumble dryer, unbalanced load, wash cycle, washing machine, water hardness, water reservoir, wrinkle guard
+
+### 项目进度与站会 (project-progress) — 106 词
+accelerate, actionable, ahead of schedule, allocation, async update, backburner, backlog, ballpark, bandwidth, bandwidth constraint, behind schedule, blocker, blocker resolution, bottleneck, buffer, buffer time, burndown, burnout, cadence, canary release, capacity, carryover, checklist, checkpoint, code freeze, contingency, critical path, crunch, cutover, cycle time, deadline, defer, deliverable, dependency, deprioritize, dry run, epic, estimate, eta, expedite, fast-track, feature flag, general availability, go-live, greenlight, grooming, handoff, handover, hard deadline, hold off, hypercare, increment, iteration, jeopardize, kickoff, launch window, lead time, low-hanging fruit, milestone, mitigate, mvp, on track, overcommit, overrun, phased rollout, pilot, post-launch, postpone, prioritize, proof of concept, pull in, push out, quick win, readiness, refinement, reprioritize, resource contention, retrospective, roadmap, rollout, scope, scope creep, shelve, sign-off, slip, soft deadline, spike, sprint, stabilization, stakeholder, standup, status quo, story point, stretch goal, target date, tbd, tentative, throughput, timebox, timeline, trackable, underestimate, upstream dependency, velocity, wip, wrap up
+
+### 代码评审与协作 (code-review) — 106 词
+abstraction, address, anti-pattern, atomic commit, backport, backward compatible, best practice, blocking comment, boilerplate, breaking change, changelog, cherry-pick, clean up, code smell, cognitive load, cohesion, composition, concise, corner case, cyclomatic complexity, dead code, decouple, deprecate, destructure, diff, docstring, downstream, dry principle, duplication, early return, edge case, encapsulate, encapsulation, extensibility, follow-up pr, formatting, forward compatible, guard clause, hacky, happy path, hardcode, helper function, hotfix, idiomatic, immutable, implementation detail, indentation, inheritance, inline comment, interface, legacy, lgtm, linter, loosely coupled, magic number, maintainability, major version, merge conflict, minor version, modular, mutable, naming convention, nit, nitpick, nitpicking, non-blocking, null check, obsolete, over-engineering, patch, patch version, peer review, polymorphism, premature optimization, pull request, pure function, readability, rebase, redundant, refactor, regression, release note, request changes, reusability, revert, rubber stamp, self-explanatory, semantic versioning, separation of concerns, side effect, single responsibility, squash, strict mode, suggestion, supersede, tech debt, tightly coupled, type safety, typo, unreachable code, upstream, utility, verbose, whitespace, workaround, wrapper
+
+### 跨国会议与沟通 (cross-team-comms) — 108 词
+accountable, acknowledge, action item, agenda, align, alignment, all-hands, ambiguity, archive, asap, assumption, asynchronous, ball is in your court, bandwidth check, bird's-eye view, bookmark, bottom line, brainstorm, bring up to speed, buy-in, caveat, channel, chime in, circle back, clarification, clarify, cob, collaborate, compromise, confirmation, consensus, constructive feedback, coordinate, deep dive, delegate, direct message, double-check, elaborate, eod, escalate, expectation, feasible, follow up, follow-through, fyi, get the ball rolling, hard stop, heads-up, high-level, in scope, keep in the loop, key takeaway, kudos, liaison, loop in, meeting minutes, mention, middle ground, miscommunication, mute, nitty-gritty, on the same page, onboard, one-on-one, out of office, out of scope, overlap, ownership, pair programming, peer feedback, pin, ping, point of contact, pragmatic, proactive, pros and cons, pto, push back, pushback, ramp up, reactive, recap, reiterate, responsive, rule of thumb, run by, sanity check, shadow, shout-out, sign off, skip-level, snooze, sync up, take offline, thread, time zone, tldr, touch base, town hall, trade-off, transparency, triage meeting, unblock, veto, viable, visibility, walk through, whiteboard
+
+### 系统架构与分布式 (system-architecture) — 104 词
+aggregate, api gateway, auto-scaling, availability, backpressure, batch processing, bottleneck analysis, bounded context, cache eviction, cache hit, cache invalidation, cache miss, caching, capacity planning, choreography, circuit breaker, clean architecture, compensating transaction, concurrency, consensus algorithm, content delivery network, cqrs, data lake, data pipeline, data warehouse, dead-letter queue, decentralized, distributed lock, domain-driven design, elasticity, error budget, etl, event sourcing, event-driven, eventual consistency, extensibility point, extensible, failover, fan-in, fan-out, fault tolerance, federated, filter chain, gossip protocol, heartbeat, hexagonal architecture, high availability, hook, horizontal scaling, idempotency, idempotent, ingestion, interceptor, latency, layered, leader election, load balancer, long polling, loose coupling, message queue, microservice, middleware, modular monolith, monolith, multi-tenant, olap, oltp, orchestration, parallelism, partitioning, plugin architecture, poison pill, pub-sub, quorum, rate limiting, redundancy, registry, replication, resilience, reverse proxy, saga pattern, scalability, service discovery, service mesh, sharding, sidecar, single point of failure, sla, sli, slo, split-brain, stateful, stateless, streaming, strong consistency, tenant isolation, throttling, time to live, topology, two-phase commit, ubiquitous language, upward compatible, vertical scaling, webhook
+
+### 排障测试与线上故障 (debugging-incident) — 107 词
+alert fatigue, anomaly, assertion, audit trail, band-aid, benchmark, bisect, blameless, blast radius, breakpoint, buffer overflow, code coverage, contention, core dump, correlation id, cpu bound, dashboard, data corruption, deadlock, distributed tracing, downtime, end-to-end test, exponential backoff, false negative, false positive, flaky test, flame graph, garbage collection, heap snapshot, incident, incident commander, infinite loop, instrumentation, integration test, intermittent, io bound, jitter, load test, lock contention, log level, mean time to recovery, memory leak, metric, minimal reproducible example, mitigation, mock, null pointer, observability, off-by-one error, on-call, outage, pager, permanent fix, playbook, postmortem, production, profiler, profiling, race condition, reentrant, regression test, remediation, repro steps, reproduce, reproducible, retry, roll forward, rollback, root cause, root cause analysis, runbook, sandbox, sanity test, segfault, service degradation, severity, silent failure, smoke test, soak test, span, stack overflow, stack trace, staging environment, starvation, status page, step through, stop-the-world, stress test, stub, symptom, telemetry, test fixture, test harness, test suite, thrashing, thread-safe, threshold, timeout, traffic spike, triage, truncation, unhandled exception, unit test, uptime, verbose logging, war room, workaround fix
+
+### 后端接口与数据库 (backend-data) — 105 词
+access token, acid, aggregation, api key, audit log, authenticate, authentication, authorization, authorize, backup, backward compatibility, bad gateway, bad request, bulk insert, checksum, commit, compliance, composite index, connection pool, cors, credential, csrf, cursor, data retention, database migration, database transaction, dead tuple, decrypt, denormalize, deprecation header, deserialization, digest, dirty read, encrypt, encryption, endpoint, expiration, exploit, forbidden, foreign key, full table scan, gateway timeout, graphql, grpc, hard delete, hash, idempotency key, internal server error, isolation level, json schema, least privilege, marshal, materialized view, multi-factor authentication, n+1 query, normalize, not found, oauth, offset, openapi, optimistic locking, pagination, payload, personally identifiable information, pessimistic locking, phantom read, primary key, protobuf, purge, query plan, quota, rate limit, read replica, refresh token, replication lag, rest api, restore, revoke, role-based access control, salt, sanitize, schema, secret rotation, seed data, serialization, service unavailable, session, single sign-on, snapshot, soft delete, sql injection, status code, stored procedure, swagger, trigger, unauthorized, unique constraint, unmarshal, upsert, vacuum, validate, validation, vulnerability, xss, zero-day
+
+### 云原生与部署运维 (devops-cloud) — 96 词
+air-gapped, ansible, auto-remediation, availability zone, base image, bastion host, blue-green deployment, build artifact, build cache, certificate renewal, change management, chaos engineering, checksum verification, ci/cd pipeline, cluster, cold start, configuration drift, container, container image, container registry, continuous delivery, continuous deployment, continuous integration, cost optimization, cron job, daemon, declarative, dependency graph, disaster recovery, dns propagation, edge computing, egress, egress cost, environment variable, ephemeral, failback, fault injection, firewall, freeze window, gitops, handshake, health check, helm chart, hybrid cloud, immutable infrastructure, imperative, infrastructure as code, ingress, jump box, liveness probe, load shedding, lockfile, log aggregation, maintenance window, manifest, memory footprint, mount, multi-region, multi-stage build, namespace, nat gateway, network policy, observability stack, on-premise, overhead, persistent volume, pod, port forwarding, provision, provisioning, readiness probe, release train, reproducible build, reserved instance, resource quota, retention policy, reverse tunnel, right-sizing, rolling update, rotation, sbom, scheduler, secret management, self-healing, serverless, spot instance, subnet, tag, terraform, tls certificate, utilization, virtual private cloud, vulnerability scan, warm-up, worker node, zero-downtime
+
+### 前端工程与产品交互 (frontend-product) — 96 词
+a/b test, acceptance criteria, accessibility, adaptive layout, affordance, analytics, aria label, asset fingerprint, breadcrumb, bundle size, cache busting, churn, code splitting, cohort, component library, conversion rate, cookie, core web vitals, cross-browser, dark mode, debounce, design system, design token, discoverability, drawer, edge scenario, empty state, error boundary, fallback ui, first contentful paint, flicker, focus trap, form validation, friction, funnel, graceful degradation, high contrast, hydration, hydration mismatch, indexeddb, infinite scroll, internationalization, intuitive, jank, keyboard navigation, largest contentful paint, layout shift, lazy loading, loading state, local storage, localization, memoization, mockup, modal, offline-first, optimistic update, pain point, persona, pixel-perfect, placeholder, polyfill, popover, prefetch, product spec, progressive enhancement, progressive web app, prop drilling, prototype, re-render, responsive design, right-to-left, screen reader, server-side rendering, service worker, session storage, skeleton screen, state management, static site generation, storybook, throttle, time to interactive, toast notification, tooltip, transpiler, tree-shaking, two-way binding, unidirectional data flow, usability testing, user onboarding, user retention, user story, viewport, virtual dom, virtualization, web worker, wireframe
+
+### 研发高频核心动词 (engineering-verbs) — 99 词
+alert, amend, assert, assess, assign, audit, automate, bootstrap, bypass, cast, circumvent, close out, codify, coerce, compile, compress, concatenate, configure, consolidate, containerize, correlate, decode, decommission, decompress, deduplicate, denylist, derive, diagnose, dispatch, emit, emulate, encode, enforce, enumerate, escape, evaluate, facilitate, fetch, flatten, implement, infer, inherit, initialize, instantiate, instrument, integrate, intercept, interpolate, invoke, isolate, iterate, leverage, migrate, minify, modularize, monitor, mutate, obfuscate, offboard, orchestrate, overhaul, overload, override, pad, parse, persist, pinpoint, port, propagate, quantify, reassign, reconcile, reopen, resolve, revamp, scaffold, simulate, spearhead, standardize, stash, streamline, strip, subscribe, sunset, suppress, swallow, synchronize, teardown, toggle, transform, transpile, traverse, truncate, unassign, unsubscribe, unwrap, utilize, verify, whitelist
+
+### 技术讨论与逻辑表达 (analytical-nuance) — 100 词
+ad hoc, adjacent, agnostic, albeit, ambiguous, arbitrary, arguably, auditable, backward-compatible, ballpark figure, battle-tested, bespoke, boilerplate-heavy, bona fide, brittle, canonical, coarse-grained, collectively exhaustive, compliant, comprehensive, concurrent, consecutive, conversely, convoluted, cost-effective, counterintuitive, cross-cutting, de facto, definitive, deterministic, drastic, edge-case, effectively, empirical, end-to-end, ergonomic, essentially, exhaustive, explicit, extrinsic, fine-grained, fragile, frictionless, future-proof, granular, heavyweight, heuristic, high-priority, holistic, hypothetically, idiosyncratic, implicit, incremental, inherent, interim, intrinsic, lightweight, low-priority, maintainable, marginal, mission-critical, mutually exclusive, negligible, non-deterministic, non-trivial, nuanced, observable, off-the-shelf, opinionated, orthogonal, out-of-the-box, overarching, per se, pragmatically, preliminary, prerequisite, presumably, proactively, production-ready, provisional, resilient, retroactively, robust, scalable, seamless, self-contained, straightforward, subsequent, substantial, tentatively, testable, time-sensitive, trivial, turnkey, unambiguous, underlying, vendor lock-in, vice versa, virtually, vis-a-vis

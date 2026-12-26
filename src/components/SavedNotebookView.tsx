@@ -1,8 +1,20 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeftRight, Play, Square, Trash2, Volume2 } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Headphones,
+  Mic,
+  Play,
+  SkipBack,
+  SkipForward,
+  Square,
+  Trash2,
+  Volume2,
+} from 'lucide-react';
 import type { MasteryStatus, SavedWordRecord, WordEntry } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
+import { useShadowPlayer } from '../hooks/useShadowPlayer';
+import { formatDueStatusLabel, isWordDueForReview } from '../utils/srs';
 
 interface SavedNotebookViewProps {
   savedWords: SavedWordRecord[];
@@ -12,7 +24,7 @@ interface SavedNotebookViewProps {
   onChangeMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onRemoveSaved: (normalizedTerm: string) => void;
   onOpenSyncModal: () => void;
-  onStartReviewSaved: () => void;
+  onStartReviewSaved: (deck?: 'due' | 'saved') => void;
 }
 
 export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
@@ -26,9 +38,14 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
   onStartReviewSaved,
 }) => {
   const activeAudioId = useActiveAudio();
-  const [statusFilter, setStatusFilter] = useState<'all' | MasteryStatus>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'due' | MasteryStatus>('all');
   const [tagFilter, setTagFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
+
+  const dueCount = useMemo(
+    () => savedWords.filter((w) => isWordDueForReview(w)).length,
+    [savedWords]
+  );
 
   const allTags = useMemo(() => {
     const set = new Set<string>();
@@ -41,7 +58,14 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return savedWords.filter((item) => {
-      if (statusFilter !== 'all' && item.masteryStatus !== statusFilter) return false;
+      if (statusFilter === 'due' && !isWordDueForReview(item)) return false;
+      if (
+        statusFilter !== 'all' &&
+        statusFilter !== 'due' &&
+        item.masteryStatus !== statusFilter
+      ) {
+        return false;
+      }
       if (tagFilter !== 'all' && !item.tags.includes(tagFilter)) return false;
       if (!q) return true;
       const entry = dictionaryMap.get(item.normalizedTerm);
@@ -53,6 +77,15 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
       );
     });
   }, [savedWords, statusFilter, tagFilter, query, dictionaryMap]);
+
+  const playableEntries = useMemo(
+    () =>
+      filtered
+        .map((item) => dictionaryMap.get(item.normalizedTerm))
+        .filter((e): e is WordEntry => Boolean(e)),
+    [filtered, dictionaryMap]
+  );
+  const player = useShadowPlayer(playableEntries, speed);
 
   return (
     <section className="list-panel" aria-label="我的生词收藏本">
@@ -71,6 +104,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
             {(
               [
                 { id: 'all', label: `全部 (${savedWords.length})` },
+                { id: 'due', label: `待复习 (${dueCount})` },
                 {
                   id: 'new',
                   label: `待学习 (${savedWords.filter((w) => w.masteryStatus === 'new').length})`,
@@ -88,6 +122,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
               <button
                 key={tab.id}
                 type="button"
+                id={`btn-saved-filter-${tab.id}`}
                 className={`mastery-opt ${statusFilter === tab.id ? 'active' : ''}`}
                 onClick={() => setStatusFilter(tab.id)}
               >
@@ -114,25 +149,93 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+          {playableEntries.length > 0 && (
+            <>
+              <button
+                type="button"
+                id="btn-saved-continuous"
+                className={`btn btn-sm ${player.isPlaying && player.mode === 'continuous' ? 'btn-playing' : ''}`}
+                onClick={() =>
+                  player.isPlaying && player.mode === 'continuous'
+                    ? player.stop()
+                    : player.start('continuous', 0)
+                }
+              >
+                {player.isPlaying && player.mode === 'continuous' ? (
+                  <Square size={13} />
+                ) : (
+                  <Headphones size={14} />
+                )}
+                <span>磨耳朵</span>
+              </button>
+              <button
+                type="button"
+                id="btn-saved-shadow"
+                className={`btn btn-sm ${player.isPlaying && player.mode === 'shadow' ? 'btn-playing' : ''}`}
+                onClick={() =>
+                  player.isPlaying && player.mode === 'shadow'
+                    ? player.stop()
+                    : player.start('shadow', 0)
+                }
+              >
+                {player.isPlaying && player.mode === 'shadow' ? (
+                  <Square size={13} />
+                ) : (
+                  <Mic size={14} />
+                )}
+                <span>跟读</span>
+              </button>
+            </>
+          )}
           {savedWords.length > 0 && (
-            <button type="button" className="btn btn-primary btn-sm" onClick={onStartReviewSaved}>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onStartReviewSaved(dueCount > 0 ? 'due' : 'saved')}
+            >
               <Play size={14} />
-              <span>闪卡复习生词本</span>
+              <span>{dueCount > 0 ? `复习到期 (${dueCount})` : '闪卡复习'}</span>
             </button>
           )}
           <button type="button" className="btn btn-sm" onClick={onOpenSyncModal}>
             <ArrowLeftRight size={14} />
-            <span>家里/公司导入导出</span>
+            <span>导入导出</span>
           </button>
         </div>
       </div>
+
+      {(player.isPlaying || player.stepLabel === '本轮已播完') && player.currentEntry && (
+        <div className="shadow-player-bar" role="status" aria-live="polite">
+          <div className="shadow-player-info">
+            <span className="badge badge-accent">
+              {player.mode === 'shadow' ? '影子跟读' : '磨耳朵连播'}
+            </span>
+            <strong>{player.currentEntry.term}</strong>
+            <span className="shadow-step-text">
+              {player.stepLabel}（{player.currentIndex + 1} / {player.total}）
+            </span>
+          </div>
+          <div className="phrase-inline-actions">
+            <button type="button" className="btn btn-sm btn-ghost" onClick={player.skipPrev}>
+              <SkipBack size={14} />
+            </button>
+            <button type="button" className="btn btn-sm btn-ghost" onClick={player.skipNext}>
+              <SkipForward size={14} />
+            </button>
+            <button type="button" className="btn btn-sm" onClick={player.stop}>
+              <Square size={13} />
+              <span>停止</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {savedWords.length === 0 ? (
         <div className="empty-state-box">
           <p style={{ margin: '0 0 0.75rem', fontWeight: 600 }}>生词本暂时为空</p>
           <p style={{ margin: '0 0 1.1rem', fontSize: '0.9rem' }}>
-            你可以在「查词与解析」或「千词题库」中一键收藏高频表达，也可以直接导入另一台电脑导出的词表同步包。
+            你可以在「查词解析」或「千词题库」中一键收藏高频表达，也可以直接导入另一台电脑导出的词表同步包。
           </p>
           <button type="button" className="btn btn-primary" onClick={onOpenSyncModal}>
             <ArrowLeftRight size={15} />
@@ -149,8 +252,15 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
             const entry = dictionaryMap.get(item.normalizedTerm);
             const audioId = `saved:${item.normalizedTerm}`;
             const isPlaying = activeAudioId === audioId;
+            const due = formatDueStatusLabel(item);
+            const isShadowCurrent =
+              player.isPlaying && player.currentEntry?.normalizedTerm === item.normalizedTerm;
+
             return (
-              <div key={item.normalizedTerm} className="vocab-row">
+              <div
+                key={item.normalizedTerm}
+                className={`vocab-row ${isShadowCurrent ? 'vocab-row-active' : ''}`}
+              >
                 <div
                   className="vocab-row-main"
                   onClick={() => onSelectWord(item.normalizedTerm)}
@@ -167,6 +277,9 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
                     <span className="vocab-row-term">{item.term}</span>
                     {entry?.phonetic && <span className="suggestion-phonetic">{entry.phonetic}</span>}
                     {entry?.pos && <span className="word-pos">{entry.pos}</span>}
+                    <span className={`badge ${due.isDue ? 'badge-amber' : 'badge-sage'}`}>
+                      {due.label}
+                    </span>
                     {item.tags.map((tag) => (
                       <span key={tag} className="badge badge-accent">
                         #{tag}

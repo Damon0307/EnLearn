@@ -1,5 +1,16 @@
 import React, { useMemo, useState } from 'react';
-import { Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Square, Volume2 } from 'lucide-react';
+import {
+  Bookmark,
+  BookmarkCheck,
+  ChevronLeft,
+  ChevronRight,
+  Headphones,
+  Mic,
+  SkipBack,
+  SkipForward,
+  Square,
+  Volume2,
+} from 'lucide-react';
 import {
   CATEGORY_META,
   type EngineeringCategory,
@@ -8,6 +19,7 @@ import {
 } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
+import { useShadowPlayer } from '../hooks/useShadowPlayer';
 
 interface LexiconExplorerViewProps {
   allEntries: WordEntry[];
@@ -30,7 +42,13 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<'all' | EngineeringCategory>('all');
   const [keyword, setKeyword] = useState('');
   const [onlyUnbookmarked, setOnlyUnbookmarked] = useState(false);
+  const [onlyPronunciationAlerts, setOnlyPronunciationAlerts] = useState(false);
   const [page, setPage] = useState(1);
+
+  const pronunciationAlertCount = useMemo(
+    () => allEntries.filter((e) => Boolean(e.pronunciationAlert?.trim())).length,
+    [allEntries]
+  );
 
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: allEntries.length };
@@ -45,19 +63,23 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
     return allEntries.filter((entry) => {
       if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
       if (onlyUnbookmarked && savedMap.has(entry.normalizedTerm)) return false;
+      if (onlyPronunciationAlerts && !entry.pronunciationAlert?.trim()) return false;
       if (!q) return true;
       return (
         entry.normalizedTerm.includes(q) ||
         entry.techMeaning.toLowerCase().includes(q) ||
         entry.generalMeaning.toLowerCase().includes(q) ||
-        entry.usages.some((u) => u.toLowerCase().includes(q))
+        entry.usages.some((u) => u.toLowerCase().includes(q)) ||
+        (entry.pronunciationAlert?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [allEntries, selectedCategory, onlyUnbookmarked, savedMap, keyword]);
+  }, [allEntries, selectedCategory, onlyUnbookmarked, onlyPronunciationAlerts, savedMap, keyword]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageItems = filtered.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
+  const player = useShadowPlayer(filtered, speed);
 
   const handleCategoryChange = (cat: 'all' | EngineeringCategory) => {
     setSelectedCategory(cat);
@@ -126,16 +148,124 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
               />
               <span>仅看未收藏</span>
             </label>
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.35rem',
+                fontSize: '0.83rem',
+                color: 'var(--amber-accent)',
+                fontWeight: 500,
+                cursor: 'pointer',
+              }}
+            >
+              <input
+                type="checkbox"
+                id="chk-only-pronunciation-alerts"
+                checked={onlyPronunciationAlerts}
+                onChange={(e) => {
+                  setOnlyPronunciationAlerts(e.target.checked);
+                  setPage(1);
+                }}
+              />
+              <span>仅看易读错提示词 ({pronunciationAlertCount})</span>
+            </label>
           </div>
 
-          <span style={{ fontSize: '0.83rem', color: 'var(--text-muted)' }}>
-            共匹配 <strong>{filtered.length}</strong> 个词条（点击任一词条查看 3+ 场景例句详情）
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              id="btn-lexicon-continuous"
+              className={`btn btn-sm ${player.isPlaying && player.mode === 'continuous' ? 'btn-playing' : ''}`}
+              disabled={filtered.length === 0}
+              onClick={() =>
+                player.isPlaying && player.mode === 'continuous'
+                  ? player.stop()
+                  : player.start('continuous', (safePage - 1) * PAGE_SIZE)
+              }
+              title="磨耳朵连续播报当前筛选列表"
+            >
+              {player.isPlaying && player.mode === 'continuous' ? (
+                <Square size={13} />
+              ) : (
+                <Headphones size={14} />
+              )}
+              <span>磨耳朵连播</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-lexicon-shadow"
+              className={`btn btn-sm ${player.isPlaying && player.mode === 'shadow' ? 'btn-playing' : ''}`}
+              disabled={filtered.length === 0}
+              onClick={() =>
+                player.isPlaying && player.mode === 'shadow'
+                  ? player.stop()
+                  : player.start('shadow', (safePage - 1) * PAGE_SIZE)
+              }
+              title="影子跟读：0.8x 慢速单词 → 1.0x 常速单词 → 1.0x 例句"
+            >
+              {player.isPlaying && player.mode === 'shadow' ? (
+                <Square size={13} />
+              ) : (
+                <Mic size={14} />
+              )}
+              <span>影子跟读</span>
+            </button>
+
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+              共 <strong>{filtered.length}</strong> 词
+            </span>
+          </div>
         </div>
+
+        {(player.isPlaying || player.stepLabel === '本轮已播完') && player.currentEntry && (
+          <div className="shadow-player-bar" role="status" aria-live="polite">
+            <div className="shadow-player-info">
+              <span className="badge badge-accent">
+                {player.mode === 'shadow' ? '影子跟读' : '磨耳朵连播'}
+              </span>
+              <strong>{player.currentEntry.term}</strong>
+              {player.currentEntry.phonetic && (
+                <span className="suggestion-phonetic">{player.currentEntry.phonetic}</span>
+              )}
+              <span className="shadow-step-text">
+                {player.stepLabel}（{player.currentIndex + 1} / {player.total}）
+              </span>
+            </div>
+            <div className="phrase-inline-actions">
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={player.skipPrev}
+                title="上一词"
+              >
+                <SkipBack size={14} />
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                onClick={player.skipNext}
+                title="下一词"
+              >
+                <SkipForward size={14} />
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={player.stop}
+                title="停止播报"
+              >
+                <Square size={13} />
+                <span>停止</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {pageItems.length === 0 ? (
           <div className="empty-state-box">
-            <p>当前筛选条件下没有匹配的词条，可前往「查词与解析」使用 DeepSeek 实时解析并加入词库。</p>
+            <p>当前筛选条件下没有匹配的词条，可前往「查词解析」使用 DeepSeek 实时解析并加入词库。</p>
           </div>
         ) : (
           <div className="vocab-rows">
@@ -143,10 +273,15 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
               const isSaved = savedMap.has(entry.normalizedTerm);
               const audioId = `explorer:${entry.normalizedTerm}`;
               const isPlaying = activeAudioId === audioId;
+              const isShadowCurrent =
+                player.isPlaying && player.currentEntry?.normalizedTerm === entry.normalizedTerm;
               const catLabel = CATEGORY_META[entry.category]?.label ?? entry.category;
 
               return (
-                <div key={entry.normalizedTerm} className="vocab-row">
+                <div
+                  key={entry.normalizedTerm}
+                  className={`vocab-row ${isShadowCurrent ? 'vocab-row-active' : ''}`}
+                >
                   <div
                     className="vocab-row-main"
                     onClick={() => onSelectEntry(entry)}
@@ -169,6 +304,11 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
                       <strong>研发语境：</strong>
                       {entry.techMeaning}
                     </p>
+                    {entry.pronunciationAlert?.trim() && (
+                      <p className="vocab-pron-alert">
+                        🔊 易错发音：{entry.pronunciationAlert}
+                      </p>
+                    )}
                     {entry.examples[0] && (
                       <p className="vocab-row-example">
                         “{entry.examples[0].en}”

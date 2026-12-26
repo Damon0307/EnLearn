@@ -1,0 +1,1431 @@
+[
+  {
+    "id": "email-status-weekly-rag",
+    "category": "status-milestone",
+    "title": "项目周报与红黄绿状态灯汇报",
+    "scenarioSummary": "向海外项目经理或客户同步本周进展、关键里程碑与需关注风险",
+    "tone": "formal",
+    "subjectTag": "[Weekly Update]",
+    "subjectTemplate": "[project] — Week of [week] ([ragStatus])",
+    "bodyTemplate": "Hi team,\n\nHere is our weekly snapshot for [project]. Overall status is [ragStatus].\n\nKey progress this week:\n- Completed and merged core UI deliverables ahead of the upcoming milestone.\n- Verified stability on target hardware with zero P0 regressions.\n\nNext week / watch items:\n- [riskItem]\n- Next alignment check-in is scheduled for [nextSync].\n\nPlease let me know if you have any questions or would like to review the logs in detail.\n\nBest regards,\n[sender]",
+    "zhTranslation": "各位好，以下是项目的本周进度快照，整体状态灯为 [ragStatus]。本周关键进展：核心 UI 交付已完成并合入，目标硬件验证稳定无 P0 回归。下周关注与风险项：[riskItem]。下次对齐时间定在 [nextSync]。如需查看详细日志请随时联系。",
+    "placeholders": [
+      {
+        "key": "project",
+        "label": "项目名称",
+        "defaultValue": "Gen-3 Heat Pump Dryer HMI"
+      },
+      {
+        "key": "week",
+        "label": "汇报日期",
+        "defaultValue": "Dec 28"
+      },
+      {
+        "key": "ragStatus",
+        "label": "状态灯 (Green/Yellow/Red)",
+        "defaultValue": "Yellow"
+      },
+      {
+        "key": "riskItem",
+        "label": "重点风险/下周计划",
+        "defaultValue": "Cold-chamber defrost sensor validation depends on Lab #2 availability by Wednesday."
+      },
+      {
+        "key": "nextSync",
+        "label": "下次同步时间",
+        "defaultValue": "Thursday 9:00 AM PST"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Dear all, this week our team worked very hard and finished many UI bugs. Everything is almost ok. Please check attachment.",
+    "whyItWorks": "欧美项目管理极度看重红黄绿状态（RAG）置顶，让忙人 5 秒内判断是否需要介入。避免“worked very hard / almost ok”这类无法量化的空泛描述。",
+    "annotations": [
+      {
+        "segment": "主题带 [Weekly Update] + 状态灯",
+        "note": "邮件列表一眼能筛出周报，且状态为 Yellow/Red 时利益相关方会自动优先点开。"
+      },
+      {
+        "segment": "Key progress / Next week 两段列表",
+        "note": "控制每条不超过一行，扫读体验远好于大段文字墙。"
+      },
+      {
+        "segment": "Best regards",
+        "note": "简洁得体的通用职场落款，比过时的 Yours sincerely 更自然。"
+      }
+    ]
+  },
+  {
+    "id": "email-status-qa-handoff",
+    "category": "status-milestone",
+    "title": "新固件/UI 版本提测与测试重点通知",
+    "scenarioSummary": "向海外 QA 团队交付 EVT/DVT/PVT 试产或回归构建包并指明变更范围",
+    "tone": "direct",
+    "subjectTag": "[QA Handoff]",
+    "subjectTemplate": "[project] build [version] ready for [stage] testing",
+    "bodyTemplate": "Hi QA team,\n\nBuild [version] for [project] is now uploaded to the release server and ready for [stage] verification.\n\nWhat changed:\n- [changeSummary]\n\nPlease pay extra attention to:\n- Power-loss recovery and language truncation on German/French labels.\n- Any flicker or touch latency right after waking from standby.\n\nFlash checksum and release notes are linked in the ticket. Thanks in advance for putting this build through its paces!\n\nBest,\n[sender]",
+    "zhTranslation": "测试团队好，[project] 的 [version] 构建包已上传至发布服务器，可开始 [stage] 验证。本次主要变更：[changeSummary]。请重点关注掉电恢复、德法语超长文本截断以及待机唤醒瞬间的闪屏/触控延迟。校验和与发版说明见工单链接，辛苦大家测试！",
+    "placeholders": [
+      {
+        "key": "project",
+        "label": "产品/项目",
+        "defaultValue": "Espresso Machine v2.4"
+      },
+      {
+        "key": "version",
+        "label": "构建版本号",
+        "defaultValue": "rc3-20261226"
+      },
+      {
+        "key": "stage",
+        "label": "测试阶段",
+        "defaultValue": "PVT smoke"
+      },
+      {
+        "key": "changeSummary",
+        "label": "核心变更",
+        "defaultValue": "Updated descaling wizard flow and lowered LVGL image cache peak by 38 KB."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Hi, I send you new firmware. Please test all functions quickly and tell me bugs.",
+    "whyItWorks": "清晰的提测邮件能减少一半无效回归：写明版本号、具体改了什么、容易连带出错的重点区域，再附上一句真诚的致谢 `Thanks in advance`。",
+    "annotations": [
+      {
+        "segment": "What changed + Please pay extra attention to",
+        "note": "直接帮 QA 聚焦高风险回归点，体现研发的测试思维。"
+      },
+      {
+        "segment": "putting this build through its paces",
+        "note": "地道的美式职场短语，意思是“全面压测/严格验证”。"
+      }
+    ]
+  },
+  {
+    "id": "email-status-milestone-complete",
+    "category": "status-milestone",
+    "title": "关键里程碑（UI 冻结 / PVT 达成）通告",
+    "scenarioSummary": "向全项目组宣布阶段性目标达成并感谢跨职能协作",
+    "tone": "collaborative",
+    "subjectTag": "[Milestone]",
+    "subjectTemplate": "[project] — [milestone] signed off",
+    "bodyTemplate": "Hi everyone,\n\nQuick good news to share: we have officially signed off on [milestone] for [project] as of [date].\n\nNext phase:\n- [nextPhase]\n- Code freeze rules now apply to the release branch; only P0/P1 fixes go in with PM approval.\n\nBig thanks to [teamShoutout] for helping close out the final blockers quickly. Enjoy the moment, and let's keep the momentum going into the next gate.\n\nCheers,\n[sender]",
+    "zhTranslation": "各位好，同步一个好消息：[project] 的 [milestone] 已于 [date] 正式验收通过。下一阶段安排：[nextPhase]，发布分支现进入冻结期，仅接受经 PM 批准的 P0/P1 修复。特别感谢 [teamShoutout] 快速清理最后一批阻塞项。",
+    "placeholders": [
+      {
+        "key": "project",
+        "label": "项目名称",
+        "defaultValue": "Front-Load Washer Display"
+      },
+      {
+        "key": "milestone",
+        "label": "里程碑名称",
+        "defaultValue": "DVT UI Freeze"
+      },
+      {
+        "key": "date",
+        "label": "达成日期",
+        "defaultValue": "Friday, Dec 26"
+      },
+      {
+        "key": "nextPhase",
+        "label": "下一阶段",
+        "defaultValue": "Pilot line flashing begins Monday with the locked factory image."
+      },
+      {
+        "key": "teamShoutout",
+        "label": "致谢团队",
+        "defaultValue": "Hardware, QA, and Design"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "FYI, DVT is finished today. Now we start PVT. No more changes allowed.",
+    "whyItWorks": "节点达成邮件既是宣布规则切换（比如进入分支冻结），也是凝聚士气的好时机。点名感谢协作团队（shout-out）在欧美公司文化里非常加分。",
+    "annotations": [
+      {
+        "segment": "signed off on",
+        "note": "比 finished 更严谨，表示经各方评审确认正式签收。"
+      },
+      {
+        "segment": "Big thanks to...",
+        "note": "公开表扬跨部门搭档，日后你催他们办事会顺畅很多。"
+      }
+    ]
+  },
+  {
+    "id": "email-status-exec-summary",
+    "category": "status-milestone",
+    "title": "向管理层发精简版发版就绪摘要",
+    "scenarioSummary": "发版前夕给总监/VP 发送无技术黑话的上线准备度汇报",
+    "tone": "formal",
+    "subjectTag": "[Readiness]",
+    "subjectTemplate": "[project] Go/No-Go summary for [releaseDate]",
+    "bodyTemplate": "Hi [recipient],\n\nBelow is a concise readiness summary ahead of the [project] release on [releaseDate].\n\nRecommendation: [recommendation]\n- Core hardware & UI certification: complete with zero open safety blockers.\n- Known low-severity limitation: [knownLimitation]\n- Rollback / OTA safety net: dual-bank firmware update verified across 200 power-cut cycles.\n\nNo action is needed unless you would like us to hold the release to address the minor item above. Happy to walk through details on a quick call if helpful.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，以下是 [project] 在 [releaseDate] 发布前的就绪摘要。建议结论：[recommendation]。核心硬件与安规已全部通过且无安全阻塞；已知低优限制：[knownLimitation]；双区 OTA 回滚机制已通过 200 次断电循环验证。除非您希望暂缓发布，否则无需额外操作。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人称呼",
+        "defaultValue": "Mark"
+      },
+      {
+        "key": "project",
+        "label": "项目名称",
+        "defaultValue": "Smart Air Purifier & Dryer OTA v2.1"
+      },
+      {
+        "key": "releaseDate",
+        "label": "计划发版日",
+        "defaultValue": "Jan 5"
+      },
+      {
+        "key": "recommendation",
+        "label": "建议 (GO / NO-GO)",
+        "defaultValue": "GO for staged rollout (10% -> 100%)"
+      },
+      {
+        "key": "knownLimitation",
+        "label": "已知轻微限制",
+        "defaultValue": "Spanish eco-mode subtitle wraps slightly on 2.4-inch models; queued for v2.1.1."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Dear Boss, our DMA interrupt is good and CRC32 check passed, so we think we can release maybe next week.",
+    "whyItWorks": "高层不需要看 DMA 中断或寄存器细节，他们只想看到 Go/No-Go 建议、风险边界和兜底方案（OTA rollback）。写清 `No action is needed unless...` 体现你的判断力。",
+    "annotations": [
+      {
+        "segment": "Recommendation: GO...",
+        "note": "把最终判断放在最显眼位置，而不是让高管读完猜你想表达什么。"
+      },
+      {
+        "segment": "No action is needed unless...",
+        "note": "明确告诉忙人是否需要回复，大幅降低邮件往返。"
+      }
+    ]
+  },
+  {
+    "id": "email-delay-early-slip-warning",
+    "category": "delay-scope",
+    "title": "提前预警可能延期并给出缓解方案",
+    "scenarioSummary": "距离截止日还有几天时，诚实告知风险并主动提出止损计划",
+    "tone": "diplomatic",
+    "subjectTag": "[Risk Alert]",
+    "subjectTemplate": "Potential [delay] slip on [deliverable] — mitigation plan",
+    "bodyTemplate": "Hi [recipient],\n\nFlagging an early schedule risk on [deliverable] so there are no surprises later this week.\n\nCurrent situation:\n- We may slip by [delay] due to [rootCause].\n\nWhat we are doing to protect the milestone:\n- [mitigation]\n\nPlease let me know by [confirmBy] if you prefer we keep the full scope with the revised date of [newDate], or drop secondary polish items to hit the original target.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，提前同步 [deliverable] 的排期风险以免临期爆雷。由于 [rootCause]，交付可能顺延 [delay]。为保护主里程碑，我们正在推进：[mitigation]。请在 [confirmBy] 前确认您更倾向保留全量范围并调整至 [newDate]，还是先精简次要细节保住原定节点。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人",
+        "defaultValue": "Lisa"
+      },
+      {
+        "key": "deliverable",
+        "label": "交付物",
+        "defaultValue": "MIPI DSI display bring-up"
+      },
+      {
+        "key": "delay",
+        "label": "预计延期时长",
+        "defaultValue": "2-day"
+      },
+      {
+        "key": "rootCause",
+        "label": "客观根因",
+        "defaultValue": "the updated Rev 1.3 panel initialization sequence arrived from the vendor yesterday"
+      },
+      {
+        "key": "mitigation",
+        "label": "缓解动作",
+        "defaultValue": "I am validating all UI screen flows on the previous Rev 1.2 panel in parallel."
+      },
+      {
+        "key": "confirmBy",
+        "label": "确认截止时间",
+        "defaultValue": "Wednesday EOD"
+      },
+      {
+        "key": "newDate",
+        "label": "新预期日期",
+        "defaultValue": "next Tuesday"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I am very sorry but we cannot finish on Friday because the vendor is too slow. We will finish next week.",
+    "whyItWorks": "欧美团队最忌讳“临门一脚才说做不完”。标题直给 `mitigation plan`，正文陈述客观原因且不抱怨，最后用二选一请对方拍板。",
+    "annotations": [
+      {
+        "segment": "so there are no surprises",
+        "note": "北美项目沟通高频金句，直接表达你是在保护对方的可控感。"
+      },
+      {
+        "segment": "keep the full scope ... or drop secondary",
+        "note": "把单向通知变成共同权衡（scope vs date）。"
+      }
+    ]
+  },
+  {
+    "id": "email-delay-scope-tradeoff",
+    "category": "delay-scope",
+    "title": "面对临时加塞需求，用书面二选一守住排期",
+    "scenarioSummary": "产品或客户在迭代中途要求加新功能时，礼貌发邮件确认优先级取舍",
+    "tone": "diplomatic",
+    "subjectTag": "[Action Needed]",
+    "subjectTemplate": "Scope trade-off for adding [newRequest] to [sprint]",
+    "bodyTemplate": "Hi [recipient],\n\nThanks for sharing the request for [newRequest]. We would be glad to support it — since our [sprint] capacity is already fully committed, I wanted to lay out two clean options so we can align on priority:\n\n- Option A (keep original date): Ship [newRequest] in the next cycle so [existingItem] stays on track.\n- Option B (pull it in now): Prioritize [newRequest] immediately and shift [existingItem] out by roughly [shiftEffort].\n\nOnce you let me know which option fits the launch plan better, I will update the Jira board right away.\n\nThanks,\n[sender]",
+    "zhTranslation": "[recipient] 您好，感谢同步 [newRequest] 的需求。我们很乐意支持——由于 [sprint] 排期已满，这里整理了两个清晰选项供您对齐优先级：方案 A 保原节点，将新需求放到下期；方案 B 立即插入新需求，但 [existingItem] 需顺延约 [shiftEffort]。您拍板后我立刻更新看板。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人",
+        "defaultValue": "Rachel"
+      },
+      {
+        "key": "newRequest",
+        "label": "新增需求",
+        "defaultValue": "custom brew sound packs"
+      },
+      {
+        "key": "sprint",
+        "label": "当前周期/版本",
+        "defaultValue": "v2.2 PVT freeze"
+      },
+      {
+        "key": "existingItem",
+        "label": "受影响原有项",
+        "defaultValue": "energy-star standby tuning"
+      },
+      {
+        "key": "shiftEffort",
+        "label": "预计顺延工期",
+        "defaultValue": "4 engineering days"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "We don't have time to add this new feature now. Please ask next month.",
+    "whyItWorks": "永远别直接说“没时间”，而是用 `glad to support` 开局，把排期硬约束翻译成两个选项交给业务方决定，既专业又留书面依据。",
+    "annotations": [
+      {
+        "segment": "Option A / Option B",
+        "note": "视觉上立刻清晰对比代价，让收件人一秒做选择。"
+      },
+      {
+        "segment": "I will update the Jira board right away",
+        "note": "收尾落在积极配合执行上，避免像在耍官僚。"
+      }
+    ]
+  },
+  {
+    "id": "email-delay-defer-nice-to-have",
+    "category": "delay-scope",
+    "title": "建议将非核心美化需求延后至 OTA",
+    "scenarioSummary": "在工厂试产或硬件约束紧张时，提议优先保核心功能并后续升级",
+    "tone": "collaborative",
+    "subjectTag": "[Proposal]",
+    "subjectTemplate": "Deferring [feature] to [targetOta] to protect [gate]",
+    "bodyTemplate": "Hi team,\n\nWith [gate] approaching, I propose we keep [feature] out of the factory baseline image and ship it cleanly in [targetOta] instead.\n\nWhy this makes sense:\n- Keeps the baseline Flash usage safely under our 85% margin.\n- Eliminates regression risk on [coreFlow] during pilot production.\n- Users on initial shipments will automatically receive it via OTA once the assets are finalized.\n\nPlease reply with any concerns by [deadline]; otherwise, I will flag it for [targetOta] in tomorrow's triage.\n\nBest,\n[sender]",
+    "zhTranslation": "各位好，临近 [gate]，我建议先将 [feature] 移出出厂基础镜像，改在 [targetOta] 推送。理由如下：将 Flash 占用稳守在 85% 安全线内、避免影响试产阶段 [coreFlow] 的稳定性，且首批用户后续可通过 OTA 自动获得该功能。如无异议，我将在明日评审中归入 [targetOta]。",
+    "placeholders": [
+      {
+        "key": "gate",
+        "label": "关键节点",
+        "defaultValue": "PVT factory build"
+      },
+      {
+        "key": "feature",
+        "label": "拟延后功能",
+        "defaultValue": "full-screen animated welcome video"
+      },
+      {
+        "key": "targetOta",
+        "label": "目标后续版本",
+        "defaultValue": "OTA v1.1"
+      },
+      {
+        "key": "coreFlow",
+        "label": "核心业务流程",
+        "defaultValue": "start/pause cycle control and fault alerts"
+      },
+      {
+        "key": "deadline",
+        "label": "反馈截止时间",
+        "defaultValue": "Thursday noon"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "This animation is useless and too big for flash, I will delete it from this version.",
+    "whyItWorks": "不是“砍掉（delete）”，而是“排期到下一班车（ship cleanly in OTA）”。列举量化收益（Flash margin / 试产稳定性），让设计和产品放心接受。",
+    "annotations": [
+      {
+        "segment": "safely under our 85% margin",
+        "note": "带具体数字的工程理由最有说服力。"
+      },
+      {
+        "segment": "otherwise, I will flag it...",
+        "note": "自带默认推进机制（opt-out），避免邮件沉底卡死。"
+      }
+    ]
+  },
+  {
+    "id": "email-delay-revision-request",
+    "category": "delay-scope",
+    "title": "发现硬件或需求变更后申请合理延期",
+    "scenarioSummary": "因上游规格变更导致工时增加，礼貌申请更新基准排期",
+    "tone": "formal",
+    "subjectTag": "[Schedule Update]",
+    "subjectTemplate": "Revised ETA for [deliverable] following [change]",
+    "bodyTemplate": "Hi [recipient],\n\nFollowing [change], we completed an impact assessment on the embedded UI layer. To implement and verify the updated requirement properly without cutting testing corners, we are requesting a revised ETA of [newEta].\n\nBreakdown:\n- Implementation & multi-language updates: [devDays]\n- Hardware-in-the-loop & regression pass: [qaDays]\n\nLet me know if you need a breakdown slide for the steering review. Happy to discuss any way to trim scope if [newEta] conflicts with your launch window.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，针对 [change]，我们已完成嵌入式 UI 层的影响评估。为保质完成实现与测试，申请将 [deliverable] 的 ETA 调整为 [newEta]。拆解如下：开发与多语言更新需 [devDays]，台架联调与回归需 [qaDays]。若与上线窗口冲突，我们随时沟通裁剪范围。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人",
+        "defaultValue": "David"
+      },
+      {
+        "key": "deliverable",
+        "label": "任务名称",
+        "defaultValue": "EU Compliance Menu Flow"
+      },
+      {
+        "key": "change",
+        "label": "上游变更项",
+        "defaultValue": "Tuesday's revised IEC child-lock wording spec"
+      },
+      {
+        "key": "newEta",
+        "label": "新 ETA",
+        "defaultValue": "Jan 12"
+      },
+      {
+        "key": "devDays",
+        "label": "开发工时",
+        "defaultValue": "2 days"
+      },
+      {
+        "key": "qaDays",
+        "label": "测试工时",
+        "defaultValue": "1.5 days"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Because you changed the requirement again, now I need 4 more days to finish.",
+    "whyItWorks": "拆解工时（开发 vs 测试）让人觉得你的申请透明合理而非虚报；使用中性词 `Following [change]` 而非指责 `Because you changed`。",
+    "annotations": [
+      {
+        "segment": "without cutting testing corners",
+        "note": "优雅强调延期是为了守住质量底线。"
+      },
+      {
+        "segment": "Breakdown",
+        "note": "把工时摊开在桌面上，最容易赢得管理层批准。"
+      }
+    ]
+  },
+  {
+    "id": "email-vendor-request-datasheet",
+    "category": "vendor-hardware",
+    "title": "向屏厂/芯片原厂索要规格书与初始化代码",
+    "scenarioSummary": "新项目点亮前向海外供应商礼貌但精准地索取技术文档与驱动补丁",
+    "tone": "direct",
+    "subjectTag": "[Tech Request]",
+    "subjectTemplate": "Request for [artifact] — [partNumber] ([project])",
+    "bodyTemplate": "Hi [vendorContact],\n\nWe are starting display bring-up for [project] using your [partNumber] module on our EVT boards this week.\n\nCould you please share the following by [neededBy]?\n1. Latest datasheet revision (including MIPI/SPI timing tables).\n2. Reference initialization sequence / driver patch for [mcuPlatform].\n3. [extraQuestion]\n\nHaving these early will help us avoid unnecessary tuning iterations during lab testing. Appreciate your quick support!\n\nBest regards,\n[sender]",
+    "zhTranslation": "[vendorContact] 您好，我们本周将在 EVT 板上基于贵司 [partNumber] 模组启动 [project] 的屏幕点亮。方便在 [neededBy] 前提供以下资料吗：1. 最新规格书（含时序表）；2. 针对 [mcuPlatform] 的参考初始化序列/驱动补丁；3. [extraQuestion]。感谢及时支持！",
+    "placeholders": [
+      {
+        "key": "vendorContact",
+        "label": "供应商联系人",
+        "defaultValue": "Kevin"
+      },
+      {
+        "key": "artifact",
+        "label": "索要资料",
+        "defaultValue": "init code & Rev 1.3 datasheet"
+      },
+      {
+        "key": "partNumber",
+        "label": "器件型号",
+        "defaultValue": "ST7796S 3.5-inch IPS"
+      },
+      {
+        "key": "project",
+        "label": "项目代号",
+        "defaultValue": "Aurora Coffee UI"
+      },
+      {
+        "key": "neededBy",
+        "label": "期望日期",
+        "defaultValue": "Tuesday, Dec 30"
+      },
+      {
+        "key": "mcuPlatform",
+        "label": "主控平台",
+        "defaultValue": "STM32U5 / FreeRTOS"
+      },
+      {
+        "key": "extraQuestion",
+        "label": "补充确认问题",
+        "defaultValue": "Confirmation of recommended backlight PWM frequency to prevent audible whine."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Please send me datasheet and sample code ASAP, we need to make screen work.",
+    "whyItWorks": "编号清单加器件型号+主控平台，供应商 FAE 一封邮件就能给全，不会反过来再问你三次“你们用的什么 MCU、哪颗型号”。",
+    "annotations": [
+      {
+        "segment": "主题含器件型号 [partNumber]",
+        "note": "FAE 通常同时支持几十个客户，带型号检索和分派最快。"
+      },
+      {
+        "segment": "编号列表 1/2/3",
+        "note": "对方回复时可以直接按数字逐条回答，不漏项。"
+      }
+    ]
+  },
+  {
+    "id": "email-vendor-follow-up-gentle",
+    "category": "vendor-hardware",
+    "title": "礼貌催办未回复的供应商或硬件同事",
+    "scenarioSummary": "发出去两天没音讯时，不带火气地再次置顶并说明阻塞影响",
+    "tone": "diplomatic",
+    "subjectTag": "[Follow-up]",
+    "subjectTemplate": "Bumping: [topic] (needed for [milestone])",
+    "bodyTemplate": "Hi [recipient],\n\nJust gently bumping this thread to the top of your inbox in case it got buried.\n\nWe are still waiting on [pendingItem] so we can complete [blockedTask] before [milestone]. If another engineer on your side is better suited to help while things are busy, feel free to loop them in.\n\nThanks so much for your help!\n\nBest,\n[sender]",
+    "zhTranslation": "[recipient] 您好，轻轻把这封邮件顶一下以防被淹没。我们目前仍在等待 [pendingItem]，以便在 [milestone] 前完成 [blockedTask]。如果贵方忙的话，也欢迎直接拉更合适的同事协助跟进。非常感谢！",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人",
+        "defaultValue": "Tom"
+      },
+      {
+        "key": "topic",
+        "label": "原邮件主题",
+        "defaultValue": "I2C touch firmware update"
+      },
+      {
+        "key": "pendingItem",
+        "label": "等待事项",
+        "defaultValue": "the wet-finger sensitivity config binary"
+      },
+      {
+        "key": "blockedTask",
+        "label": "被卡任务",
+        "defaultValue": "kitchen humidity verification"
+      },
+      {
+        "key": "milestone",
+        "label": "关联节点",
+        "defaultValue": "Friday's DVT exit review"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Why you did not reply my last email? Please check and reply today!",
+    "whyItWorks": "`gently bumping ... in case it got buried` 是英语职场最体面的催办开场；顺带给对方“拉其他人接手”的台阶，回复率极高。",
+    "annotations": [
+      {
+        "segment": "in case it got buried",
+        "note": "默认对方不是故意不理你，极大降低抵触情绪。"
+      },
+      {
+        "segment": "feel free to loop them in",
+        "note": "若对方正好出差或休假，能快速帮你转接对口人。"
+      }
+    ]
+  },
+  {
+    "id": "email-vendor-report-hw-defect",
+    "category": "vendor-hardware",
+    "title": "向硬件团队反馈新板卡偶现异常并请求联调",
+    "scenarioSummary": "提交可复现现象、批次号与已排除项，约硬件同事台架共查",
+    "tone": "direct",
+    "subjectTag": "[HW Debug]",
+    "subjectTemplate": "[symptom] observed on [boardRev] ([count])",
+    "bodyTemplate": "Hi [hwLead],\n\nDuring bring-up on [boardRev], we observed [symptom] across [count]. The same firmware runs cleanly on the EVK.\n\nWhat we already checked on software side:\n- Confirmed [swCheck].\n- Captured logic-analyzer / scope traces (attached).\n\nCould we grab 20 minutes at the lab bench on [proposedTime] to probe [signalToCheck] together?\n\nBest,\n[sender]",
+    "zhTranslation": "[hwLead] 你好，在 [boardRev] 点亮过程中，我们在 [count] 上复现了 [symptom]，但同一版固件在 EVK 上完全正常。软件侧已排查：[swCheck]，并附上波形截图。方便在 [proposedTime] 约 20 分钟去台架一起测下 [signalToCheck] 吗？",
+    "placeholders": [
+      {
+        "key": "hwLead",
+        "label": "硬件负责人",
+        "defaultValue": "Ken"
+      },
+      {
+        "key": "symptom",
+        "label": "异常现象",
+        "defaultValue": "low-brightness horizontal banding"
+      },
+      {
+        "key": "boardRev",
+        "label": "板卡版本",
+        "defaultValue": "EVT Rev B"
+      },
+      {
+        "key": "count",
+        "label": "影响数量",
+        "defaultValue": "3 out of 5 sample units"
+      },
+      {
+        "key": "swCheck",
+        "label": "软件已排除项",
+        "defaultValue": "identical SPI clock speed, DMA burst settings, and init table vs. EVK"
+      },
+      {
+        "key": "proposedTime",
+        "label": "提议时间",
+        "defaultValue": "tomorrow at 10:30 AM"
+      },
+      {
+        "key": "signalToCheck",
+        "label": "待测信号",
+        "defaultValue": "backlight PWM ripple and VCOM supply rail"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Your new PCB is broken! The screen flickers even though my code works on old board.",
+    "whyItWorks": "软硬件最容易互相甩锅。客观写明“EVK 对比结果 + 软件已排除项 + 附波形 + 约一起测”，硬件同事会非常愿意优先帮你排查。",
+    "annotations": [
+      {
+        "segment": "What we already checked",
+        "note": "展示诚意与严谨，避免对方第一反应说“是不是你软件配错了”。"
+      },
+      {
+        "segment": "probe ... together",
+        "note": "强调合作定位而非指责硬件设计缺陷。"
+      }
+    ]
+  },
+  {
+    "id": "email-vendor-sample-shipment",
+    "category": "vendor-hardware",
+    "title": "确认海外样机/测试板寄送与烧录指引",
+    "scenarioSummary": "向海外同事或实验室发出新硬件样机后，同步物流单号、预设固件与注意事项",
+    "tone": "collaborative",
+    "subjectTag": "[Shipment]",
+    "subjectTemplate": "[project] sample units shipped — tracking & setup notes",
+    "bodyTemplate": "Hi [recipient],\n\nGood news — [qty] pre-flashed [project] units shipped today via [carrier] (tracking: [tracking]).\n\nSetup quick-start:\n- Pre-loaded firmware: [fwVersion] (demo mode is disabled by default).\n- Please allow 15 minutes at room temperature before powering on if the box arrives cold.\n- Safety note: [safetyNote]\n\nLet me know once the package arrives safely, and I will gladly jump on a call if anything behaves unexpectedly.\n\nBest,\n[sender]",
+    "zhTranslation": "[recipient] 你好，好消息：[qty] 台已预烧录的 [project] 样机今天已通过 [carrier] 发出（单号：[tracking]）。开机指引：预装固件为 [fwVersion]（已关闭演示模式）；若收货气温偏低请先室温静置 15 分钟再通电。安全提示：[safetyNote]。签收后请告知我。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "收件人",
+        "defaultValue": "Hannah"
+      },
+      {
+        "key": "qty",
+        "label": "样机数量",
+        "defaultValue": "2"
+      },
+      {
+        "key": "project",
+        "label": "样机项目",
+        "defaultValue": "Gen-3 Espresso HMI"
+      },
+      {
+        "key": "carrier",
+        "label": "承运商",
+        "defaultValue": "DHL Express"
+      },
+      {
+        "key": "tracking",
+        "label": "快递单号",
+        "defaultValue": "JD01460000123456"
+      },
+      {
+        "key": "fwVersion",
+        "label": "预装固件",
+        "defaultValue": "v2.4.0-pvt1"
+      },
+      {
+        "key": "safetyNote",
+        "label": "电源/安规提示",
+        "defaultValue": "Configured for 120V/60Hz North America mains; do not plug into 230V without a transformer."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I sent 2 machines by DHL today. Tracking number is below. Be careful of voltage.",
+    "whyItWorks": "跨国寄送家电样机最怕插错电压烧板子或收到不知道装了哪版固件。把电压/静置/版本写在邮件里，既防事故又专业周到。",
+    "annotations": [
+      {
+        "segment": "pre-flashed",
+        "note": "精准告知收件人到手即用，无需再找烧录器。"
+      },
+      {
+        "segment": "Safety note",
+        "note": "中美欧电压标准不同（120V vs 230V），单独加注非常关键。"
+      }
+    ]
+  },
+  {
+    "id": "email-recap-meeting-actions",
+    "category": "meeting-recap",
+    "title": "跨国会议纪要与行动项书面留痕",
+    "scenarioSummary": "语音会议后整理决策结论、负责人与截止日，防理解偏差",
+    "tone": "collaborative",
+    "subjectTag": "[Meeting Recap]",
+    "subjectTemplate": "[meetingTitle] — decisions & action items ([date])",
+    "bodyTemplate": "Hi everyone,\n\nThanks for taking the time to align today. Here is a quick written recap so everyone stays on the same page:\n\nDecisions agreed:\n- [decisionSummary]\n\nAction items:\n- [ownerA]: complete first pass by [dueA].\n- [ownerB]: review specs and confirm open questions by [dueB].\n\nPlease reply all if I misstated any detail or missed an item.\n\nBest,\n[sender]",
+    "zhTranslation": "各位好，感谢今天抽出时间对齐。整理简短书面纪要方便大家保持一致：敲定结论：[decisionSummary]。行动项：[ownerA] 在 [dueA] 前完成初版；[ownerB] 在 [dueB] 前评审规格并确认待决项。如有记偏或遗漏请全部回复指正。",
+    "placeholders": [
+      {
+        "key": "meetingTitle",
+        "label": "会议主题",
+        "defaultValue": "Washer UI v3 Kickoff"
+      },
+      {
+        "key": "date",
+        "label": "会议日期",
+        "defaultValue": "Dec 26"
+      },
+      {
+        "key": "decisionSummary",
+        "label": "核心决策",
+        "defaultValue": "Keep rotary-knob acceleration linear on base models; defer cloud recipe sync to v3.1."
+      },
+      {
+        "key": "ownerA",
+        "label": "行动项 A 负责人",
+        "defaultValue": "Damon"
+      },
+      {
+        "key": "dueA",
+        "label": "A 截止日",
+        "defaultValue": "Wednesday EOD"
+      },
+      {
+        "key": "ownerB",
+        "label": "行动项 B 负责人",
+        "defaultValue": "Priya (Product)"
+      },
+      {
+        "key": "dueB",
+        "label": "B 截止日",
+        "defaultValue": "Friday"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Hi, today meeting we talked many things. John will check his part and I will do mine. Thanks.",
+    "whyItWorks": "会后花 2 分钟发一封带 `Decisions` + `Owner + Due` 的纪要，能避免跨国团队最常见的“以为定下来了，两周后发现理解不一样”。",
+    "annotations": [
+      {
+        "segment": "Decisions agreed / Action items 分段",
+        "note": "未来回看或扯皮时，3 秒钟就能定位当时拍板的依据。"
+      },
+      {
+        "segment": "if I misstated any detail",
+        "note": "谦逊周到，给参会者纠偏的出口而不是居高临下下命令。"
+      }
+    ]
+  },
+  {
+    "id": "email-recap-protocol-freeze",
+    "category": "meeting-recap",
+    "title": "UI 与主控固件/云端通信协议冻结确认",
+    "scenarioSummary": "开发前发邮件锁定 UART/CAN/MQTT 报文格式、单位和错误码",
+    "tone": "direct",
+    "subjectTag": "[Spec Freeze]",
+    "subjectTemplate": "Freezing [protocol] payload contract for [feature]",
+    "bodyTemplate": "Hi [recipient],\n\nFollowing our technical sync, this email confirms we are freezing the [protocol] contract for [feature] at version [contractVersion].\n\nKey sanity checks we locked in:\n- Units & scaling: [unitsSpec]\n- Fault handling: UI displays the reconnect banner if no heartbeat arrives for 5 seconds.\n- Backward compatibility: unknown fields will be ignored safely by the parser.\n\nPlease reply with a quick thumbs-up or flag any breaking change before [freezeDeadline].\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 你好，继刚才的技术对齐，本邮件确认将 [feature] 的 [protocol] 契约冻结在 [contractVersion]。关键核对点：单位与缩放：[unitsSpec]；故障兜底：5 秒无心跳时 UI 自动展示重连提示；向后兼容：解析器自动忽略未知字段。请在 [freezeDeadline] 前确认或标出破坏性变更。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "对接人",
+        "defaultValue": "Firmware & Cloud leads"
+      },
+      {
+        "key": "protocol",
+        "label": "通信协议",
+        "defaultValue": "UART"
+      },
+      {
+        "key": "feature",
+        "label": "功能模块",
+        "defaultValue": "Heat-Pump Eco & Defrost telemetry"
+      },
+      {
+        "key": "contractVersion",
+        "label": "契约版本",
+        "defaultValue": "v1.4"
+      },
+      {
+        "key": "unitsSpec",
+        "label": "单位与缩放规则",
+        "defaultValue": "Temperatures in tenths of °C (int16); pressure in kPa."
+      },
+      {
+        "key": "freezeDeadline",
+        "label": "签收截止时间",
+        "defaultValue": "Tuesday 5:00 PM"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I will write UI code now according to what you told me on Slack. Don't change your bytes later.",
+    "whyItWorks": "明确记录单位（0.1°C 还是整数 °C）和心跳超时行为，把嵌入式联调 80% 的返工扼杀在写代码之前。",
+    "annotations": [
+      {
+        "segment": "Units & scaling",
+        "note": "家电固件开发最经典的 Bug 源就是摄氏/华氏或 0.1 缩放系数不一致。"
+      },
+      {
+        "segment": "quick thumbs-up",
+        "note": "降低收件人的回复成本，不用写长邮件只需确认 OK。"
+      }
+    ]
+  },
+  {
+    "id": "email-recap-spec-change-signoff",
+    "category": "meeting-recap",
+    "title": "需求变更书面签收与风险告知",
+    "scenarioSummary": "当产品或客户临时调整交互文案/逻辑时，发送邮件留存正式变更确认",
+    "tone": "formal",
+    "subjectTag": "[Sign-off]",
+    "subjectTemplate": "Confirming spec update: [changeTitle] ([ticket])",
+    "bodyTemplate": "Hi [recipient],\n\nTo keep our audit trail clear ahead of [milestone], please confirm the updated behavior documented in [ticket]:\n\n- Previous spec: [oldBehavior]\n- Updated spec: [newBehavior]\n- Schedule / risk impact: [impact]\n\nOnce you reply 'Approved', we will merge the updated branch and trigger a fresh QA pass.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，为在 [milestone] 前保留清晰变更记录，请确认 [ticket] 中的最新行为：原规格：[oldBehavior]；新规格：[newBehavior]；排期/风险影响：[impact]。收到您的 Approved 回复后我们将立即合入并触发新一轮测试。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "审批人",
+        "defaultValue": "Product & QA leads"
+      },
+      {
+        "key": "milestone",
+        "label": "里程碑",
+        "defaultValue": "PVT exit"
+      },
+      {
+        "key": "changeTitle",
+        "label": "变更标题",
+        "defaultValue": "Steam-clean confirm timeout"
+      },
+      {
+        "key": "ticket",
+        "label": "工单号",
+        "defaultValue": "HMI-482"
+      },
+      {
+        "key": "oldBehavior",
+        "label": "变更前行为",
+        "defaultValue": "Dialog stays open indefinitely until user taps Confirm."
+      },
+      {
+        "key": "newBehavior",
+        "label": "变更后行为",
+        "defaultValue": "Dialog auto-cancels after 30 seconds and returns to Standby."
+      },
+      {
+        "key": "impact",
+        "label": "影响评估",
+        "defaultValue": "No slip to PVT date; adds ~1 hour of manual regression testing."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "You told me to change the popup in chat, so I changed it. If test fails it is not my fault.",
+    "whyItWorks": "对比 `Previous spec` 与 `Updated spec` 一目了然，同时写清测试成本；语气克制客观，完全不像在“甩锅留证据”。",
+    "annotations": [
+      {
+        "segment": "keep our audit trail clear",
+        "note": "家电涉及安规认证，留痕（audit trail）是行业正当理由。"
+      },
+      {
+        "segment": "Once you reply 'Approved'",
+        "note": "给收件人明确动作词，防止模糊回复造成歧义。"
+      }
+    ]
+  },
+  {
+    "id": "email-recap-design-handoff-confirm",
+    "category": "meeting-recap",
+    "title": "UI 设计稿验收与缺漏边界态补充清单",
+    "scenarioSummary": "收到 Figma 设计稿后一次性反馈缺失的报错态、禁用态或多语言长度风险",
+    "tone": "collaborative",
+    "subjectTag": "[Design Alignment]",
+    "subjectTemplate": "Quick check on [screenName] assets & edge states",
+    "bodyTemplate": "Hi [designer],\n\nThanks for handing off the [screenName] mockups — the layout looks super crisp on our [panelSpec] panel!\n\nBefore I start coding the views, could we confirm a few quick edge states so we avoid rework later?\n- Missing states: [missingStates]\n- Multi-language copy: [copyCheck]\n- Export format: 1x PNG icons with transparent backgrounds where needed.\n\nHappy to jump on a 10-minute huddle if it's faster to tweak these live in Figma.\n\nThanks,\n[sender]",
+    "zhTranslation": "[designer] 你好，感谢交付 [screenName] 设计稿，在我们 [panelSpec] 屏幕上看着非常清爽！开工前想快速核对几个边界态以减少返工：缺失状态：[missingStates]；多语言文案：[copyCheck]；切图要求：透明底 1x PNG。如果直接在 Figma 里边聊边改更快，随时拉 10 分钟小会。",
+    "placeholders": [
+      {
+        "key": "designer",
+        "label": "设计师称呼",
+        "defaultValue": "Maya"
+      },
+      {
+        "key": "screenName",
+        "label": "页面/流程名称",
+        "defaultValue": "Filter Replacement & Rinse Flow"
+      },
+      {
+        "key": "panelSpec",
+        "label": "屏幕分辨率",
+        "defaultValue": "480×272 IPS"
+      },
+      {
+        "key": "missingStates",
+        "label": "待补充状态",
+        "defaultValue": "Pressed state for the primary CTA and offline Wi-Fi fallback banner."
+      },
+      {
+        "key": "copyCheck",
+        "label": "文案长度核对",
+        "defaultValue": "German translation for 'Descaling Complete' wraps onto two lines — okay to shrink from 22px to 18px?"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Your Figma misses pressed icons and German text is too long. Please fix and send again.",
+    "whyItWorks": "先真诚赞美设计效果，再把缺失项打包一次提完并提出具体字号折中方案（22px→18px），设计师会觉得你非常贴心靠谱。",
+    "annotations": [
+      {
+        "segment": "super crisp on our panel",
+        "note": "正向反馈先破冰，后面提缺漏会顺耳很多。"
+      },
+      {
+        "segment": "okay to shrink from 22px to 18px?",
+        "note": "带着可落地方案提问，而不是光抛问题。"
+      }
+    ]
+  },
+  {
+    "id": "email-compliance-certification-prep",
+    "category": "compliance-incident",
+    "title": "向安规/认证团队确认 UL/IEC/CE 界面合规",
+    "scenarioSummary": "在设计冻结前核实童锁、高温提示、待机功耗等认证硬性要求",
+    "tone": "formal",
+    "subjectTag": "[Compliance]",
+    "subjectTemplate": "UI safety confirmation for [standard] — [product]",
+    "bodyTemplate": "Hi [complianceLead],\n\nAhead of UI design freeze for [product], we would like your sign-off on how our embedded interface satisfies [standard].\n\nSummary of implemented safeguards:\n- [safeguardA]\n- [safeguardB]\n- Hardware thermal cutoff and door-interlock remain enforced independently by the safety MCU.\n\nScreenshots of the English and EU warning dialogs are attached. Please let us know by [deadline] if any wording or icon adjustment is required before lab submission.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[complianceLead] 您好，在 [product] 的 UI 冻结前，想请您确认嵌入式界面满足 [standard] 的合规性。已实现防护：[safeguardA]；[safeguardB]；硬件过温与门锁保护仍由安全 MCU 独立强制执行。附件为英/欧版提示截图，请在 [deadline] 前反馈是否需调整文案或图标。",
+    "placeholders": [
+      {
+        "key": "complianceLead",
+        "label": "安规负责人",
+        "defaultValue": "Dr. Martin"
+      },
+      {
+        "key": "product",
+        "label": "产品型号",
+        "defaultValue": "Model X9 Steam Espresso"
+      },
+      {
+        "key": "standard",
+        "label": "认证标准",
+        "defaultValue": "IEC 60335-2-15 / UL 1082"
+      },
+      {
+        "key": "safeguardA",
+        "label": "软件安全设计 1",
+        "defaultValue": "Pressurized steam purge requires an explicit hot-surface confirmation step."
+      },
+      {
+        "key": "safeguardB",
+        "label": "软件安全设计 2",
+        "defaultValue": "Standby LCD backlight drops to 0% after 180 seconds to meet ErP standby wattage."
+      },
+      {
+        "key": "deadline",
+        "label": "确认截止日",
+        "defaultValue": "Friday EOD"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Please check attached UI pictures to see if UL lab will pass them or fail.",
+    "whyItWorks": "明确区隔“UI 引导提示”与“安全 MCU 硬件联锁兜底”，这正是欧美认证工程师最先确认的核心架构前提。",
+    "annotations": [
+      {
+        "segment": "enforced independently by the safety MCU",
+        "note": "安规准则是不依赖应用层 UI 保命，提前写明立刻消除审评顾虑。"
+      },
+      {
+        "segment": "before lab submission",
+        "note": "强调抢在送检前发现问题，成本最低。"
+      }
+    ]
+  },
+  {
+    "id": "email-compliance-incident-alert",
+    "category": "compliance-incident",
+    "title": "试产或线上故障第一时间冷静通告",
+    "scenarioSummary": "发现严重缺陷/OTA 异常时，清晰通报影响范围、止血状态与下次更新节奏",
+    "tone": "direct",
+    "subjectTag": "[Incident]",
+    "subjectTemplate": "[severity] — [summary] (rollout paused)",
+    "bodyTemplate": "Hi team,\n\nWe are actively investigating an issue affecting [affectedScope]. As a precaution, [containmentAction].\n\nWhat we know right now:\n- Symptom: [symptom]\n- Verified impact: [impactCount]\n- Core safety status: no safety or thermal hazards observed.\n\nNext update will be sent by [nextUpdateTime] (or sooner once we isolate the root cause). Thanks for your quick coordination.\n\nBest,\n[sender]",
+    "zhTranslation": "各位好，我们正在积极排查影响 [affectedScope] 的异常，并已采取预防措施：[containmentAction]。当前已知现象：[symptom]；已确认影响面：[impactCount]；安全状态：未见任何安全或热保护风险。下次进展同步时间：[nextUpdateTime]。感谢配合。",
+    "placeholders": [
+      {
+        "key": "severity",
+        "label": "严重级别",
+        "defaultValue": "P1 Incident"
+      },
+      {
+        "key": "summary",
+        "label": "问题简述",
+        "defaultValue": "OTA v2.4 stalls at 92% on select EU washers"
+      },
+      {
+        "key": "affectedScope",
+        "label": "影响范围",
+        "defaultValue": "EU Wi-Fi connected washer builds on v2.3.x"
+      },
+      {
+        "key": "containmentAction",
+        "label": "止血措施",
+        "defaultValue": "staged OTA rollout has been paused at 2%"
+      },
+      {
+        "key": "symptom",
+        "label": "具体表现",
+        "defaultValue": "Display holds on 'Updating 92%' after TLS reconnect timeout; power cycle safely rolls back to v2.3."
+      },
+      {
+        "key": "impactCount",
+        "label": "受影响比例/数量",
+        "defaultValue": "roughly 180 devices; 0 bricked units reported"
+      },
+      {
+        "key": "nextUpdateTime",
+        "label": "下次同步时间",
+        "defaultValue": "2:00 PM UTC (in 45 minutes)"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Urgent!! Huge bug in OTA! Many machines broken, we don't know why yet, investigating...",
+    "whyItWorks": "故障通告最忌制造恐慌或胡乱猜测原因。只写清“已止血、已知事实、安全边界、下次播报时间”，所有人都能安心协同。",
+    "annotations": [
+      {
+        "segment": "rollout paused",
+        "note": "标题带止血动作，高层看完心里立刻踏实一半。"
+      },
+      {
+        "segment": "Next update will be sent by...",
+        "note": "给出固定播报周期（cadence），防止大家每 5 分钟来私聊催你。"
+      }
+    ]
+  },
+  {
+    "id": "email-compliance-blameless-postmortem",
+    "category": "compliance-incident",
+    "title": "无指责故障复盘报告与防复发措施",
+    "scenarioSummary": "故障恢复后向全组分享时间线、根因、临时止血与可追踪的预防工单",
+    "tone": "formal",
+    "subjectTag": "[Postmortem]",
+    "subjectTemplate": "Summary & preventive actions — [incidentTitle]",
+    "bodyTemplate": "Hi team,\n\nThanks to everyone who helped resolve [incidentTitle]. Now that systems are stable, here is the brief postmortem summary:\n\n- Root cause: [rootCause]\n- Temporary mitigation: [mitigation]\n- Permanent fix: tracked in [fixTicket], targeted for [fixDate].\n\nPreventive guardrails (system-level, not blame-based):\n1. [actionOne]\n2. [actionTwo]\n\nFull timeline and logs are archived in the engineering wiki. Please feel free to comment there if we should add anything else.\n\nBest regards,\n[sender]",
+    "zhTranslation": "各位好，感谢大家协助解决 [incidentTitle]。系统已恢复稳定，复盘摘要如下：根因：[rootCause]；临时止血：[mitigation]；永久修复见 [fixTicket]（目标 [fixDate]）。系统级防复发措施：1. [actionOne]；2. [actionTwo]。完整时间线与日志已归档 Wiki。",
+    "placeholders": [
+      {
+        "key": "incidentTitle",
+        "label": "故障名称",
+        "defaultValue": "Pilot Line Panel Coordinate Inversion (Dec 22)"
+      },
+      {
+        "key": "rootCause",
+        "label": "根本原因",
+        "defaultValue": "A late config merge mapped the alternate second-source touch IC ID to the wrong axis matrix."
+      },
+      {
+        "key": "mitigation",
+        "label": "临时止血",
+        "defaultValue": "Reverted the mapping table and re-flashed the affected 40 pilot boards."
+      },
+      {
+        "key": "fixTicket",
+        "label": "永久修复工单",
+        "defaultValue": "FW-904"
+      },
+      {
+        "key": "fixDate",
+        "label": "修复完成日期",
+        "defaultValue": "Jan 6"
+      },
+      {
+        "key": "actionOne",
+        "label": "改进动作 1",
+        "defaultValue": "Add an automated CI unit test validating all panel-ID matrices (Owner: Damon, Jan 8)."
+      },
+      {
+        "key": "actionTwo",
+        "label": "改进动作 2",
+        "defaultValue": "Add a 4-corner tap sanity check to the factory fixture script (Owner: Mfg QA, Jan 12)."
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "The bug happened because Engineer A forgot to check the table. Next time everyone must be more careful.",
+    "whyItWorks": "用 `Owner + Date` 的自动化防呆（CI 校验/产线治具）替代空洞的“下次更小心”，是成熟研发团队的标志。",
+    "annotations": [
+      {
+        "segment": "mitigation vs permanent fix",
+        "note": "明确区分已止血和彻底根治，避免管理层误以为债已经还完了。"
+      },
+      {
+        "segment": "system-level, not blame-based",
+        "note": "主动确立无指责复盘基调，鼓励团队以后遇到隐患敢第一时间上报。"
+      }
+    ]
+  },
+  {
+    "id": "email-compliance-customer-field-apology",
+    "category": "compliance-incident",
+    "title": "就延迟回复或版本缺陷向海外合作伙伴致歉",
+    "scenarioSummary": "大方认领疏漏、感谢对方耐心并给出清晰补救与交付时间",
+    "tone": "diplomatic",
+    "subjectTag": "[Update]",
+    "subjectTemplate": "Update & apologies regarding [topic]",
+    "bodyTemplate": "Hi [recipient],\n\nThank you for your patience on [topic] — my apologies for the delay in getting back to you with a concrete answer.\n\nHere is where things stand:\n- [resolution]\n- Updated package / verification log: [artifactRef]\n\nPlease let us know if you hit any friction validating this on your end. We really appreciate your partnership and feedback.\n\nWarm regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，感谢您在 [topic] 上的耐心等待——抱歉晚了才给出确切答复。目前进展：[resolution]；更新包/验证日志见 [artifactRef]。如在您那边验证遇到任何卡点请随时告知，非常感谢您的合作与反馈。",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "合作伙伴称呼",
+        "defaultValue": "Elena"
+      },
+      {
+        "key": "topic",
+        "label": "事项名称",
+        "defaultValue": "the Spanish eco-mode translation fix"
+      },
+      {
+        "key": "resolution",
+        "label": "解决方案与状态",
+        "defaultValue": "We fixed the text truncation on both 2.4-inch and 3.5-inch layouts and passed full string regression today."
+      },
+      {
+        "key": "artifactRef",
+        "label": "交付物引用",
+        "defaultValue": "attached screenshot deck and build #422"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I am so so sorry! It is all my fault, please forgive me for replying so late.",
+    "whyItWorks": "以 `Thank you for your patience` 开头、适度致歉一次后立刻上实质进展，得体大方、不卑不亢。",
+    "annotations": [
+      {
+        "segment": "Thank you for your patience",
+        "note": "正向感谢比连续说三次 Sorry 更能稳住对方情绪。"
+      },
+      {
+        "segment": "Warm regards",
+        "note": "带温度的落款，适合维护长期合作伙伴关系。"
+      }
+    ]
+  },
+  {
+    "id": "email-ooo-handoff",
+    "category": "ooo-collaboration",
+    "title": "休假/出差前工作交接与 OOO 告知",
+    "scenarioSummary": "休假前几天告知团队离开时间、各项任务接手人与紧急联系渠道",
+    "tone": "collaborative",
+    "subjectTag": "[OOO Notice]",
+    "subjectTemplate": "Out of office: [dates] — coverage & handoff",
+    "bodyTemplate": "Hi team,\n\nQuick heads-up that I will be out of office from [dates] (returning [returnDate]) with limited email access.\n\nCoverage while I am away:\n- [areaA]: please ping [backupA]\n- [areaB]: please ping [backupB]\n- Current open PRs and lab notes are linked in the sprint tracker.\n\nFor genuine production or factory-line emergencies, please call/message our on-call lead. Thanks in advance for keeping things running smoothly!\n\nBest,\n[sender]",
+    "zhTranslation": "各位好，提前通知我将于 [dates] 休假（[returnDate] 返岗），期间较少查看邮件。交接联系人：[areaA] 请找 [backupA]；[areaB] 请找 [backupB]；待处理 PR 与台架记录均已在看板链接。如遇真正产线/线上紧急问题请联系值班负责人。提前感谢大家！",
+    "placeholders": [
+      {
+        "key": "dates",
+        "label": "休假起止",
+        "defaultValue": "Jan 26 – Feb 2"
+      },
+      {
+        "key": "returnDate",
+        "label": "返岗日期",
+        "defaultValue": "Feb 3"
+      },
+      {
+        "key": "areaA",
+        "label": "模块 A",
+        "defaultValue": "Embedded UI PR reviews & build tags"
+      },
+      {
+        "key": "backupA",
+        "label": "A 接手同事",
+        "defaultValue": "Alex (@alex)"
+      },
+      {
+        "key": "areaB",
+        "label": "模块 B",
+        "defaultValue": "Heat-pump lab unit #3 tests"
+      },
+      {
+        "key": "backupB",
+        "label": "B 接手同事",
+        "defaultValue": "Mei (@mei)"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I will take vacation next week. Don't send me emails.",
+    "whyItWorks": "明确谁兜底哪件事（coverage）、注明真正紧急的升级通道，你休假时既能安心断网，同事也不至于找不到人急得跳脚。",
+    "annotations": [
+      {
+        "segment": "with limited email access",
+        "note": "比写 dead/unreachable 更柔和，同时管理好他人期待。"
+      },
+      {
+        "segment": "Coverage while I am away",
+        "note": "欧美职场最标准的休假交接标题词。"
+      }
+    ]
+  },
+  {
+    "id": "email-ooo-warm-intro",
+    "category": "ooo-collaboration",
+    "title": "跨部门初次破冰对接与背景介绍",
+    "scenarioSummary": "首次联系海外同事（云端、设计、认证或客户工程）请求协作",
+    "tone": "collaborative",
+    "subjectTag": "[Intro]",
+    "subjectTemplate": "Intro: [project] embedded UI & [topic]",
+    "bodyTemplate": "Hi [recipient],\n\nHope your week is going well! I am [sender], leading the embedded UI work on [project] from our Shanghai/China side — [referrer] suggested I reach out regarding [topic].\n\nTo save us some back-and-forth, here is the brief context:\n- [context]\n\nWould you be open to a quick 15-minute intro call later this week, or would you prefer handling this asynchronously over Slack/email?\n\nLooking forward to working together!\n\nBest,\n[sender]",
+    "zhTranslation": "[recipient] 你好，祝你这周顺利！我是负责 [project] 嵌入式 UI 的 [sender]——[referrer] 建议我联系你对接 [topic]。为省去来回沟通，附上简要背景：[context]。不知你这周方便约 15 分钟快速破冰通话，还是更倾向在 Slack/邮件异步沟通？期待合作！",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "对方名字",
+        "defaultValue": "Sam"
+      },
+      {
+        "key": "sender",
+        "label": "你的名字",
+        "defaultValue": "Damon"
+      },
+      {
+        "key": "project",
+        "label": "项目名称",
+        "defaultValue": "Smart Washer Series 5"
+      },
+      {
+        "key": "referrer",
+        "label": "引荐人/来源",
+        "defaultValue": "Lisa"
+      },
+      {
+        "key": "topic",
+        "label": "对接主题",
+        "defaultValue": "cloud MQTT recipe sync schema"
+      },
+      {
+        "key": "context",
+        "label": "一句话背景",
+        "defaultValue": "We are locking local UI screens next sprint and want to verify which recipe fields the cloud sends down."
+      }
+    ],
+    "avoidExample": "Hello, I am Damon. Please give me your MQTT document and tell me when you are free for meeting.",
+    "whyItWorks": "破冰邮件“谁引荐 + 我是谁 + 一句话背景 + 让对方选开会还是异步”，跨时区同事会瞬间觉得你非常有分寸且尊重他的工作习惯。",
+    "annotations": [
+      {
+        "segment": "15-minute intro call ... or asynchronously",
+        "note": "把沟通方式选择权交给对方，显著提高初次回复率。"
+      },
+      {
+        "segment": "To save us some back-and-forth",
+        "note": "一句话解释为什么要先贴背景，礼貌又高效。"
+      }
+    ]
+  },
+  {
+    "id": "email-ooo-thank-you-shoutout",
+    "category": "ooo-collaboration",
+    "title": "发版或排障后发感谢信并抄送主管（Shout-out）",
+    "scenarioSummary": "同事跨时区熬夜协助联调或救急后，正式致谢并让对方贡献被看见",
+    "tone": "collaborative",
+    "subjectTag": "[Thank You]",
+    "subjectTemplate": "Huge thanks for the help on [milestone]!",
+    "bodyTemplate": "Hi [recipient],\n\nJust wanted to send a quick note to say a huge thank you for jumping in on [milestone].\n\n[specificHelp] made a real difference — without that quick turnaround, we would likely have missed our [target].\n\nCC'ing [manager] here just so your support gets the visibility it deserves. Really grateful to be working alongside you!\n\nBest,\n[sender]",
+    "zhTranslation": "[recipient] 你好，专程发封短邮件衷心感谢你在 [milestone] 上及时出手。你的支持 [specificHelp] 发挥了关键作用——没有如此高效的响应，我们很可能会错过 [target]。这里特意抄送 [manager]，让你的付出被看见。很高兴与你并肩协作！",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "致谢对象",
+        "defaultValue": "Chris"
+      },
+      {
+        "key": "milestone",
+        "label": "关联事项",
+        "defaultValue": "last night's SPI flicker debugging"
+      },
+      {
+        "key": "specificHelp",
+        "label": "对方具体贡献",
+        "defaultValue": "Staying late to capture the clock-phase trace and sending over the driver patch"
+      },
+      {
+        "key": "target",
+        "label": "保住的节点",
+        "defaultValue": "Friday pilot factory image cutoff"
+      },
+      {
+        "key": "manager",
+        "label": "抄送主管 (CC)",
+        "defaultValue": "your manager Mark"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "Thank you for helping me fix the bug yesterday.",
+    "whyItWorks": "点出**具体帮忙的动作** + 带来的业务影响 + 适度 CC 对方老板，是欧美职场建立长期强信任关系的“王炸动作”。",
+    "annotations": [
+      {
+        "segment": "CC'ing [manager] so your support gets visibility",
+        "note": "坦坦荡荡说明抄送动机是帮对方表功，极度暖心高情商。"
+      },
+      {
+        "segment": "Specific impact",
+        "note": "具体表扬远比空泛的一句 thanks 更有分量。"
+      }
+    ]
+  },
+  {
+    "id": "email-ooo-escalate-gracefully",
+    "category": "ooo-collaboration",
+    "title": "多次卡点无进展时，体面拉双方主管升级协调",
+    "scenarioSummary": "已礼貌催办多次仍阻塞关键节点时，不指责地 CC 上级请求资源拍板",
+    "tone": "diplomatic",
+    "subjectTag": "[Escalation]",
+    "subjectTemplate": "Help aligning priority on [blockedItem] ([project])",
+    "bodyTemplate": "Hi [recipient],\n\nLooping in [managers] here for visibility so we can align on priority for [blockedItem].\n\nSummary of context:\n- [blockedItem] has been pending since [sinceDate], which is currently blocking [impactedWork].\n- We understand both teams are juggling tight deadlines right now.\n\nCould we take a quick look together by [targetDate] and confirm either (a) an owner who can unblock this this week, or (b) moving our [milestone] expectation accordingly?\n\nThanks everyone for helping move this forward.\n\nBest regards,\n[sender]",
+    "zhTranslation": "[recipient] 您好，这里拉入 [managers] 同步情况，方便我们共同对齐 [blockedItem] 的优先级。背景：[blockedItem] 自 [sinceDate] 起一直待定，现已阻塞 [impactedWork]。我们也理解双方当前排期都很紧。能否在 [targetDate] 前一起确认：要么安排本周能接手的同事解锁，要么相应调整 [milestone] 预期？感谢大家推进！",
+    "placeholders": [
+      {
+        "key": "recipient",
+        "label": "对接方",
+        "defaultValue": "Cloud Platform team"
+      },
+      {
+        "key": "managers",
+        "label": "双方主管",
+        "defaultValue": "our engineering leads"
+      },
+      {
+        "key": "blockedItem",
+        "label": "阻塞项",
+        "defaultValue": "production MQTT device cert provisioning"
+      },
+      {
+        "key": "project",
+        "label": "项目名称",
+        "defaultValue": "Heat-Pump Dryer v2"
+      },
+      {
+        "key": "sinceDate",
+        "label": "开始等待日",
+        "defaultValue": "Dec 18"
+      },
+      {
+        "key": "impactedWork",
+        "label": "被阻塞工作",
+        "defaultValue": "end-to-end Wi-Fi pairing QA sign-off"
+      },
+      {
+        "key": "targetDate",
+        "label": "期望拍板日",
+        "defaultValue": "Wednesday"
+      },
+      {
+        "key": "milestone",
+        "label": "受影响里程碑",
+        "defaultValue": "DVT exit"
+      },
+      {
+        "key": "sender",
+        "label": "署名",
+        "defaultValue": "Damon"
+      }
+    ],
+    "avoidExample": "I am CC'ing your boss because you ignored me for 8 days and delayed my project!",
+    "whyItWorks": "升级（escalation）的精髓是“对事不对人、先共情对方忙、把决定权交给管理层选资源还是调节点”。切忌用 CC 老板当威胁武器。",
+    "annotations": [
+      {
+        "segment": "for visibility so we can align on priority",
+        "note": "把“告状”转化为“寻求资源优先级对齐”。"
+      },
+      {
+        "segment": "either (a) ... or (b) ...",
+        "note": "明确给出管理层能拍板的二选一方案。"
+      }
+    ]
+  }
+]

@@ -5,6 +5,7 @@ type PlaybackListener = (activeId: string | null) => void;
 class UsPronunciationEngine {
   private activeId: string | null = null;
   private currentAudio: HTMLAudioElement | null = null;
+  private finishPending: (() => void) | null = null;
   private listeners = new Set<PlaybackListener>();
   private audioUrlCache = new Map<string, string | null>();
   private cachedVoices: SpeechSynthesisVoice[] = [];
@@ -47,8 +48,13 @@ class UsPronunciationEngine {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    const resolvePending = this.finishPending;
+    this.finishPending = null;
     if (this.activeId !== null) {
       this.setActive(null);
+    }
+    if (resolvePending) {
+      resolvePending();
     }
   }
 
@@ -123,11 +129,27 @@ class UsPronunciationEngine {
   private speakViaWebSpeech(text: string, id: string, speed: PlaybackSpeed): Promise<void> {
     return new Promise((resolve) => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        this.setActive(null);
+        if (this.activeId === id) {
+          this.setActive(null);
+        }
         resolve();
         return;
       }
 
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        if (this.finishPending === finish) {
+          this.finishPending = null;
+        }
+        if (this.activeId === id) {
+          this.setActive(null);
+        }
+        resolve();
+      };
+
+      this.finishPending = finish;
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
@@ -138,13 +160,6 @@ class UsPronunciationEngine {
       if (bestVoice) {
         utterance.voice = bestVoice;
       }
-
-      const finish = () => {
-        if (this.activeId === id) {
-          this.setActive(null);
-        }
-        resolve();
-      };
 
       utterance.onend = finish;
       utterance.onerror = finish;
@@ -169,9 +184,27 @@ class UsPronunciationEngine {
         audio.playbackRate = speed;
         this.currentAudio = audio;
         await new Promise<void>((resolve, reject) => {
-          audio.onended = () => resolve();
-          audio.onerror = () => reject(new Error('Audio failed'));
-          audio.play().catch(reject);
+          let settled = false;
+          const finishResolve = () => {
+            if (settled) return;
+            settled = true;
+            if (this.finishPending === finishResolve) {
+              this.finishPending = null;
+            }
+            resolve();
+          };
+          const finishReject = (err: unknown) => {
+            if (settled) return;
+            settled = true;
+            if (this.finishPending === finishResolve) {
+              this.finishPending = null;
+            }
+            reject(err);
+          };
+          this.finishPending = finishResolve;
+          audio.onended = finishResolve;
+          audio.onerror = () => finishReject(new Error('Audio failed'));
+          audio.play().catch(finishReject);
         });
         if (this.activeId === id) {
           this.setActive(null);

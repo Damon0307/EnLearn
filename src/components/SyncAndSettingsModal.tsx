@@ -18,6 +18,7 @@ import {
   formatVocabularyCsv,
   getRichImportTemplateJson,
   importVocabularyData,
+  markSyncExported,
   triggerFileDownload,
 } from '../services/storage';
 import {
@@ -30,6 +31,7 @@ interface SyncAndSettingsModalProps {
   initialTab: 'sync' | 'deepseek';
   savedWords: SavedWordRecord[];
   dictionaryMap: Map<string, WordEntry>;
+  syncReminder?: { remind: boolean; reason: string };
   onClose: () => void;
   onDataImported: () => Promise<void>;
 }
@@ -38,6 +40,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   initialTab,
   savedWords,
   dictionaryMap,
+  syncReminder,
   onClose,
   onDataImported,
 }) => {
@@ -74,9 +77,11 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
       JSON.stringify(pkg, null, 2),
       'application/json;charset=utf-8'
     );
+    markSyncExported();
+    await onDataImported();
     setSyncMessage({
       type: 'success',
-      text: `已导出完整同步包（含 ${pkg.savedWords.length} 个收藏生词、${pkg.customEntries.length} 个扩展词条与 ${pkg.savedPhraseIds?.length || 0} 条常用句式收藏），可在另一台电脑一键导入合并。`,
+      text: `已导出完整同步包（含 ${pkg.savedWords.length} 词收藏、${pkg.customEntries.length} 扩展词条、${pkg.savedPhraseIds?.length || 0} 条句式、${pkg.savedEmailIds?.length || 0} 封邮件与 ${pkg.savedPolishedItems?.length || 0} 条润色收藏），可在另一台电脑一键导入合并。`,
     });
   };
 
@@ -136,17 +141,26 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   };
 
   const applySummaryMessage = (summary: MergeSummary) => {
-    const skipPart =
-      summary.skippedDuplicates && summary.skippedDuplicates > 0
-        ? `，已自动跳过重复词条 ${summary.skippedDuplicates} 个`
-        : '';
-    const phrasePart =
-      summary.addedPhrases && summary.addedPhrases > 0
-        ? `，新增常用句式收藏 ${summary.addedPhrases} 条`
-        : '';
+    const parts: string[] = [
+      `新增收藏 ${summary.addedSaved} 词`,
+      `合并更新 ${summary.updatedSaved} 词`,
+      `新增完整词条 ${summary.addedCustomEntries} 个`,
+    ];
+    if (summary.addedPhrases && summary.addedPhrases > 0) {
+      parts.push(`新增句式收藏 ${summary.addedPhrases} 条`);
+    }
+    if (summary.addedEmails && summary.addedEmails > 0) {
+      parts.push(`新增邮件收藏 ${summary.addedEmails} 封`);
+    }
+    if (summary.addedPolished && summary.addedPolished > 0) {
+      parts.push(`新增润色收藏 ${summary.addedPolished} 条`);
+    }
+    if (summary.skippedDuplicates && summary.skippedDuplicates > 0) {
+      parts.push(`已跳过重复词条 ${summary.skippedDuplicates} 个`);
+    }
     setSyncMessage({
       type: 'success',
-      text: `导入成功：新增收藏 ${summary.addedSaved} 词，合并更新 ${summary.updatedSaved} 词，新增完整词条 ${summary.addedCustomEntries} 个${phrasePart}${skipPart}（当前生词本共 ${summary.totalSavedAfter} 词）。`,
+      text: `导入成功：${parts.join('，')}（当前生词本共 ${summary.totalSavedAfter} 词）。`,
     });
   };
 
@@ -239,6 +253,10 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
 
         {activeTab === 'sync' ? (
           <div className="modal-body">
+            {syncReminder?.remind && !syncMessage && (
+              <div className="status-banner info">提醒：{syncReminder.reason}</div>
+            )}
+
             {syncMessage && (
               <div className={`status-banner ${syncMessage.type}`}>{syncMessage.text}</div>
             )}
@@ -246,7 +264,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
             <div className="form-field">
               <span className="form-label">1. 导出当前电脑生词本与扩展词库</span>
               <p className="form-hint">
-                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏状态、场景标签、个人实战笔记、常用沟通句式收藏及通过 DeepSeek 新查过的词卡。
+                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏生词、SRS 复习进度、沟通句式/邮件模板/AI 润色收藏及 DeepSeek 扩展词卡。
               </p>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.25rem' }}>
                 <input

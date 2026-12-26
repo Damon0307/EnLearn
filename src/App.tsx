@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   KeyRound,
   Layers,
+  Mail,
   MessagesSquare,
   Moon,
   Search,
@@ -15,10 +16,12 @@ import {
 import './App.css';
 import { BOOTSTRAP_ENTRY, loadBuiltinSeedWords } from './data/seedWords';
 import { loadCommunicationPatterns } from './data/communicationPatterns';
+import { loadEmailTemplates } from './data/emailTemplates';
 import type { CommunicationPattern } from './types/phrases';
+import type { EmailTemplate } from './types/emails';
+import type { PolishResult, PolishScenario } from './types/polish';
 import {
   CATEGORY_META,
-  type EngineeringCategory,
   type MasteryStatus,
   type SavedWordRecord,
   type WordEntry,
@@ -26,25 +29,35 @@ import {
 import {
   getAllCustomEntries,
   getAllSavedWords,
+  getSavedEmailIds,
   getSavedPhraseIds,
+  getSavedPolishedItems,
+  getSyncMeta,
+  removePolishedItem,
   removeSavedWord,
   saveCustomEntry,
   saveOrUpdateWord,
+  savePolishedItem,
+  shouldShowSyncReminder,
   toggleBookmarkWord,
+  toggleSavedEmailId,
   toggleSavedPhraseId,
   updateWordMastery,
   updateWordNoteAndTags,
+  type SyncMeta,
 } from './services/storage';
 import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
+import { isWordDueForReview } from './utils/srs';
 import { WordStudySheet } from './components/WordStudySheet';
 import { LexiconExplorerView } from './components/LexiconExplorerView';
 import { CommunicationPlaybookView } from './components/CommunicationPlaybookView';
+import { EmailPlaybookView } from './components/EmailPlaybookView';
 import { SavedNotebookView } from './components/SavedNotebookView';
-import { FlashcardReviewView } from './components/FlashcardReviewView';
+import { FlashcardReviewView, type ReviewDeckSource } from './components/FlashcardReviewView';
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 
-type NavTab = 'lookup' | 'lexicon' | 'phrases' | 'saved' | 'review';
+type NavTab = 'lookup' | 'lexicon' | 'phrases' | 'emails' | 'saved' | 'review';
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -75,13 +88,24 @@ export function App() {
   });
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
-  // Vocabulary, Phrases & User Data State
+  // Vocabulary, Phrases, Emails & User Data State
   const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
   const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
   const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
   const [communicationPatterns, setCommunicationPatterns] = useState<CommunicationPattern[]>([]);
+  const [emailTemplates, setEmailTemplates] = useState<EmailTemplate[]>([]);
   const [savedPhraseIds, setSavedPhraseIds] = useState<string[]>(() => getSavedPhraseIds());
+  const [savedEmailIds, setSavedEmailIds] = useState<string[]>(() => getSavedEmailIds());
+  const [savedPolishedItems, setSavedPolishedItems] = useState<PolishResult[]>(() =>
+    getSavedPolishedItems()
+  );
+  const [syncMeta, setSyncMeta] = useState<SyncMeta>(() => getSyncMeta());
   const [selectedTermKey, setSelectedTermKey] = useState<string>('bandwidth');
+  const [phrasesConfig, setPhrasesConfig] = useState<{
+    subMode: 'book' | 'polish';
+    scenario: PolishScenario;
+    seq: number;
+  }>({ subMode: 'book', scenario: 'slack', seq: 0 });
 
   // Search & DeepSeek Lookup State
   const [searchInput, setSearchInput] = useState('');
@@ -95,11 +119,12 @@ export function App() {
     open: false,
     tab: 'sync',
   });
-  const [reviewDefaultDeck, setReviewDefaultDeck] = useState<'saved' | EngineeringCategory | undefined>(
+  const [reviewDefaultDeck, setReviewDefaultDeck] = useState<ReviewDeckSource | undefined>(
     undefined
   );
 
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -111,6 +136,9 @@ export function App() {
     setSavedWords(saved);
     setCustomEntries(custom);
     setSavedPhraseIds(getSavedPhraseIds());
+    setSavedEmailIds(getSavedEmailIds());
+    setSavedPolishedItems(getSavedPolishedItems());
+    setSyncMeta(getSyncMeta());
   }, []);
 
   useEffect(() => {
@@ -118,12 +146,14 @@ export function App() {
     Promise.all([
       loadBuiltinSeedWords(),
       loadCommunicationPatterns(),
+      loadEmailTemplates(),
       getAllSavedWords(),
       getAllCustomEntries(),
-    ]).then(([builtin, patterns, saved, custom]) => {
+    ]).then(([builtin, patterns, emails, saved, custom]) => {
       if (mounted) {
         setBuiltinWords(builtin);
         setCommunicationPatterns(patterns);
+        setEmailTemplates(emails);
         setSavedWords(saved);
         setCustomEntries(custom);
       }
@@ -132,6 +162,41 @@ export function App() {
       mounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    const handleGlobalKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && modalState.open) {
+        e.preventDefault();
+        setModalState((s) => ({ ...s, open: false }));
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toLowerCase();
+      const isEditing =
+        tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setActiveTab('lookup');
+        window.setTimeout(() => {
+          searchInputRef.current?.focus();
+          searchInputRef.current?.select();
+        }, 20);
+        return;
+      }
+
+      if (e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setActiveTab('lookup');
+        window.setTimeout(() => {
+          searchInputRef.current?.focus();
+        }, 20);
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKey);
+    return () => window.removeEventListener('keydown', handleGlobalKey);
+  }, [modalState.open]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -295,7 +360,43 @@ export function App() {
   const handleToggleSavePhrase = (phraseId: string) => {
     const result = toggleSavedPhraseId(phraseId);
     setSavedPhraseIds(result.ids);
+    setSyncMeta(getSyncMeta());
   };
+
+  const handleToggleSaveEmail = (emailId: string) => {
+    const result = toggleSavedEmailId(emailId);
+    setSavedEmailIds(result.ids);
+    setSyncMeta(getSyncMeta());
+  };
+
+  const handleSavePolishedItem = (item: PolishResult) => {
+    const next = savePolishedItem(item);
+    setSavedPolishedItems(next);
+    setSyncMeta(getSyncMeta());
+  };
+
+  const handleRemovePolishedItem = (id: string) => {
+    const next = removePolishedItem(id);
+    setSavedPolishedItems(next);
+    setSyncMeta(getSyncMeta());
+  };
+
+  const dueCount = useMemo(
+    () => savedWords.filter((w) => isWordDueForReview(w)).length,
+    [savedWords]
+  );
+
+  const totalUserItems =
+    savedWords.length +
+    customEntries.length +
+    savedPhraseIds.length +
+    savedEmailIds.length +
+    savedPolishedItems.length;
+
+  const syncReminder = useMemo(
+    () => shouldShowSyncReminder(syncMeta, totalUserItems),
+    [syncMeta, totalUserItems]
+  );
 
   return (
     <div className="app-shell">
@@ -308,7 +409,7 @@ export function App() {
             <div className="brand-title-wrap">
               <h1 className="brand-title">EnLearn 研发英语工作台</h1>
               <span className="brand-subtitle">
-                跨国软件开发与项目进度沟通 · 美式发音 · 本地双端同步
+                跨国研发沟通 · 嵌入式 UI & 家电 · 美音跟读 · 双端同步
               </span>
             </div>
           </div>
@@ -320,8 +421,8 @@ export function App() {
               className={`nav-tab ${activeTab === 'lookup' ? 'active' : ''}`}
               onClick={() => setActiveTab('lookup')}
             >
-              <Search size={15} />
-              <span>查词与解析</span>
+              <Search size={14} />
+              <span>查词解析</span>
             </button>
 
             <button
@@ -330,7 +431,7 @@ export function App() {
               className={`nav-tab ${activeTab === 'lexicon' ? 'active' : ''}`}
               onClick={() => setActiveTab('lexicon')}
             >
-              <Layers size={15} />
+              <Layers size={14} />
               <span>千词题库</span>
               <span className="nav-count">{allEntries.length}</span>
             </button>
@@ -339,11 +440,25 @@ export function App() {
               type="button"
               id="nav-tab-phrases"
               className={`nav-tab ${activeTab === 'phrases' ? 'active' : ''}`}
-              onClick={() => setActiveTab('phrases')}
+              onClick={() => {
+                setPhrasesConfig((prev) => ({ subMode: 'book', scenario: 'slack', seq: prev.seq + 1 }));
+                setActiveTab('phrases');
+              }}
             >
-              <MessagesSquare size={15} />
+              <MessagesSquare size={14} />
               <span>沟通句式</span>
               <span className="nav-count">{communicationPatterns.length}</span>
+            </button>
+
+            <button
+              type="button"
+              id="nav-tab-emails"
+              className={`nav-tab ${activeTab === 'emails' ? 'active' : ''}`}
+              onClick={() => setActiveTab('emails')}
+            >
+              <Mail size={14} />
+              <span>邮件往来</span>
+              <span className="nav-count">{emailTemplates.length}</span>
             </button>
 
             <button
@@ -352,8 +467,8 @@ export function App() {
               className={`nav-tab ${activeTab === 'saved' ? 'active' : ''}`}
               onClick={() => setActiveTab('saved')}
             >
-              <Bookmark size={15} />
-              <span>我的生词本</span>
+              <Bookmark size={14} />
+              <span>生词本</span>
               <span className="nav-count">{savedWords.length}</span>
             </button>
 
@@ -363,8 +478,9 @@ export function App() {
               className={`nav-tab ${activeTab === 'review' ? 'active' : ''}`}
               onClick={() => setActiveTab('review')}
             >
-              <BookOpenCheck size={15} />
-              <span>会前闪卡速刷</span>
+              <BookOpenCheck size={14} />
+              <span>闪卡速刷</span>
+              {dueCount > 0 && <span className="nav-count nav-count-amber">{dueCount}</span>}
             </button>
           </nav>
 
@@ -384,10 +500,18 @@ export function App() {
               id="btn-open-sync"
               className="btn"
               onClick={() => setModalState({ open: true, tab: 'sync' })}
-              title="家里电脑与公司电脑导入/导出生词本"
+              title={
+                syncReminder.remind
+                  ? syncReminder.reason
+                  : '家里电脑与公司电脑导入/导出生词本'
+              }
+              style={{ position: 'relative' }}
             >
               <ArrowLeftRight size={15} />
               <span>导入 / 导出</span>
+              {syncReminder.remind && (
+                <span className="sync-dot" aria-label="有未导出本地变更" />
+              )}
             </button>
 
             <button
@@ -418,12 +542,30 @@ export function App() {
       <main className="main-container">
         {activeTab === 'lookup' && (
           <>
+            {dueCount > 0 && (
+              <button
+                type="button"
+                id="btn-lookup-due-banner"
+                className="due-banner"
+                onClick={() => {
+                  setReviewDefaultDeck('due');
+                  setActiveTab('review');
+                }}
+              >
+                <span>
+                  📅 今日有 <strong>{dueCount}</strong> 个收藏词到期需要复习
+                </span>
+                <span className="due-banner-cta">立即闪卡复习 →</span>
+              </button>
+            )}
+
             <section className="lookup-search-panel" aria-label="研发英语查词搜索">
               <div ref={searchBoxRef} style={{ position: 'relative' }}>
                 <form className="search-bar-row" onSubmit={handleSearchSubmit}>
                   <div className="search-input-wrap">
                     <Search size={18} className="search-icon" />
                     <input
+                      ref={searchInputRef}
                       id="input-word-lookup"
                       type="text"
                       className="search-input"
@@ -446,9 +588,10 @@ export function App() {
                           setShowDropdown(false);
                         }
                       }}
-                      placeholder={`输入英文单词、短语或中文释义（内置 ${allEntries.length} 高频研发词秒查，未收录词自动调用 DeepSeek）...`}
+                      placeholder={`输入英文单词、短语或中文释义（按 / 快速聚焦，内置 ${allEntries.length} 词）...`}
                       autoComplete="off"
                     />
+                    {!searchInput && <kbd className="kbd-hint">/</kbd>}
                     {searchInput && (
                       <button
                         type="button"
@@ -609,10 +752,30 @@ export function App() {
 
         {activeTab === 'phrases' && (
           <CommunicationPlaybookView
+            key={phrasesConfig.seq}
             patterns={communicationPatterns}
             savedPhraseIds={savedPhraseIds}
+            savedPolishedItems={savedPolishedItems}
             speed={speed}
+            initialSubMode={phrasesConfig.subMode}
+            initialPolishScenario={phrasesConfig.scenario}
             onToggleSavePhrase={handleToggleSavePhrase}
+            onSavePolishedItem={handleSavePolishedItem}
+            onRemovePolishedItem={handleRemovePolishedItem}
+            onOpenDeepSeekSettings={() => setModalState({ open: true, tab: 'deepseek' })}
+          />
+        )}
+
+        {activeTab === 'emails' && (
+          <EmailPlaybookView
+            templates={emailTemplates}
+            savedEmailIds={savedEmailIds}
+            speed={speed}
+            onToggleSaveEmail={handleToggleSaveEmail}
+            onOpenPolisherWithEmail={() => {
+              setPhrasesConfig((prev) => ({ subMode: 'polish', scenario: 'email', seq: prev.seq + 1 }));
+              setActiveTab('phrases');
+            }}
           />
         )}
 
@@ -635,8 +798,8 @@ export function App() {
             onChangeMastery={handleChangeMastery}
             onRemoveSaved={handleRemoveSaved}
             onOpenSyncModal={() => setModalState({ open: true, tab: 'sync' })}
-            onStartReviewSaved={() => {
-              setReviewDefaultDeck('saved');
+            onStartReviewSaved={(deck) => {
+              setReviewDefaultDeck(deck || 'saved');
               setActiveTab('review');
             }}
           />
@@ -647,10 +810,13 @@ export function App() {
             allEntries={allEntries}
             savedWords={savedWords}
             dictionaryMap={dictionaryMap}
+            patterns={communicationPatterns}
+            savedPhraseIds={savedPhraseIds}
             speed={speed}
             defaultDeck={reviewDefaultDeck}
             onMarkSavedMastery={handleChangeMastery}
             onEnsureBookmarkedAndMark={handleEnsureBookmarkedAndMark}
+            onToggleSavePhrase={handleToggleSavePhrase}
           />
         )}
       </main>
@@ -660,6 +826,7 @@ export function App() {
           initialTab={modalState.tab}
           savedWords={savedWords}
           dictionaryMap={dictionaryMap}
+          syncReminder={syncReminder}
           onClose={() => setModalState((s) => ({ ...s, open: false }))}
           onDataImported={reloadLocalData}
         />

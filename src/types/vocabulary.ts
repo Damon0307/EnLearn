@@ -1,3 +1,5 @@
+import type { PolishResult } from './polish';
+
 export type EngineeringCategory =
   | 'embedded-ui'
   | 'home-appliances'
@@ -127,6 +129,7 @@ export interface SavedWordRecord {
   personalNote: string;
   reviewCount: number;
   lastReviewedAt?: number;
+  nextReviewAt?: number;
   favoritedAt: number;
   updatedAt: number;
 }
@@ -138,6 +141,8 @@ export interface EnLearnSyncPackage {
   savedWords: SavedWordRecord[];
   customEntries: WordEntry[];
   savedPhraseIds?: string[];
+  savedEmailIds?: string[];
+  savedPolishedItems?: PolishResult[];
 }
 
 export interface MergeSummary {
@@ -146,6 +151,8 @@ export interface MergeSummary {
   addedCustomEntries: number;
   skippedDuplicates?: number;
   addedPhrases?: number;
+  addedEmails?: number;
+  addedPolished?: number;
   totalSavedAfter: number;
 }
 

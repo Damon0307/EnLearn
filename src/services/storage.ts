@@ -1,4 +1,5 @@
 import { openDB, type IDBPDatabase } from 'idb';
+import type { PolishResult } from '../types/polish';
 import {
   CATEGORY_META,
   type EngineeringCategory,
@@ -8,6 +9,7 @@ import {
   type SavedWordRecord,
   type WordEntry,
 } from '../types/vocabulary';
+import { computeNextReviewAt, getEffectiveNextReviewAt } from '../utils/srs';
 
 const DB_NAME = 'enlearn_local_db';
 const DB_VERSION = 1;
@@ -58,19 +60,30 @@ export async function getSavedWord(normalizedTerm: string): Promise<SavedWordRec
   return (await db.get(SAVED_STORE, key)) as SavedWordRecord | undefined;
 }
 
-export async function saveOrUpdateWord(record: SavedWordRecord): Promise<SavedWordRecord> {
+export async function saveOrUpdateWord(
+  record: SavedWordRecord,
+  trackChange = true
+): Promise<SavedWordRecord> {
+  const now = Date.now();
   const normalized: SavedWordRecord = {
     ...record,
     normalizedTerm: record.normalizedTerm.trim().toLowerCase(),
     tags: Array.from(new Set(record.tags.map((t) => t.trim()).filter(Boolean))),
-    updatedAt: record.updatedAt || Date.now(),
+    nextReviewAt:
+      typeof record.nextReviewAt === 'number'
+        ? record.nextReviewAt
+        : computeNextReviewAt(record.masteryStatus || 'new', record.reviewCount || 0, record.favoritedAt || now),
+    updatedAt: record.updatedAt || now,
   };
   if (!hasIndexedDb()) {
     memorySaved.set(normalized.normalizedTerm, normalized);
-    return normalized;
+  } else {
+    const db = await getDb();
+    await db.put(SAVED_STORE, normalized);
   }
-  const db = await getDb();
-  await db.put(SAVED_STORE, normalized);
+  if (trackChange) {
+    recordLocalDataChange();
+  }
   return normalized;
 }
 
@@ -92,6 +105,7 @@ export async function toggleBookmarkWord(
     tags: initialTags,
     personalNote: '',
     reviewCount: 0,
+    nextReviewAt: now,
     favoritedAt: now,
     updatedAt: now,
   };
@@ -107,11 +121,13 @@ export async function updateWordMastery(
   const existing = await getSavedWord(normalizedTerm);
   if (!existing) return undefined;
   const now = Date.now();
+  const nextReviewCount = incrementReview ? existing.reviewCount + 1 : existing.reviewCount;
   const updated: SavedWordRecord = {
     ...existing,
     masteryStatus,
-    reviewCount: incrementReview ? existing.reviewCount + 1 : existing.reviewCount,
+    reviewCount: nextReviewCount,
     lastReviewedAt: incrementReview ? now : existing.lastReviewedAt,
+    nextReviewAt: computeNextReviewAt(masteryStatus, nextReviewCount, now),
     updatedAt: now,
   };
   return saveOrUpdateWord(updated);
@@ -132,14 +148,17 @@ export async function updateWordNoteAndTags(
   return saveOrUpdateWord(updated);
 }
 
-export async function removeSavedWord(normalizedTerm: string): Promise<void> {
+export async function removeSavedWord(normalizedTerm: string, trackChange = true): Promise<void> {
   const key = normalizedTerm.trim().toLowerCase();
   if (!hasIndexedDb()) {
     memorySaved.delete(key);
-    return;
+  } else {
+    const db = await getDb();
+    await db.delete(SAVED_STORE, key);
   }
-  const db = await getDb();
-  await db.delete(SAVED_STORE, key);
+  if (trackChange) {
+    recordLocalDataChange();
+  }
 }
 
 export async function getAllCustomEntries(): Promise<WordEntry[]> {
@@ -150,7 +169,7 @@ export async function getAllCustomEntries(): Promise<WordEntry[]> {
   return (await db.getAll(CUSTOM_ENTRIES_STORE)) as WordEntry[];
 }
 
-export async function saveCustomEntry(entry: WordEntry): Promise<WordEntry> {
+export async function saveCustomEntry(entry: WordEntry, trackChange = true): Promise<WordEntry> {
   const normalized: WordEntry = {
     ...entry,
     normalizedTerm: entry.normalizedTerm.trim().toLowerCase(),
@@ -158,18 +177,104 @@ export async function saveCustomEntry(entry: WordEntry): Promise<WordEntry> {
   };
   if (!hasIndexedDb()) {
     memoryCustom.set(normalized.normalizedTerm, normalized);
-    return normalized;
+  } else {
+    const db = await getDb();
+    await db.put(CUSTOM_ENTRIES_STORE, normalized);
   }
-  const db = await getDb();
-  await db.put(CUSTOM_ENTRIES_STORE, normalized);
+  if (trackChange) {
+    recordLocalDataChange();
+  }
   return normalized;
 }
 
 const SAVED_PHRASES_STORAGE_KEY = 'enlearn_saved_phrases_v1';
+const SAVED_EMAILS_STORAGE_KEY = 'enlearn_saved_emails_v1';
+const SAVED_POLISHED_STORAGE_KEY = 'enlearn_saved_polished_v1';
+const SYNC_META_STORAGE_KEY = 'enlearn_sync_meta_v1';
+
 let memorySavedPhrases: string[] = [];
+let memorySavedEmails: string[] = [];
+let memorySavedPolished: PolishResult[] = [];
+let memorySyncMeta: SyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
+
+export interface SyncMeta {
+  lastModifiedAt: number;
+  lastExportedAt: number;
+  pendingChanges: number;
+}
 
 function hasLocalStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+}
+
+export function getSyncMeta(): SyncMeta {
+  if (!hasLocalStorage()) {
+    return { ...memorySyncMeta };
+  }
+  try {
+    const raw = window.localStorage.getItem(SYNC_META_STORAGE_KEY);
+    if (!raw) return { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
+    const parsed = JSON.parse(raw) as Partial<SyncMeta>;
+    return {
+      lastModifiedAt: Number(parsed.lastModifiedAt) || 0,
+      lastExportedAt: Number(parsed.lastExportedAt) || 0,
+      pendingChanges: Number(parsed.pendingChanges) || 0,
+    };
+  } catch {
+    return { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
+  }
+}
+
+function setSyncMeta(next: SyncMeta): SyncMeta {
+  if (!hasLocalStorage()) {
+    memorySyncMeta = { ...next };
+    return { ...memorySyncMeta };
+  }
+  window.localStorage.setItem(SYNC_META_STORAGE_KEY, JSON.stringify(next));
+  return next;
+}
+
+export function recordLocalDataChange(delta = 1): SyncMeta {
+  const prev = getSyncMeta();
+  return setSyncMeta({
+    ...prev,
+    lastModifiedAt: Date.now(),
+    pendingChanges: Math.max(0, prev.pendingChanges + delta),
+  });
+}
+
+export function markSyncExported(): SyncMeta {
+  const prev = getSyncMeta();
+  return setSyncMeta({
+    ...prev,
+    lastExportedAt: Date.now(),
+    pendingChanges: 0,
+  });
+}
+
+export function shouldShowSyncReminder(
+  meta: SyncMeta,
+  totalUserItems: number,
+  now = Date.now()
+): { remind: boolean; reason: string } {
+  if (totalUserItems <= 0) {
+    return { remind: false, reason: '' };
+  }
+  if (meta.pendingChanges > 0) {
+    return {
+      remind: true,
+      reason: `有 ${meta.pendingChanges} 项本地变更尚未导出同步包，换电脑前建议一键导出备份。`,
+    };
+  }
+  const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+  if (meta.lastExportedAt > 0 && now - meta.lastExportedAt > THREE_DAYS_MS) {
+    const days = Math.floor((now - meta.lastExportedAt) / (24 * 60 * 60 * 1000));
+    return {
+      remind: true,
+      reason: `距离上次导出同步包已过去 ${days} 天，建议定期导出备份至另一台电脑。`,
+    };
+  }
+  return { remind: false, reason: '' };
 }
 
 export function getSavedPhraseIds(): string[] {
@@ -200,17 +305,113 @@ export function setSavedPhraseIds(ids: string[]): string[] {
 export function toggleSavedPhraseId(id: string): { saved: boolean; ids: string[] } {
   const clean = id.trim();
   const current = getSavedPhraseIds();
+  let result: { saved: boolean; ids: string[] };
   if (current.includes(clean)) {
     const next = current.filter((x) => x !== clean);
-    return { saved: false, ids: setSavedPhraseIds(next) };
+    result = { saved: false, ids: setSavedPhraseIds(next) };
+  } else {
+    result = { saved: true, ids: setSavedPhraseIds([...current, clean]) };
   }
-  return { saved: true, ids: setSavedPhraseIds([...current, clean]) };
+  recordLocalDataChange();
+  return result;
+}
+
+export function getSavedEmailIds(): string[] {
+  if (!hasLocalStorage()) {
+    return [...memorySavedEmails];
+  }
+  try {
+    const raw = window.localStorage.getItem(SAVED_EMAILS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.map((x) => String(x).trim()).filter(Boolean)));
+  } catch {
+    return [];
+  }
+}
+
+export function setSavedEmailIds(ids: string[]): string[] {
+  const unique = Array.from(new Set(ids.map((x) => String(x).trim()).filter(Boolean)));
+  if (!hasLocalStorage()) {
+    memorySavedEmails = unique;
+    return [...unique];
+  }
+  window.localStorage.setItem(SAVED_EMAILS_STORAGE_KEY, JSON.stringify(unique));
+  return unique;
+}
+
+export function toggleSavedEmailId(id: string): { saved: boolean; ids: string[] } {
+  const clean = id.trim();
+  const current = getSavedEmailIds();
+  let result: { saved: boolean; ids: string[] };
+  if (current.includes(clean)) {
+    const next = current.filter((x) => x !== clean);
+    result = { saved: false, ids: setSavedEmailIds(next) };
+  } else {
+    result = { saved: true, ids: setSavedEmailIds([...current, clean]) };
+  }
+  recordLocalDataChange();
+  return result;
+}
+
+export function getSavedPolishedItems(): PolishResult[] {
+  if (!hasLocalStorage()) {
+    return [...memorySavedPolished];
+  }
+  try {
+    const raw = window.localStorage.getItem(SAVED_POLISHED_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as PolishResult[]).filter(
+      (item) => item && typeof item.id === 'string' && Array.isArray(item.variants)
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function setSavedPolishedItems(items: PolishResult[]): PolishResult[] {
+  const byId = new Map<string, PolishResult>();
+  for (const item of items) {
+    if (item && typeof item.id === 'string' && item.id.trim()) {
+      byId.set(item.id, item);
+    }
+  }
+  const list = Array.from(byId.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if (!hasLocalStorage()) {
+    memorySavedPolished = list;
+    return [...list];
+  }
+  window.localStorage.setItem(SAVED_POLISHED_STORAGE_KEY, JSON.stringify(list));
+  return list;
+}
+
+export function savePolishedItem(item: PolishResult): PolishResult[] {
+  const current = getSavedPolishedItems();
+  const next = setSavedPolishedItems([item, ...current]);
+  recordLocalDataChange();
+  return next;
+}
+
+export function removePolishedItem(id: string): PolishResult[] {
+  const current = getSavedPolishedItems();
+  const next = setSavedPolishedItems(current.filter((item) => item.id !== id));
+  recordLocalDataChange();
+  return next;
 }
 
 export async function clearAllLocalData(): Promise<void> {
   memorySavedPhrases = [];
+  memorySavedEmails = [];
+  memorySavedPolished = [];
+  memorySyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
   if (hasLocalStorage()) {
     window.localStorage.removeItem(SAVED_PHRASES_STORAGE_KEY);
+    window.localStorage.removeItem(SAVED_EMAILS_STORAGE_KEY);
+    window.localStorage.removeItem(SAVED_POLISHED_STORAGE_KEY);
+    window.localStorage.removeItem(SYNC_META_STORAGE_KEY);
   }
   if (!hasIndexedDb()) {
     memorySaved.clear();
@@ -243,6 +444,9 @@ export function mergeSavedRecords(local: SavedWordRecord, incoming: SavedWordRec
     personalNote: mergePersonalNotes(local.personalNote, incoming.personalNote, incomingIsNewer),
     reviewCount: Math.max(local.reviewCount || 0, incoming.reviewCount || 0),
     lastReviewedAt: Math.max(local.lastReviewedAt || 0, incoming.lastReviewedAt || 0) || undefined,
+    nextReviewAt: incomingIsNewer
+      ? getEffectiveNextReviewAt(incoming)
+      : getEffectiveNextReviewAt(local),
     favoritedAt: Math.min(local.favoritedAt || Date.now(), incoming.favoritedAt || Date.now()),
     updatedAt: Math.max(local.updatedAt || Date.now(), incoming.updatedAt || Date.now()),
   };
@@ -257,6 +461,8 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
     savedWords,
     customEntries,
     savedPhraseIds: getSavedPhraseIds(),
+    savedEmailIds: getSavedEmailIds(),
+    savedPolishedItems: getSavedPolishedItems(),
   };
 }
 
@@ -386,6 +592,8 @@ export async function importVocabularyData(
   let incomingSaved: SavedWordRecord[] = [];
   let incomingCustom: WordEntry[] = [];
   let incomingPhraseIds: string[] = [];
+  let incomingEmailIds: string[] = [];
+  let incomingPolished: PolishResult[] = [];
   let skippedDuplicates = 0;
   const now = Date.now();
 
@@ -479,6 +687,16 @@ export async function importVocabularyData(
           .map((id) => String(id).trim())
           .filter(Boolean);
       }
+      if (Array.isArray(pkg.savedEmailIds)) {
+        incomingEmailIds = pkg.savedEmailIds
+          .map((id) => String(id).trim())
+          .filter(Boolean);
+      }
+      if (Array.isArray(pkg.savedPolishedItems)) {
+        incomingPolished = pkg.savedPolishedItems.filter(
+          (item) => item && typeof item.id === 'string' && Array.isArray(item.variants)
+        );
+      }
     }
   } else {
     // Plain text newline / comma separated list of terms
@@ -528,7 +746,7 @@ export async function importVocabularyData(
     }
 
     if (!prevCustom || (entry.createdAt || 0) >= (prevCustom.createdAt || 0)) {
-      await saveCustomEntry({ ...entry, normalizedTerm: key });
+      await saveCustomEntry({ ...entry, normalizedTerm: key }, false);
       if (!prevCustom) addedCustomEntries++;
     }
   }
@@ -551,12 +769,12 @@ export async function importVocabularyData(
     };
     const prev = existingSavedMap.get(key);
     if (!prev) {
-      await saveOrUpdateWord(normalizedIncoming);
+      await saveOrUpdateWord(normalizedIncoming, false);
       existingSavedMap.set(key, normalizedIncoming);
       addedSaved++;
     } else {
       const merged = mergeSavedRecords(prev, normalizedIncoming);
-      await saveOrUpdateWord(merged);
+      await saveOrUpdateWord(merged, false);
       existingSavedMap.set(key, merged);
       updatedSaved++;
     }
@@ -574,6 +792,38 @@ export async function importVocabularyData(
     setSavedPhraseIds(Array.from(existingPhraseSet));
   }
 
+  let addedEmails = 0;
+  if (incomingEmailIds.length > 0) {
+    const existingEmailSet = new Set(getSavedEmailIds());
+    for (const eid of incomingEmailIds) {
+      if (!existingEmailSet.has(eid)) {
+        existingEmailSet.add(eid);
+        addedEmails++;
+      }
+    }
+    setSavedEmailIds(Array.from(existingEmailSet));
+  }
+
+  let addedPolished = 0;
+  if (incomingPolished.length > 0) {
+    const existingPolished = getSavedPolishedItems();
+    const byId = new Map(existingPolished.map((item) => [item.id, item]));
+    for (const item of incomingPolished) {
+      if (!byId.has(item.id)) {
+        addedPolished++;
+      }
+      byId.set(item.id, item);
+    }
+    setSavedPolishedItems(Array.from(byId.values()));
+  }
+
+  const prevMeta = getSyncMeta();
+  setSyncMeta({
+    lastModifiedAt: prevMeta.lastModifiedAt,
+    lastExportedAt: Math.max(prevMeta.lastExportedAt, Date.now()),
+    pendingChanges: 0,
+  });
+
   const finalSaved = await getAllSavedWords();
   return {
     addedSaved,
@@ -581,6 +831,8 @@ export async function importVocabularyData(
     addedCustomEntries,
     skippedDuplicates,
     addedPhrases,
+    addedEmails,
+    addedPolished,
     totalSavedAfter: finalSaved.length,
   };
 }

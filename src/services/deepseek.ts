@@ -1,4 +1,5 @@
 import { CATEGORY_META, type EngineeringCategory, type WordEntry } from '../types/vocabulary';
+import type { PolishResult, PolishScenario, PolishedVariant } from '../types/polish';
 
 export interface DeepSeekConfig {
   apiKey: string;
@@ -172,4 +173,131 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
   }
 
   return normalizeEntry(JSON.parse(content) as Partial<WordEntry>, cleanTerm);
+}
+
+const DEFAULT_TIER_LABELS: Record<'casual' | 'diplomatic' | 'formal', string> = {
+  casual: '日常 Slack 轻快版',
+  diplomatic: '委婉高情商版',
+  formal: '正式邮件书面版',
+};
+
+function normalizePolishResult(
+  raw: Partial<PolishResult>,
+  draft: string,
+  scenario: PolishScenario
+): PolishResult {
+  const tiers: Array<'casual' | 'diplomatic' | 'formal'> = ['casual', 'diplomatic', 'formal'];
+  const rawList = Array.isArray(raw.variants) ? raw.variants : [];
+  const variants: PolishedVariant[] = rawList
+    .filter((v) => v && typeof v.en === 'string' && v.en.trim())
+    .slice(0, 3)
+    .map((v, idx) => {
+      const tier =
+        v.tier === 'casual' || v.tier === 'diplomatic' || v.tier === 'formal'
+          ? v.tier
+          : tiers[idx] || 'diplomatic';
+      return {
+        tier,
+        label: (v.label || DEFAULT_TIER_LABELS[tier]).trim(),
+        subject: typeof v.subject === 'string' && v.subject.trim() ? v.subject.trim() : undefined,
+        en: v.en.trim(),
+        zhBackTranslation: (v.zhBackTranslation || '').trim(),
+        reason: (v.reason || '').trim(),
+      };
+    });
+
+  if (variants.length === 0) {
+    throw new Error('DeepSeek 返回的润色版本为空，请稍后重试。');
+  }
+
+  return {
+    id: raw.id || `polish-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    draft,
+    scenario,
+    diagnosis: (raw.diagnosis || '').trim(),
+    variants,
+    createdAt: raw.createdAt || Date.now(),
+  };
+}
+
+export async function polishExpressionWithDeepSeek(
+  draft: string,
+  scenario: PolishScenario
+): Promise<PolishResult> {
+  const config = loadDeepSeekConfig();
+  const cleanDraft = draft.trim();
+  if (!cleanDraft) {
+    throw new Error('请输入你想表达的中文想法或英文草稿。');
+  }
+
+  try {
+    const resp = await fetch('/api/deepseek/polish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        draft: cleanDraft,
+        scenario,
+        apiKey: config.apiKey,
+        baseUrl: config.baseUrl,
+        model: config.model,
+      }),
+    });
+    const contentType = resp.headers.get('content-type') || '';
+    if (contentType.includes('application/json')) {
+      const payload = (await resp.json()) as { result?: Partial<PolishResult>; error?: string };
+      if (!resp.ok) {
+        throw new Error(payload.error || `DeepSeek 润色失败 (${resp.status})`);
+      }
+      if (payload.result) {
+        return normalizePolishResult(payload.result, cleanDraft, scenario);
+      }
+    }
+  } catch (err) {
+    if (err instanceof Error && (err.message.includes('DeepSeek') || err.message.includes('尚未配置'))) {
+      throw err;
+    }
+  }
+
+  if (!config.apiKey) {
+    throw new Error('请先在右上角「DeepSeek」中配置 API Key 以启用 AI 表达润色功能。');
+  }
+
+  const directResp = await fetch(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${config.apiKey}`,
+    },
+    body: JSON.stringify({
+      model: config.model || 'deepseek-chat',
+      temperature: 0.4,
+      response_format: { type: 'json_object' },
+      messages: [
+        {
+          role: 'system',
+          content:
+            'You are a senior US Staff Software Engineer and bilingual communication coach. Return ONLY a JSON object with fields: diagnosis (Chinese 1-2 sentences critiquing tone/clarity of the draft), variants (array of 3 objects in order: casual, diplomatic, formal; each with tier, label in Chinese, optional subject for formal, en in natural US engineering English, zhBackTranslation in Chinese, reason in Chinese).',
+        },
+        {
+          role: 'user',
+          content: `Scenario: ${scenario}\nDraft:\n"""${cleanDraft}"""`,
+        },
+      ],
+    }),
+  });
+
+  if (!directResp.ok) {
+    const text = await directResp.text();
+    throw new Error(`DeepSeek 润色调用失败 (${directResp.status}): ${text.slice(0, 200)}`);
+  }
+
+  const data = (await directResp.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  const content = data.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error('DeepSeek 返回为空，请重试。');
+  }
+
+  return normalizePolishResult(JSON.parse(content) as Partial<PolishResult>, cleanDraft, scenario);
 }

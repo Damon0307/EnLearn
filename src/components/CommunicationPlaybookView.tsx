@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Sparkles,
   Square,
   Volume2,
 } from 'lucide-react';
@@ -16,14 +17,22 @@ import {
   type CommunicationTone,
   type PhraseScenarioCategory,
 } from '../types/phrases';
+import type { PolishResult, PolishScenario } from '../types/polish';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
+import { ExpressionPolisherPanel } from './ExpressionPolisherPanel';
 
 interface CommunicationPlaybookViewProps {
   patterns: CommunicationPattern[];
   savedPhraseIds: string[];
+  savedPolishedItems: PolishResult[];
   speed: PlaybackSpeed;
+  initialSubMode?: 'book' | 'polish';
+  initialPolishScenario?: PolishScenario;
   onToggleSavePhrase: (id: string) => void;
+  onSavePolishedItem: (item: PolishResult) => void;
+  onRemovePolishedItem: (id: string) => void;
+  onOpenDeepSeekSettings: () => void;
 }
 
 const PAGE_SIZE = 12;
@@ -66,10 +75,17 @@ function renderRichText(text: string, highlightPlaceholders = false): React.Reac
 export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps> = ({
   patterns,
   savedPhraseIds,
+  savedPolishedItems,
   speed,
+  initialSubMode = 'book',
+  initialPolishScenario = 'slack',
   onToggleSavePhrase,
+  onSavePolishedItem,
+  onRemovePolishedItem,
+  onOpenDeepSeekSettings,
 }) => {
   const activeAudioId = useActiveAudio();
+  const [subMode, setSubMode] = useState<'book' | 'polish'>(initialSubMode);
   const [selectedCategory, setSelectedCategory] = useState<
     'all' | 'favorites' | PhraseScenarioCategory
   >('all');
@@ -158,63 +174,105 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
       : null;
 
   return (
-    <div className="explorer-layout">
-      <aside className="category-sidebar" aria-label="沟通句式章节分类">
-        <button
-          type="button"
-          id="phrase-cat-all"
-          className={`category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
-          onClick={() => handleCategoryChange('all')}
-        >
-          <span>全部沟通句式</span>
-          <span className="category-count">{categoryCounts.all || 0}</span>
-        </button>
-
-        <button
-          type="button"
-          id="phrase-cat-favorites"
-          className={`category-btn ${selectedCategory === 'favorites' ? 'active' : ''}`}
-          onClick={() => handleCategoryChange('favorites')}
-        >
-          <span>我的常用句式收藏</span>
-          <span className="category-count">{savedSet.size}</span>
-        </button>
-
-        <div className="phrase-sidebar-divider" aria-hidden="true" />
-
-        {(Object.keys(PHRASE_CATEGORY_META) as PhraseScenarioCategory[]).map((catId) => (
+    <div className="playbook-shell">
+      <div className="playbook-submode-bar">
+        <div className="mastery-segmented" role="tablist" aria-label="切换句式手册与 AI 表达润色">
           <button
-            key={catId}
             type="button"
-            id={`phrase-cat-${catId}`}
-            className={`category-btn ${selectedCategory === catId ? 'active' : ''}`}
-            onClick={() => handleCategoryChange(catId)}
+            role="tab"
+            id="btn-phrases-mode-book"
+            aria-selected={subMode === 'book'}
+            className={`mastery-opt ${subMode === 'book' ? 'active' : ''}`}
+            onClick={() => setSubMode('book')}
           >
-            <span>{PHRASE_CATEGORY_META[catId].label}</span>
-            <span className="category-count">{categoryCounts[catId] || 0}</span>
+            句式手册 ({patterns.length})
           </button>
-        ))}
-      </aside>
-
-      <section className="list-panel" aria-label="职场与研发沟通句式库">
-        <div className="phrase-intro-strip">
-          <div>
-            <h2 className="phrase-intro-title">
-              {selectedCategory === 'favorites'
-                ? '我的常用句式收藏'
-                : currentChapterMeta
-                  ? `${currentChapterMeta.label} · ${currentChapterMeta.enLabel}`
-                  : '沟通句式手册 · Communication Playbook'}
-            </h2>
-            <p className="phrase-intro-desc">
-              {selectedCategory === 'favorites'
-                ? '已收藏的得体句式会随 JSON 同步包在家里电脑与公司电脑之间自动合并保留。'
-                : currentChapterMeta
-                  ? currentChapterMeta.description
-                  : '聚焦跨国研发沟通中的「表达得体性与合理性」——对比中式生硬直译与母语资深工程师地道说法，支持一键复制与美音跟读。'}
-            </p>
-          </div>
+          <button
+            type="button"
+            role="tab"
+            id="btn-phrases-mode-polish"
+            aria-selected={subMode === 'polish'}
+            className={`mastery-opt ${subMode === 'polish' ? 'active' : ''}`}
+            onClick={() => setSubMode('polish')}
+          >
+            <Sparkles size={13} style={{ verticalAlign: '-2px', marginRight: '0.28rem' }} />
+            AI 表达润色{savedPolishedItems.length > 0 ? ` (${savedPolishedItems.length})` : ''}
+          </button>
         </div>
+        <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+          {subMode === 'polish'
+            ? '输入中文想法或中式英文草稿，用 DeepSeek 生成 Slack / 委婉 / 正式邮件 3 档表达'
+            : '对比「尽量避免」与「为什么更合理」，支持一键复制与美音朗读'}
+        </span>
+      </div>
+
+      {subMode === 'polish' ? (
+        <ExpressionPolisherPanel
+          initialScenario={initialPolishScenario}
+          savedPolishedItems={savedPolishedItems}
+          speed={speed}
+          onSavePolishedItem={onSavePolishedItem}
+          onRemovePolishedItem={onRemovePolishedItem}
+          onOpenDeepSeekSettings={onOpenDeepSeekSettings}
+        />
+      ) : (
+        <div className="explorer-layout">
+          <aside className="category-sidebar" aria-label="沟通句式章节分类">
+            <button
+              type="button"
+              id="phrase-cat-all"
+              className={`category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
+              onClick={() => handleCategoryChange('all')}
+            >
+              <span>全部沟通句式</span>
+              <span className="category-count">{categoryCounts.all || 0}</span>
+            </button>
+
+            <button
+              type="button"
+              id="phrase-cat-favorites"
+              className={`category-btn ${selectedCategory === 'favorites' ? 'active' : ''}`}
+              onClick={() => handleCategoryChange('favorites')}
+            >
+              <span>我的常用句式收藏</span>
+              <span className="category-count">{savedSet.size}</span>
+            </button>
+
+            <div className="phrase-sidebar-divider" aria-hidden="true" />
+
+            {(Object.keys(PHRASE_CATEGORY_META) as PhraseScenarioCategory[]).map((catId) => (
+              <button
+                key={catId}
+                type="button"
+                id={`phrase-cat-${catId}`}
+                className={`category-btn ${selectedCategory === catId ? 'active' : ''}`}
+                onClick={() => handleCategoryChange(catId)}
+              >
+                <span>{PHRASE_CATEGORY_META[catId].label}</span>
+                <span className="category-count">{categoryCounts[catId] || 0}</span>
+              </button>
+            ))}
+          </aside>
+
+          <section className="list-panel" aria-label="职场与研发沟通句式库">
+            <div className="phrase-intro-strip">
+              <div>
+                <h2 className="phrase-intro-title">
+                  {selectedCategory === 'favorites'
+                    ? '我的常用句式收藏'
+                    : currentChapterMeta
+                      ? `${currentChapterMeta.label} · ${currentChapterMeta.enLabel}`
+                      : '沟通句式手册 · Communication Playbook'}
+                </h2>
+                <p className="phrase-intro-desc">
+                  {selectedCategory === 'favorites'
+                    ? '已收藏的得体句式会随 JSON 同步包在家里电脑与公司电脑之间自动合并保留。'
+                    : currentChapterMeta
+                      ? currentChapterMeta.description
+                      : '聚焦跨国研发沟通中的「表达得体性与合理性」——对比中式生硬直译与母语资深工程师地道说法，支持一键复制与美音跟读。'}
+                </p>
+              </div>
+            </div>
 
         <div className="list-toolbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -475,5 +533,7 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
         </div>
       </section>
     </div>
+  )}
+</div>
   );
 };

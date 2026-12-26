@@ -4,9 +4,16 @@ import {
   clearAllLocalData,
   getAllCustomEntries,
   getAllSavedWords,
+  getSavedEmailIds,
   getSavedPhraseIds,
+  getSavedPolishedItems,
+  getSyncMeta,
   importVocabularyData,
+  markSyncExported,
   saveOrUpdateWord,
+  savePolishedItem,
+  shouldShowSyncReminder,
+  toggleSavedEmailId,
   toggleSavedPhraseId,
 } from '../storage';
 
@@ -270,5 +277,72 @@ describe('Home & Office PC Smart Merge Storage', () => {
       'hwui-explain-mcu-memory-budget',
       'async-no-hello-full-context',
     ]);
+  });
+
+  it('exports, smart-merges saved emails and polished items, and tracks unsynced export reminders', async () => {
+    toggleSavedEmailId('email-status-weekly-rag');
+    savePolishedItem({
+      id: 'polish-local-1',
+      draft: '没时间做这个',
+      scenario: 'slack',
+      diagnosis: '太直接',
+      variants: [
+        {
+          tier: 'casual',
+          label: '日常 Slack 轻快版',
+          en: "I'm at capacity this sprint — can we pick this up next week?",
+          zhBackTranslation: '这周排期满了，能下周接吗？',
+          reason: '更委婉专业',
+        },
+      ],
+      createdAt: 1000,
+    });
+
+    expect(shouldShowSyncReminder(getSyncMeta(), 2).remind).toBe(true);
+
+    const pkg = await buildSyncPackage('Home PC');
+    expect(pkg.savedEmailIds).toEqual(['email-status-weekly-rag']);
+    expect(pkg.savedPolishedItems).toHaveLength(1);
+
+    markSyncExported();
+    expect(shouldShowSyncReminder(getSyncMeta(), 2).remind).toBe(false);
+
+    const incoming = JSON.stringify({
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      deviceLabel: 'Office PC',
+      savedWords: [],
+      customEntries: [],
+      savedEmailIds: ['email-status-weekly-rag', 'email-vendor-follow-up-gentle'],
+      savedPolishedItems: [
+        {
+          id: 'polish-office-1',
+          draft: '发给我驱动',
+          scenario: 'email',
+          diagnosis: '语气偏急',
+          variants: [
+            {
+              tier: 'formal',
+              label: '正式邮件书面版',
+              subject: '[Tech Request] Driver patch',
+              en: 'Could you please share the updated driver patch when convenient?',
+              zhBackTranslation: '方便时能提供最新版驱动补丁吗？',
+              reason: '语气礼貌清晰',
+            },
+          ],
+          createdAt: 2000,
+        },
+      ],
+    });
+
+    const summary = await importVocabularyData(incoming, 'merge');
+    expect(summary.addedEmails).toBe(1);
+    expect(summary.addedPolished).toBe(1);
+    expect(getSavedEmailIds()).toEqual([
+      'email-status-weekly-rag',
+      'email-vendor-follow-up-gentle',
+    ]);
+    expect(getSavedPolishedItems()).toHaveLength(2);
+    expect(shouldShowSyncReminder(getSyncMeta(), 4).remind).toBe(false);
   });
 });

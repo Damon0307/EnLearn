@@ -42,6 +42,42 @@ Rules:
 - Every example sentence MUST sound like an authentic US software engineer at work and naturally contain the target term (or a grammatical inflection).
 - Provide at least 3 distinct scenario examples.`;
 
+const POLISH_SYSTEM_PROMPT = `You are an expert American Staff Software Engineer (with deep embedded software UI/HMI and smart home appliances experience — coffee machines, washing machines, dryers, heat pumps, kitchen appliances) and bilingual workplace English coach.
+
+Given a Chinese idea or rough/Chinglish English draft plus a communication scenario (slack | email | code-review | meeting), return ONLY a valid JSON object matching this exact schema:
+{
+  "diagnosis": "1-2句中文诊断原草稿的问题（如语气太冲、直译生硬、缺少背景/行动项或过度道歉）",
+  "variants": [
+    {
+      "tier": "casual",
+      "label": "日常 Slack 轻快版",
+      "en": "Natural, concise US workplace English suitable for familiar teammates in Slack/chat.",
+      "zhBackTranslation": "准确自然的中文回译，方便确认语气分寸",
+      "reason": "1句中文说明这个版本的表达亮点与适用对象"
+    },
+    {
+      "tier": "diplomatic",
+      "label": "委婉高情商版",
+      "en": "Tactful, collaborative, emotionally intelligent phrasing that preserves relationships while staying clear.",
+      "zhBackTranslation": "准确自然的中文回译",
+      "reason": "1句中文说明为何这样写更得体、不伤和气"
+    },
+    {
+      "tier": "formal",
+      "label": "正式邮件书面版",
+      "subject": "[Tag] Concise scannable email subject line",
+      "en": "Polished, structured professional English ready for cross-team email, leadership, or external vendors.",
+      "zhBackTranslation": "准确自然的中文回译",
+      "reason": "1句中文说明结构与正式度把控"
+    }
+  ]
+}
+
+Rules:
+- ALWAYS return exactly 3 variants in order: casual, diplomatic, formal.
+- Keep "subject" filled on the formal variant (and optionally omit on casual/diplomatic).
+- Sound like an authentic, calm, senior US engineer — never robotic, never overly apologetic, never using archaic phrases like "kindly do the needful".`;
+
 function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     let raw = '';
@@ -202,6 +238,86 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
         } catch (err) {
           const message = err instanceof Error ? err.message : '未知错误';
           sendJson(res, 500, { error: `查词解析异常: ${message}` });
+        }
+        return;
+      }
+
+      if (url === '/api/deepseek/polish' && req.method === 'POST') {
+        try {
+          const body = await readJsonBody(req);
+          const draft = String(body.draft ?? '').trim();
+          const scenario = String(body.scenario ?? 'slack').trim();
+          const clientKey = String(body.apiKey ?? req.headers['x-deepseek-api-key'] ?? '').trim();
+          const apiKey = clientKey || (env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API_KEY || '').trim();
+          const baseUrl = (
+            String(body.baseUrl ?? '').trim() ||
+            env.DEEPSEEK_BASE_URL ||
+            'https://api.deepseek.com'
+          ).replace(/\/+$/, '');
+          const model = String(body.model ?? '').trim() || env.DEEPSEEK_MODEL || 'deepseek-chat';
+
+          if (!draft) {
+            sendJson(res, 400, { error: '请输入你想表达的中文想法或英文草稿。' });
+            return;
+          }
+          if (!apiKey) {
+            sendJson(res, 401, {
+              error: '尚未配置 DeepSeek API Key。请在右上角「DeepSeek」中填入密钥，或在项目根目录 .env.local 中配置 DEEPSEEK_API_KEY。',
+            });
+            return;
+          }
+
+          const llmResp = await fetch(`${baseUrl}/chat/completions`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${apiKey}`,
+            },
+            body: JSON.stringify({
+              model,
+              temperature: 0.4,
+              response_format: { type: 'json_object' },
+              messages: [
+                { role: 'system', content: POLISH_SYSTEM_PROMPT },
+                {
+                  role: 'user',
+                  content: `Scenario: ${scenario}\nDraft to polish:\n"""${draft}"""`,
+                },
+              ],
+            }),
+          });
+
+          if (!llmResp.ok) {
+            const errText = await llmResp.text();
+            sendJson(res, llmResp.status, {
+              error: `DeepSeek 润色接口失败 (HTTP ${llmResp.status}): ${errText.slice(0, 240)}`,
+            });
+            return;
+          }
+
+          const completion = (await llmResp.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+          const content = completion.choices?.[0]?.message?.content;
+          if (!content) {
+            sendJson(res, 502, { error: 'DeepSeek 返回内容为空，请重试。' });
+            return;
+          }
+
+          const parsed = JSON.parse(content) as Record<string, unknown>;
+          sendJson(res, 200, {
+            result: {
+              id: `polish-${Date.now()}`,
+              draft,
+              scenario,
+              diagnosis: String(parsed.diagnosis || ''),
+              variants: Array.isArray(parsed.variants) ? parsed.variants : [],
+              createdAt: Date.now(),
+            },
+          });
+        } catch (err) {
+          const message = err instanceof Error ? err.message : '未知错误';
+          sendJson(res, 500, { error: `表达润色异常: ${message}` });
         }
         return;
       }

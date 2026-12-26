@@ -3,6 +3,7 @@ import {
   ArrowLeftRight,
   Bookmark,
   BookOpenCheck,
+  CalendarDays,
   KeyRound,
   Layers,
   Mail,
@@ -56,8 +57,9 @@ import { EmailPlaybookView } from './components/EmailPlaybookView';
 import { SavedNotebookView } from './components/SavedNotebookView';
 import { FlashcardReviewView, type ReviewDeckSource } from './components/FlashcardReviewView';
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
+import { DailyLearningView } from './components/DailyLearningView';
 
-type NavTab = 'lookup' | 'lexicon' | 'phrases' | 'emails' | 'saved' | 'review';
+type NavTab = 'daily' | 'lookup' | 'lexicon' | 'phrases' | 'emails' | 'saved' | 'review';
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -78,7 +80,7 @@ const FEATURED_QUICK_TERMS = [
 ];
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('lookup');
+  const [activeTab, setActiveTab] = useState<NavTab>('daily');
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('enlearn_theme');
@@ -89,6 +91,8 @@ export function App() {
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
   // Vocabulary, Phrases, Emails & User Data State
+  const [learningReady, setLearningReady] = useState(false);
+  const [learningError, setLearningError] = useState(false);
   const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
   const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
   const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
@@ -156,8 +160,9 @@ export function App() {
         setEmailTemplates(emails);
         setSavedWords(saved);
         setCustomEntries(custom);
+        setLearningReady(true);
       }
-    });
+    }).catch(() => { if (mounted) setLearningError(true); });
     return () => {
       mounted = false;
     };
@@ -415,6 +420,9 @@ export function App() {
           </div>
 
           <nav className="primary-nav" aria-label="主导航">
+            <button type="button" id="nav-tab-daily" className={`nav-tab ${activeTab === 'daily' ? 'active' : ''}`} onClick={() => setActiveTab('daily')}>
+              <CalendarDays size={14} /><span>今日学习</span>
+            </button>
             <button
               type="button"
               id="nav-tab-lookup"
@@ -540,6 +548,36 @@ export function App() {
       </header>
 
       <main className="main-container">
+        {activeTab === 'daily' && (
+          <>
+            {learningError && <div className="status-banner error" role="alert">无法加载本地学习资料。请刷新重试；会议模拟仍可使用。 <button className="btn btn-sm" type="button" onClick={() => window.location.reload()}>刷新</button></div>}
+            <DailyLearningView
+              entries={allEntries}
+              savedWords={savedWords}
+              patterns={communicationPatterns}
+              savedPhraseIds={savedPhraseIds}
+              dueCount={dueCount}
+              ready={learningReady}
+              speed={speed}
+              onMarkSavedMastery={handleChangeMastery}
+              onEnsureBookmarkedAndMark={handleEnsureBookmarkedAndMark}
+              onOpenSettings={() => setModalState({ open: true, tab: 'deepseek' })}
+              onQuickAction={(action) => {
+                if (action === 'polish') {
+                  setPhrasesConfig((prev) => ({ subMode: 'polish', scenario: 'slack', seq: prev.seq + 1 }));
+                  setActiveTab('phrases');
+                } else if (action === 'review') {
+                  setReviewDefaultDeck(dueCount > 0 ? 'due' : savedWords.length > 0 ? 'saved' : 'project-progress');
+                  setActiveTab('review');
+                } else {
+                  setActiveTab(action);
+                  if (action === 'lookup') window.setTimeout(() => searchInputRef.current?.focus(), 20);
+                }
+              }}
+            />
+          </>
+        )}
+
         {activeTab === 'lookup' && (
           <>
             {dueCount > 0 && (

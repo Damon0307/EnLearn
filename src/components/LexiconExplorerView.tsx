@@ -25,9 +25,11 @@ import { useShadowPlayer } from '../hooks/useShadowPlayer';
 interface LexiconExplorerViewProps {
   allEntries: WordEntry[];
   savedMap: Map<string, SavedWordRecord>;
+  excludedKeys: ReadonlySet<string>;
   speed: PlaybackSpeed;
   onSelectEntry: (entry: WordEntry) => void;
   onToggleBookmark: (entry: WordEntry) => void;
+  onSetExcluded: (normalizedTerm: string, excluded: boolean) => boolean;
 }
 
 const PAGE_SIZE = 25;
@@ -35,34 +37,44 @@ const PAGE_SIZE = 25;
 export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
   allEntries,
   savedMap,
+  excludedKeys,
   speed,
   onSelectEntry,
   onToggleBookmark,
+  onSetExcluded,
 }) => {
   const activeAudioId = useActiveAudio();
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'everyday' | 'professional' | EngineeringCategory>('all');
   const [keyword, setKeyword] = useState('');
   const [onlyUnbookmarked, setOnlyUnbookmarked] = useState(false);
   const [onlyPronunciationAlerts, setOnlyPronunciationAlerts] = useState(false);
+  const [showExcluded, setShowExcluded] = useState(false);
   const [page, setPage] = useState(1);
 
+  const visibleEntries = useMemo(() => allEntries.filter(entry => excludedKeys.has(entry.normalizedTerm) === showExcluded), [allEntries, excludedKeys, showExcluded]);
+  const excludedCount = allEntries.length - allEntries.filter(entry => !excludedKeys.has(entry.normalizedTerm)).length;
+  const orphanedExcluded = useMemo(() => {
+    const known = new Set(allEntries.map(entry => entry.normalizedTerm));
+    return [...excludedKeys].filter(key => !known.has(key));
+  }, [allEntries, excludedKeys]);
+
   const pronunciationAlertCount = useMemo(
-    () => allEntries.filter((e) => Boolean(e.pronunciationAlert?.trim())).length,
-    [allEntries]
+    () => visibleEntries.filter((e) => Boolean(e.pronunciationAlert?.trim())).length,
+    [visibleEntries]
   );
 
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: allEntries.length, everyday: 0, professional: 0 };
-    for (const item of allEntries) {
+    const counts: Record<string, number> = { all: visibleEntries.length, everyday: 0, professional: 0 };
+    for (const item of visibleEntries) {
       counts[item.category] = (counts[item.category] || 0) + 1;
       counts[isEverydayCategory(item.category) ? 'everyday' : 'professional']++;
     }
     return counts;
-  }, [allEntries]);
+  }, [visibleEntries]);
 
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    return allEntries.filter((entry) => {
+    return visibleEntries.filter((entry) => {
       if (selectedCategory === 'everyday' && !isEverydayCategory(entry.category)) return false;
       if (selectedCategory === 'professional' && isEverydayCategory(entry.category)) return false;
       if (selectedCategory !== 'all' && selectedCategory !== 'everyday' && selectedCategory !== 'professional' && entry.category !== selectedCategory) return false;
@@ -77,7 +89,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
         (entry.pronunciationAlert?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [allEntries, selectedCategory, onlyUnbookmarked, onlyPronunciationAlerts, savedMap, keyword]);
+  }, [visibleEntries, selectedCategory, onlyUnbookmarked, onlyPronunciationAlerts, savedMap, keyword]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -99,7 +111,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
           className={`category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => handleCategoryChange('all')}
         >
-          <span>全部核心词汇</span>
+          <span>{showExcluded ? '全部已停学' : '全部学习中'}</span>
           <span className="category-count">{categoryCounts.all || 0}</span>
         </button>
 
@@ -124,6 +136,16 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
 
       <section className="list-panel" aria-label="核心词条列表">
         <div className="list-toolbar">
+          <div className="lexicon-learning-filter" role="group" aria-label="词汇学习状态">
+            <button type="button" className={'btn btn-sm ' + (!showExcluded ? 'btn-primary' : '')} aria-pressed={!showExcluded}
+              onClick={() => { player.stop(); setShowExcluded(false); handleCategoryChange('all'); setOnlyUnbookmarked(false); setOnlyPronunciationAlerts(false); }}>
+              学习中 ({allEntries.length - excludedCount})
+            </button>
+            <button type="button" className={'btn btn-sm ' + (showExcluded ? 'btn-primary' : '')} aria-pressed={showExcluded}
+              onClick={() => { player.stop(); setShowExcluded(true); handleCategoryChange('all'); setOnlyUnbookmarked(false); setOnlyPronunciationAlerts(false); }}>
+              已停学 ({excludedKeys.size}) · 恢复
+            </button>
+          </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
             <input
               type="search"
@@ -186,7 +208,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
               type="button"
               id="btn-lexicon-continuous"
               className={`btn btn-sm ${player.isPlaying && player.mode === 'continuous' ? 'btn-playing' : ''}`}
-              disabled={filtered.length === 0}
+              disabled={filtered.length === 0 || showExcluded}
               onClick={() =>
                 player.isPlaying && player.mode === 'continuous'
                   ? player.stop()
@@ -206,7 +228,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
               type="button"
               id="btn-lexicon-shadow"
               className={`btn btn-sm ${player.isPlaying && player.mode === 'shadow' ? 'btn-playing' : ''}`}
-              disabled={filtered.length === 0}
+              disabled={filtered.length === 0 || showExcluded}
               onClick={() =>
                 player.isPlaying && player.mode === 'shadow'
                   ? player.stop()
@@ -274,7 +296,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
 
         {pageItems.length === 0 ? (
           <div className="empty-state-box">
-            <p>当前筛选条件下没有匹配的词条，可前往「查词解析」使用 DeepSeek 实时解析并加入词库。</p>
+            <p>{showExcluded ? '当前没有符合条件的停学词。' : '当前筛选条件下没有匹配的学习词条。可以切换到已停学，或清除筛选。'}</p>
           </div>
         ) : (
           <div className="vocab-rows">
@@ -308,6 +330,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
                       {entry.phonetic && <span className="suggestion-phonetic">{entry.phonetic}</span>}
                       <span className="word-pos">{entry.pos}</span>
                       <span className="badge">{catLabel}</span>
+                      {entry.detailLevel === 'reference' && <span className="badge">速查</span>}
                     </div>
                     <p className="vocab-row-meaning">
                       <strong>{isEverydayCategory(entry.category) ? "常用含义：" : "研发语境："}</strong>
@@ -339,6 +362,14 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
 
                     <button
                       type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => { player.stop(); onSetExcluded(entry.normalizedTerm, !showExcluded); }}
+                      title={showExcluded ? '恢复到学习与复习队列' : '移出学习队列，仍可搜索和恢复'}
+                    >
+                      {showExcluded ? '恢复学习' : '不再学习'}
+                    </button>
+                    <button
+                      type="button"
                       className={`btn btn-sm ${isSaved ? 'btn-amber' : ''}`}
                       onClick={() => onToggleBookmark(entry)}
                       title={isSaved ? '取消收藏' : '加入生词本'}
@@ -352,6 +383,13 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
             })}
           </div>
         )}
+
+        {showExcluded && selectedCategory === 'all' && orphanedExcluded.filter(key => key.includes(keyword.trim().toLowerCase())).map(key => (
+          <div className="vocab-row" key={key}>
+            <span>{key} · 未解析的自定义词目</span>
+            <button type="button" className="btn btn-sm" onClick={() => onSetExcluded(key, false)}>恢复学习</button>
+          </div>
+        ))}
 
         <div className="pagination-bar">
           <span>

@@ -25,7 +25,10 @@ export type EngineeringCategory =
   | 'daily-money'
   | 'daily-weather'
   | 'daily-services'
-  | 'daily-learning';
+  | 'daily-learning'
+  | 'daily-reference-basic'
+  | 'daily-reference-common'
+  | 'daily-reference-extended';
 
 // Keep the legacy type name for persisted entries and existing callers.
 export const isEverydayCategory = (category: EngineeringCategory): boolean => category.startsWith('daily-');
@@ -123,6 +126,9 @@ export const CATEGORY_META: Record<EngineeringCategory, CategoryMeta> = {
   'daily-weather': { id: 'daily-weather', label: '天气与环境', enLabel: 'Weather & Outdoors', description: '天气、温度、季节和户外生活' },
   'daily-services': { id: 'daily-services', label: '旅行与生活服务', enLabel: 'Travel & Services', description: '电话、包裹、住宿、网络与设施' },
   'daily-learning': { id: 'daily-learning', label: '学习与表达', enLabel: 'Learning & Expression', description: '学习习惯、提问、解释和选择' },
+  'daily-reference-basic': { id: 'daily-reference-basic', label: '通用基础速查', enLabel: 'Basic Reference', description: '基础通用词的词义与音标，可选学' },
+  'daily-reference-common': { id: 'daily-reference-common', label: '高频扩展速查', enLabel: 'Common Reference', description: '通用高频扩展词的词义与音标' },
+  'daily-reference-extended': { id: 'daily-reference-extended', label: '进阶扩展速查', enLabel: 'Extended Reference', description: '更丰富的通用表达与书面词汇' },
 };
 
 export interface ScenarioExample {
@@ -146,6 +152,14 @@ export interface WordEntry {
   pronunciationAlert?: string;
   source?: 'builtin' | 'deepseek' | 'custom';
   createdAt?: number;
+  detailLevel?: 'reference';
+}
+
+/** A restored record is retained so an old sync package cannot revive an exclusion. */
+export interface WordExclusion {
+  normalizedTerm: string;
+  excluded: boolean;
+  updatedAt: number;
 }
 
 export type MasteryStatus = 'new' | 'learning' | 'mastered';
@@ -172,6 +186,7 @@ export interface EnLearnSyncPackage {
   savedPhraseIds?: string[];
   savedEmailIds?: string[];
   savedPolishedItems?: PolishResult[];
+  wordExclusions?: WordExclusion[];
 }
 
 export interface MergeSummary {
@@ -182,6 +197,7 @@ export interface MergeSummary {
   addedPhrases?: number;
   addedEmails?: number;
   addedPolished?: number;
+  updatedWordExclusions?: number;
   totalSavedAfter: number;
 }
 

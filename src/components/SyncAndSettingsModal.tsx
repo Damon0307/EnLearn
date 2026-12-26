@@ -155,6 +155,9 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     if (summary.addedPolished && summary.addedPolished > 0) {
       parts.push(`新增润色收藏 ${summary.addedPolished} 条`);
     }
+    if (summary.updatedWordExclusions) {
+      parts.push(`同步停学或恢复记录 ${summary.updatedWordExclusions} 条`);
+    }
     if (summary.skippedDuplicates && summary.skippedDuplicates > 0) {
       parts.push(`已跳过重复词条 ${summary.skippedDuplicates} 个`);
     }

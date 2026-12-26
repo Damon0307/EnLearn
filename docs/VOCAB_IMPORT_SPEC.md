@@ -25,7 +25,7 @@
 | `normalizedTerm` | `string` | 推荐（CLI 必填） | 全小写去首尾空格的唯一索引键（用于自动查重，如 `"heat pump"`） |
 | `phonetic` | `string` | **必填** | 标准**美式英语 (US) IPA** 音标，必须以 `/` 开头和结尾（如 `"/hiːt pʌmp/"`） |
 | `pos` | `string` | **必填** | 词性标注（如 `"n."`、`"v."`、`"adj."`、`"phr. v."`、`"abbr."`） |
-| `category` | `string` | **必填** | 必须为下方 25 个合法分类 ID 之一 |
+| `category` | `string` | **必填** | 完整词卡建议使用下方 25 个专业或生活场景分类；另有 3 个内置速查分类 |
 | `generalMeaning` | `string` | **必填** | 简明准确的通用中文释义 |
 | `techMeaning` | `string` | **必填** | 日常词为常用场景含义（可与通用释义一致），专业词保留工程语境 |
 | `usages` | `string[]` | **必填** | 高频固定搭配数组，**CLI 要求 ≥ 3 条**（网页端最低拦截线 ≥ 2 条），建议附简明中文解释 |
@@ -75,6 +75,8 @@
 | `daily-learning` | 学习与表达 | 学习习惯、提问、解释和选择 |
 
 日常分类请使用贴合真实生活的 scenario（如居家生活、购物、餐饮、旅行），**无需套用研发三大场景**。不得为了增加词汇量填入空壳条目或模板例句。
+
+内置通用速查词的 3 个额外分类为 `daily-reference-basic`、`daily-reference-common` 与 `daily-reference-extended`。这些卡片仅用于基础识记；补充完整词卡时可沿用同一个 normalizedTerm，系统优先加载完整词卡而不是生成重复词目。请不要将速查卡的简化结构当作完整词条导入规范。
 
 ---
 

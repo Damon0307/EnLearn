@@ -20,11 +20,12 @@ interface Props {
   ready: boolean;
   onMarkSavedMastery: (id: string, status: MasteryStatus) => Promise<void>;
   onEnsureBookmarkedAndMark: (entry: WordEntry, status: MasteryStatus) => Promise<void>;
+  onExcludeWord: (normalizedTerm: string, excluded: boolean) => boolean;
   onQuickAction: (action: DailyQuickAction) => void;
   onOpenSettings: () => void;
 }
 
-export function DailyLearningView({ entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onQuickAction, onOpenSettings }: Props) {
+export function DailyLearningView({ entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onExcludeWord, onQuickAction, onOpenSettings }: Props) {
   const [progress, setProgress] = useState(loadDailyProgress);
   const [track, setTrack] = useState<LearningTrack>(() => {
     try {
@@ -150,7 +151,8 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
             {revealed ? (
               <>
                 <div className="learn-feedback"><strong className="learn-english">{currentWord.term} <span className="learn-muted">{currentWord.phonetic}</span></strong>
-                  <p>{currentWord.usages.join(' · ')}</p>
+                  {currentWord.usages.length > 0 && <p>{currentWord.usages.join(' · ')}</p>}
+                  {currentWord.detailLevel === 'reference' && <p className="learn-muted">速查词条 · 仅词义与源音标</p>}
                   <button type="button" className="btn btn-sm" onClick={() => void pronunciationEngine.playWord(currentWord.term, 'daily-word', speed, currentWord.audioUrl)}><Volume2 size={15} /> 听单词</button>
                   {example && <button type="button" className="btn btn-sm" onClick={() => void pronunciationEngine.playSentence(example.en, 'daily-example', speed)}><Volume2 size={15} /> 听整句</button>}
                 </div>
@@ -162,6 +164,15 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
                 <p className="learn-muted">复习已收藏词会更新 SRS；不熟悉的新词会进入生词本。</p>
               </>
             ) : <button type="button" className="btn btn-primary learn-start" onClick={() => setRevealed(true)}>揭晓答案</button>}
+            <button type="button" className="btn btn-ghost" disabled={busy}
+              onClick={() => {
+                if (onExcludeWord(currentWord.normalizedTerm, true)) {
+                  setRevealed(false);
+                  setError('');
+                  pronunciationEngine.stop();
+                }
+              }}>不再学习此词 · 直接换下一词</button>
+            <span className="learn-muted">停学词不会进入每日训练或闪卡复习，可在核心词库的「已停学」中恢复。</span>
           </div>
         ) : currentPhrase ? (
           <div className="learn-practice-card">

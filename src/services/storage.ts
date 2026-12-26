@@ -8,8 +8,10 @@ import {
   type MergeSummary,
   type SavedWordRecord,
   type WordEntry,
+  type WordExclusion,
 } from '../types/vocabulary';
 import { computeNextReviewAt, getEffectiveNextReviewAt } from '../utils/srs';
+import { mergeWordExclusions } from '../utils/wordExclusions';
 
 const DB_NAME = 'enlearn_local_db';
 const DB_VERSION = 1;
@@ -191,10 +193,12 @@ const SAVED_PHRASES_STORAGE_KEY = 'enlearn_saved_phrases_v1';
 const SAVED_EMAILS_STORAGE_KEY = 'enlearn_saved_emails_v1';
 const SAVED_POLISHED_STORAGE_KEY = 'enlearn_saved_polished_v1';
 const SYNC_META_STORAGE_KEY = 'enlearn_sync_meta_v1';
+const WORD_EXCLUSIONS_KEY = 'enlearn_word_exclusions_v1';
 
 let memorySavedPhrases: string[] = [];
 let memorySavedEmails: string[] = [];
 let memorySavedPolished: PolishResult[] = [];
+let memoryWordExclusions: WordExclusion[] = [];
 let memorySyncMeta: SyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
 
 export interface SyncMeta {
@@ -205,6 +209,35 @@ export interface SyncMeta {
 
 function hasLocalStorage(): boolean {
   return typeof window !== 'undefined' && typeof window.localStorage !== 'undefined';
+}
+
+export function getWordExclusions(): WordExclusion[] {
+  if (!hasLocalStorage()) return [...memoryWordExclusions];
+  try {
+    return mergeWordExclusions([], JSON.parse(window.localStorage.getItem(WORD_EXCLUSIONS_KEY) ?? '[]'));
+  } catch {
+    return [];
+  }
+}
+
+function storeWordExclusions(records: WordExclusion[]): void {
+  if (!hasLocalStorage()) {
+    memoryWordExclusions = records;
+  } else {
+    window.localStorage.setItem(WORD_EXCLUSIONS_KEY, JSON.stringify(records));
+  }
+}
+
+export function setWordExcluded(normalizedTerm: string, excluded: boolean, now = Date.now()): WordExclusion[] {
+  const key = normalizedTerm.trim().toLowerCase();
+  const records = getWordExclusions();
+  if (!key) return records;
+  const prev = records.find(record => record.normalizedTerm === key);
+  // A local reversal should win even if the clock has not advanced since the last edit.
+  const next = mergeWordExclusions(records, [{ normalizedTerm: key, excluded, updatedAt: Math.max(now, (prev?.updatedAt ?? 0) + 1) }]);
+  storeWordExclusions(next);
+  recordLocalDataChange();
+  return next;
 }
 
 export function getSyncMeta(): SyncMeta {
@@ -406,12 +439,14 @@ export async function clearAllLocalData(): Promise<void> {
   memorySavedPhrases = [];
   memorySavedEmails = [];
   memorySavedPolished = [];
+  memoryWordExclusions = [];
   memorySyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
   if (hasLocalStorage()) {
     window.localStorage.removeItem(SAVED_PHRASES_STORAGE_KEY);
     window.localStorage.removeItem(SAVED_EMAILS_STORAGE_KEY);
     window.localStorage.removeItem(SAVED_POLISHED_STORAGE_KEY);
     window.localStorage.removeItem(SYNC_META_STORAGE_KEY);
+    window.localStorage.removeItem(WORD_EXCLUSIONS_KEY);
   }
   if (!hasIndexedDb()) {
     memorySaved.clear();
@@ -463,6 +498,7 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
     savedPhraseIds: getSavedPhraseIds(),
     savedEmailIds: getSavedEmailIds(),
     savedPolishedItems: getSavedPolishedItems(),
+    wordExclusions: getWordExclusions(),
   };
 }
 
@@ -594,6 +630,7 @@ export async function importVocabularyData(
   let incomingPhraseIds: string[] = [];
   let incomingEmailIds: string[] = [];
   let incomingPolished: PolishResult[] = [];
+  let incomingWordExclusions: WordExclusion[] = [];
   let skippedDuplicates = 0;
   const now = Date.now();
 
@@ -697,6 +734,7 @@ export async function importVocabularyData(
           (item) => item && typeof item.id === 'string' && Array.isArray(item.variants)
         );
       }
+      incomingWordExclusions = mergeWordExclusions([], pkg.wordExclusions);
     }
   } else {
     // Plain text newline / comma separated list of terms
@@ -737,7 +775,8 @@ export async function importVocabularyData(
     const key = (entry.normalizedTerm || entry.term).trim().toLowerCase();
     if (!key) continue;
     const prevCustom = existingCustomMap.get(key);
-    const existsInBuiltin = Boolean(builtinLookup?.has(key));
+    const builtin = builtinLookup?.get(key);
+    const existsInBuiltin = Boolean(builtin && builtin.detailLevel !== 'reference');
 
     if (skipExistingEntries && (prevCustom || existsInBuiltin)) {
       skippedDuplicates++;
@@ -817,6 +856,15 @@ export async function importVocabularyData(
     setSavedPolishedItems(Array.from(byId.values()));
   }
 
+  const previousExclusions = getWordExclusions();
+  const mergedExclusions = mergeWordExclusions(previousExclusions, incomingWordExclusions);
+  const previousByKey = new Map(previousExclusions.map(record => [record.normalizedTerm, record]));
+  const updatedWordExclusions = mergedExclusions.filter(record => {
+    const previous = previousByKey.get(record.normalizedTerm);
+    return !previous || previous.updatedAt !== record.updatedAt || previous.excluded !== record.excluded;
+  }).length;
+  if (updatedWordExclusions) storeWordExclusions(mergedExclusions);
+
   const prevMeta = getSyncMeta();
   setSyncMeta({
     lastModifiedAt: prevMeta.lastModifiedAt,
@@ -833,6 +881,7 @@ export async function importVocabularyData(
     addedPhrases,
     addedEmails,
     addedPolished,
+    updatedWordExclusions,
     totalSavedAfter: finalSaved.length,
   };
 }
@@ -889,6 +938,7 @@ export function formatExistingWordsJson(allEntries: WordEntry[]): string {
         category: e.category,
         pos: e.pos,
         techMeaning: e.techMeaning,
+        ...(e.detailLevel ? { detailLevel: e.detailLevel } : {}),
       };
     });
 

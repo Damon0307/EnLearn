@@ -23,6 +23,7 @@ interface SavedNotebookViewProps {
   onSelectWord: (normalizedTerm: string) => void;
   onChangeMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onRemoveSaved: (normalizedTerm: string) => void;
+  onSetExcluded: (normalizedTerm: string, excluded: boolean) => boolean;
   onOpenSyncModal: () => void;
   onStartReviewSaved: (deck?: 'due' | 'saved') => void;
 }
@@ -34,6 +35,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
   onSelectWord,
   onChangeMastery,
   onRemoveSaved,
+  onSetExcluded,
   onOpenSyncModal,
   onStartReviewSaved,
 }) => {
@@ -327,6 +329,12 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
                     <option value="mastered">已掌握</option>
                   </select>
 
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => { player.stop(); onSetExcluded(item.normalizedTerm, true); }}
+                    title="保留收藏与笔记，但以后不参加学习和复习"
+                  >不再学习</button>
                   <button
                     type="button"
                     className="btn btn-sm btn-ghost"

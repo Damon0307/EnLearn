@@ -74,7 +74,13 @@ export function dailyWordQueue(entries: WordEntry[], saved: SavedWordRecord[], p
     .sort((a, b) => (a.nextReviewAt ?? a.favoritedAt) - (b.nextReviewAt ?? b.favoritedAt));
   const savedKeys = new Set(saved.map((item) => item.normalizedTerm));
   const unsaved = entries.filter((entry) => !savedKeys.has(entry.normalizedTerm));
-  const everyday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category)), progress.date);
+  const detailedEveryday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category) && entry.detailLevel !== 'reference'), progress.date);
+  const referenceEveryday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category) && entry.detailLevel === 'reference'), progress.date);
+  const everyday: WordEntry[] = [];
+  for (let i = 0; i < Math.max(detailedEveryday.length, referenceEveryday.length); i++) {
+    if (detailedEveryday[i]) everyday.push(detailedEveryday[i]);
+    if (referenceEveryday[i]) everyday.push(referenceEveryday[i]);
+  }
   const professional = dayRotation(unsaved.filter((entry) => !isEverydayCategory(entry.category)), progress.date);
   const fresh: WordEntry[] = [];
   if (track === 'mixed') {

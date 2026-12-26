@@ -3,13 +3,14 @@ import { CATEGORY_META, isEverydayCategory } from '../../types/vocabulary';
 import { loadBuiltinSeedWords } from '../seedWords';
 
 describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', () => {
-  it('contains >= 1,230 unique high-frequency terms (including >= 120 embedded-ui and >= 90 home-appliances) with valid categories, US phonetics, usages, and >=3 workplace scenario examples', async () => {
+  it('preserves detailed cards and includes 4,800 clearly labelled reference words without duplicates', async () => {
     const words = await loadBuiltinSeedWords();
-    expect(words.length).toBeGreaterThanOrEqual(1230);
+    expect(words.length).toBeGreaterThanOrEqual(6237);
 
     const validCategories = new Set(Object.keys(CATEGORY_META));
     const seen = new Set<string>();
     let everydayCount = 0;
+    let referenceCount = 0;
     const everydayCategories = new Set<string>();
     let embeddedUiCount = 0;
     let homeAppliancesCount = 0;
@@ -21,6 +22,15 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
       seen.add(entry.normalizedTerm);
 
       expect(validCategories.has(entry.category)).toBe(true);
+      if (entry.detailLevel === 'reference') {
+        referenceCount++;
+        expect(entry.category.startsWith('daily-reference-')).toBe(true);
+        expect(entry.phonetic.length).toBeGreaterThan(0);
+        expect(entry.generalMeaning.length).toBeGreaterThan(0);
+        expect(entry.examples).toHaveLength(0);
+        expect(entry.usages).toHaveLength(0);
+        continue;
+      }
       if (isEverydayCategory(entry.category)) {
         everydayCount++;
         everydayCategories.add(entry.category);
@@ -44,8 +54,10 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
     }
 
     expect(everydayCount).toBeGreaterThanOrEqual(200);
+    expect(everydayCount + referenceCount).toBeGreaterThanOrEqual(5000);
+    expect(referenceCount).toBeLessThanOrEqual(4800);
     expect(everydayCategories.size).toBe(13);
-    expect(words.length - everydayCount).toBeGreaterThanOrEqual(1237);
+    expect(words.length - everydayCount - referenceCount).toBeGreaterThanOrEqual(1237);
     expect(embeddedUiCount).toBeGreaterThanOrEqual(120);
     expect(homeAppliancesCount).toBeGreaterThanOrEqual(90);
   });

@@ -34,6 +34,8 @@ import {
   getSavedPhraseIds,
   getSavedPolishedItems,
   getSyncMeta,
+  getWordExclusions,
+  setWordExcluded,
   removePolishedItem,
   removeSavedWord,
   saveCustomEntry,
@@ -50,6 +52,7 @@ import {
 import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
 import { isWordDueForReview } from './utils/srs';
+import { filterLearningData, getExcludedKeys } from './utils/wordExclusions';
 import { WordStudySheet } from './components/WordStudySheet';
 import { LexiconExplorerView } from './components/LexiconExplorerView';
 import { CommunicationPlaybookView } from './components/CommunicationPlaybookView';
@@ -96,6 +99,8 @@ export function App() {
   const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
   const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
   const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
+  const [wordExclusions, setWordExclusions] = useState(getWordExclusions);
+  const [exclusionError, setExclusionError] = useState('');
   const [communicationPatterns, setCommunicationPatterns] = useState<CommunicationPattern[]>([]);
   const [emailTemplates, setEmailTemplates] = useState<EmailTemplate[]>([]);
   const [savedPhraseIds, setSavedPhraseIds] = useState<string[]>(() => getSavedPhraseIds());
@@ -142,6 +147,7 @@ export function App() {
     setSavedPhraseIds(getSavedPhraseIds());
     setSavedEmailIds(getSavedEmailIds());
     setSavedPolishedItems(getSavedPolishedItems());
+    setWordExclusions(getWordExclusions());
     setSyncMeta(getSyncMeta());
   }, []);
 
@@ -232,6 +238,21 @@ export function App() {
     () => new Map(savedWords.map((item) => [item.normalizedTerm, item])),
     [savedWords]
   );
+
+  const excludedKeys = useMemo(() => getExcludedKeys(wordExclusions), [wordExclusions]);
+  const activeLearning = useMemo(() => filterLearningData(allEntries, savedWords, excludedKeys), [allEntries, savedWords, excludedKeys]);
+
+  function handleSetWordExcluded(normalizedTerm: string, excluded: boolean): boolean {
+    try {
+      setWordExclusions(setWordExcluded(normalizedTerm, excluded));
+      setSyncMeta(getSyncMeta());
+      setExclusionError('');
+      return true;
+    } catch {
+      setExclusionError('无法保存停学设置，请检查浏览器存储空间后重试。');
+      return false;
+    }
+  }
 
   const currentEntry =
     dictionaryMap.get(selectedTermKey) ||
@@ -387,8 +408,8 @@ export function App() {
   };
 
   const dueCount = useMemo(
-    () => savedWords.filter((w) => isWordDueForReview(w)).length,
-    [savedWords]
+    () => activeLearning.saved.filter((w) => isWordDueForReview(w)).length,
+    [activeLearning.saved]
   );
 
   const totalUserItems =
@@ -396,7 +417,8 @@ export function App() {
     customEntries.length +
     savedPhraseIds.length +
     savedEmailIds.length +
-    savedPolishedItems.length;
+    savedPolishedItems.length +
+    wordExclusions.length;
 
   const syncReminder = useMemo(
     () => shouldShowSyncReminder(syncMeta, totalUserItems),
@@ -441,7 +463,7 @@ export function App() {
             >
               <Layers size={14} />
               <span>核心词库</span>
-              <span className="nav-count">{allEntries.length}</span>
+              <span className="nav-count">{activeLearning.entries.length}</span>
             </button>
 
             <button
@@ -477,7 +499,7 @@ export function App() {
             >
               <Bookmark size={14} />
               <span>生词本</span>
-              <span className="nav-count">{savedWords.length}</span>
+              <span className="nav-count">{activeLearning.saved.length}</span>
             </button>
 
             <button
@@ -548,12 +570,14 @@ export function App() {
       </header>
 
       <main className="main-container">
+        {exclusionError && <div className="status-banner error" role="alert">{exclusionError}</div>}
         {activeTab === 'daily' && (
           <>
             {learningError && <div className="status-banner error" role="alert">无法加载本地学习资料。请刷新重试；会议模拟仍可使用。 <button className="btn btn-sm" type="button" onClick={() => window.location.reload()}>刷新</button></div>}
             <DailyLearningView
-              entries={allEntries}
-              savedWords={savedWords}
+              entries={activeLearning.entries}
+              savedWords={activeLearning.saved}
+              onExcludeWord={handleSetWordExcluded}
               patterns={communicationPatterns}
               savedPhraseIds={savedPhraseIds}
               dueCount={dueCount}
@@ -567,7 +591,7 @@ export function App() {
                   setPhrasesConfig((prev) => ({ subMode: 'polish', scenario: 'slack', seq: prev.seq + 1 }));
                   setActiveTab('phrases');
                 } else if (action === 'review') {
-                  setReviewDefaultDeck(dueCount > 0 ? 'due' : savedWords.length > 0 ? 'saved' : 'project-progress');
+                  setReviewDefaultDeck(dueCount > 0 ? 'due' : activeLearning.saved.length > 0 ? 'saved' : 'daily-core');
                   setActiveTab('review');
                 } else {
                   setActiveTab(action);
@@ -767,6 +791,8 @@ export function App() {
                 key={`${currentEntry.normalizedTerm}:${savedMap.get(currentEntry.normalizedTerm)?.updatedAt ?? 0}`}
                 entry={currentEntry}
                 savedRecord={savedMap.get(currentEntry.normalizedTerm)}
+                excluded={excludedKeys.has(currentEntry.normalizedTerm)}
+                onSetExcluded={handleSetWordExcluded}
                 speed={speed}
                 isRefreshingDeepSeek={isLookingUpAi}
                 onToggleBookmark={handleToggleBookmark}
@@ -782,6 +808,8 @@ export function App() {
           <LexiconExplorerView
             allEntries={allEntries}
             savedMap={savedMap}
+            excludedKeys={excludedKeys}
+            onSetExcluded={handleSetWordExcluded}
             speed={speed}
             onSelectEntry={selectWordEntry}
             onToggleBookmark={handleToggleBookmark}
@@ -819,7 +847,7 @@ export function App() {
 
         {activeTab === 'saved' && (
           <SavedNotebookView
-            savedWords={savedWords}
+            savedWords={activeLearning.saved}
             dictionaryMap={dictionaryMap}
             speed={speed}
             onSelectWord={(norm) => {
@@ -835,6 +863,7 @@ export function App() {
             }}
             onChangeMastery={handleChangeMastery}
             onRemoveSaved={handleRemoveSaved}
+            onSetExcluded={handleSetWordExcluded}
             onOpenSyncModal={() => setModalState({ open: true, tab: 'sync' })}
             onStartReviewSaved={(deck) => {
               setReviewDefaultDeck(deck || 'saved');
@@ -845,8 +874,9 @@ export function App() {
 
         {activeTab === 'review' && (
           <FlashcardReviewView
-            allEntries={allEntries}
-            savedWords={savedWords}
+            allEntries={activeLearning.entries}
+            savedWords={activeLearning.saved}
+            onExcludeWord={handleSetWordExcluded}
             dictionaryMap={dictionaryMap}
             patterns={communicationPatterns}
             savedPhraseIds={savedPhraseIds}

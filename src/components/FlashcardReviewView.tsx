@@ -36,6 +36,7 @@ interface FlashcardReviewViewProps {
   defaultDeck?: ReviewDeckSource;
   onMarkSavedMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onEnsureBookmarkedAndMark: (entry: WordEntry, status: MasteryStatus) => void;
+  onExcludeWord: (normalizedTerm: string, excluded: boolean) => boolean;
   onToggleSavePhrase: (id: string) => void;
 }
 
@@ -49,6 +50,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
   defaultDeck,
   onMarkSavedMastery,
   onEnsureBookmarkedAndMark,
+  onExcludeWord,
   onToggleSavePhrase,
 }) => {
   const dueWordsCount = useMemo(
@@ -392,7 +394,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                     <span style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--accent-text)' }}>
                       {currentEntry.term}
                     </span>
-                    <span className="word-phonetic">US {currentEntry.phonetic}</span>
+                    <span className="word-phonetic">{currentEntry.detailLevel === 'reference' ? '源音标' : 'US'} {currentEntry.phonetic}</span>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.45rem' }}>
@@ -449,6 +451,12 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
             )}
 
             <div className="flashcard-footer">
+              <button type="button" className="btn btn-ghost" onClick={() => {
+                if (onExcludeWord(currentEntry.normalizedTerm, true)) {
+                  setRevealed(false);
+                  pronunciationEngine.stop();
+                }
+              }}>不再学习此词</button>
               {!revealed ? (
                 <button
                   type="button"

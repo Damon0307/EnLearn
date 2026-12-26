@@ -36,11 +36,26 @@ export const CATEGORY_LABELS = {
   'daily-weather': '天气与环境',
   'daily-services': '旅行与生活服务',
   'daily-learning': '学习与表达',
+  'daily-reference-basic': '通用基础速查',
+  'daily-reference-common': '高频扩展速查',
+  'daily-reference-extended': '进阶扩展速查',
 };
+
+export function loadReferenceEntries() {
+  const dir = path.join(ROOT, 'src', 'data', 'referenceWords');
+  return fs.readdirSync(dir).filter(name => /^pack\d+\.json$/.test(name)).sort().flatMap(name =>
+    JSON.parse(fs.readFileSync(path.join(dir, name), 'utf-8')).map(([group, term, phonetic, meaning, pos]) => ({
+      term, normalizedTerm: term, phonetic, pos, category: 'daily-reference-' + group,
+      generalMeaning: meaning, techMeaning: meaning, detailLevel: 'reference', examples: [], usages: [],
+    }))
+  );
+}
 
 export function exportExistingWordlists() {
   const raw = fs.readFileSync(SEED_PATH, 'utf-8');
-  const entries = [...JSON.parse(raw), ...JSON.parse(fs.readFileSync(EVERYDAY_PATH, 'utf-8'))];
+  const detailed = [...JSON.parse(raw), ...JSON.parse(fs.readFileSync(EVERYDAY_PATH, 'utf-8'))];
+  const keys = new Set(detailed.map(e => e.normalizedTerm));
+  const entries = [...detailed, ...loadReferenceEntries().filter(e => !keys.has(e.normalizedTerm))];
 
   fs.mkdirSync(DOCS_DIR, { recursive: true });
 
@@ -102,6 +117,7 @@ export function exportExistingWordlists() {
         category: e.category,
         pos: e.pos,
         techMeaning: e.techMeaning,
+        ...(e.detailLevel ? { detailLevel: e.detailLevel } : {}),
       })),
   };
 

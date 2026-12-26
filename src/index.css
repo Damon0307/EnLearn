@@ -1951,6 +1951,7 @@ button {
 .category-group-btn { font-weight:700; border-bottom:1px solid var(--border-subtle); }
 .lexicon-category-group .category-btn:not(.category-group-btn) { padding-left:1rem; }
 .everyday-definition { grid-template-columns:1fr; }
+.lexicon-learning-filter { display:flex; flex-wrap:wrap; gap:.45rem; }
 @media(max-width:760px) {
   .lexicon-category-group { display:flex; flex-wrap:wrap; width:100%; }
 }

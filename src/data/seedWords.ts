@@ -1,4 +1,5 @@
 import type { WordEntry } from '../types/vocabulary';
+import { loadReferenceWords } from './referenceWords';
 
 export const BOOTSTRAP_ENTRY: WordEntry = {
   term: 'bandwidth',
@@ -39,14 +40,16 @@ let cachedBuiltinWords: WordEntry[] | null = null;
 
 export async function loadBuiltinSeedWords(): Promise<WordEntry[]> {
   if (cachedBuiltinWords) return cachedBuiltinWords;
-  const [professional, everyday] = await Promise.all([
-    import('./seedWords.json'), import('./everydayWords.json'),
+  const [professional, everyday, reference] = await Promise.all([
+    import('./seedWords.json'), import('./everydayWords.json'), loadReferenceWords(),
   ]);
   const rawList = [...professional.default, ...everyday.default] as WordEntry[];
-  cachedBuiltinWords = rawList.map((entry) => ({
+  const detailed = rawList.map((entry): WordEntry => ({
     ...entry,
     normalizedTerm: (entry.normalizedTerm || entry.term).trim().toLowerCase(),
     source: 'builtin',
   }));
+  const seen = new Set(detailed.map(entry => entry.normalizedTerm));
+  cachedBuiltinWords = [...detailed, ...reference.filter(entry => !seen.has(entry.normalizedTerm))];
   return cachedBuiltinWords;
 }

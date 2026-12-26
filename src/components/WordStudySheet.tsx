@@ -26,6 +26,8 @@ import { renderHighlightedSentence } from '../utils/highlightTerm';
 interface WordStudySheetProps {
   entry: WordEntry;
   savedRecord?: SavedWordRecord;
+  excluded: boolean;
+  onSetExcluded: (normalizedTerm: string, excluded: boolean) => boolean;
   speed: PlaybackSpeed;
   isRefreshingDeepSeek?: boolean;
   onToggleBookmark: (entry: WordEntry) => void;
@@ -37,6 +39,8 @@ interface WordStudySheetProps {
 export const WordStudySheet: React.FC<WordStudySheetProps> = ({
   entry,
   savedRecord,
+  excluded,
+  onSetExcluded,
   speed,
   isRefreshingDeepSeek = false,
   onToggleBookmark,
@@ -92,8 +96,9 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
           <div className="word-meta-badges">
             <span className="badge badge-accent">{categoryInfo.label}</span>
             <span className="badge">
-              {entry.source === 'deepseek' ? 'DeepSeek AI 解析' : everyday ? '内置日常核心词库' : '内置高频研发词库'}
+              {entry.source === 'deepseek' ? 'DeepSeek AI 解析' : entry.detailLevel === 'reference' ? '通用速查词' : everyday ? '内置日常核心词库' : '内置高频研发词库'}
             </span>
+            {excluded && <span className="badge badge-amber">已停学 · 不参加复习</span>}
             {savedRecord && (
               <span className="badge badge-sage">
                 {savedRecord.masteryStatus === 'mastered'
@@ -107,7 +112,7 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
 
           <div className="word-display-row">
             <h2 className="word-title">{entry.term}</h2>
-            {entry.phonetic && <span className="word-phonetic">US {entry.phonetic}</span>}
+            {entry.phonetic && <span className="word-phonetic">{entry.detailLevel === 'reference' ? '源音标' : 'US'} {entry.phonetic}</span>}
             {entry.pos && <span className="word-pos">{entry.pos}</span>}
           </div>
 
@@ -131,6 +136,15 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
           >
             {isWordPlaying ? <Square size={15} /> : <Volume2 size={16} />}
             <span>{isWordPlaying ? '停止朗读' : `美音朗读 (${speed}x)`}</span>
+          </button>
+
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => onSetExcluded(entry.normalizedTerm, !excluded)}
+            title={excluded ? '恢复学习，保留原收藏与笔记' : '永久跳过此词，仍可查词或恢复'}
+          >
+            {excluded ? '恢复学习' : '不再学习'}
           </button>
 
           <button
@@ -180,7 +194,7 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
 
       {/* Common Usages & Workplace Collocations */}
       <section className="usages-section" aria-label="常用用法与固定搭配">
-        <h3 className="section-eyebrow">常用用法与高频搭配 (Common Usages)</h3>
+        <h3 className="section-eyebrow">{entry.detailLevel === 'reference' ? '速查说明' : '常用用法与高频搭配 (Common Usages)'}</h3>
         {entry.usages.length > 0 && (
           <ul className="collocation-list">
             {entry.usages.map((u, idx) => (
@@ -199,7 +213,7 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
       </section>
 
       {/* >= 3 Common Engineering Scenarios */}
-      <section className="examples-section" aria-label="高频情景双语例句">
+      {entry.examples.length > 0 && <section className="examples-section" aria-label="高频情景双语例句">
         <h3 className="section-eyebrow">
           {everyday ? '日常情景例句' : '研发沟通场景例句'} ({entry.examples.length} 个实战场景 · 点击右侧按钮跟读美音整句)
         </h3>
@@ -228,7 +242,7 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
             );
           })}
         </div>
-      </section>
+      </section>}
 
       {/* Saved Word Notebook Panel */}
       {savedRecord && (

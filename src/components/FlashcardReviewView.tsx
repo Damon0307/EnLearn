@@ -299,7 +299,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                 <option value="pronunciation">🔊 开会易读错词 ({pronunciationCount} 词)</option>
                 {(Object.keys(CATEGORY_META) as EngineeringCategory[]).map((cat) => (
                   <option key={cat} value={cat}>
-                    会前专题：{CATEGORY_META[cat].label}
+                    分类专题：{CATEGORY_META[cat].label}
                   </option>
                 ))}
               </select>
@@ -372,7 +372,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
             </div>
 
             <p style={{ margin: '0.85rem 0 0.35rem', fontSize: '0.96rem', color: 'var(--text-secondary)' }}>
-              <strong>研发沟通意图：</strong>
+              <strong>场景含义：</strong>
               {currentEntry.techMeaning}
             </p>
 

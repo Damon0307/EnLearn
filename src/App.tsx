@@ -412,9 +412,9 @@ export function App() {
               EN
             </div>
             <div className="brand-title-wrap">
-              <h1 className="brand-title">EnLearn 研发英语工作台</h1>
+              <h1 className="brand-title">EnLearn 个人英语书房</h1>
               <span className="brand-subtitle">
-                跨国研发沟通 · 嵌入式 UI & 家电 · 美音跟读 · 双端同步
+                日常英语 · 专业研发英语 · 美音跟读
               </span>
             </div>
           </div>
@@ -440,7 +440,7 @@ export function App() {
               onClick={() => setActiveTab('lexicon')}
             >
               <Layers size={14} />
-              <span>千词题库</span>
+              <span>核心词库</span>
               <span className="nav-count">{allEntries.length}</span>
             </button>
 
@@ -538,8 +538,8 @@ export function App() {
               id="btn-toggle-theme"
               className="btn btn-ghost"
               onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              aria-label="切换明暗主题"
-              title="切换明暗主题"
+              aria-label="切换温暖书房 / 深夜专注主题"
+              title="切换温暖书房 / 深夜专注主题"
             >
               {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
             </button>
@@ -597,7 +597,7 @@ export function App() {
               </button>
             )}
 
-            <section className="lookup-search-panel" aria-label="研发英语查词搜索">
+            <section className="lookup-search-panel" aria-label="英语查词搜索">
               <div ref={searchBoxRef} style={{ position: 'relative' }}>
                 <form className="search-bar-row" onSubmit={handleSearchSubmit}>
                   <div className="search-input-wrap">
@@ -662,7 +662,7 @@ export function App() {
                       className="btn"
                       disabled={isLookingUpAi}
                       onClick={() => handleDeepSeekLookup(searchInput)}
-                      title="直接调用 DeepSeek 生成全新研发语境解析与 3+ 场景例句"
+                      title="直接调用 DeepSeek 生成全新语境解析与 3+ 场景例句"
                     >
                       <Sparkles size={15} />
                       <span>AI 深度解析</span>
@@ -705,7 +705,7 @@ export function App() {
                           使用 DeepSeek 解析 “{searchInput.trim()}”
                         </span>
                       </span>
-                      <span className="suggestion-meaning">生成研发语境释义与 3+ 场景例句并缓存本地</span>
+                      <span className="suggestion-meaning">生成语境释义与 3+ 场景例句并缓存本地</span>
                     </button>
                   </div>
                 )}

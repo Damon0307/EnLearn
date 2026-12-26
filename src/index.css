@@ -1,32 +1,32 @@
 :root {
-  /* Editorial Software Lexicon Palette - Light Mode */
-  --bg-canvas: hsl(210, 24%, 97%);
-  --bg-surface: hsl(0, 0%, 100%);
-  --bg-subtle: hsl(210, 22%, 94%);
-  --bg-hover: hsl(210, 24%, 91%);
-  --bg-elevated: hsl(0, 0%, 100%);
+  /* Warm Reading Room · paper, sage and ink */
+  --bg-canvas: #f4f0e7;
+  --bg-surface: #fffcf6;
+  --bg-subtle: #eee9dd;
+  --bg-hover: #e7e2d5;
+  --bg-elevated: #fffcf6;
 
-  --text-primary: hsl(218, 34%, 13%);
-  --text-secondary: hsl(216, 17%, 38%);
-  --text-muted: hsl(215, 14%, 53%);
+  --text-primary: #29352c;
+  --text-secondary: #505c4e;
+  --text-muted: #687465;
 
-  --border-subtle: hsl(214, 20%, 89%);
-  --border-strong: hsl(214, 18%, 79%);
+  --border-subtle: #ddd9cd;
+  --border-strong: #c6c7b7;
 
-  /* Ocean Teal-Blue Primary Accent */
-  --accent-primary: hsl(203, 82%, 33%);
-  --accent-primary-hover: hsl(203, 86%, 27%);
-  --accent-soft: hsl(203, 72%, 94%);
-  --accent-text: hsl(203, 86%, 26%);
+  /* Sage Green Primary Accent */
+  --accent-primary: #526d4d;
+  --accent-primary-hover: #405a3c;
+  --accent-soft: #e5eddf;
+  --accent-text: #3c5838;
 
   /* Warm Ochre for Target Word Highlight & Favorites */
-  --amber-accent: hsl(34, 88%, 38%);
-  --amber-soft: hsl(42, 92%, 92%);
-  --amber-border: hsl(38, 72%, 80%);
+  --amber-accent: #905a23;
+  --amber-soft: #f7ebd4;
+  --amber-border: #e6cba2;
 
   /* Forest Sage for Mastery & Positive States */
-  --sage-accent: hsl(156, 62%, 30%);
-  --sage-soft: hsl(154, 52%, 93%);
+  --sage-accent: #366b50;
+  --sage-soft: #e3eee5;
 
   /* Coral Red for Alerts & Destructive Actions */
   --danger-accent: hsl(4, 74%, 46%);
@@ -38,7 +38,7 @@
 
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-lg: 16px;
 
   --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei',
     -apple-system, BlinkMacSystemFont, sans-serif;
@@ -46,24 +46,24 @@
 }
 
 [data-theme='dark'] {
-  /* Deep Carbon Slate Dark Mode - Strictly Zero Purple/Violet */
-  --bg-canvas: hsl(214, 24%, 9%);
-  --bg-surface: hsl(214, 20%, 13%);
-  --bg-subtle: hsl(214, 18%, 17%);
-  --bg-hover: hsl(214, 17%, 21%);
-  --bg-elevated: hsl(214, 20%, 15%);
+  /* Night Focus · charcoal and soft teal */
+  --bg-canvas: #10191f;
+  --bg-surface: #1b2931;
+  --bg-subtle: #20323b;
+  --bg-hover: #29404a;
+  --bg-elevated: #23343e;
 
-  --text-primary: hsl(210, 26%, 95%);
-  --text-secondary: hsl(213, 16%, 72%);
-  --text-muted: hsl(214, 12%, 55%);
+  --text-primary: #e8f0ef;
+  --text-secondary: #b7c9cd;
+  --text-muted: #96aeb2;
 
-  --border-subtle: hsl(214, 16%, 21%);
-  --border-strong: hsl(214, 16%, 30%);
+  --border-subtle: #30434c;
+  --border-strong: #3f5b66;
 
-  --accent-primary: hsl(198, 82%, 55%);
-  --accent-primary-hover: hsl(198, 86%, 63%);
-  --accent-soft: hsla(198, 80%, 50%, 0.14);
-  --accent-text: hsl(198, 86%, 70%);
+  --accent-primary: #81c4bc;
+  --accent-primary-hover: #96d3ca;
+  --accent-soft: #274047;
+  --accent-text: #a5dcd5;
 
   --amber-accent: hsl(39, 88%, 62%);
   --amber-soft: hsla(39, 85%, 52%, 0.15);
@@ -1944,4 +1944,13 @@ button {
   .flashcard-surface {
     padding: 1.35rem 1.2rem;
   }
+}
+
+/* Keep the two vocab tracks visibly distinct without a crowded flat category list. */
+.lexicon-category-group { display:grid; gap:.25rem; margin-top:.6rem; }
+.category-group-btn { font-weight:700; border-bottom:1px solid var(--border-subtle); }
+.lexicon-category-group .category-btn:not(.category-group-btn) { padding-left:1rem; }
+.everyday-definition { grid-template-columns:1fr; }
+@media(max-width:760px) {
+  .lexicon-category-group { display:flex; flex-wrap:wrap; width:100%; }
 }

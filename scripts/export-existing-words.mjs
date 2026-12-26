@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const SEED_PATH = path.join(ROOT, 'src', 'data', 'seedWords.json');
+export const EVERYDAY_PATH = path.join(ROOT, 'src', 'data', 'everydayWords.json');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const TXT_OUT = path.join(DOCS_DIR, 'existing_words_index.txt');
 const JSON_OUT = path.join(DOCS_DIR, 'existing_words_index.json');
@@ -22,11 +23,24 @@ export const CATEGORY_LABELS = {
   'frontend-product': '前端工程与产品交互',
   'engineering-verbs': '研发高频核心动词',
   'analytical-nuance': '技术讨论与逻辑表达',
+  'daily-core': '核心日常词',
+  'daily-time': '时间与安排',
+  'daily-home': '居家生活',
+  'daily-food': '饮食与餐厅',
+  'daily-shopping': '购物消费',
+  'daily-transport': '交通出行',
+  'daily-social': '人际社交',
+  'daily-health': '健康与就医',
+  'daily-feelings': '情绪与感受',
+  'daily-money': '支付与金钱',
+  'daily-weather': '天气与环境',
+  'daily-services': '旅行与生活服务',
+  'daily-learning': '学习与表达',
 };
 
 export function exportExistingWordlists() {
   const raw = fs.readFileSync(SEED_PATH, 'utf-8');
-  const entries = JSON.parse(raw);
+  const entries = [...JSON.parse(raw), ...JSON.parse(fs.readFileSync(EVERYDAY_PATH, 'utf-8'))];
 
   fs.mkdirSync(DOCS_DIR, { recursive: true });
 

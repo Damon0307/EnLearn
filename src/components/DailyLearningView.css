@@ -75,3 +75,10 @@
   .learn-session-top { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .learn-progress::-webkit-progress-value { transition: none; } }
+
+.learn-track { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:1rem 1.2rem; border:1px solid var(--border-subtle); border-radius:var(--radius-lg); background:var(--bg-surface); }
+.learn-track p { margin:.2rem 0 0; }
+.learn-track-buttons { display:flex; gap:.45rem; flex-wrap:wrap; }
+.learn-session-top { flex-wrap:wrap; }
+.app-shell:has(.learn-session[data-focus="true"]) > .topbar { display:none; }
+.app-shell:has(.learn-session[data-focus="true"]) > .main-container { padding-top:2rem; }

@@ -502,7 +502,7 @@ function validateRichWordEntry(obj: Record<string, unknown>, index: number): Wor
   if (!generalMeaning) missing.push('generalMeaning（通用中文释义）');
 
   const techMeaning = typeof obj.techMeaning === 'string' ? obj.techMeaning.trim() : '';
-  if (!techMeaning) missing.push('techMeaning（研发/工程场景专属释义）');
+  if (!techMeaning) missing.push('techMeaning（场景专属释义；日常词可填写常用含义）');
 
   const rawUsages = Array.isArray(obj.usages)
     ? obj.usages.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean)
@@ -949,9 +949,9 @@ export function formatMarkdownHandbook(
 ): string {
   const dateStr = new Date().toISOString().slice(0, 10);
   const lines: string[] = [
-    `# EnLearn 个人研发英语生词手册`,
+    `# EnLearn 个人英语生词手册`,
     ``,
-    `> 导出日期：${dateStr} · 共收藏 **${savedWords.length}** 个核心研发词汇/表达`,
+    `> 导出日期：${dateStr} · 共收藏 **${savedWords.length}** 个核心词汇/表达`,
     ``,
   ];
 
@@ -970,7 +970,7 @@ export function formatMarkdownHandbook(
     if (entry) {
       lines.push(`- **词性**：${entry.pos}`);
       lines.push(`- **通用释义**：${entry.generalMeaning}`);
-      lines.push(`- **研发语境释义**：${entry.techMeaning}`);
+      lines.push(`- **场景语境释义**：${entry.techMeaning}`);
       if (entry.usages.length > 0) {
         lines.push(`- **常用搭配**：${entry.usages.join(' · ')}`);
       }

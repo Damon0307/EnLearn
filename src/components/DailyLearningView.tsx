@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpenCheck, CheckCircle2, Layers, Mail, MessagesSquare, Search, Sparkles, Volume2 } from 'lucide-react';
 import type { CommunicationPattern } from '../types/phrases';
-import type { MasteryStatus, SavedWordRecord, WordEntry } from '../types/vocabulary';
+import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { makeClozeSentence } from '../utils/highlightTerm';
-import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion } from '../utils/dailyLearning';
+import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, type LearningTrack } from '../utils/dailyLearning';
 import { MeetingPracticeView } from './MeetingPracticeView';
 import './DailyLearningView.css';
 
@@ -26,6 +26,16 @@ interface Props {
 
 export function DailyLearningView({ entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onQuickAction, onOpenSettings }: Props) {
   const [progress, setProgress] = useState(loadDailyProgress);
+  const [track, setTrack] = useState<LearningTrack>(() => {
+    try {
+      const value = localStorage.getItem('enlearn_learning_track');
+      return value === 'professional' || value === 'mixed' ? value : 'everyday';
+    } catch { return 'everyday'; }
+  });
+  const [focus, setFocus] = useState(false);
+  useEffect(() => {
+    try { localStorage.setItem('enlearn_learning_track', track); } catch { /* optional preference */ }
+  }, [track]);
   const [mode, setMode] = useState<Mode>('overview');
   const [revealed, setRevealed] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -51,7 +61,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     };
   }, []);
 
-  const words = useMemo(() => dailyWordQueue(entries, savedWords, progress), [entries, savedWords, progress]);
+  const words = useMemo(() => dailyWordQueue(entries, savedWords, progress, undefined, track), [entries, savedWords, progress, track]);
   const phrases = useMemo(() => dailyPhraseQueue(patterns, savedPhraseIds, progress), [patterns, savedPhraseIds, progress]);
   const currentWord = words[0];
   const currentPhrase = phrases.find((item) => !deferred.includes(item.id)) ?? phrases[0];
@@ -120,9 +130,10 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     const cloze = currentWord && example ? makeClozeSentence(example.en, currentWord.term) : null;
     const finished = isWord ? !currentWord : !currentPhrase;
     return (
-      <section className="learn-session">
+      <section className="learn-session" data-focus={focus ? "true" : "false"}>
         <div className="learn-session-top">
           <button className="btn btn-sm btn-ghost" type="button" disabled={busy} onClick={() => navigate('overview')}><ArrowLeft size={16} /> 返回今日学习</button>
+          <button className="btn btn-sm" type="button" aria-pressed={focus} onClick={() => setFocus(v => !v)}>{focus ? '退出专注' : '专注模式'}</button>
           <span className="learn-count">{isWord ? wordCount + ' / ' + DAILY_WORD_GOAL : phraseCount + ' / ' + DAILY_PHRASE_GOAL}</span>
         </div>
         <progress className="learn-progress" aria-label="今日任务进度" value={isWord ? wordCount : phraseCount} max={isWord ? DAILY_WORD_GOAL : DAILY_PHRASE_GOAL} />
@@ -133,8 +144,8 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
           </div>
         ) : isWord && currentWord ? (
           <div className="learn-practice-card">
-            <span className="learn-muted">词汇回忆 · 先想再揭晓</span>
-            <h2>{currentWord.techMeaning}</h2>
+            <span className="learn-muted">{CATEGORY_META[currentWord.category]?.label} · 先想再揭晓</span>
+            <h2>{isEverydayCategory(currentWord.category) ? currentWord.generalMeaning : currentWord.techMeaning}</h2>
             {example && <p className="learn-question-en">{revealed ? example.en : cloze?.matched ? cloze.masked : example.zh}</p>}
             {revealed ? (
               <>
@@ -173,7 +184,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
   }
 
   const tasks = [
-    { id: 'words' as const, icon: Layers, title: '词汇回忆', desc: dueCount ? '优先复习 ' + dueCount + ' 个到期生词，然后补充专业高频词。' : '复习研发高频词，陌生词自动进入生词本。', count: wordCount, total: DAILY_WORD_GOAL, duration: '5 分钟' },
+    { id: 'words' as const, icon: Layers, title: '词汇回忆', desc: dueCount ? '优先复习 ' + dueCount + ' 个到期生词，再按所选方向学习新词。' : '按所选方向回忆高频词，陌生词自动进入生词本。', count: wordCount, total: DAILY_WORD_GOAL, duration: '5 分钟' },
     { id: 'phrases' as const, icon: BookOpenCheck, title: '沟通句式', desc: '先尝试英文表达，再对照自然句式与用法。', count: phraseCount, total: DAILY_PHRASE_GOAL, duration: '3 分钟' },
     { id: 'meeting' as const, icon: MessagesSquare, title: '会议模拟', desc: '站会、HMI 技术讨论、需求变更或排障复盘。', count: meetingCount, total: 1, duration: '7 分钟' },
   ];
@@ -183,7 +194,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
         <div className="learn-hero-copy">
           <span className="learn-date">{progress.date} · 今日学习</span>
           <h2>{doneTasks === 3 ? '今天的学习计划已完成' : '把学过的英语，变成开口表达的能力'}</h2>
-          <p>每天约 15 分钟，从研发词汇到工作句式，再完成一场真实场景模拟。</p>
+          <p>每天约 15 分钟，积累日常或专业词汇，练习工作句式，再完成一场会议模拟。</p>
           <progress className="learn-progress" aria-label="今日任务整体进度" value={doneTasks} max={3} />
           <span className="learn-muted">{doneTasks} / 3 项任务完成 · 进度保存在当前浏览器</span>
         </div>
@@ -192,6 +203,14 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
           <button type="button" className="btn btn-sm" disabled={!ready} onClick={() => onQuickAction('review')}>完整闪卡复习</button>
         </div>
       </header>
+      <div className="learn-track" role="group" aria-label="选择新词学习方向">
+        <div><strong>词汇学习方向</strong><p className="learn-muted">到期生词仍优先复习，后续新词按方向安排。</p></div>
+        <div className="learn-track-buttons">
+          {([['everyday', '日常英语'], ['professional', '专业英语'], ['mixed', '双轨混合']] as const).map(([value, label]) => (
+            <button type="button" key={value} className={'btn ' + (track === value ? 'btn-primary' : '')} aria-pressed={track === value} onClick={() => setTrack(value)}>{label}</button>
+          ))}
+        </div>
+      </div>
       <div className="learn-title-row"><h3>今日训练</h3><span className="learn-muted">建议按顺序进行，也可自由选择</span></div>
       <div className="learn-task-grid">
         {tasks.map((task) => {

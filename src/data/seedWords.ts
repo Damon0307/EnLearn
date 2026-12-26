@@ -39,8 +39,10 @@ let cachedBuiltinWords: WordEntry[] | null = null;
 
 export async function loadBuiltinSeedWords(): Promise<WordEntry[]> {
   if (cachedBuiltinWords) return cachedBuiltinWords;
-  const mod = await import('./seedWords.json');
-  const rawList = (mod.default ?? mod) as WordEntry[];
+  const [professional, everyday] = await Promise.all([
+    import('./seedWords.json'), import('./everydayWords.json'),
+  ]);
+  const rawList = [...professional.default, ...everyday.default] as WordEntry[];
   cachedBuiltinWords = rawList.map((entry) => ({
     ...entry,
     normalizedTerm: (entry.normalizedTerm || entry.term).trim().toLowerCase(),

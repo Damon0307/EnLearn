@@ -1,6 +1,6 @@
 # EnLearn 完整词条导入规范（VOCAB_IMPORT_SPEC）
 
-为了保证后续增量导入的新词汇与内置词库保持同等质量（**不仅有单词本身，还必须包含美式音标、双层释义、常用工程搭配及至少 3 个真实工作场景双语例句**），请严格按照本规范准备导入文件。
+为了保证后续增量导入的新词汇与内置词库保持同等质量（**不仅有单词本身，还必须包含美式音标、完整释义、常用搭配及至少 3 个真实情景双语例句**），请严格按照本规范准备导入文件。
 
 ---
 
@@ -25,13 +25,13 @@
 | `normalizedTerm` | `string` | 推荐（CLI 必填） | 全小写去首尾空格的唯一索引键（用于自动查重，如 `"heat pump"`） |
 | `phonetic` | `string` | **必填** | 标准**美式英语 (US) IPA** 音标，必须以 `/` 开头和结尾（如 `"/hiːt pʌmp/"`） |
 | `pos` | `string` | **必填** | 词性标注（如 `"n."`、`"v."`、`"adj."`、`"phr. v."`、`"abbr."`） |
-| `category` | `string` | **必填** | 必须为下方 12 个合法分类 ID 之一 |
+| `category` | `string` | **必填** | 必须为下方 25 个合法分类 ID 之一 |
 | `generalMeaning` | `string` | **必填** | 简明准确的通用中文释义 |
-| `techMeaning` | `string` | **必填** | 在**软件研发 / 嵌入式 UI / 智能家电 / 跨国协作**中的真实专业释义 |
+| `techMeaning` | `string` | **必填** | 日常词为常用场景含义（可与通用释义一致），专业词保留工程语境 |
 | `usages` | `string[]` | **必填** | 高频固定搭配数组，**CLI 要求 ≥ 3 条**（网页端最低拦截线 ≥ 2 条），建议附简明中文解释 |
 | `usageNote` | `string` | **CLI 必填** | 语域语气、易混概念对比（如 `ghosting` vs `burn-in`）、或中式英语升级建议 |
 | `pronunciationAlert` | `string` | 可选 | 当该词为中国工程师高频易读错词时填写美音提醒（如重音、静音字母） |
-| `examples` | `object[]` | **必填** | **至少 3 条**真实工作场景双语例句，每条均须包含非空 `scenario`、`en`、`zh` |
+| `examples` | `object[]` | **必填** | **至少 3 条**符合类别的真实情景双语例句，每条均须包含非空 `scenario`、`en`、`zh` |
 
 ### `examples[]` 子对象字段要求
 - `scenario`：**必填**，建议使用统一三大研发协作场景标签：
@@ -43,7 +43,7 @@
 
 ---
 
-## 三、合法 `category` 分类 ID 对照表（共 12 类）
+## 三、合法 `category` 分类 ID 对照表（12 类专业 + 13 类日常）
 
 | `category` ID | 页面显示名称 | 适用范围 |
 | :--- | :--- | :--- |
@@ -59,6 +59,22 @@
 | `frontend-product` | 前端工程与产品交互 | 渲染性能、交互体验、设计走查与验收标准 |
 | `engineering-verbs` | 研发高频核心动词 | 编码实现、调用解析、数据处理与方案推进动词 |
 | `analytical-nuance` | 技术讨论与逻辑表达 | 方案对比、粒度评估、边界条件与严谨语气词 |
+
+| `daily-core` | 核心日常词 | 生活中最常用的动词、形容词与基本表达 |
+| `daily-time` | 时间与安排 | 日期、频率、预约和日常计划 |
+| `daily-home` | 居家生活 | 住处、家具、家务和邻里生活 |
+| `daily-food` | 饮食与餐厅 | 一日三餐、食材、餐厅点餐 |
+| `daily-shopping` | 购物消费 | 挑选、价格、尺码与退换货 |
+| `daily-transport` | 交通出行 | 公交、火车、机场、问路与行李 |
+| `daily-social` | 人际社交 | 亲友、邀请、道歉、对话 |
+| `daily-health` | 健康与就医 | 常见身体感受、看诊及表达需求 |
+| `daily-feelings` | 情绪与感受 | 表达心情、压力与个人感受 |
+| `daily-money` | 支付与金钱 | 现金、卡、预算与结账 |
+| `daily-weather` | 天气与环境 | 天气、温度、季节和户外生活 |
+| `daily-services` | 旅行与生活服务 | 电话、包裹、住宿、网络与设施 |
+| `daily-learning` | 学习与表达 | 学习习惯、提问、解释和选择 |
+
+日常分类请使用贴合真实生活的 scenario（如居家生活、购物、餐饮、旅行），**无需套用研发三大场景**。不得为了增加词汇量填入空壳条目或模板例句。
 
 ---
 
@@ -154,7 +170,7 @@
    ```bash
    npm run import:vocab -- ./my-new-words.json --dry-run
    ```
-2. 校验无误后正式合入（会自动写入 `src/data/seedWords.json` 并重新生成 `docs/existing_words_index.txt` 与 `.json`）：
+2. 校验无误后正式合入（会自动写入 `src/data/seedWords.json` （专业词）或 `src/data/everydayWords.json`（日常词），并重新生成全量索引 `docs/existing_words_index.txt` 与 `.json`）：
    ```bash
    npm run import:vocab -- ./my-new-words.json
    ```

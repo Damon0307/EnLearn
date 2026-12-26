@@ -1,6 +1,6 @@
 # EnLearn 已有全量词目清单（增量导入防重参考）
-# 导出日期: 2026-12-25
-# 词条总数: 1237
+# 导出日期: 2026-12-26
+# 词条总数: 1437
 # 使用方式: 可将下方「一、全量词目」直接发给 DeepSeek / AI 作为禁重清单，确保新生成的词条 0 重复。
 
 ## 一、按字母顺序排列的全量词目（normalizedTerm，每行一词）
@@ -20,6 +20,7 @@ adaptive layout
 address
 adjacent
 affordance
+afraid
 agenda
 aggregate
 aggregation
@@ -28,6 +29,7 @@ agnostic
 ahead of schedule
 air fryer
 air-gapped
+airport
 albeit
 alert
 alert fatigue
@@ -36,22 +38,27 @@ alignment
 all-hands
 allocation
 alpha blending
+already
 ambiguity
 ambiguous
 amend
 analytics
+angry
 anomaly
 ansible
+answer
 anti-aliasing
 anti-crease
 anti-pattern
 api gateway
 api key
+appointment
 arbitrary
 archive
 arguably
 aria label
 asap
+ask
 aspect ratio
 assert
 assertion
@@ -86,6 +93,7 @@ backup
 backward compatibility
 backward compatible
 backward-compatible
+bad
 bad gateway
 bad request
 ball is in your court
@@ -99,18 +107,23 @@ bare-metal
 base image
 bastion host
 batch processing
+bathroom
 battle-tested
 bean hopper
+bedroom
 behind schedule
 benchmark
 bespoke
 best practice
 bezel
 bi-directional text
+big
+bill
 bird's-eye view
 bisect
 bitmap
 blameless
+blanket
 blast radius
 blitting
 blocker
@@ -122,26 +135,32 @@ boiler
 boilerplate
 boilerplate-heavy
 bona fide
+book
 bookmark
 boot animation
 boot time
 bootloader
 bootstrap
+bored
 bottleneck
 bottleneck analysis
 bottom line
 bounded context
 brainstorm
+bread
 breadcrumb
+breakfast
 breaking change
 breakpoint
 brew group
 brew strength
+bring
 bring up to speed
 bring-up
 brittle
 broil
 bsp
+budget
 buffer
 buffer overflow
 buffer time
@@ -153,6 +172,9 @@ burn-in
 burndown
 burnout
 burr
+bus
+busy
+buy
 buy-in
 bypass
 cache busting
@@ -168,14 +190,19 @@ canonical
 capacitive touch
 capacity
 capacity planning
+card
+carry
 carryover
+cash
 cast
 caveat
 certificate renewal
+change
 change management
 changelog
 channel
 chaos engineering
+cheap
 checklist
 checkpoint
 checksum
@@ -183,6 +210,7 @@ checksum verification
 cherry-pick
 child lock
 chime in
+choose
 choreography
 churn
 ci/cd pipeline
@@ -191,10 +219,13 @@ circuit breaker
 circumvent
 clarification
 clarify
+clean
 clean architecture
 clean up
 clipping
+close
 close out
+cloudy
 cluster
 coarse-grained
 cob
@@ -204,15 +235,19 @@ code smell
 code splitting
 codify
 coerce
+coffee
 cognitive load
 cohesion
 cohort
+cold
 cold boot
 cold start
 collaborate
 collectively exhaustive
 color banding
 color depth
+come
+comfortable
 commit
 compensating transaction
 compile
@@ -266,6 +301,7 @@ correlation id
 cors
 cost optimization
 cost-effective
+cough
 counterintuitive
 cpu bound
 cqrs
@@ -337,12 +373,16 @@ dev kit
 diagnose
 diagnostic mode
 diff
+different
 digest
 dimming
+dinner
 direct message
+direction
 dirty read
 dirty rectangle
 disaster recovery
+discount
 discoverability
 dishwasher
 dispatch
@@ -354,6 +394,7 @@ dithering
 dma
 dns propagation
 docstring
+doctor
 domain-driven design
 door interlock
 double buffering
@@ -364,15 +405,20 @@ dpi scaling
 drain pump
 drastic
 drawer
+drink
 drip tray
+drive
 drum
 dry principle
 dry run
 dry-boil protection
 dryness level
 duplication
+early
 early return
 easing curve
+easy
+eat
 eco mode
 edge case
 edge computing
@@ -383,6 +429,7 @@ egress
 egress cost
 elaborate
 elasticity
+elevator
 ellipsis
 emit
 empirical
@@ -419,11 +466,15 @@ event loop
 event sourcing
 event-driven
 eventual consistency
+excited
+exercise
 exhaustive
 expansion valve
 expectation
 expedite
+expensive
 expiration
+explain
 explicit
 exploit
 exponential backoff
@@ -440,19 +491,26 @@ failover
 fallback ui
 false negative
 false positive
+family
 fan-in
 fan-out
+fast
 fast-track
 fault code
 fault injection
 fault tolerance
+favorite
 feasible
 feature flag
 federated
+feel
 fetch
+fever
 field issue
 filter chain
+find
 fine-grained
+finish
 firewall
 firmware
 first contentful paint
@@ -462,6 +520,7 @@ flash memory
 flashing
 flatten
 flicker
+flight
 flow meter
 focus management
 focus trap
@@ -471,6 +530,7 @@ follow-up pr
 font fallback
 forbidden
 foreign key
+forget
 form validation
 formatting
 forward compatible
@@ -478,9 +538,12 @@ fragile
 frame drop
 frame rate
 framebuffer
+free
 freeze window
 friction
 frictionless
+friend
+fruit
 full table scan
 funnel
 future-proof
@@ -489,12 +552,17 @@ garbage collection
 gateway timeout
 general availability
 gesture recognition
+get
 get the ball rolling
 ghost touch
 ghosting
+gift
 gitops
+give
 glyph
+go
 go-live
+good
 gossip protocol
 gpio
 graceful degradation
@@ -511,8 +579,10 @@ hal
 handoff
 handover
 handshake
+happy
 happy path
 haptic feedback
+hard
 hard deadline
 hard delete
 hard stop
@@ -521,6 +591,7 @@ hardkey
 hardware acceleration
 hardware-in-the-loop
 hash
+headache
 heads-up
 health check
 heap fragmentation
@@ -530,6 +601,7 @@ heat pump
 heating element
 heavyweight
 helm chart
+help
 helper function
 heuristic
 hexagonal architecture
@@ -539,11 +611,17 @@ high-level
 high-priority
 hmi
 hob
+hold
 hold off
 holistic
+home
 hook
 horizontal scaling
+hospital
+hot
+hotel
 hotfix
+hungry
 hybrid cloud
 hydration
 hydration mismatch
@@ -563,6 +641,7 @@ imperative
 implement
 implementation detail
 implicit
+important
 in scope
 incident
 incident commander
@@ -596,10 +675,12 @@ interim
 intermittent
 internal server error
 internationalization
+internet
 interpolate
 intrinsic
 intuitive
 inverter
+invite
 invoke
 io bound
 isolate
@@ -613,21 +694,30 @@ jitter
 json schema
 jtag
 jump box
+keep
 keep in the loop
+key
 key takeaway
 keyboard navigation
 kickoff
+kitchen
+know
 kudos
 largest contentful paint
+late
 latency
 launch window
+laundry
 layered
 layout shift
 lazy loading
 lead time
 leader election
 leak detection
+learn
 least privilege
+leave
+leftover
 legacy
 leverage
 lgtm
@@ -635,6 +725,8 @@ liaison
 lightweight
 lint filter
 linter
+listen
+live
 liveness probe
 load balancer
 load sensing
@@ -647,19 +739,25 @@ lock contention
 lockfile
 log aggregation
 log level
+long
 long polling
 long press
+look
 loop in
 loose coupling
 loosely coupled
 low-hanging fruit
 low-priority
+luggage
+lunch
 lvgl
 magic number
+mailbox
 maintainability
 maintainable
 maintenance window
 major version
+make
 manifest
 marginal
 marquee
@@ -668,13 +766,17 @@ materialized view
 matter protocol
 mean time to recovery
 meat probe
+medicine
+meet
 meeting minutes
 memoization
 memory footprint
 memory leak
 memory pool
 mention
+menu
 merge conflict
+message
 message queue
 metric
 microservice
@@ -682,6 +784,7 @@ middle ground
 middleware
 migrate
 milestone
+milk
 milk frother
 minify
 minimal reproducible example
@@ -698,9 +801,12 @@ modular
 modular monolith
 modularize
 moisture sensor
+money
 monitor
 monolith
+morning
 mount
+move
 multi-factor authentication
 multi-region
 multi-stage build
@@ -714,8 +820,12 @@ n+1 query
 namespace
 naming convention
 nat gateway
+need
 negligible
+neighbor
+nervous
 network policy
+new
 nit
 nitpick
 nitpicking
@@ -741,7 +851,9 @@ off-the-shelf
 offboard
 offline-first
 offset
+often
 olap
+old
 oltp
 on the same page
 on track
@@ -749,12 +861,14 @@ on-call
 on-premise
 onboard
 one-on-one
+open
 openapi
 opinionated
 optimistic locking
 optimistic update
 orchestrate
 orchestration
+order
 orientation
 orthogonal
 ota update
@@ -774,9 +888,11 @@ overload
 override
 overrun
 ownership
+package
 pad
 pager
 pagination
+pain
 pain point
 pair programming
 palm rejection
@@ -784,8 +900,11 @@ parallelism
 parse
 partial refresh
 partitioning
+passport
+password
 patch
 patch version
+pay
 payload
 peer feedback
 peer review
@@ -798,6 +917,8 @@ personally identifiable information
 pessimistic locking
 phantom read
 phased rollout
+phone
+pillow
 pilot
 pin
 pinch-to-zoom
@@ -821,6 +942,7 @@ post-launch
 postmortem
 postpone
 power budget
+practice
 pragmatic
 pragmatically
 pre-infusion
@@ -831,6 +953,7 @@ premature optimization
 prerequisite
 pressure sensor
 presumably
+price
 primary key
 prioritize
 proactive
@@ -861,21 +984,25 @@ purge
 push back
 push out
 pushback
+put
 pwm
 qml
 quantify
 query plan
+question
 quick wash
 quick win
 quorum
 quota
 race condition
+rain
 ramp up
 range hood
 rate limit
 rate limiting
 re-render
 reactive
+read
 read replica
 readability
 readiness
@@ -883,6 +1010,7 @@ readiness probe
 reassign
 rebase
 recap
+receipt
 reconcile
 redundancy
 redundant
@@ -899,7 +1027,9 @@ reiterate
 release note
 release train
 remediation
+remember
 rendering pipeline
+rent
 reopen
 replication
 replication lag
@@ -909,6 +1039,7 @@ reproduce
 reproducible
 reproducible build
 request changes
+reservation
 reserved instance
 residual moisture
 resilience
@@ -920,18 +1051,22 @@ resource contention
 resource quota
 responsive
 responsive design
+rest
 rest api
 restore
 retention policy
 retroactively
 retrospective
 retry
+return
 reusability
 revamp
 reverse proxy
 reverse tunnel
 revert
 revoke
+rice
+right
 right-sizing
 right-to-left
 rinse aid
@@ -943,6 +1078,7 @@ roll forward
 rollback
 rolling update
 rollout
+room
 root cause
 root cause analysis
 rotary encoder
@@ -950,15 +1086,20 @@ rotation
 rtos
 rubber stamp
 rule of thumb
+run
 run by
 runbook
+sad
 saga pattern
 salt
+same
 sandbox
 sanitization
 sanitize
 sanity check
 sanity test
+save
+say
 sbom
 scaffold
 scalability
@@ -972,6 +1113,7 @@ screen reader
 screen tearing
 scroll inertia
 seamless
+season
 secret management
 secret rotation
 seed data
@@ -979,6 +1121,7 @@ segfault
 self-contained
 self-explanatory
 self-healing
+sell
 semantic versioning
 separation of concerns
 serialization
@@ -996,7 +1139,10 @@ severity
 shader
 shadow
 sharding
+shelf
 shelve
+shop
+short
 shout-out
 side effect
 sidecar
@@ -1007,22 +1153,30 @@ simulate
 single point of failure
 single responsibility
 single sign-on
+size
 skeleton screen
 skip-level
 sla
+sleep
 sleep mode
 sli
 slip
 slo
+slow
+small
 smart grid
 smoke test
 snapshot
 snooze
+snow
 soak test
 soft deadline
 soft delete
 softkey
 solenoid valve
+sometimes
+soon
+sorry
 span
 spearhead
 spi
@@ -1044,6 +1198,7 @@ stakeholder
 standardize
 standby power
 standup
+start
 starvation
 stash
 state machine
@@ -1051,12 +1206,15 @@ state management
 stateful
 stateless
 static site generation
+station
 status code
 status page
 status quo
 steam refresh
 steam wand
 step through
+still
+stop
 stop-the-world
 stored procedure
 story point
@@ -1070,14 +1228,17 @@ strict mode
 strip
 strong consistency
 stub
+study
 subnet
 subscribe
 subsequent
 substantial
 suggestion
+sunny
 sunset
 supersede
 suppress
+surprised
 swagger
 swallow
 symptom
@@ -1085,7 +1246,9 @@ sync up
 synchronize
 sysroot
 tag
+take
 take offline
+talk
 tamping
 target board
 target date
@@ -1093,6 +1256,7 @@ tbd
 teardown
 tech debt
 telemetry
+tell
 tenant isolation
 tentative
 tentatively
@@ -1102,11 +1266,14 @@ test harness
 test suite
 testable
 texture atlas
+thank
 thermal fuse
 thermal throttling
 thermistor
 thermoblock
 thermostat
+think
+thirsty
 thrashing
 thread
 thread-safe
@@ -1115,6 +1282,8 @@ throttle
 throttling
 throughput
 tick rate
+ticket
+tidy
 tightly coupled
 time to interactive
 time to live
@@ -1123,10 +1292,13 @@ time-sensitive
 timebox
 timeline
 timeout
+tired
 tldr
 tls certificate
 toast notification
+today
 toggle
+tomorrow
 toolchain
 tooltip
 topology
@@ -1134,10 +1306,13 @@ touch base
 touch calibration
 touch latency
 touchscreen
+towel
 town hall
 trackable
 trade-off
+traffic
 traffic spike
+train
 transform
 transparency
 transpile
@@ -1151,8 +1326,10 @@ triple buffering
 trivial
 truncate
 truncation
+try
 tub clean
 tumble dryer
+turn
 turnkey
 two-phase commit
 two-way binding
@@ -1161,6 +1338,7 @@ typo
 uart
 ubiquitous language
 ui simulator
+umbrella
 unambiguous
 unassign
 unauthorized
@@ -1168,6 +1346,7 @@ unbalanced load
 unblock
 underestimate
 underlying
+understand
 unhandled exception
 unidirectional data flow
 unique constraint
@@ -1182,9 +1361,11 @@ upstream dependency
 uptime
 upward compatible
 usability testing
+use
 user onboarding
 user retention
 user story
+usually
 utility
 utilization
 utilize
@@ -1192,6 +1373,7 @@ vacuum
 validate
 validation
 vector graphics
+vegetable
 velocity
 vendor lock-in
 verbose
@@ -1208,35 +1390,53 @@ virtualization
 virtually
 vis-a-vis
 visibility
+visit
 vsync
 vulnerability
 vulnerability scan
+wait
+wake
 wake-up
+walk
 walk through
+wallet
+want
 war room
 warm boot
 warm-up
+wash
 wash cycle
 washing machine
 watchdog
+water
 water hardness
 water reservoir
 wayland
+wear
+weather
 web worker
 webhook
+weekend
+welcome
 whiteboard
 whitelist
 whitespace
 widget
+wind
 wip
 wireframe
 workaround
 workaround fix
 worker node
+worried
 wrap up
 wrapper
 wrinkle guard
+write
+wrong
 xss
+yesterday
+yet
 z-order
 zero-copy
 zero-day
@@ -1279,3 +1479,42 @@ alert, amend, assert, assess, assign, audit, automate, bootstrap, bypass, cast, 
 
 ### 技术讨论与逻辑表达 (analytical-nuance) — 100 词
 ad hoc, adjacent, agnostic, albeit, ambiguous, arbitrary, arguably, auditable, backward-compatible, ballpark figure, battle-tested, bespoke, boilerplate-heavy, bona fide, brittle, canonical, coarse-grained, collectively exhaustive, compliant, comprehensive, concurrent, consecutive, conversely, convoluted, cost-effective, counterintuitive, cross-cutting, de facto, definitive, deterministic, drastic, edge-case, effectively, empirical, end-to-end, ergonomic, essentially, exhaustive, explicit, extrinsic, fine-grained, fragile, frictionless, future-proof, granular, heavyweight, heuristic, high-priority, holistic, hypothetically, idiosyncratic, implicit, incremental, inherent, interim, intrinsic, lightweight, low-priority, maintainable, marginal, mission-critical, mutually exclusive, negligible, non-deterministic, non-trivial, nuanced, observable, off-the-shelf, opinionated, orthogonal, out-of-the-box, overarching, per se, pragmatically, preliminary, prerequisite, presumably, proactively, production-ready, provisional, resilient, retroactively, robust, scalable, seamless, self-contained, straightforward, subsequent, substantial, tentatively, testable, time-sensitive, trivial, turnkey, unambiguous, underlying, vendor lock-in, vice versa, virtually, vis-a-vis
+
+### 核心日常词 (daily-core) — 65 词
+ask, bad, big, bring, busy, carry, close, come, different, drink, drive, easy, eat, fast, favorite, feel, find, finish, forget, free, get, give, go, good, hard, help, hold, important, keep, know, leave, live, long, look, make, move, need, new, old, open, put, remember, right, run, same, say, short, sleep, slow, small, start, stop, take, tell, think, try, turn, use, wait, wake, walk, want, wash, wear, wrong
+
+### 时间与安排 (daily-time) — 15 词
+already, appointment, early, late, morning, often, sometimes, soon, still, today, tomorrow, usually, weekend, yesterday, yet
+
+### 居家生活 (daily-home) — 15 词
+bathroom, bedroom, blanket, clean, home, key, kitchen, laundry, neighbor, pillow, rent, room, shelf, tidy, towel
+
+### 饮食与餐厅 (daily-food) — 15 词
+bread, breakfast, coffee, dinner, fruit, hungry, leftover, lunch, menu, milk, order, rice, thirsty, vegetable, water
+
+### 购物消费 (daily-shopping) — 10 词
+buy, cheap, expensive, gift, price, receipt, return, sell, shop, size
+
+### 交通出行 (daily-transport) — 10 词
+airport, bus, direction, flight, luggage, passport, station, ticket, traffic, train
+
+### 人际社交 (daily-social) — 10 词
+family, friend, invite, listen, meet, sorry, talk, thank, visit, welcome
+
+### 健康与就医 (daily-health) — 10 词
+cough, doctor, exercise, fever, headache, hospital, medicine, pain, rest, tired
+
+### 情绪与感受 (daily-feelings) — 10 词
+afraid, angry, bored, comfortable, excited, happy, nervous, sad, surprised, worried
+
+### 支付与金钱 (daily-money) — 10 词
+bill, budget, card, cash, change, discount, money, pay, save, wallet
+
+### 天气与环境 (daily-weather) — 10 词
+cloudy, cold, hot, rain, season, snow, sunny, umbrella, weather, wind
+
+### 旅行与生活服务 (daily-services) — 10 词
+book, elevator, hotel, internet, mailbox, message, package, password, phone, reservation
+
+### 学习与表达 (daily-learning) — 10 词
+answer, choose, explain, learn, practice, question, read, study, understand, write

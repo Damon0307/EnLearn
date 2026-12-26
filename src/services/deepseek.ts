@@ -132,7 +132,7 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
 
   // Fallback: direct browser call when hosted as static bundle without local Node proxy
   if (!config.apiKey) {
-    throw new Error('该词条不在内置千词库中。请先在右上角「API 与同步设置」中配置 DeepSeek API Key 以启用实时 AI 查词。');
+    throw new Error('该词条不在内置核心词库中。请先在右上角「API 与同步设置」中配置 DeepSeek API Key 以启用实时 AI 查词。');
   }
 
   const directResp = await fetch(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
@@ -149,11 +149,11 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
         {
           role: 'system',
           content:
-            'Return ONLY a JSON object with fields: term, phonetic (US IPA), pos, category (embedded-ui|home-appliances|project-progress|code-review|cross-team-comms|system-architecture|debugging-incident|backend-data|devops-cloud|frontend-product|engineering-verbs|analytical-nuance), generalMeaning (Chinese), techMeaning (Chinese software engineering meaning), usages (array of 3 English collocations with Chinese glosses), usageNote (Chinese workplace tip), pronunciationAlert (optional Chinese tip), examples (array of 3 objects with scenario, en, zh covering Standup & Progress, Code Review & Tech, and Slack & Email).',
+            'Return ONLY a JSON object with fields: term, phonetic (US IPA), pos, category (embedded-ui|home-appliances|project-progress|code-review|cross-team-comms|system-architecture|debugging-incident|backend-data|devops-cloud|frontend-product|engineering-verbs|analytical-nuance|daily-core|daily-time|daily-home|daily-food|daily-shopping|daily-transport|daily-social|daily-health|daily-feelings|daily-money|daily-weather|daily-services|daily-learning), generalMeaning (Chinese), techMeaning (Chinese context meaning; for everyday words use the everyday meaning), usages (array of 3 English collocations with Chinese glosses), usageNote (Chinese practical tip), pronunciationAlert (optional Chinese tip), examples (array of 3 objects with scenario, en, zh appropriate to the chosen category). Choose a daily category for ordinary life vocabulary and a professional category for engineering terms.',
         },
         {
           role: 'user',
-          content: `Explain "${cleanTerm}" for a software engineer working with US colleagues.`,
+          content: `Explain "${cleanTerm}" for a Chinese learner who needs both everyday English and professional English. Use natural American English and realistic contexts.`,
         },
       ],
     }),

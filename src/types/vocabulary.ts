@@ -12,7 +12,23 @@ export type EngineeringCategory =
   | 'devops-cloud'
   | 'frontend-product'
   | 'engineering-verbs'
-  | 'analytical-nuance';
+  | 'analytical-nuance'
+  | 'daily-core'
+  | 'daily-time'
+  | 'daily-home'
+  | 'daily-food'
+  | 'daily-shopping'
+  | 'daily-transport'
+  | 'daily-social'
+  | 'daily-health'
+  | 'daily-feelings'
+  | 'daily-money'
+  | 'daily-weather'
+  | 'daily-services'
+  | 'daily-learning';
+
+// Keep the legacy type name for persisted entries and existing callers.
+export const isEverydayCategory = (category: EngineeringCategory): boolean => category.startsWith('daily-');
 
 export interface CategoryMeta {
   id: EngineeringCategory;
@@ -94,6 +110,19 @@ export const CATEGORY_META: Record<EngineeringCategory, CategoryMeta> = {
     enLabel: 'Nuance & Logic',
     description: '方案对比、粒度评估、边界条件与严谨语气词',
   },
+  'daily-core': { id: 'daily-core', label: '核心日常词', enLabel: 'Everyday Essentials', description: '生活中最常用的动词、形容词与基本表达' },
+  'daily-time': { id: 'daily-time', label: '时间与安排', enLabel: 'Time & Plans', description: '日期、频率、预约和日常计划' },
+  'daily-home': { id: 'daily-home', label: '居家生活', enLabel: 'Home & Household', description: '住处、家具、家务和邻里生活' },
+  'daily-food': { id: 'daily-food', label: '饮食与餐厅', enLabel: 'Food & Dining', description: '一日三餐、食材、餐厅点餐' },
+  'daily-shopping': { id: 'daily-shopping', label: '购物消费', enLabel: 'Shopping', description: '挑选、价格、尺码与退换货' },
+  'daily-transport': { id: 'daily-transport', label: '交通出行', enLabel: 'Transportation', description: '公交、火车、机场、问路与行李' },
+  'daily-social': { id: 'daily-social', label: '人际社交', enLabel: 'Social Life', description: '亲友、邀请、道歉、对话' },
+  'daily-health': { id: 'daily-health', label: '健康与就医', enLabel: 'Health & Care', description: '常见身体感受、看诊及表达需求' },
+  'daily-feelings': { id: 'daily-feelings', label: '情绪与感受', enLabel: 'Feelings', description: '表达心情、压力与个人感受' },
+  'daily-money': { id: 'daily-money', label: '支付与金钱', enLabel: 'Money & Payment', description: '现金、卡、预算与结账' },
+  'daily-weather': { id: 'daily-weather', label: '天气与环境', enLabel: 'Weather & Outdoors', description: '天气、温度、季节和户外生活' },
+  'daily-services': { id: 'daily-services', label: '旅行与生活服务', enLabel: 'Travel & Services', description: '电话、包裹、住宿、网络与设施' },
+  'daily-learning': { id: 'daily-learning', label: '学习与表达', enLabel: 'Learning & Expression', description: '学习习惯、提问、解释和选择' },
 };
 
 export interface ScenarioExample {

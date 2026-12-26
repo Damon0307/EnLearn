@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CATEGORY_META } from '../../types/vocabulary';
+import { CATEGORY_META, isEverydayCategory } from '../../types/vocabulary';
 import { loadBuiltinSeedWords } from '../seedWords';
 
 describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', () => {
@@ -9,6 +9,8 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
 
     const validCategories = new Set(Object.keys(CATEGORY_META));
     const seen = new Set<string>();
+    let everydayCount = 0;
+    const everydayCategories = new Set<string>();
     let embeddedUiCount = 0;
     let homeAppliancesCount = 0;
 
@@ -19,6 +21,12 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
       seen.add(entry.normalizedTerm);
 
       expect(validCategories.has(entry.category)).toBe(true);
+      if (isEverydayCategory(entry.category)) {
+        everydayCount++;
+        everydayCategories.add(entry.category);
+        expect(entry.usages).toHaveLength(3);
+        expect(entry.usageNote.length).toBeGreaterThan(0);
+      }
       if (entry.category === 'embedded-ui') embeddedUiCount++;
       if (entry.category === 'home-appliances') homeAppliancesCount++;
 
@@ -35,6 +43,9 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
       }
     }
 
+    expect(everydayCount).toBeGreaterThanOrEqual(200);
+    expect(everydayCategories.size).toBe(13);
+    expect(words.length - everydayCount).toBeGreaterThanOrEqual(1237);
     expect(embeddedUiCount).toBeGreaterThanOrEqual(120);
     expect(homeAppliancesCount).toBeGreaterThanOrEqual(90);
   });

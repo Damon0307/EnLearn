@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import {
   CATEGORY_META,
+  isEverydayCategory,
   type EngineeringCategory,
   type SavedWordRecord,
   type WordEntry,
@@ -39,7 +40,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
   onToggleBookmark,
 }) => {
   const activeAudioId = useActiveAudio();
-  const [selectedCategory, setSelectedCategory] = useState<'all' | EngineeringCategory>('all');
+  const [selectedCategory, setSelectedCategory] = useState<'all' | 'everyday' | 'professional' | EngineeringCategory>('all');
   const [keyword, setKeyword] = useState('');
   const [onlyUnbookmarked, setOnlyUnbookmarked] = useState(false);
   const [onlyPronunciationAlerts, setOnlyPronunciationAlerts] = useState(false);
@@ -51,9 +52,10 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
   );
 
   const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: allEntries.length };
+    const counts: Record<string, number> = { all: allEntries.length, everyday: 0, professional: 0 };
     for (const item of allEntries) {
       counts[item.category] = (counts[item.category] || 0) + 1;
+      counts[isEverydayCategory(item.category) ? 'everyday' : 'professional']++;
     }
     return counts;
   }, [allEntries]);
@@ -61,7 +63,9 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase();
     return allEntries.filter((entry) => {
-      if (selectedCategory !== 'all' && entry.category !== selectedCategory) return false;
+      if (selectedCategory === 'everyday' && !isEverydayCategory(entry.category)) return false;
+      if (selectedCategory === 'professional' && isEverydayCategory(entry.category)) return false;
+      if (selectedCategory !== 'all' && selectedCategory !== 'everyday' && selectedCategory !== 'professional' && entry.category !== selectedCategory) return false;
       if (onlyUnbookmarked && savedMap.has(entry.normalizedTerm)) return false;
       if (onlyPronunciationAlerts && !entry.pronunciationAlert?.trim()) return false;
       if (!q) return true;
@@ -81,39 +85,44 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
 
   const player = useShadowPlayer(filtered, speed);
 
-  const handleCategoryChange = (cat: 'all' | EngineeringCategory) => {
+  const handleCategoryChange = (cat: 'all' | 'everyday' | 'professional' | EngineeringCategory) => {
     setSelectedCategory(cat);
     setPage(1);
   };
 
   return (
     <div className="explorer-layout">
-      <aside className="category-sidebar" aria-label="研发英语专题分类">
+      <aside className="category-sidebar" aria-label="日常与专业英语分类">
         <button
           type="button"
           id="cat-filter-all"
           className={`category-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => handleCategoryChange('all')}
         >
-          <span>全部研发高频词</span>
+          <span>全部核心词汇</span>
           <span className="category-count">{categoryCounts.all || 0}</span>
         </button>
 
-        {(Object.keys(CATEGORY_META) as EngineeringCategory[]).map((catId) => (
-          <button
-            key={catId}
-            type="button"
-            id={`cat-filter-${catId}`}
-            className={`category-btn ${selectedCategory === catId ? 'active' : ''}`}
-            onClick={() => handleCategoryChange(catId)}
-          >
-            <span>{CATEGORY_META[catId].label}</span>
-            <span className="category-count">{categoryCounts[catId] || 0}</span>
-          </button>
+        {(['everyday', 'professional'] as const).map((group) => (
+          <div className="lexicon-category-group" key={group}>
+            <button type="button" className={`category-btn category-group-btn ${selectedCategory === group ? 'active' : ''}`} onClick={() => handleCategoryChange(group)}>
+              <span>{group === 'everyday' ? '日常英语' : '专业英语'}</span>
+              <span className="category-count">{categoryCounts[group]}</span>
+            </button>
+            {(Object.keys(CATEGORY_META) as EngineeringCategory[])
+              .filter(catId => isEverydayCategory(catId) === (group === 'everyday'))
+              .map(catId => (
+                <button key={catId} type="button" id={`cat-filter-${catId}`}
+                  className={`category-btn ${selectedCategory === catId ? 'active' : ''}`} onClick={() => handleCategoryChange(catId)}>
+                  <span>{CATEGORY_META[catId].label}</span>
+                  <span className="category-count">{categoryCounts[catId] || 0}</span>
+                </button>
+              ))}
+          </div>
         ))}
       </aside>
 
-      <section className="list-panel" aria-label="高频研发词条列表">
+      <section className="list-panel" aria-label="核心词条列表">
         <div className="list-toolbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
             <input
@@ -125,7 +134,7 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
                 setKeyword(e.target.value);
                 setPage(1);
               }}
-              placeholder="搜索英文单词、短语或中文研发释义..."
+              placeholder="搜索英文单词、短语或中文释义..."
             />
             <label
               style={{
@@ -301,8 +310,8 @@ export const LexiconExplorerView: React.FC<LexiconExplorerViewProps> = ({
                       <span className="badge">{catLabel}</span>
                     </div>
                     <p className="vocab-row-meaning">
-                      <strong>研发语境：</strong>
-                      {entry.techMeaning}
+                      <strong>{isEverydayCategory(entry.category) ? "常用含义：" : "研发语境："}</strong>
+                      {isEverydayCategory(entry.category) ? entry.generalMeaning : entry.techMeaning}
                     </p>
                     {entry.pronunciationAlert?.trim() && (
                       <p className="vocab-pron-alert">

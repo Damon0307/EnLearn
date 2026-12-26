@@ -1,5 +1,6 @@
 import type { CommunicationPattern } from '../types/phrases';
-import type { SavedWordRecord, WordEntry } from '../types/vocabulary';
+import { isEverydayCategory, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
+export type LearningTrack = 'everyday' | 'professional' | 'mixed';
 import { isWordDueForReview } from './srs.ts';
 
 export const DAILY_WORD_GOAL = 10;
@@ -65,17 +66,27 @@ function dayRotation<T>(items: T[], date: string): T[] {
   return [...items.slice(offset), ...items.slice(0, offset)];
 }
 
-export function dailyWordQueue(entries: WordEntry[], saved: SavedWordRecord[], progress: DailyProgress, now = Date.now()): WordEntry[] {
+export function dailyWordQueue(entries: WordEntry[], saved: SavedWordRecord[], progress: DailyProgress, now = Date.now(), track: LearningTrack = 'mixed'): WordEntry[] {
   const remaining = Math.max(0, DAILY_WORD_GOAL - progress.words.length);
   const done = new Set(progress.words);
   const available = new Map(entries.map((entry) => [entry.normalizedTerm, entry]));
   const due = saved.filter((item) => isWordDueForReview(item, now) && available.has(item.normalizedTerm))
     .sort((a, b) => (a.nextReviewAt ?? a.favoritedAt) - (b.nextReviewAt ?? b.favoritedAt));
   const savedKeys = new Set(saved.map((item) => item.normalizedTerm));
-  const fresh = dayRotation(entries.filter((entry) => !savedKeys.has(entry.normalizedTerm) &&
-    ['project-progress', 'embedded-ui', 'cross-team-comms', 'engineering-verbs', 'analytical-nuance'].includes(entry.category)), progress.date);
-  const otherFresh = dayRotation(entries.filter((entry) => !savedKeys.has(entry.normalizedTerm)), progress.date);
-  const candidates = [...due.map((item) => available.get(item.normalizedTerm)!), ...fresh, ...otherFresh];
+  const unsaved = entries.filter((entry) => !savedKeys.has(entry.normalizedTerm));
+  const everyday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category)), progress.date);
+  const professional = dayRotation(unsaved.filter((entry) => !isEverydayCategory(entry.category)), progress.date);
+  const fresh: WordEntry[] = [];
+  if (track === 'mixed') {
+    // Alternate groups so neither track is starved by the size of the other.
+    for (let i = 0; i < Math.max(everyday.length, professional.length); i++) {
+      if (everyday[i]) fresh.push(everyday[i]);
+      if (professional[i]) fresh.push(professional[i]);
+    }
+  } else {
+    fresh.push(...(track === 'everyday' ? everyday : professional));
+  }
+  const candidates = [...due.map((item) => available.get(item.normalizedTerm)!), ...fresh];
   const result: WordEntry[] = [];
   for (const item of candidates) {
     if (result.length >= remaining) break;

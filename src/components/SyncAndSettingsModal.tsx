@@ -448,7 +448,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
         ) : (
           <form className="modal-body" onSubmit={handleSaveDeepSeek}>
             <div className="status-banner info">
-              内置的 1,000+ 高频研发词条与 3,000+ 场景例句无需配置 API Key 即可离线秒查。配置 DeepSeek 接口后，可实时解析任意新词、长尾行话并自动缓存到本地。
+              内置日常与专业词库（当前共 {dictionaryMap.size} 词）无需配置 API Key 即可离线秒查。配置 DeepSeek 接口后，可实时解析任意新词、长尾行话并自动缓存到本地。
             </div>
 
             {hasServerKey && (

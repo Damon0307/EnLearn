@@ -1,6 +1,6 @@
 {
-  "totalCount": 1237,
-  "generatedAt": "2026-12-25T12:09:11.907Z",
+  "totalCount": 1437,
+  "generatedAt": "2026-12-26T08:39:12.977Z",
   "categories": {
     "embedded-ui": 120,
     "home-appliances": 90,
@@ -13,7 +13,20 @@
     "devops-cloud": 96,
     "frontend-product": 96,
     "engineering-verbs": 99,
-    "analytical-nuance": 100
+    "analytical-nuance": 100,
+    "daily-core": 65,
+    "daily-time": 15,
+    "daily-home": 15,
+    "daily-food": 15,
+    "daily-shopping": 10,
+    "daily-transport": 10,
+    "daily-social": 10,
+    "daily-health": 10,
+    "daily-feelings": 10,
+    "daily-money": 10,
+    "daily-weather": 10,
+    "daily-services": 10,
+    "daily-learning": 10
   },
   "terms": [
     {
@@ -129,6 +142,13 @@
       "techMeaning": "视觉交互线索、示能性（按钮的阴影边框、可拖拽手柄的六个小圆点、鼠标移上去变成小手光标等暗示用户“这里可以点击/拖拽/输入”的视觉外观线索）"
     },
     {
+      "term": "afraid",
+      "normalizedTerm": "afraid",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "害怕的；恐怕"
+    },
+    {
       "term": "agenda",
       "normalizedTerm": "agenda",
       "category": "cross-team-comms",
@@ -183,6 +203,13 @@
       "category": "devops-cloud",
       "pos": "adj.",
       "techMeaning": "物理隔离的、断网隔离的（与公网及外部不安全网络完全无物理或逻辑连接的最高安全等级环境）"
+    },
+    {
+      "term": "airport",
+      "normalizedTerm": "airport",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "机场"
     },
     {
       "term": "albeit",
@@ -241,6 +268,13 @@
       "techMeaning": "透明度混色叠加（根据前景色 Alpha 通道权重把半透明图层与背景像素合成为最终像素，无硬件加速时极耗 MCU 算力）"
     },
     {
+      "term": "already",
+      "normalizedTerm": "already",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "已经"
+    },
+    {
       "term": "ambiguity",
       "normalizedTerm": "ambiguity",
       "category": "cross-team-comms",
@@ -269,6 +303,13 @@
       "techMeaning": "产品埋点与用户行为分析（通过 Segment、Amplitude、PostHog、GA 等采集页面浏览、点击转化与性能遥测数据以辅助产品决策的埋点体系，以及面向客户的统计看板模块）"
     },
     {
+      "term": "angry",
+      "normalizedTerm": "angry",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "生气的；愤怒的"
+    },
+    {
       "term": "anomaly",
       "normalizedTerm": "anomaly",
       "category": "debugging-incident",
@@ -281,6 +322,13 @@
       "category": "devops-cloud",
       "pos": "n.",
       "techMeaning": "无代理自动化配置管理工具（通过 SSH 和 YAML Playbook 批量编排裸金属/虚拟机操作系统初始化、软件安装与安全加固，常与负责开云资源的 Terraform 互补配合）"
+    },
+    {
+      "term": "answer",
+      "normalizedTerm": "answer",
+      "category": "daily-learning",
+      "pos": "n./v.",
+      "techMeaning": "回答；答案"
     },
     {
       "term": "anti-aliasing",
@@ -318,6 +366,13 @@
       "techMeaning": "API 访问密钥（由平台颁发给开发者或服务端脚本用于机器间自动化调用 API 的长字符串凭据，现代最佳实践常带可识别前缀如 `sk_live_...` 以便 GitHub Secret Scanning 自动检测泄露并极速吊销）"
     },
     {
+      "term": "appointment",
+      "normalizedTerm": "appointment",
+      "category": "daily-time",
+      "pos": "n.",
+      "techMeaning": "预约；约定"
+    },
+    {
       "term": "arbitrary",
       "normalizedTerm": "arbitrary",
       "category": "analytical-nuance",
@@ -351,6 +406,13 @@
       "category": "cross-team-comms",
       "pos": "abbr.",
       "techMeaning": "尽快处理（多用于线上高优故障抢修、紧急回滚或阻塞发版卡点；日常非紧急协作中需慎用以免显得催命施压）"
+    },
+    {
+      "term": "ask",
+      "normalizedTerm": "ask",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "询问；请求"
     },
     {
       "term": "aspect ratio",
@@ -591,6 +653,13 @@
       "techMeaning": "新发布的 API 版本、Protobuf 消息结构、SDK 或数据库表变更能够无缝兼容存量旧版客户端、旧版调用代码和历史持久化数据，绝不引发破坏性报错（zero breaking changes）"
     },
     {
+      "term": "bad",
+      "normalizedTerm": "bad",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "坏的；不好的"
+    },
+    {
       "term": "bad gateway",
       "normalizedTerm": "bad gateway",
       "category": "backend-data",
@@ -682,6 +751,13 @@
       "techMeaning": "批处理（收集累积一定规模或时间窗口的数据后，在后台集中一次性高效计算、落库或结算的处理模式）"
     },
     {
+      "term": "bathroom",
+      "normalizedTerm": "bathroom",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "浴室；洗手间"
+    },
+    {
       "term": "battle-tested",
       "normalizedTerm": "battle-tested",
       "category": "analytical-nuance",
@@ -694,6 +770,13 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "咖啡机顶部储豆料斗（常配红外/电容缺豆传感器、盖子开合霍尔检测，双豆仓机型还支持 UI 切换普通豆/低因豆）"
+    },
+    {
+      "term": "bedroom",
+      "normalizedTerm": "bedroom",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "卧室"
     },
     {
       "term": "behind schedule",
@@ -738,6 +821,20 @@
       "techMeaning": "从右向左与从左向右混排文本（出海设备支持阿拉伯语、希伯来语 RTL 与英文数字 LTR 混排时必须开启的 BiDi 排版引擎）"
     },
     {
+      "term": "big",
+      "normalizedTerm": "big",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "大的；重要的"
+    },
+    {
+      "term": "bill",
+      "normalizedTerm": "bill",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "账单；纸币"
+    },
+    {
       "term": "bird's-eye view",
       "normalizedTerm": "bird's-eye view",
       "category": "cross-team-comms",
@@ -764,6 +861,13 @@
       "category": "debugging-incident",
       "pos": "adj.",
       "techMeaning": "免责的，对事不对人的（现代 SRE 工程文化基石：假设当事工程师在当时的信息与工具条件下已尽力做出合理操作，复盘聚焦于补齐系统防呆护栏而非惩罚个人）"
+    },
+    {
+      "term": "blanket",
+      "normalizedTerm": "blanket",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "毯子"
     },
     {
       "term": "blast radius",
@@ -843,6 +947,13 @@
       "techMeaning": "在故障定性或流量风控中，指排除了测试抖动误报、爬虫噪音或模拟桩之后的“真刀真枪的生产级真故障、名副其实的架构突破，或真实合法用户的正常请求”"
     },
     {
+      "term": "book",
+      "normalizedTerm": "book",
+      "category": "daily-services",
+      "pos": "n./v.",
+      "techMeaning": "书；预订"
+    },
+    {
       "term": "bookmark",
       "normalizedTerm": "bookmark",
       "category": "cross-team-comms",
@@ -876,6 +987,13 @@
       "category": "engineering-verbs",
       "pos": "v.",
       "techMeaning": "启动引导应用/集群初始化（加载核心配置、建立连接、注入种子数据或拉起新节点加入集群），或从零快速拉起一套可用的基础环境"
+    },
+    {
+      "term": "bored",
+      "normalizedTerm": "bored",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "厌倦的；无聊的"
     },
     {
       "term": "bottleneck",
@@ -913,11 +1031,25 @@
       "techMeaning": "集思广益发散讨论（在正式敲定架构方案或排查诡异疑难杂症时，大家先不设限地抛出各种可能思路与假设）"
     },
     {
+      "term": "bread",
+      "normalizedTerm": "bread",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "面包"
+    },
+    {
       "term": "breadcrumb",
       "normalizedTerm": "breadcrumb",
       "category": "frontend-product",
       "pos": "n.",
       "techMeaning": "面包屑导航栏（页面顶部如 `Workspace > Projects > Billing` 的层级路径导航组件）；在前端监控如 Sentry 中也指报错崩溃前记录的用户点击与请求操作轨迹序列"
+    },
+    {
+      "term": "breakfast",
+      "normalizedTerm": "breakfast",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "早餐"
     },
     {
       "term": "breaking change",
@@ -946,6 +1078,13 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "咖啡浓淡设定挡位（界面上常以 1–5 颗咖啡豆图标表示，底层实际对应研磨粉量克重或水粉比例调整）"
+    },
+    {
+      "term": "bring",
+      "normalizedTerm": "bring",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "带来；拿来"
     },
     {
       "term": "bring up to speed",
@@ -981,6 +1120,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "面向特定硬件主板定制的底层驱动与操作系统适配包（涵盖内核配置、设备树、显示/触控驱动、GPU 库及交叉工具链）"
+    },
+    {
+      "term": "budget",
+      "normalizedTerm": "budget",
+      "category": "daily-money",
+      "pos": "n./v.",
+      "techMeaning": "预算；预算安排"
     },
     {
       "term": "buffer",
@@ -1058,6 +1204,27 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "研磨机精密合金/陶瓷磨芯刀盘（分锥刀 conical burr 与平刀 flat burr；咖啡机维护界面常提醒清理磨盘残粉或调整研磨刻度）"
+    },
+    {
+      "term": "bus",
+      "normalizedTerm": "bus",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "公共汽车"
+    },
+    {
+      "term": "busy",
+      "normalizedTerm": "busy",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "忙碌的；繁忙的"
+    },
+    {
+      "term": "buy",
+      "normalizedTerm": "buy",
+      "category": "daily-shopping",
+      "pos": "v.",
+      "techMeaning": "买；购买"
     },
     {
       "term": "buy-in",
@@ -1165,11 +1332,32 @@
       "techMeaning": "容量规划（基于业务增长预测、历史峰值趋势与压测单机水位，提前测算并筹备未来所需的计算实例、存储空间、网络带宽与云配额余量的工程实践）"
     },
     {
+      "term": "card",
+      "normalizedTerm": "card",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "卡片；银行卡"
+    },
+    {
+      "term": "carry",
+      "normalizedTerm": "carry",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "携带；搬运"
+    },
+    {
       "term": "carryover",
       "normalizedTerm": "carryover",
       "category": "project-progress",
       "pos": "n. / adj.",
       "techMeaning": "（上一轮迭代未做完而）顺延结转到本轮迭代的遗留工单或任务"
+    },
+    {
+      "term": "cash",
+      "normalizedTerm": "cash",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "现金"
     },
     {
       "term": "cast",
@@ -1191,6 +1379,13 @@
       "category": "devops-cloud",
       "pos": "n.",
       "techMeaning": "HTTPS/TLS 数字证书到期前的自动或手动续签轮换"
+    },
+    {
+      "term": "change",
+      "normalizedTerm": "change",
+      "category": "daily-money",
+      "pos": "n./v.",
+      "techMeaning": "零钱；改变；找零"
     },
     {
       "term": "change management",
@@ -1219,6 +1414,13 @@
       "category": "devops-cloud",
       "pos": "n. phr.",
       "techMeaning": "混沌工程（在受控的生产或准生产环境中主动注入节点宕机、网络延迟等故障实验，以提前发现分布式系统韧性短板的工程实践）"
+    },
+    {
+      "term": "cheap",
+      "normalizedTerm": "cheap",
+      "category": "daily-shopping",
+      "pos": "adj.",
+      "techMeaning": "便宜的；廉价的"
     },
     {
       "term": "checklist",
@@ -1268,6 +1470,13 @@
       "category": "cross-team-comms",
       "pos": "phr. v.",
       "techMeaning": "补充几句；发表看法（在多人会议、RFC 评论或 Slack 讨论串中礼貌地插话补充背景或邀请他人发表意见，不含贬义）"
+    },
+    {
+      "term": "choose",
+      "normalizedTerm": "choose",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "选择；挑选"
     },
     {
       "term": "choreography",
@@ -1326,6 +1535,13 @@
       "techMeaning": "澄清歧义；确认清楚（消除 PRD 需求文档、接口行为或沟通话语中的模糊与误解）"
     },
     {
+      "term": "clean",
+      "normalizedTerm": "clean",
+      "category": "daily-home",
+      "pos": "adj./v.",
+      "techMeaning": "干净的；清洁"
+    },
+    {
       "term": "clean architecture",
       "normalizedTerm": "clean architecture",
       "category": "system-architecture",
@@ -1347,11 +1563,25 @@
       "techMeaning": "绘制边界裁剪 / 文字被容器切掉（1. 图形引擎利用裁剪矩形跳过视口外像素绘制；2. 多语言长文本超出小屏固定框导致上下或右侧被生硬裁掉）"
     },
     {
+      "term": "close",
+      "normalizedTerm": "close",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "关闭；结束"
+    },
+    {
       "term": "close out",
       "normalizedTerm": "close out",
       "category": "engineering-verbs",
       "pos": "v.",
       "techMeaning": "收尾完结并正式关单归档某个跨周期的大专项（Epic）、当前迭代（Sprint）、季度 OKR 或复盘遗留行动项（action items）"
+    },
+    {
+      "term": "cloudy",
+      "normalizedTerm": "cloudy",
+      "category": "daily-weather",
+      "pos": "adj.",
+      "techMeaning": "多云的；阴天的"
     },
     {
       "term": "cluster",
@@ -1417,6 +1647,13 @@
       "techMeaning": "（由运行时、编译器或校验库如 Zod）将一种数据类型隐式或按规则强制转换为另一种类型（type coercion）"
     },
     {
+      "term": "coffee",
+      "normalizedTerm": "coffee",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "咖啡"
+    },
+    {
       "term": "cognitive load",
       "normalizedTerm": "cognitive load",
       "category": "code-review",
@@ -1436,6 +1673,13 @@
       "category": "frontend-product",
       "pos": "n.",
       "techMeaning": "同期群、特征人群分组（按同一注册周/月或共同首次行为特征划分的用户群组，用于纵向追踪不同批次用户的留存表现，或分批灰度推送新产品特性）"
+    },
+    {
+      "term": "cold",
+      "normalizedTerm": "cold",
+      "category": "daily-weather",
+      "pos": "adj./n.",
+      "techMeaning": "寒冷的；感冒"
     },
     {
       "term": "cold boot",
@@ -1478,6 +1722,20 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "像素颜色位深（每个像素占用多少 bit 来表示颜色，如 16-bit RGB565、24-bit RGB888、32-bit ARGB8888，直接决定 RAM 和带宽消耗）"
+    },
+    {
+      "term": "come",
+      "normalizedTerm": "come",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "来；到达；出现"
+    },
+    {
+      "term": "comfortable",
+      "normalizedTerm": "comfortable",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "舒适的；自在的"
     },
     {
       "term": "commit",
@@ -1849,6 +2107,13 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "在云基础设施成本治理（FinOps）、存储分层或买断/自研决策中，并非一味抠门选最廉价方案，而是“每一美金算力/研发投入所能换回的吞吐性能、可靠性与维护省心度综合最优”的"
+    },
+    {
+      "term": "cough",
+      "normalizedTerm": "cough",
+      "category": "daily-health",
+      "pos": "n./v.",
+      "techMeaning": "咳嗽"
     },
     {
       "term": "counterintuitive",
@@ -2348,6 +2613,13 @@
       "techMeaning": "代码变更差异集（一次提交或 PR 中增删改的具体代码行对比，Meta 等公司甚至直接把 PR 称为一个 Diff）"
     },
     {
+      "term": "different",
+      "normalizedTerm": "different",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "不同的；有差异的"
+    },
+    {
       "term": "digest",
       "normalizedTerm": "digest",
       "category": "backend-data",
@@ -2362,11 +2634,25 @@
       "techMeaning": "屏幕自动/手动调光机制（包括空闲自动降亮省电、环境光传感器自适应调光、PWM 调光与 DC 直流调光防频闪）"
     },
     {
+      "term": "dinner",
+      "normalizedTerm": "dinner",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "晚餐；正餐"
+    },
+    {
       "term": "direct message",
       "normalizedTerm": "direct message",
       "category": "cross-team-comms",
       "pos": "n. / v.",
       "techMeaning": "私信/小窗私聊（在 Slack、Teams 或 Discord 中发给个人或小群的一对一私密消息，日常口语和书面中几乎总简写为 DM，既可作名词也可作动词 `DM me`）"
+    },
+    {
+      "term": "direction",
+      "normalizedTerm": "direction",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "方向；路线指示"
     },
     {
       "term": "dirty read",
@@ -2388,6 +2674,13 @@
       "category": "devops-cloud",
       "pos": "n. phr.",
       "techMeaning": "灾备、容灾恢复（应对机房级中断、数据损毁等极端故障的备份架构、应急预案与演练体系，简称 DR）"
+    },
+    {
+      "term": "discount",
+      "normalizedTerm": "discount",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "折扣；减价"
     },
     {
       "term": "discoverability",
@@ -2467,6 +2760,13 @@
       "techMeaning": "文档注释/文档字符串（附加在函数、类或模块开头，供 IDE 悬浮提示或自动生成 API 文档的结构化说明，如 Python docstring / JSDoc）"
     },
     {
+      "term": "doctor",
+      "normalizedTerm": "doctor",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "医生"
+    },
+    {
       "term": "domain-driven design",
       "normalizedTerm": "domain-driven design",
       "category": "system-architecture",
@@ -2537,11 +2837,25 @@
       "techMeaning": "抽屉面板（从屏幕右侧、左侧或移动端底部平滑滑出的侧边详情栏、编辑表单或导航菜单组件，部分设计系统中也称作 Sheet 或 Slide-over）"
     },
     {
+      "term": "drink",
+      "normalizedTerm": "drink",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "喝；饮料"
+    },
+    {
       "term": "drip tray",
       "normalizedTerm": "drip tray",
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "咖啡机底部废液与冲洗水托盘（配备电极式或浮子式满水传感器，以及托盘拔出微动开关，UI 需及时拦截冲洗防止溢水）"
+    },
+    {
+      "term": "drive",
+      "normalizedTerm": "drive",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "驾驶；开车出行"
     },
     {
       "term": "drum",
@@ -2586,6 +2900,13 @@
       "techMeaning": "1. 代码重复（多处拷贝粘贴相似逻辑）；2. 数据/请求重复（如消息队列重复投递导致的重复记录，反义去重为 deduplication / dedup）"
     },
     {
+      "term": "early",
+      "normalizedTerm": "early",
+      "category": "daily-time",
+      "pos": "adj./adv.",
+      "techMeaning": "早的；提早"
+    },
+    {
       "term": "early return",
       "normalizedTerm": "early return",
       "category": "code-review",
@@ -2598,6 +2919,20 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "动画插值速率曲线（如 `ease-out`、`cubic-bezier`、弹簧阻尼曲线，决定嵌入式弹窗、仪表指针与进度条的加减速自然感）"
+    },
+    {
+      "term": "easy",
+      "normalizedTerm": "easy",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "容易的；轻松的"
+    },
+    {
+      "term": "eat",
+      "normalizedTerm": "eat",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "吃；进食"
     },
     {
       "term": "eco mode",
@@ -2668,6 +3003,13 @@
       "category": "system-architecture",
       "pos": "n.",
       "techMeaning": "云弹性，动态伸缩能力（系统根据实时流量负载自动、迅速地按需扩容资源，并在低谷期自动缩容释放闲置资源以优化成本的动态适应能力）"
+    },
+    {
+      "term": "elevator",
+      "normalizedTerm": "elevator",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "电梯"
     },
     {
       "term": "ellipsis",
@@ -2922,6 +3264,20 @@
       "techMeaning": "最终一致性（分布式系统中允许异步复制在短时间内存在毫秒/秒级延迟，但停止写入后各副本数据最终会收敛一致）"
     },
     {
+      "term": "excited",
+      "normalizedTerm": "excited",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "兴奋的；期待的"
+    },
+    {
+      "term": "exercise",
+      "normalizedTerm": "exercise",
+      "category": "daily-health",
+      "pos": "n./v.",
+      "techMeaning": "运动；锻炼；练习"
+    },
+    {
       "term": "exhaustive",
       "normalizedTerm": "exhaustive",
       "category": "analytical-nuance",
@@ -2950,11 +3306,25 @@
       "techMeaning": "特批加急推进（如加急走安全审批流程、加急评审上线修复补丁或应用商店加急审核）"
     },
     {
+      "term": "expensive",
+      "normalizedTerm": "expensive",
+      "category": "daily-shopping",
+      "pos": "adj.",
+      "techMeaning": "昂贵的"
+    },
+    {
       "term": "expiration",
       "normalizedTerm": "expiration",
       "category": "backend-data",
       "pos": "n.",
       "techMeaning": "过期时间；有效期终止（缓存键 TTL、JWT `exp` 字段、TLS 证书或预签名 URL 到达生命周期终点而自动失效的机制）"
+    },
+    {
+      "term": "explain",
+      "normalizedTerm": "explain",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "解释；说明"
     },
     {
       "term": "explicit",
@@ -3069,6 +3439,13 @@
       "techMeaning": "误报 / 假警报（线上服务、业务代码或正常用户请求本无任何异常，却被监控告警、风控反作弊规则、静态安全扫描或不稳定测试错误判定为故障或违规的现象）"
     },
     {
+      "term": "family",
+      "normalizedTerm": "family",
+      "category": "daily-social",
+      "pos": "n.",
+      "techMeaning": "家庭；家人"
+    },
+    {
       "term": "fan-in",
       "normalizedTerm": "fan-in",
       "category": "system-architecture",
@@ -3081,6 +3458,13 @@
       "category": "system-architecture",
       "pos": "n.",
       "techMeaning": "扇出（单一上游事件或请求同时分发广播给多个下游队列、并发子任务或关注者节点的模式，如 SNS -> 多个 SQS 队列，或社交信息流的写扩散 fan-out on write）"
+    },
+    {
+      "term": "fast",
+      "normalizedTerm": "fast",
+      "category": "daily-core",
+      "pos": "adj./adv.",
+      "techMeaning": "快的；快速地"
     },
     {
       "term": "fast-track",
@@ -3111,6 +3495,13 @@
       "techMeaning": "容错性（硬件、网络或部分微服务实例发生故障时，系统整体仍能继续正确对外提供服务的能力）"
     },
     {
+      "term": "favorite",
+      "normalizedTerm": "favorite",
+      "category": "daily-core",
+      "pos": "adj./n.",
+      "techMeaning": "最喜欢的；心头好"
+    },
+    {
       "term": "feasible",
       "normalizedTerm": "feasible",
       "category": "cross-team-comms",
@@ -3132,11 +3523,25 @@
       "techMeaning": "联邦式的，联合聚合的（多个各自独立运维的子系统、身份源或子图服务通过一套统一协议或聚合网关对外呈现为单一协同整体的架构模式）"
     },
     {
+      "term": "feel",
+      "normalizedTerm": "feel",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "感觉；觉得；触摸"
+    },
+    {
       "term": "fetch",
       "normalizedTerm": "fetch",
       "category": "engineering-verbs",
       "pos": "v.",
       "techMeaning": "从远程 API、数据库、缓存或远端 Git 仓库拉取/获取数据或变更记录"
+    },
+    {
+      "term": "fever",
+      "normalizedTerm": "fever",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "发热；发烧"
     },
     {
       "term": "field issue",
@@ -3153,11 +3558,25 @@
       "techMeaning": "过滤器链（基于责任链模式 Chain of Responsibility，让网络请求或数据包依次穿过一连串可编排过滤器以完成认证、限流、编解码或路由放行的管道结构，典型如 Spring Security FilterChain、Envoy HTTP Filter Chain）"
     },
     {
+      "term": "find",
+      "normalizedTerm": "find",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "找到；发现；认为"
+    },
+    {
       "term": "fine-grained",
       "normalizedTerm": "fine-grained",
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "细粒度的（如行级/分段级细粒度并发锁、精确到单个资源字段级的细粒度访问控制 FGAC、或信号驱动的细粒度前端响应式更新）"
+    },
+    {
+      "term": "finish",
+      "normalizedTerm": "finish",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "完成；结束"
     },
     {
       "term": "firewall",
@@ -3223,6 +3642,13 @@
       "techMeaning": "界面闪屏、闪烁（如刷新深色模式时先白屏闪一下、极快接口请求下加载 Loading 转圈一闪而过、或重绘时图片/字体短暂闪烁的视觉瑕疵）"
     },
     {
+      "term": "flight",
+      "normalizedTerm": "flight",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "航班；飞行"
+    },
+    {
       "term": "flow meter",
       "normalizedTerm": "flow meter",
       "category": "home-appliances",
@@ -3286,6 +3712,13 @@
       "techMeaning": "数据库外键约束（子表中指向另一张父表主键的引用字段与约束，用于由数据库引擎强制保障关联数据的参照完整性，防止孤儿记录）"
     },
     {
+      "term": "forget",
+      "normalizedTerm": "forget",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "忘记；忘了做"
+    },
+    {
       "term": "form validation",
       "normalizedTerm": "form validation",
       "category": "frontend-product",
@@ -3335,6 +3768,13 @@
       "techMeaning": "帧缓冲（保存待输出到 LCD/OLED 屏幕的整帧像素数据的内存区域，如 MCU 上的片内 SRAM/外部 SDRAM 显存或 Linux `/dev/fb0` 设备）"
     },
     {
+      "term": "free",
+      "normalizedTerm": "free",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "有空的；免费的；自由的"
+    },
+    {
       "term": "freeze window",
       "normalizedTerm": "freeze window",
       "category": "devops-cloud",
@@ -3354,6 +3794,20 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "【开发者体验 DX】消除繁琐环境配置、漫长审批和手动脚本，让写代码到上线全程无卡点的；【产品交互 UX】砍掉冗余表单与跳转阻碍，让用户注册转化极度丝滑顺畅的"
+    },
+    {
+      "term": "friend",
+      "normalizedTerm": "friend",
+      "category": "daily-social",
+      "pos": "n.",
+      "techMeaning": "朋友"
+    },
+    {
+      "term": "fruit",
+      "normalizedTerm": "fruit",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "水果"
     },
     {
       "term": "full table scan",
@@ -3412,6 +3866,13 @@
       "techMeaning": "触控/隔空手势识别引擎（解析滑动 swipe、双指捏合 pinch、边缘返回等连续触点轨迹，或通过雷达/ToF 传感器识别挥手动作）"
     },
     {
+      "term": "get",
+      "normalizedTerm": "get",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "得到；到达；变得"
+    },
+    {
       "term": "get the ball rolling",
       "normalizedTerm": "get the ball rolling",
       "category": "cross-team-comms",
@@ -3433,11 +3894,25 @@
       "techMeaning": "屏幕残影拖影（LCD 低温响应变慢、墨水屏局刷后遗留的淡淡灰影，或液晶面板切换瞬间的暂时性拖尾残影，不同于永久烧屏 burn-in）"
     },
     {
+      "term": "gift",
+      "normalizedTerm": "gift",
+      "category": "daily-shopping",
+      "pos": "n.",
+      "techMeaning": "礼物；天赋"
+    },
+    {
       "term": "gitops",
       "normalizedTerm": "gitops",
       "category": "devops-cloud",
       "pos": "n.",
       "techMeaning": "GitOps 声明式交付（以 Git 仓库作为基础设施与应用配置的唯一事实来源，由 Argo CD / Flux 自动对齐集群状态的运维范式）"
+    },
+    {
+      "term": "give",
+      "normalizedTerm": "give",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "给；提供；给予"
     },
     {
       "term": "glyph",
@@ -3447,11 +3922,25 @@
       "techMeaning": "字体字形（字符在屏幕上具体的视觉轮廓或位图，嵌入式裁剪中文字库常按产品文案仅保留用到的 `glyph` 集合以节省 Flash）"
     },
     {
+      "term": "go",
+      "normalizedTerm": "go",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "去；进行；离开"
+    },
+    {
       "term": "go-live",
       "normalizedTerm": "go-live",
       "category": "project-progress",
       "pos": "n. / adj.",
       "techMeaning": "新系统、新站点或核心迁移项目正式切入生产环境对外提供服务的上线时刻"
+    },
+    {
+      "term": "good",
+      "normalizedTerm": "good",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "好的；不错的"
     },
     {
       "term": "gossip protocol",
@@ -3566,6 +4055,13 @@
       "techMeaning": "协议连接握手（通信双方正式传输业务数据前协商加密套件、交换密钥或确认序列号的建连过程，如 TCP 三次握手、TLS 握手、WebSocket 升级握手）"
     },
     {
+      "term": "happy",
+      "normalizedTerm": "happy",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "高兴的；快乐的"
+    },
+    {
       "term": "happy path",
       "normalizedTerm": "happy path",
       "category": "code-review",
@@ -3578,6 +4074,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "触觉马达震动反馈（通过 LRA/ERM 线性马达在用户点按触摸屏虚拟键、转动刻度或触发报错时提供模拟机械键感的短促震动）"
+    },
+    {
+      "term": "hard",
+      "normalizedTerm": "hard",
+      "category": "daily-core",
+      "pos": "adj./adv.",
+      "techMeaning": "困难的；坚硬的；努力地"
     },
     {
       "term": "hard deadline",
@@ -3634,6 +4137,13 @@
       "category": "backend-data",
       "pos": "n. / v.",
       "techMeaning": "哈希值；单向散列（将任意长度输入映射为固定长度摘要字串的不可逆算法，用于密码安全存储、哈希表寻址、一致性哈希分片及 Git 提交标识）"
+    },
+    {
+      "term": "headache",
+      "normalizedTerm": "headache",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "头痛"
     },
     {
       "term": "heads-up",
@@ -3699,6 +4209,13 @@
       "techMeaning": "Kubernetes 应用打包模板（相当于 K8s 界的 apt/npm 包，将一组 Deployment、Service、Ingress 等 YAML 模板化并支持按 `values.yaml` 区分预发与生产差异配置）"
     },
     {
+      "term": "help",
+      "normalizedTerm": "help",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "帮助；帮忙"
+    },
+    {
       "term": "helper function",
       "normalizedTerm": "helper function",
       "category": "code-review",
@@ -3762,6 +4279,13 @@
       "techMeaning": "欧洲厨电团队（德/英/意）对燃气灶、电陶炉或电磁灶台面的统称（对应美式 `cooktop` 或 `stovetop`）"
     },
     {
+      "term": "hold",
+      "normalizedTerm": "hold",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "握住；拿住；容纳"
+    },
+    {
       "term": "hold off",
       "normalizedTerm": "hold off",
       "category": "project-progress",
@@ -3774,6 +4298,13 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "跳出头痛医头的局部单点修补（point fix），从端到端链路、上下游依赖、运维成本与用户体验做“全盘统筹、全局视角”的审视与架构设计"
+    },
+    {
+      "term": "home",
+      "normalizedTerm": "home",
+      "category": "daily-home",
+      "pos": "n./adv.",
+      "techMeaning": "家；回家"
     },
     {
       "term": "hook",
@@ -3790,11 +4321,39 @@
       "techMeaning": "水平扩展，横向扩容（也称 scale out，通过向集群中增加更多服务器节点、Pod 实例或数据库分片来分摊负载，而非单纯升级单机硬件）"
     },
     {
+      "term": "hospital",
+      "normalizedTerm": "hospital",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "医院"
+    },
+    {
+      "term": "hot",
+      "normalizedTerm": "hot",
+      "category": "daily-weather",
+      "pos": "adj.",
+      "techMeaning": "热的；辣的"
+    },
+    {
+      "term": "hotel",
+      "normalizedTerm": "hotel",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "酒店；旅馆"
+    },
+    {
       "term": "hotfix",
       "normalizedTerm": "hotfix",
       "category": "code-review",
       "pos": "n. / v.",
       "techMeaning": "线上紧急热修复（绕过常规迭代排期，直接针对生产环境严重故障发布的紧急修复补丁）"
+    },
+    {
+      "term": "hungry",
+      "normalizedTerm": "hungry",
+      "category": "daily-food",
+      "pos": "adj.",
+      "techMeaning": "饥饿的"
     },
     {
       "term": "hybrid cloud",
@@ -3928,6 +4487,13 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "隐式的、未在代码或契约字面上明写而暗自生效或耦合的（如隐式类型转换、隐式调用顺序耦合、未写入文档的隐含前置假设）"
+    },
+    {
+      "term": "important",
+      "normalizedTerm": "important",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "重要的"
     },
     {
       "term": "in scope",
@@ -4161,6 +4727,13 @@
       "techMeaning": "软件国际化架构改造（简称 i18n，从代码架构层抽离硬编码字符串、支持 Unicode、动态单复数规则、时区/货币格式化 API 及双向排版，使同一套工程代码无需重写即可接入任意语言环境的能力）"
     },
     {
+      "term": "internet",
+      "normalizedTerm": "internet",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "互联网"
+    },
+    {
       "term": "interpolate",
       "normalizedTerm": "interpolate",
       "category": "engineering-verbs",
@@ -4187,6 +4760,13 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "家电中调节无刷压缩机/电机转速与功率的变频驱动板（让空调、冰箱、洗衣机与热泵平滑静音运行而非粗暴全开全关，显著节能降噪）"
+    },
+    {
+      "term": "invite",
+      "normalizedTerm": "invite",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "邀请"
     },
     {
       "term": "invoke",
@@ -4280,11 +4860,25 @@
       "techMeaning": "跳板机（运维人员用于跨越网络隔离区、间接访问内网生产数据库或集群的中转服务器）"
     },
     {
+      "term": "keep",
+      "normalizedTerm": "keep",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "保持；保留；继续"
+    },
+    {
       "term": "keep in the loop",
       "normalizedTerm": "keep in the loop",
       "category": "cross-team-comms",
       "pos": "idiom",
       "techMeaning": "后续进展随时同步知会（在排查故障、跨团队接口变更或商务谈判过程中，持续把关键节点与决策变化通知给相关干系人）"
+    },
+    {
+      "term": "key",
+      "normalizedTerm": "key",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "钥匙；关键"
     },
     {
       "term": "key takeaway",
@@ -4308,6 +4902,20 @@
       "techMeaning": "项目启动会（Kickoff Meeting），拉齐项目背景、目标、架构分工与关键时间节点"
     },
     {
+      "term": "kitchen",
+      "normalizedTerm": "kitchen",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "厨房"
+    },
+    {
+      "term": "know",
+      "normalizedTerm": "know",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "知道；认识；了解"
+    },
+    {
       "term": "kudos",
       "normalizedTerm": "kudos",
       "category": "cross-team-comms",
@@ -4322,6 +4930,13 @@
       "techMeaning": "首屏最大核心内容绘制耗时（简称 LCP，Google 三大核心网页指标 Core Web Vitals 之一，测量视口内面积最大的主视觉元素如 Hero 大图、视频封面或主标题文本块完成渲染的时间，75 分位达标线为 ≤ 2.5 秒）"
     },
     {
+      "term": "late",
+      "normalizedTerm": "late",
+      "category": "daily-time",
+      "pos": "adj./adv.",
+      "techMeaning": "迟的；晚的"
+    },
+    {
       "term": "latency",
       "normalizedTerm": "latency",
       "category": "system-architecture",
@@ -4334,6 +4949,13 @@
       "category": "project-progress",
       "pos": "n.",
       "techMeaning": "允许执行版本上线或重大变更的最佳时间窗口（通常选在业务低峰、全员在线且避开周末与节假日的时段）"
+    },
+    {
+      "term": "laundry",
+      "normalizedTerm": "laundry",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "待洗衣物；洗衣"
     },
     {
       "term": "layered",
@@ -4378,11 +5000,32 @@
       "techMeaning": "底盘积水浮子/电极检测或冷媒泄露监测（洗碗机、洗衣机底盘进水立即关阀锁死并报警提示联系售后，也用于热水器与 R290 热泵）"
     },
     {
+      "term": "learn",
+      "normalizedTerm": "learn",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "学习；学会"
+    },
+    {
       "term": "least privilege",
       "normalizedTerm": "least privilege",
       "category": "backend-data",
       "pos": "n. phr.",
       "techMeaning": "最小权限原则（Principle of Least Privilege，简称 PoLP，安全架构基石：每个微服务、数据库账号、IAM 角色或员工仅被授予完成其本职任务所必需的最低限度资源与操作权限）"
+    },
+    {
+      "term": "leave",
+      "normalizedTerm": "leave",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "离开；留下；落下"
+    },
+    {
+      "term": "leftover",
+      "normalizedTerm": "leftover",
+      "category": "daily-food",
+      "pos": "adj./n.",
+      "techMeaning": "剩下的；剩饭剩菜"
     },
     {
       "term": "legacy",
@@ -4432,6 +5075,20 @@
       "category": "code-review",
       "pos": "n.",
       "techMeaning": "代码规范与静态缺陷检查器（如 ESLint、Oxlint、Ruff、GolangCI-Lint）"
+    },
+    {
+      "term": "listen",
+      "normalizedTerm": "listen",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "听；倾听"
+    },
+    {
+      "term": "live",
+      "normalizedTerm": "live",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "居住；生活"
     },
     {
       "term": "liveness probe",
@@ -4518,6 +5175,13 @@
       "techMeaning": "日志等级（如 DEBUG、INFO、WARN、ERROR，用于控制运行时输出日志的详细程度与告警触发门槛）"
     },
     {
+      "term": "long",
+      "normalizedTerm": "long",
+      "category": "daily-core",
+      "pos": "adj./adv.",
+      "techMeaning": "长的；长时间"
+    },
+    {
       "term": "long polling",
       "normalizedTerm": "long polling",
       "category": "system-architecture",
@@ -4530,6 +5194,13 @@
       "category": "embedded-ui",
       "pos": "n. / v.",
       "techMeaning": "长按触发交互（按住触摸屏元素或实体按键超过指定阈值如 800 ms–3 s 后触发，常用于关机、恢复出厂、防误触危险操作）"
+    },
+    {
+      "term": "look",
+      "normalizedTerm": "look",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "看；看起来；外观"
     },
     {
       "term": "loop in",
@@ -4567,6 +5238,20 @@
       "techMeaning": "【任务调度与资源编排】对实时延迟不敏感、可被随时抢占驱逐（preemptible）或放到凌晨低谷期削峰填谷异步跑的后台任务；【工单分诊】影响面极小、已有变通方案或纯锦上添花（P3/P4）的待办项"
     },
     {
+      "term": "luggage",
+      "normalizedTerm": "luggage",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "行李"
+    },
+    {
+      "term": "lunch",
+      "normalizedTerm": "lunch",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "午餐"
+    },
+    {
       "term": "lvgl",
       "normalizedTerm": "lvgl",
       "category": "embedded-ui",
@@ -4579,6 +5264,13 @@
       "category": "code-review",
       "pos": "n.",
       "techMeaning": "魔术数字；硬编码常量（代码中直接出现、缺乏命名解释其业务含义的字面量数值）"
+    },
+    {
+      "term": "mailbox",
+      "normalizedTerm": "mailbox",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "邮箱；信箱"
     },
     {
       "term": "maintainability",
@@ -4607,6 +5299,13 @@
       "category": "code-review",
       "pos": "n.",
       "techMeaning": "主版本号；大版本（SemVer 中第一位 X.y.z，包含不向后兼容的 API 变更或重大架构升级）"
+    },
+    {
+      "term": "make",
+      "normalizedTerm": "make",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "制作；使；安排"
     },
     {
       "term": "manifest",
@@ -4665,6 +5364,20 @@
       "techMeaning": "插入食材内部测芯温的有线/无线传感器（高端烤箱、慢煮机必备配件，UI 需支持目标芯温设定与到位自动停止保温）"
     },
     {
+      "term": "medicine",
+      "normalizedTerm": "medicine",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "药物；医学"
+    },
+    {
+      "term": "meet",
+      "normalizedTerm": "meet",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "见面；遇见"
+    },
+    {
       "term": "meeting minutes",
       "normalizedTerm": "meeting minutes",
       "category": "cross-team-comms",
@@ -4707,11 +5420,25 @@
       "techMeaning": "1. 在 Slack、GitHub PR 或文档中通过 `@用户名` 或 `@组名` 提醒某人关注（`@mention`）；2. 在站会或讨论中顺带提起某个技术点或风险"
     },
     {
+      "term": "menu",
+      "normalizedTerm": "menu",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "菜单"
+    },
+    {
       "term": "merge conflict",
       "normalizedTerm": "merge conflict",
       "category": "code-review",
       "pos": "n.",
       "techMeaning": "Git 代码合并冲突（两个分支同时修改了同一文件的同一块代码或删改冲突，需人工介入裁决保留哪一版）"
+    },
+    {
+      "term": "message",
+      "normalizedTerm": "message",
+      "category": "daily-services",
+      "pos": "n./v.",
+      "techMeaning": "消息；留言；发消息"
     },
     {
       "term": "message queue",
@@ -4761,6 +5488,13 @@
       "category": "project-progress",
       "pos": "n.",
       "techMeaning": "项目阶段性关键节点（如内测完成、架构切流、正式发版等）"
+    },
+    {
+      "term": "milk",
+      "normalizedTerm": "milk",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "牛奶"
     },
     {
       "term": "milk frother",
@@ -4875,6 +5609,13 @@
       "techMeaning": "烘干机滚筒内壁的金属导电条或温湿度探头（实时测衣物接触电阻判断干湿程度，实现“衣干即停”而非傻定时烘焦缩水）"
     },
     {
+      "term": "money",
+      "normalizedTerm": "money",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "钱；金钱"
+    },
+    {
       "term": "monitor",
       "normalizedTerm": "monitor",
       "category": "engineering-verbs",
@@ -4889,11 +5630,25 @@
       "techMeaning": "单体应用 / 巨石架构（所有业务模块都在同一个代码进程中编译部署的架构形态，区别于微服务）"
     },
     {
+      "term": "morning",
+      "normalizedTerm": "morning",
+      "category": "daily-time",
+      "pos": "n.",
+      "techMeaning": "早晨；上午"
+    },
+    {
       "term": "mount",
       "normalizedTerm": "mount",
       "category": "devops-cloud",
       "pos": "v. / n.",
       "techMeaning": "1. （系统与容器）将磁盘卷、Secret 或配置文件挂载到指定目录路径；2. （前端 React/Vue）组件首次渲染挂载到 DOM 树上"
+    },
+    {
+      "term": "move",
+      "normalizedTerm": "move",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "移动；搬家；行动"
     },
     {
       "term": "multi-factor authentication",
@@ -4987,6 +5742,13 @@
       "techMeaning": "NAT 网关（允许 VPC 私有子网中的实例主动访问公网下载更新或调外部 API，同时阻断公网主动连入私有实例的云网络组件）"
     },
     {
+      "term": "need",
+      "normalizedTerm": "need",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "需要；需求"
+    },
+    {
       "term": "negligible",
       "normalizedTerm": "negligible",
       "category": "analytical-nuance",
@@ -4994,11 +5756,32 @@
       "techMeaning": "（内存开销、CPU 损耗、延迟增量、包体积增长或误差率）小到完全可以忽略不计、不会产生实际工程影响的"
     },
     {
+      "term": "neighbor",
+      "normalizedTerm": "neighbor",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "邻居"
+    },
+    {
+      "term": "nervous",
+      "normalizedTerm": "nervous",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "紧张的；不安的"
+    },
+    {
       "term": "network policy",
       "normalizedTerm": "network policy",
       "category": "devops-cloud",
       "pos": "n.",
       "techMeaning": "集群内微分段网络隔离策略（如 K8s NetworkPolicy，精确控制哪些微服务命名空间/Pod 允许互相发起网络连接，践行零信任内网）"
+    },
+    {
+      "term": "new",
+      "normalizedTerm": "new",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "新的；新近的"
     },
     {
       "term": "nit",
@@ -5176,11 +5959,25 @@
       "techMeaning": "数据偏移量（SQL `LIMIT/OFFSET` 分页中跳过的起始行数，或 Kafka 分区消息流中的消费位点编号）"
     },
     {
+      "term": "often",
+      "normalizedTerm": "often",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "经常；常常"
+    },
+    {
       "term": "olap",
       "normalizedTerm": "olap",
       "category": "system-architecture",
       "pos": "abbr.",
       "techMeaning": "联机分析处理（面向海量历史数据多维聚合、趋势洞察与复杂报表查询的工作负载或列式引擎，特点是少频次但单次扫描吞吐极大，如 ClickHouse、Druid、Snowflake）"
+    },
+    {
+      "term": "old",
+      "normalizedTerm": "old",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "旧的；年老的"
     },
     {
       "term": "oltp",
@@ -5232,6 +6029,13 @@
       "techMeaning": "一对一沟通例会（日历与文档中几乎总简写为 `1:1` 或 `1-on-1`：既指每周与直属工程经理聊职业成长、团队卡点与反馈的固定沟通，也指平级工程师之间定期建立默契的一对一交流）"
     },
     {
+      "term": "open",
+      "normalizedTerm": "open",
+      "category": "daily-core",
+      "pos": "v./adj.",
+      "techMeaning": "打开；开放的"
+    },
+    {
       "term": "openapi",
       "normalizedTerm": "openapi",
       "category": "backend-data",
@@ -5272,6 +6076,13 @@
       "category": "system-architecture",
       "pos": "n.",
       "techMeaning": "服务编排，容器编排（由一个中心化的控制器/协调器按预定流程统一调度多个微服务、工作流或容器生命周期）"
+    },
+    {
+      "term": "order",
+      "normalizedTerm": "order",
+      "category": "daily-food",
+      "pos": "v./n.",
+      "techMeaning": "点餐；订购；顺序"
     },
     {
       "term": "orientation",
@@ -5407,6 +6218,13 @@
       "techMeaning": "1.（工程文化与协作）模块归属权与主人翁担当（端到端跟进项目从设计、上线到监控闭环，不推诿）；2.（Rust/C++）内存资源所有权机制"
     },
     {
+      "term": "package",
+      "normalizedTerm": "package",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "包裹；包装；套装"
+    },
+    {
       "term": "pad",
       "normalizedTerm": "pad",
       "category": "engineering-verbs",
@@ -5426,6 +6244,13 @@
       "category": "backend-data",
       "pos": "n.",
       "techMeaning": "接口数据分页（将海量列表结果按页切分返回的机制，常见方案有基于游标的 cursor-based pagination 与基于偏移量的 offset pagination）"
+    },
+    {
+      "term": "pain",
+      "normalizedTerm": "pain",
+      "category": "daily-health",
+      "pos": "n.",
+      "techMeaning": "疼痛；痛苦"
     },
     {
       "term": "pain point",
@@ -5477,6 +6302,20 @@
       "techMeaning": "数据分区（如按月份对 Postgres 大表做时间分区、Kafka Topic 分区，或分布式网络中的“网络分区断连”）"
     },
     {
+      "term": "passport",
+      "normalizedTerm": "passport",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "护照"
+    },
+    {
+      "term": "password",
+      "normalizedTerm": "password",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "密码"
+    },
+    {
       "term": "patch",
       "normalizedTerm": "patch",
       "category": "code-review",
@@ -5489,6 +6328,13 @@
       "category": "code-review",
       "pos": "n.",
       "techMeaning": "修订号；补丁版本（SemVer 中第三位 x.y.Z，仅包含向后兼容的 Bug 修复或安全漏洞修补，不引入新功能）"
+    },
+    {
+      "term": "pay",
+      "normalizedTerm": "pay",
+      "category": "daily-money",
+      "pos": "v.",
+      "techMeaning": "支付；付钱"
     },
     {
       "term": "payload",
@@ -5573,6 +6419,20 @@
       "category": "project-progress",
       "pos": "n.",
       "techMeaning": "分批次/分阶段放量上线（例如按员工内部试用 -> 免费版用户 -> 10% -> 50% -> 企业大客户逐步推进）"
+    },
+    {
+      "term": "phone",
+      "normalizedTerm": "phone",
+      "category": "daily-services",
+      "pos": "n./v.",
+      "techMeaning": "电话；打电话"
+    },
+    {
+      "term": "pillow",
+      "normalizedTerm": "pillow",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "枕头"
     },
     {
       "term": "pilot",
@@ -5736,6 +6596,13 @@
       "techMeaning": "整机允许消耗的电流/瓦数上限（电池穿戴、手持终端与汽车 12V 常电设备开发时，背光亮度、刷新率与动画复杂度必须卡在 `power budget` 内）"
     },
     {
+      "term": "practice",
+      "normalizedTerm": "practice",
+      "category": "daily-learning",
+      "pos": "n./v.",
+      "techMeaning": "练习；实践"
+    },
+    {
       "term": "pragmatic",
       "normalizedTerm": "pragmatic",
       "category": "cross-team-comms",
@@ -5804,6 +6671,13 @@
       "category": "analytical-nuance",
       "pos": "adv.",
       "techMeaning": "在应急排障群分析故障链、解读缺乏注释的陈年代码或预判上游行为时，表达“基于现有迹象合理推测十有八九如此（但诚实标明尚未最终实锤）”的严谨限定副词"
+    },
+    {
+      "term": "price",
+      "normalizedTerm": "price",
+      "category": "daily-shopping",
+      "pos": "n.",
+      "techMeaning": "价格；代价"
     },
     {
       "term": "primary key",
@@ -6016,6 +6890,13 @@
       "techMeaning": "（对排期、需求范围或技术方案提出的）异议、阻力或合理反驳（注意连写为名词，分开写 `push back` 为动词短语）"
     },
     {
+      "term": "put",
+      "normalizedTerm": "put",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "放置；安放"
+    },
+    {
       "term": "pwm",
       "normalizedTerm": "pwm",
       "category": "embedded-ui",
@@ -6042,6 +6923,13 @@
       "category": "backend-data",
       "pos": "n. phr.",
       "techMeaning": "数据库查询执行计划（数据库优化器针对一条 SQL 生成的具体物理执行路径，可通过 `EXPLAIN ANALYZE` 查看是否命中索引、使用了哪种连接算法及扫描行数预估）"
+    },
+    {
+      "term": "question",
+      "normalizedTerm": "question",
+      "category": "daily-learning",
+      "pos": "n./v.",
+      "techMeaning": "问题；提问"
     },
     {
       "term": "quick wash",
@@ -6077,6 +6965,13 @@
       "category": "debugging-incident",
       "pos": "n. phr.",
       "techMeaning": "竞态条件（系统计算结果或状态一致性取决于多个并发线程、异步回调或分布式请求不可控的执行先后交错顺序，典型如“先检查后写入 Check-Then-Act”导致的超卖或状态覆盖）"
+    },
+    {
+      "term": "rain",
+      "normalizedTerm": "rain",
+      "category": "daily-weather",
+      "pos": "n./v.",
+      "techMeaning": "雨；下雨"
     },
     {
       "term": "ramp up",
@@ -6119,6 +7014,13 @@
       "category": "cross-team-comms",
       "pos": "adj.",
       "techMeaning": "1. （工作模式上）被动救火式的（出了故障或被催了才应对）；2. （编程范式中）响应式数据流驱动的（如 Vue Reactive / RxJS）"
+    },
+    {
+      "term": "read",
+      "normalizedTerm": "read",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "阅读；读懂"
     },
     {
       "term": "read replica",
@@ -6168,6 +7070,13 @@
       "category": "cross-team-comms",
       "pos": "n. / v.",
       "techMeaning": "快速复述总结（在长会议结束、Slack 几百楼讨论收尾或新成员中途进会时，用三五句话把刚才敲定的核心结论扼要总结一遍，recapitulate 的缩写）"
+    },
+    {
+      "term": "receipt",
+      "normalizedTerm": "receipt",
+      "category": "daily-shopping",
+      "pos": "n.",
+      "techMeaning": "收据；小票"
     },
     {
       "term": "reconcile",
@@ -6282,11 +7191,25 @@
       "techMeaning": "根因修复与彻底整改（在紧急止血之后，针对暴露出的代码缺陷、安全漏洞或架构隐患所执行的永久性修复与加固行动）"
     },
     {
+      "term": "remember",
+      "normalizedTerm": "remember",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "记得；想起"
+    },
+    {
       "term": "rendering pipeline",
       "normalizedTerm": "rendering pipeline",
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "图形渲染流水线（从 UI 布局测量、指令合批、着色计算、光栅化到最终写入帧缓冲送显的完整端到端链路）"
+    },
+    {
+      "term": "rent",
+      "normalizedTerm": "rent",
+      "category": "daily-home",
+      "pos": "v./n.",
+      "techMeaning": "租；租金"
     },
     {
       "term": "reopen",
@@ -6350,6 +7273,13 @@
       "category": "code-review",
       "pos": "v. phr.",
       "techMeaning": "（在 GitHub/GitLab PR 评审中）退回并要求修改后才能合入（阻断合入的正式评审状态）"
+    },
+    {
+      "term": "reservation",
+      "normalizedTerm": "reservation",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "预订；预约"
     },
     {
       "term": "reserved instance",
@@ -6429,6 +7359,13 @@
       "techMeaning": "响应式网页设计（使用流式网格、弹性布局 Flexbox/Grid 和 CSS 媒体查询，使同一套页面代码平滑适配手机、平板与桌面各种屏幕宽度的设计方案）"
     },
     {
+      "term": "rest",
+      "normalizedTerm": "rest",
+      "category": "daily-health",
+      "pos": "n./v.",
+      "techMeaning": "休息；剩余部分"
+    },
+    {
       "term": "rest api",
       "normalizedTerm": "rest api",
       "category": "backend-data",
@@ -6471,6 +7408,13 @@
       "techMeaning": "失败重试机制（针对网络抖动、`503` 瞬时繁忙或乐观锁冲突等短暂可恢复错误，由调用方或消息队列自动重新发起请求的自愈容错手段）"
     },
     {
+      "term": "return",
+      "normalizedTerm": "return",
+      "category": "daily-shopping",
+      "pos": "v./n.",
+      "techMeaning": "归还；退货；返回"
+    },
+    {
       "term": "reusability",
       "normalizedTerm": "reusability",
       "category": "code-review",
@@ -6511,6 +7455,20 @@
       "category": "backend-data",
       "pos": "v.",
       "techMeaning": "吊销；主动撤销（在令牌、API Key、TLS 证书或员工访问权限尚未自然过期前，主动将其作废停用）"
+    },
+    {
+      "term": "rice",
+      "normalizedTerm": "rice",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "米；米饭"
+    },
+    {
+      "term": "right",
+      "normalizedTerm": "right",
+      "category": "daily-core",
+      "pos": "adj./adv./n.",
+      "techMeaning": "正确的；右边"
     },
     {
       "term": "right-sizing",
@@ -6590,6 +7548,13 @@
       "techMeaning": "（新版本、新特性或配置变更的）灰度放量、分阶段全量上线过程"
     },
     {
+      "term": "room",
+      "normalizedTerm": "room",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "房间；空间"
+    },
+    {
       "term": "root cause",
       "normalizedTerm": "root cause",
       "category": "debugging-incident",
@@ -6639,6 +7604,13 @@
       "techMeaning": "工程经验法则（并非严格数学定律，但在日常架构设计、容量估算或代码拆分中非常管用的实用经验准则）"
     },
     {
+      "term": "run",
+      "normalizedTerm": "run",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "跑；运行；经营"
+    },
+    {
       "term": "run by",
       "normalizedTerm": "run by",
       "category": "cross-team-comms",
@@ -6653,6 +7625,13 @@
       "techMeaning": "运维排障操作手册（针对特定监控告警或常规运维任务编写的步骤化实操指南，直接给出排查看板链接、可复制粘贴的诊断命令、止血步骤及升级联系人）"
     },
     {
+      "term": "sad",
+      "normalizedTerm": "sad",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "难过的；悲伤的"
+    },
+    {
       "term": "saga pattern",
       "normalizedTerm": "saga pattern",
       "category": "system-architecture",
@@ -6665,6 +7644,13 @@
       "category": "backend-data",
       "pos": "n. / v.",
       "techMeaning": "密码学随机盐值（在计算密码哈希前混入的每用户唯一随机字节串，确保即便两个用户设置相同密码，落库的哈希值也截然不同，从而抵御彩虹表攻击）"
+    },
+    {
+      "term": "same",
+      "normalizedTerm": "same",
+      "category": "daily-core",
+      "pos": "adj./pron.",
+      "techMeaning": "相同的；同样的"
     },
     {
       "term": "sandbox",
@@ -6700,6 +7686,20 @@
       "category": "debugging-incident",
       "pos": "n. phr.",
       "techMeaning": "局部合理性验证 / 快速靶向验证（打完某个局部补丁或改动某块逻辑后，针对该特定功能模块快速验证其基本行为符合预期、没出明显低级谬误的窄范围检查）"
+    },
+    {
+      "term": "save",
+      "normalizedTerm": "save",
+      "category": "daily-money",
+      "pos": "v.",
+      "techMeaning": "节省；储存；挽救"
+    },
+    {
+      "term": "say",
+      "normalizedTerm": "say",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "说；表达"
     },
     {
       "term": "sbom",
@@ -6793,6 +7793,13 @@
       "techMeaning": "在数据库热迁移、主备区域容灾切换、跨应用单点登录或前后端路由衔接时过渡得极其丝滑自然，终端用户与上游调用方完全感知不到抖动、闪烁或中断的"
     },
     {
+      "term": "season",
+      "normalizedTerm": "season",
+      "category": "daily-weather",
+      "pos": "n.",
+      "techMeaning": "季节；时期"
+    },
+    {
       "term": "secret management",
       "normalizedTerm": "secret management",
       "category": "devops-cloud",
@@ -6840,6 +7847,13 @@
       "category": "devops-cloud",
       "pos": "adj. / n.",
       "techMeaning": "自愈能力、故障自愈的（如 Kubernetes 通过探针检测到容器死锁或节点失联后，自动重启容器、驱逐并重新调度副本而无需人工介入的能力）"
+    },
+    {
+      "term": "sell",
+      "normalizedTerm": "sell",
+      "category": "daily-shopping",
+      "pos": "v.",
+      "techMeaning": "卖；出售"
     },
     {
       "term": "semantic versioning",
@@ -6961,11 +7975,32 @@
       "techMeaning": "数据库水平分库分片（将海量表数据按某个分片键如 `tenant_id` / `user_id` 拆分存储到多台独立物理数据库实例上）"
     },
     {
+      "term": "shelf",
+      "normalizedTerm": "shelf",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "架子；搁板"
+    },
+    {
       "term": "shelve",
       "normalizedTerm": "shelve",
       "category": "project-progress",
       "pos": "v.",
       "techMeaning": "暂时搁置、封存某个项目或实验方案；（Perforce / JetBrains IDE 版本控制中）把本地未提交改动暂存搁置起来"
+    },
+    {
+      "term": "shop",
+      "normalizedTerm": "shop",
+      "category": "daily-shopping",
+      "pos": "n./v.",
+      "techMeaning": "商店；购物"
+    },
+    {
+      "term": "short",
+      "normalizedTerm": "short",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "短的；矮的；不足的"
     },
     {
       "term": "shout-out",
@@ -7038,6 +8073,13 @@
       "techMeaning": "企业单点登录（普遍简称 SSO，基于 SAML 2.0 或 OIDC 协议对接 Okta、Entra ID / Azure AD、Google Workspace 等企业身份提供商 IdP，让员工登录一次即可访问所有已绑定的公司 SaaS 系统，离职时亦可一键全局断权）"
     },
     {
+      "term": "size",
+      "normalizedTerm": "size",
+      "category": "daily-shopping",
+      "pos": "n.",
+      "techMeaning": "尺寸；尺码"
+    },
+    {
       "term": "skeleton screen",
       "normalizedTerm": "skeleton screen",
       "category": "frontend-product",
@@ -7057,6 +8099,13 @@
       "category": "system-architecture",
       "pos": "abbr.",
       "techMeaning": "服务等级协议（服务商与付费客户签署的具有法律与商业约束力的外部合同承诺，明确规定可用性如 99.95% 或响应时效，以及未达标时的赔付/退费条款）"
+    },
+    {
+      "term": "sleep",
+      "normalizedTerm": "sleep",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "睡觉；睡眠"
     },
     {
       "term": "sleep mode",
@@ -7087,6 +8136,20 @@
       "techMeaning": "服务等级目标（工程与 SRE 团队针对某项核心指标 SLI 设定的内部可靠性量化目标值，例如“30 天滚动窗口内 99.9% 的请求延迟低于 200ms”，通常严于对外 SLA 以留出缓冲）"
     },
     {
+      "term": "slow",
+      "normalizedTerm": "slow",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "慢的；缓慢的"
+    },
+    {
+      "term": "small",
+      "normalizedTerm": "small",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "小的；少量的"
+    },
+    {
       "term": "smart grid",
       "normalizedTerm": "smart grid",
       "category": "home-appliances",
@@ -7113,6 +8176,13 @@
       "category": "cross-team-comms",
       "pos": "v. / n.",
       "techMeaning": "暂缓提醒/临时静默通知（1. 在深度写代码或下班休息时临时暂停 Slack 消息推送；2. 将已知正在维护期的监控告警或低优工单暂时挂起，设定几小时或几天后再重新弹窗提醒）"
+    },
+    {
+      "term": "snow",
+      "normalizedTerm": "snow",
+      "category": "daily-weather",
+      "pos": "n./v.",
+      "techMeaning": "雪；下雪"
     },
     {
       "term": "soak test",
@@ -7148,6 +8218,27 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "通电吸合切换水路/气路/冷媒的三通或两通执行器（咖啡机泄压切换热水蒸汽、洗衣机进水分配盒、冰箱制冰机供水与热泵四通阀均属此类）"
+    },
+    {
+      "term": "sometimes",
+      "normalizedTerm": "sometimes",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "有时候"
+    },
+    {
+      "term": "soon",
+      "normalizedTerm": "soon",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "很快；不久"
+    },
+    {
+      "term": "sorry",
+      "normalizedTerm": "sorry",
+      "category": "daily-social",
+      "pos": "adj.",
+      "techMeaning": "抱歉的；遗憾的"
     },
     {
       "term": "span",
@@ -7297,6 +8388,13 @@
       "techMeaning": "每日站会（Daily Standup，敏捷团队每天 15 分钟同步昨日进展、今日计划与当前卡点的简短例会）"
     },
     {
+      "term": "start",
+      "normalizedTerm": "start",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "开始；起点"
+    },
+    {
       "term": "starvation",
       "normalizedTerm": "starvation",
       "category": "debugging-incident",
@@ -7346,6 +8444,13 @@
       "techMeaning": "静态站点生成（在编译构建阶段预先拉取数据并将所有页面预渲染成静态 HTML/CSS/JS 文件推送至 CDN，从而实现毫秒级响应与极高并发承载的方案，简称 SSG）"
     },
     {
+      "term": "station",
+      "normalizedTerm": "station",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "车站；站点"
+    },
+    {
       "term": "status code",
       "normalizedTerm": "status code",
       "category": "backend-data",
@@ -7386,6 +8491,20 @@
       "category": "debugging-incident",
       "pos": "phr. v.",
       "techMeaning": "单步调试 / 逐行跟踪执行（程序在断点暂停后，使用调试器的 Step Over、Step Into 等控制指令逐语句推进执行流，以观察中间变量状态如何一步步演变）"
+    },
+    {
+      "term": "still",
+      "normalizedTerm": "still",
+      "category": "daily-time",
+      "pos": "adv./adj.",
+      "techMeaning": "仍然；静止的"
+    },
+    {
+      "term": "stop",
+      "normalizedTerm": "stop",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "停止；站点"
     },
     {
       "term": "stop-the-world",
@@ -7479,6 +8598,13 @@
       "techMeaning": "桩函数 / 测试存根（测试或早期骨架开发中，仅返回固定硬编码响应而不含复杂业务逻辑、也不主动校验调用交互的极简替身实现；在 RPC 框架中也指客户端代理存根）"
     },
     {
+      "term": "study",
+      "normalizedTerm": "study",
+      "category": "daily-learning",
+      "pos": "v./n.",
+      "techMeaning": "学习；研究"
+    },
+    {
       "term": "subnet",
       "normalizedTerm": "subnet",
       "category": "devops-cloud",
@@ -7514,6 +8640,13 @@
       "techMeaning": "代码修改建议（特指 PR 评审中提出的重构思路，或 GitHub 支持一键采纳的 `suggestion` 代码块）"
     },
     {
+      "term": "sunny",
+      "normalizedTerm": "sunny",
+      "category": "daily-weather",
+      "pos": "adj.",
+      "techMeaning": "晴朗的；阳光充足的"
+    },
+    {
       "term": "sunset",
       "normalizedTerm": "sunset",
       "category": "engineering-verbs",
@@ -7533,6 +8666,13 @@
       "category": "engineering-verbs",
       "pos": "v.",
       "techMeaning": "有意识地屏蔽编译器/Linter 告警、静默重复的监控告警风暴，或阻止默认行为/非关键日志输出"
+    },
+    {
+      "term": "surprised",
+      "normalizedTerm": "surprised",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "惊讶的"
     },
     {
       "term": "swagger",
@@ -7584,11 +8724,25 @@
       "techMeaning": "（Git 版本）标签（如 `v1.4.0`）；（Docker 镜像）版本标签；或（云资源计费归属）资源标签（如 `env=prod, team=payments`）"
     },
     {
+      "term": "take",
+      "normalizedTerm": "take",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "拿；带；搭乘；花费"
+    },
+    {
       "term": "take offline",
       "normalizedTerm": "take offline",
       "category": "cross-team-comms",
       "pos": "phr. v.",
       "techMeaning": "1.（会议沟通）会后私下单独聊（避免两三个人在全员大会上深抠技术细节耽误大家时间，注意哪怕会后仍在 Zoom/Slack 上聊也叫 take offline！）；2.（运维）将节点摘流下线"
+    },
+    {
+      "term": "talk",
+      "normalizedTerm": "talk",
+      "category": "daily-social",
+      "pos": "v./n.",
+      "techMeaning": "交谈；谈话"
     },
     {
       "term": "tamping",
@@ -7638,6 +8792,13 @@
       "category": "debugging-incident",
       "pos": "n.",
       "techMeaning": "遥测数据 / 观测采集信号（从生产环境服务器、边缘节点或用户终端自动采集并实时回传的日志 Logs、指标 Metrics、调用链 Traces 及客户端诊断事件的总称）"
+    },
+    {
+      "term": "tell",
+      "normalizedTerm": "tell",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "告诉；讲述；辨别"
     },
     {
       "term": "tenant isolation",
@@ -7703,6 +8864,13 @@
       "techMeaning": "纹理合图图集（把几十上百个小图标、按钮背景或字形打包拼进一张大图纹理，大幅减少 GPU 纹理切换和 Draw Call 次数）"
     },
     {
+      "term": "thank",
+      "normalizedTerm": "thank",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "感谢"
+    },
+    {
       "term": "thermal fuse",
       "normalizedTerm": "thermal fuse",
       "category": "home-appliances",
@@ -7736,6 +8904,20 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "自动调节冷暖温度的控制器或机械温控开关（既指墙装智能温控器产品，也指家电内部独立于 MCU 的机械双金属超温保护开关）"
+    },
+    {
+      "term": "think",
+      "normalizedTerm": "think",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "想；认为；思考"
+    },
+    {
+      "term": "thirsty",
+      "normalizedTerm": "thirsty",
+      "category": "daily-food",
+      "pos": "adj.",
+      "techMeaning": "口渴的"
     },
     {
       "term": "thrashing",
@@ -7794,6 +8976,20 @@
       "techMeaning": "RTOS 或 UI 引擎内部心跳时钟频率（如 `1000 Hz` 表示 1 ms 一个 tick，决定延时、动画步进与防抖定时器的最小时间分辨率）"
     },
     {
+      "term": "ticket",
+      "normalizedTerm": "ticket",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "票；罚单"
+    },
+    {
+      "term": "tidy",
+      "normalizedTerm": "tidy",
+      "category": "daily-home",
+      "pos": "adj./v.",
+      "techMeaning": "整洁的；整理"
+    },
+    {
       "term": "tightly coupled",
       "normalizedTerm": "tightly coupled",
       "category": "code-review",
@@ -7850,6 +9046,13 @@
       "techMeaning": "超时控制 / 请求超时报错（网络调用、数据库锁等待或异步任务在预设截止时限内未能完成响应而主动中止报错的保护机制，如 `504 Gateway Timeout`）"
     },
     {
+      "term": "tired",
+      "normalizedTerm": "tired",
+      "category": "daily-health",
+      "pos": "adj.",
+      "techMeaning": "疲倦的；累的"
+    },
+    {
       "term": "tldr",
       "normalizedTerm": "tldr",
       "category": "cross-team-comms",
@@ -7871,11 +9074,25 @@
       "techMeaning": "轻提示通知条（像烤面包机弹出吐司一样在屏幕角落短暂浮现几秒后自动消失的非阻塞式反馈消息条，如“已复制到剪贴板”、“保存成功”）"
     },
     {
+      "term": "today",
+      "normalizedTerm": "today",
+      "category": "daily-time",
+      "pos": "adv./n.",
+      "techMeaning": "今天；如今"
+    },
+    {
       "term": "toggle",
       "normalizedTerm": "toggle",
       "category": "engineering-verbs",
       "pos": "v.",
       "techMeaning": "在两种状态（开/关、明/暗模式、新/旧逻辑）之间来回切换，尤指动态开启或关闭特性开关（feature toggle / feature flag）"
+    },
+    {
+      "term": "tomorrow",
+      "normalizedTerm": "tomorrow",
+      "category": "daily-time",
+      "pos": "adv./n.",
+      "techMeaning": "明天"
     },
     {
       "term": "toolchain",
@@ -7927,6 +9144,13 @@
       "techMeaning": "嵌入式触控面板模块（通常与显示屏贴合为 LCM 模组，走 I2C/SPI 单独报告中断与坐标事件，如 Linux `evdev` / `libinput`）"
     },
     {
+      "term": "towel",
+      "normalizedTerm": "towel",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "毛巾"
+    },
+    {
       "term": "town hall",
       "normalizedTerm": "town hall",
       "category": "cross-team-comms",
@@ -7948,11 +9172,25 @@
       "techMeaning": "技术权衡与取舍（架构设计中在不同质量属性之间做出的有意识交换，如用空间换时间、牺牲强一致性换低延迟与高可用）"
     },
     {
+      "term": "traffic",
+      "normalizedTerm": "traffic",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "交通；车流"
+    },
+    {
       "term": "traffic spike",
       "normalizedTerm": "traffic spike",
       "category": "debugging-incident",
       "pos": "n. phr.",
       "techMeaning": "流量洪峰 / 请求尖峰（因限时抢购、突发社交热点、客户端整点定时重试或恶意爬虫刷接口，导致单位时间请求量在监控图上陡然拉出尖刺的现象）"
+    },
+    {
+      "term": "train",
+      "normalizedTerm": "train",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "火车；列车"
     },
     {
       "term": "transform",
@@ -8046,6 +9284,13 @@
       "techMeaning": "数据截断 / 字符串超长裁切 / 精度丢尾（字符串超出 `VARCHAR(N)` 字段长度限制、64 位整数强转为 32 位、长日志超出采集包上限或浮点数舍去小数位时，尾部数据被强行砍掉的现象）"
     },
     {
+      "term": "try",
+      "normalizedTerm": "try",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "尝试；努力"
+    },
+    {
       "term": "tub clean",
       "normalizedTerm": "tub clean",
       "category": "home-appliances",
@@ -8058,6 +9303,13 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "滚筒式干衣机（分直排式 vented、冷凝式 condenser 和高能效热泵式 heat pump 三大架构，核心控制含正反转防缠绕、湿度传感停机与滤网清理提示）"
+    },
+    {
+      "term": "turn",
+      "normalizedTerm": "turn",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "转动；转弯；轮流"
     },
     {
       "term": "turnkey",
@@ -8116,6 +9368,13 @@
       "techMeaning": "运行在电脑上的嵌入式界面宿主机仿真环境（如 LVGL SDL2 Simulator / Qt Desktop Build，支持快速热迭代、自动化截图回归和多语言走查）"
     },
     {
+      "term": "umbrella",
+      "normalizedTerm": "umbrella",
+      "category": "daily-weather",
+      "pos": "n.",
+      "techMeaning": "雨伞"
+    },
+    {
       "term": "unambiguous",
       "normalizedTerm": "unambiguous",
       "category": "analytical-nuance",
@@ -8163,6 +9422,13 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "【抽象分层】高阶 SDK、ORM 或容器封装层底下真正承载运行的“底层（操作系统内核、TCP 套接字、物理存储引擎或原始字节数组）”；【排障分析】表象报错背后真正的“深层根本症结”"
+    },
+    {
+      "term": "understand",
+      "normalizedTerm": "understand",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "理解；明白"
     },
     {
       "term": "unhandled exception",
@@ -8263,6 +9529,13 @@
       "techMeaning": "真人用户体验可用性测试（邀请真实代表性目标用户对着交互原型或测试包完成指定任务如“尝试导出上月账单并修改收件邮箱”，由用研与产品研发静默观察其在哪一步犹豫、误解文案或找不到入口的定性验证方法）"
     },
     {
+      "term": "use",
+      "normalizedTerm": "use",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "使用"
+    },
+    {
       "term": "user onboarding",
       "normalizedTerm": "user onboarding",
       "category": "frontend-product",
@@ -8282,6 +9555,13 @@
       "category": "frontend-product",
       "pos": "n. phr.",
       "techMeaning": "敏捷用户故事（从终端用户视角出发描述需求的轻量级工单格式，经典模板为“As a <角色>, I want <操作>, so that <业务价值>”）"
+    },
+    {
+      "term": "usually",
+      "normalizedTerm": "usually",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "通常；一般"
     },
     {
       "term": "utility",
@@ -8331,6 +9611,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "矢量图（如 SVG/Lottie/Path 曲线，缩放不失真且体积小，但在无硬件矢量引擎 VGLite 的 MCU 上实时栅格化较吃 CPU）"
+    },
+    {
+      "term": "vegetable",
+      "normalizedTerm": "vegetable",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "蔬菜"
     },
     {
       "term": "velocity",
@@ -8445,6 +9732,13 @@
       "techMeaning": "1.（跨团队协作）信息知晓度/曝光同步（让管理层或相关团队看清某项目的进展与风险）；2.（系统监控）系统运行指标的可观测洞察度；3.（代码/UI）成员访问修饰符或元素可见性"
     },
     {
+      "term": "visit",
+      "normalizedTerm": "visit",
+      "category": "daily-social",
+      "pos": "v./n.",
+      "techMeaning": "拜访；参观"
+    },
+    {
       "term": "vsync",
       "normalizedTerm": "vsync",
       "category": "embedded-ui",
@@ -8466,6 +9760,20 @@
       "techMeaning": "安全漏洞扫描（利用 Trivy、Snyk、Wiz 等工具对容器镜像、开源依赖及基础设施配置进行的自动化 CVE 安全检测）"
     },
     {
+      "term": "wait",
+      "normalizedTerm": "wait",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "等；等待"
+    },
+    {
+      "term": "wake",
+      "normalizedTerm": "wake",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "醒来；唤醒"
+    },
+    {
       "term": "wake-up",
       "normalizedTerm": "wake-up",
       "category": "embedded-ui",
@@ -8473,11 +9781,32 @@
       "techMeaning": "从休眠/息屏状态快速恢复亮屏响应（常考核唤醒源配置如按键/抬腕/触控/CAN 报文，以及 `wake-up latency` 唤醒亮屏耗时）"
     },
     {
+      "term": "walk",
+      "normalizedTerm": "walk",
+      "category": "daily-core",
+      "pos": "v./n.",
+      "techMeaning": "走路；散步"
+    },
+    {
       "term": "walk through",
       "normalizedTerm": "walk through",
       "category": "cross-team-comms",
       "pos": "phr. v.",
       "techMeaning": "带着过一遍/逐步串讲（共享屏幕带着团队一步步讲解复杂 PR 代码、架构设计文档、复现路径或新功能演示；名词合写为 walkthrough）"
+    },
+    {
+      "term": "wallet",
+      "normalizedTerm": "wallet",
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "钱包"
+    },
+    {
+      "term": "want",
+      "normalizedTerm": "want",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "想要；希望"
     },
     {
       "term": "war room",
@@ -8501,6 +9830,13 @@
       "techMeaning": "系统预热（新实例刚启动或大促切流前，预先加载热点缓存数据、建立连接池或触发 JIT 编译，防止瞬时真实大流量把未预热实例打崩）"
     },
     {
+      "term": "wash",
+      "normalizedTerm": "wash",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "洗；清洗"
+    },
+    {
       "term": "wash cycle",
       "normalizedTerm": "wash cycle",
       "category": "home-appliances",
@@ -8520,6 +9856,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "硬件/软件看门狗定时器（简称 **WDT**，若 UI 线程或系统死锁超过超时时间未“喂狗”，会自动触发整机硬复位防止设备永远卡死在黑屏/白屏）"
+    },
+    {
+      "term": "water",
+      "normalizedTerm": "water",
+      "category": "daily-food",
+      "pos": "n./v.",
+      "techMeaning": "水；浇水"
     },
     {
       "term": "water hardness",
@@ -8543,6 +9886,20 @@
       "techMeaning": "现代嵌入式 Linux 显示协议（全面替代陈旧的 X11，常配合 Weston 合成器与 QtWayland 管理多进程窗口与车载仪表/中控显示）"
     },
     {
+      "term": "wear",
+      "normalizedTerm": "wear",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "穿；戴；磨损"
+    },
+    {
+      "term": "weather",
+      "normalizedTerm": "weather",
+      "category": "daily-weather",
+      "pos": "n.",
+      "techMeaning": "天气"
+    },
+    {
       "term": "web worker",
       "normalizedTerm": "web worker",
       "category": "frontend-product",
@@ -8555,6 +9912,20 @@
       "category": "system-architecture",
       "pos": "n.",
       "techMeaning": "Webhook 反向回调接口（第三方或上游系统在特定事件发生时，主动向预设 URL 发起 HTTP POST 推送通知的机制）"
+    },
+    {
+      "term": "weekend",
+      "normalizedTerm": "weekend",
+      "category": "daily-time",
+      "pos": "n.",
+      "techMeaning": "周末"
+    },
+    {
+      "term": "welcome",
+      "normalizedTerm": "welcome",
+      "category": "daily-social",
+      "pos": "adj./v.",
+      "techMeaning": "受欢迎的；欢迎"
     },
     {
       "term": "whiteboard",
@@ -8583,6 +9954,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "嵌入式 UI 基础控件（按钮、滑块、旋钮盘、进度条、仪表表盘等可复用可视化交互组件，如 Qt Widgets / LVGL widgets）"
+    },
+    {
+      "term": "wind",
+      "normalizedTerm": "wind",
+      "category": "daily-weather",
+      "pos": "n.",
+      "techMeaning": "风；气流"
     },
     {
       "term": "wip",
@@ -8620,6 +9998,13 @@
       "techMeaning": "集群工作计算节点（Kubernetes 等分布式集群中实际承载和运行业务应用 Pod 容器的底层虚拟机如 EC2 或物理机，运行着 `kubelet` 和容器运行时，受控制面 Control Plane 统一调度管理）"
     },
     {
+      "term": "worried",
+      "normalizedTerm": "worried",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "担心的"
+    },
+    {
       "term": "wrap up",
       "normalizedTerm": "wrap up",
       "category": "project-progress",
@@ -8641,11 +10026,39 @@
       "techMeaning": "北美市场洗衣机/烘干机对结束阶段周期性无热翻滚防起皱功能的标准营销与 UI 名称（对应欧式 `anti-crease`）"
     },
     {
+      "term": "write",
+      "normalizedTerm": "write",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "写；书写"
+    },
+    {
+      "term": "wrong",
+      "normalizedTerm": "wrong",
+      "category": "daily-core",
+      "pos": "adj.",
+      "techMeaning": "错误的；不对的"
+    },
+    {
       "term": "xss",
       "normalizedTerm": "xss",
       "category": "backend-data",
       "pos": "abbr.",
       "techMeaning": "XSS 跨站脚本攻击（为避免与样式表 CSS 重名而缩写为 XSS，指应用未正确转义或清洗不可信数据就渲染进网页 DOM，导致恶意 JavaScript 在受害用户浏览器上下文中执行并窃取会话或代发操作）"
+    },
+    {
+      "term": "yesterday",
+      "normalizedTerm": "yesterday",
+      "category": "daily-time",
+      "pos": "adv./n.",
+      "techMeaning": "昨天"
+    },
+    {
+      "term": "yet",
+      "normalizedTerm": "yet",
+      "category": "daily-time",
+      "pos": "adv.",
+      "techMeaning": "还；尚；已经"
     },
     {
       "term": "z-order",

@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { MEETING_TURN_LIMIT, meetingMessages, parseMeetingFeedback, validateMeetingRequest } from './src/utils/meetingCoach.ts';
 
 const SYSTEM_PROMPT = `You are an expert American Staff Software Engineer (with deep embedded software UI/HMI and smart home appliances experience — coffee machines, washing machines, dryers, heat pumps, and kitchen appliances) and bilingual English communication coach helping a Chinese software engineer communicate naturally with US/international colleagues about software development, embedded UI/HMI, smart appliances, code reviews, system architecture, and project progress.
 
@@ -238,6 +239,52 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
         } catch (err) {
           const message = err instanceof Error ? err.message : '未知错误';
           sendJson(res, 500, { error: `查词解析异常: ${message}` });
+        }
+        return;
+      }
+
+      if (url === '/api/deepseek/meeting' && req.method === 'POST') {
+        try {
+          const body = await readJsonBody(req);
+          const { scenario, turns } = validateMeetingRequest(body);
+          const clientKey = String(body.apiKey ?? '').trim();
+          const apiKey = clientKey || (env.DEEPSEEK_API_KEY || process.env.DEEPSEEK_API_KEY || '').trim();
+          if (!apiKey) {
+            sendJson(res, 401, { error: '尚未配置 DeepSeek API Key。请打开设置或使用离线练习。' });
+            return;
+          }
+          const official = 'https://api.deepseek.com';
+          const configured = (env.DEEPSEEK_BASE_URL || official).replace(/\/+$/, '');
+          const requested = String(body.baseUrl ?? official).trim().replace(/\/+$/, '');
+          // Never send the server's key to a URL supplied by a client.
+          const baseUrl = clientKey ? requested : configured;
+          if (baseUrl !== official && baseUrl !== configured) {
+            sendJson(res, 400, { error: '会议训练仅使用 DeepSeek 官方或服务端配置的 API 地址。请在 .env.local 中配置自定义服务地址。' });
+            return;
+          }
+          const model = String(body.model ?? '').trim() || env.DEEPSEEK_MODEL || 'deepseek-chat';
+          const llmResp = await fetch(baseUrl + '/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+            body: JSON.stringify({
+              model,
+              temperature: 0.4,
+              response_format: { type: 'json_object' },
+              messages: meetingMessages(scenario, turns),
+            }),
+            signal: AbortSignal.timeout(40000),
+          });
+          if (!llmResp.ok) {
+            sendJson(res, llmResp.status, { error: 'DeepSeek 会议请求失败 (HTTP ' + llmResp.status + ')，请检查配置或稍后重试。' });
+            return;
+          }
+          const completion = await llmResp.json() as { choices?: { message?: { content?: string } }[] };
+          const content = completion.choices?.[0]?.message?.content;
+          if (!content) throw new Error('DeepSeek 返回内容为空');
+          const result = parseMeetingFeedback(JSON.parse(content), turns.length === MEETING_TURN_LIMIT);
+          sendJson(res, 200, { result });
+        } catch {
+          sendJson(res, 502, { error: '会议训练暂时无法取得有效反馈，请重试或切换为离线练习。' });
         }
         return;
       }

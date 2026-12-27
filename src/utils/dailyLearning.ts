@@ -1,4 +1,3 @@
-import type { CommunicationPattern } from '../types/phrases';
 import { isEverydayCategory, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
 export type LearningTrack = 'everyday' | 'professional' | 'mixed';
 import { isWordDueForReview } from './srs.ts';
@@ -12,6 +11,7 @@ export interface DailyProgress {
   words: string[];
   phrases: string[];
   meetings: string[];
+  scenarios: string[];
 }
 
 export function localDay(date = new Date()): string {
@@ -19,7 +19,7 @@ export function localDay(date = new Date()): string {
 }
 
 export function emptyDailyProgress(date = localDay()): DailyProgress {
-  return { date, words: [], phrases: [], meetings: [] };
+  return { date, words: [], phrases: [], meetings: [], scenarios: [] };
 }
 
 function ids(value: unknown): string[] {
@@ -31,7 +31,7 @@ export function parseDailyProgress(raw: string | null, date = localDay()): Daily
   try {
     const data = JSON.parse(raw) as Partial<DailyProgress>;
     if (data.date !== date) return emptyDailyProgress(date);
-    return { date, words: ids(data.words), phrases: ids(data.phrases), meetings: ids(data.meetings) };
+    return { date, words: ids(data.words), phrases: ids(data.phrases), meetings: ids(data.meetings), scenarios: ids(data.scenarios) };
   } catch {
     return emptyDailyProgress(date);
   }
@@ -54,7 +54,7 @@ export function persistDailyProgress(progress: DailyProgress): boolean {
   }
 }
 
-export function recordDailyCompletion(progress: DailyProgress, kind: 'words' | 'phrases' | 'meetings', id: string): DailyProgress {
+export function recordDailyCompletion(progress: DailyProgress, kind: 'words' | 'phrases' | 'meetings' | 'scenarios', id: string): DailyProgress {
   return { ...progress, [kind]: [...new Set([...progress[kind], id])] };
 }
 
@@ -76,11 +76,9 @@ export function dailyWordQueue(entries: WordEntry[], saved: SavedWordRecord[], p
   const unsaved = entries.filter((entry) => !savedKeys.has(entry.normalizedTerm));
   const detailedEveryday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category) && entry.detailLevel !== 'reference'), progress.date);
   const referenceEveryday = dayRotation(unsaved.filter((entry) => isEverydayCategory(entry.category) && entry.detailLevel === 'reference'), progress.date);
-  const everyday: WordEntry[] = [];
-  for (let i = 0; i < Math.max(detailedEveryday.length, referenceEveryday.length); i++) {
-    if (detailedEveryday[i]) everyday.push(detailedEveryday[i]);
-    if (referenceEveryday[i]) everyday.push(referenceEveryday[i]);
-  }
+  // Prioritize full cards so ordinary study is about using words in context.
+  // Reference-only words remain available for lookup and as a fallback.
+  const everyday = [...detailedEveryday, ...referenceEveryday];
   const professional = dayRotation(unsaved.filter((entry) => !isEverydayCategory(entry.category)), progress.date);
   const fresh: WordEntry[] = [];
   if (track === 'mixed') {
@@ -103,7 +101,7 @@ export function dailyWordQueue(entries: WordEntry[], saved: SavedWordRecord[], p
   return result;
 }
 
-export function dailyPhraseQueue(patterns: CommunicationPattern[], savedIds: string[], progress: DailyProgress): CommunicationPattern[] {
+export function dailyPhraseQueue<T extends { id: string }>(patterns: T[], savedIds: string[], progress: DailyProgress): T[] {
   const remaining = Math.max(0, DAILY_PHRASE_GOAL - progress.phrases.length);
   const done = new Set(progress.phrases);
   const favorites = new Set(savedIds);

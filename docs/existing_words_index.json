@@ -1,6 +1,6 @@
 {
-  "totalCount": 6237,
-  "generatedAt": "2026-12-26T12:48:22.893Z",
+  "totalCount": 6273,
+  "generatedAt": "2026-12-27T07:09:23.486Z",
   "categories": {
     "embedded-ui": 120,
     "home-appliances": 90,
@@ -14,22 +14,22 @@
     "frontend-product": 96,
     "engineering-verbs": 99,
     "analytical-nuance": 100,
-    "daily-core": 65,
-    "daily-time": 15,
-    "daily-home": 15,
-    "daily-food": 15,
-    "daily-shopping": 10,
-    "daily-transport": 10,
-    "daily-social": 10,
-    "daily-health": 10,
-    "daily-feelings": 10,
-    "daily-money": 10,
-    "daily-weather": 10,
-    "daily-services": 10,
-    "daily-learning": 10,
-    "daily-reference-basic": 1718,
-    "daily-reference-common": 1245,
-    "daily-reference-extended": 1837
+    "daily-core": 89,
+    "daily-time": 25,
+    "daily-home": 24,
+    "daily-food": 26,
+    "daily-shopping": 18,
+    "daily-transport": 19,
+    "daily-social": 19,
+    "daily-health": 16,
+    "daily-feelings": 16,
+    "daily-money": 17,
+    "daily-weather": 15,
+    "daily-services": 18,
+    "daily-learning": 18,
+    "daily-reference-basic": 1666,
+    "daily-reference-common": 1220,
+    "daily-reference-extended": 1830
   },
   "terms": [
     {
@@ -216,10 +216,9 @@
     {
       "term": "accept",
       "normalizedTerm": "accept",
-      "category": "daily-reference-common",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 接受, 承认, 同意, 相信, 赞成, 承担, 承兑, 采纳, 接纳, 容忍；vi. 同意",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "接受；认可"
     },
     {
       "term": "acceptable",
@@ -884,10 +883,9 @@
     {
       "term": "afford",
       "normalizedTerm": "afford",
-      "category": "daily-reference-basic",
-      "pos": "vt.",
-      "techMeaning": "vt. 买得起, 足以, 给予",
-      "detailLevel": "reference"
+      "category": "daily-money",
+      "pos": "v.",
+      "techMeaning": "负担得起；有余力做"
     },
     {
       "term": "affordance",
@@ -993,6 +991,13 @@
       "pos": "n.",
       "techMeaning": "n. 极大的痛苦, 挣扎",
       "detailLevel": "reference"
+    },
+    {
+      "term": "agree",
+      "normalizedTerm": "agree",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "同意；一致"
     },
     {
       "term": "agreeable",
@@ -1211,10 +1216,9 @@
     {
       "term": "allergy",
       "normalizedTerm": "allergy",
-      "category": "daily-reference-extended",
+      "category": "daily-health",
       "pos": "n.",
-      "techMeaning": "n. 变应性, 反感, 厌恶",
-      "detailLevel": "reference"
+      "techMeaning": "过敏；过敏反应"
     },
     {
       "term": "alleviate",
@@ -1258,10 +1262,9 @@
     {
       "term": "allow",
       "normalizedTerm": "allow",
-      "category": "daily-reference-common",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 允许, 同意给予, 承认；vi. 容许, 猜想",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "允许；留出（时间）"
     },
     {
       "term": "allowance",
@@ -1797,10 +1800,9 @@
     {
       "term": "anxious",
       "normalizedTerm": "anxious",
-      "category": "daily-reference-common",
+      "category": "daily-feelings",
       "pos": "adj.",
-      "techMeaning": "a. 忧虑的, 发愁的, 渴望的",
-      "detailLevel": "reference"
+      "techMeaning": "焦虑的；担忧的；急切的"
     },
     {
       "term": "anyhow",
@@ -1883,10 +1885,9 @@
     {
       "term": "apologize",
       "normalizedTerm": "apologize",
-      "category": "daily-reference-common",
-      "pos": "vi.",
-      "techMeaning": "vi. 道歉, 辩解",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "道歉"
     },
     {
       "term": "apostrophe",
@@ -2018,10 +2019,9 @@
     {
       "term": "appreciate",
       "normalizedTerm": "appreciate",
-      "category": "daily-reference-basic",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 赏识, 鉴别, 为...而感激, 领会, 欣赏；vi. 增值, 涨价",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "感谢；欣赏；理解价值"
     },
     {
       "term": "apprehension",
@@ -3043,10 +3043,9 @@
     {
       "term": "available",
       "normalizedTerm": "available",
-      "category": "daily-reference-basic",
+      "category": "daily-shopping",
       "pos": "adj.",
-      "techMeaning": "a. 可利用的, 可获得的, 有效的",
-      "detailLevel": "reference"
+      "techMeaning": "有货的；可获得的；有空的"
     },
     {
       "term": "avalanche",
@@ -4516,10 +4515,9 @@
     {
       "term": "boil",
       "normalizedTerm": "boil",
-      "category": "daily-reference-basic",
-      "pos": "n. v.",
-      "techMeaning": "n. 煮沸, 沸腾, 疖；v. 煮沸, 激动",
-      "detailLevel": "reference"
+      "category": "daily-food",
+      "pos": "v.; n.",
+      "techMeaning": "煮沸；水煮"
     },
     {
       "term": "boiler",
@@ -4741,6 +4739,13 @@
       "pos": "adj.",
       "techMeaning": "a. 天生的；bear的过去分词",
       "detailLevel": "reference"
+    },
+    {
+      "term": "borrow",
+      "normalizedTerm": "borrow",
+      "category": "daily-money",
+      "pos": "v.",
+      "techMeaning": "借入；借用"
     },
     {
       "term": "boss",
@@ -5727,10 +5732,9 @@
     {
       "term": "calendar",
       "normalizedTerm": "calendar",
-      "category": "daily-reference-extended",
-      "pos": "n. vt.",
-      "techMeaning": "n. 日历, 日程表；vt. 列入表中",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "n.",
+      "techMeaning": "日历；日程表"
     },
     {
       "term": "call",
@@ -5739,6 +5743,13 @@
       "pos": "n. vt. vi.",
       "techMeaning": "n. 呼叫, 访问, 打电话, 号召, 召集, 要求；vt. 呼叫, 召集, 打电话；vi. 叫喊, 访问, 叫牌",
       "detailLevel": "reference"
+    },
+    {
+      "term": "calm",
+      "normalizedTerm": "calm",
+      "category": "daily-feelings",
+      "pos": "adj.; v.; n.",
+      "techMeaning": "平静的；使平静"
     },
     {
       "term": "calorie",
@@ -5805,10 +5816,9 @@
     {
       "term": "cancel",
       "normalizedTerm": "cancel",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 取消, 撤消, 盖销(邮票)；vt. 取消, 删去, 抵销, 盖销；vi. 相互抵销",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "v.",
+      "techMeaning": "取消"
     },
     {
       "term": "cancer",
@@ -6101,10 +6111,9 @@
     {
       "term": "cashier",
       "normalizedTerm": "cashier",
-      "category": "daily-reference-extended",
+      "category": "daily-shopping",
       "pos": "n.",
-      "techMeaning": "n. 出纳员",
-      "detailLevel": "reference"
+      "techMeaning": "收银员"
     },
     {
       "term": "cassette",
@@ -6172,10 +6181,9 @@
     {
       "term": "catch",
       "normalizedTerm": "catch",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 捕捉, 陷阱, 捕捉之物, 抓, 拉手；vt. 捕捉, 赶上, 感染, 听清楚；vi. 抓住, 燃着",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "接住；赶上；听清；感染"
     },
     {
       "term": "category",
@@ -6597,10 +6605,16 @@
     {
       "term": "charge",
       "normalizedTerm": "charge",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 指控, 费用, 冲锋, 电荷, 炸药, 主管, 被托管人, 命令；vt. 控诉, 加罪于, 使充满, 使充电, 使承担；vi. 冲锋, 要价, 收费",
-      "detailLevel": "reference"
+      "category": "daily-money",
+      "pos": "v.; n.",
+      "techMeaning": "收费；费用；充电"
+    },
+    {
+      "term": "charger",
+      "normalizedTerm": "charger",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "充电器"
     },
     {
       "term": "charity",
@@ -6668,10 +6682,9 @@
     {
       "term": "check",
       "normalizedTerm": "check",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 检查, 支票, 阻止物, 寄物牌, 象棋中将军；vt. 检查, 阻止, 核对, 寄存, 托运；vi. 逐项相符, 开支票",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "检查；确认；账单（美式）"
     },
     {
       "term": "checklist",
@@ -6679,6 +6692,13 @@
       "category": "project-progress",
       "pos": "n.",
       "techMeaning": "（发版上线、PR 提交、安全审计或新人入职的）标准化逐项核对清单"
+    },
+    {
+      "term": "checkout",
+      "normalizedTerm": "checkout",
+      "category": "daily-shopping",
+      "pos": "n.",
+      "techMeaning": "结账处；结账流程"
     },
     {
       "term": "checkpoint",
@@ -7385,10 +7405,9 @@
     {
       "term": "clinic",
       "normalizedTerm": "clinic",
-      "category": "daily-reference-basic",
+      "category": "daily-health",
       "pos": "n.",
-      "techMeaning": "n. 诊所, 临床教学",
-      "detailLevel": "reference"
+      "techMeaning": "诊所；门诊"
     },
     {
       "term": "clip",
@@ -8754,10 +8773,9 @@
     {
       "term": "confirm",
       "normalizedTerm": "confirm",
-      "category": "daily-reference-basic",
-      "pos": "vt.",
-      "techMeaning": "vt. 证实, 确定, 批准, 使巩固",
-      "detailLevel": "reference"
+      "category": "daily-services",
+      "pos": "v.",
+      "techMeaning": "确认；证实"
     },
     {
       "term": "confirmation",
@@ -8789,6 +8807,13 @@
       "pos": "vt.",
       "techMeaning": "vt. 使混乱, 使狼狈, 使困惑",
       "detailLevel": "reference"
+    },
+    {
+      "term": "confused",
+      "normalizedTerm": "confused",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "困惑的；不明白的"
     },
     {
       "term": "confusion",
@@ -8841,10 +8866,9 @@
     {
       "term": "connection",
       "normalizedTerm": "connection",
-      "category": "daily-reference-common",
+      "category": "daily-services",
       "pos": "n.",
-      "techMeaning": "n. 连接, 关系, 前后关系",
-      "detailLevel": "reference"
+      "techMeaning": "连接；联系；转乘"
     },
     {
       "term": "connection pool",
@@ -9147,10 +9171,9 @@
     {
       "term": "contact",
       "normalizedTerm": "contact",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 联系, 交际, 熟人, 接触；vi. 接触, 联系；vt. 使接触",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.; n.",
+      "techMeaning": "联系；联系人；接触"
     },
     {
       "term": "contain",
@@ -9456,10 +9479,9 @@
     {
       "term": "conversation",
       "normalizedTerm": "conversation",
-      "category": "daily-reference-basic",
+      "category": "daily-social",
       "pos": "n.",
-      "techMeaning": "n. 会话, 说话, 交谈",
-      "detailLevel": "reference"
+      "techMeaning": "交谈；会话"
     },
     {
       "term": "conversely",
@@ -9529,6 +9551,13 @@
       "category": "analytical-nuance",
       "pos": "adj.",
       "techMeaning": "（祖传面条代码、层层嵌套的条件分支、绕了七八道弯的数据流或奇葩审批流程）由于历史打补丁叠加或过度抽象，导致控制流九曲十八弯、让人读得头皮发麻的（`straightforward` 的最佳反义词）"
+    },
+    {
+      "term": "cook",
+      "normalizedTerm": "cook",
+      "category": "daily-food",
+      "pos": "v.; n.",
+      "techMeaning": "烹饪；做饭；厨师"
     },
     {
       "term": "cookie",
@@ -9756,10 +9785,9 @@
     {
       "term": "cost",
       "normalizedTerm": "cost",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 代价, 价值, 费用；vi. 花费；vt. 使失去, 值, 使花费",
-      "detailLevel": "reference"
+      "category": "daily-money",
+      "pos": "v.; n.",
+      "techMeaning": "花费；成本；价格"
     },
     {
       "term": "cost optimization",
@@ -9810,10 +9838,9 @@
     {
       "term": "couch",
       "normalizedTerm": "couch",
-      "category": "daily-reference-extended",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 长沙发, 睡椅, 卧榻；vt. 横躺, 表达；vi. 躺下, 蹲伏",
-      "detailLevel": "reference"
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "沙发"
     },
     {
       "term": "cough",
@@ -11074,6 +11101,13 @@
       "techMeaning": "去中心化的（不依赖单一中央协调节点或集中式管控团队，而是将状态存储、决策权或数据所有权分散到多个自治节点或业务域中的架构或治理模式）"
     },
     {
+      "term": "decide",
+      "normalizedTerm": "decide",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "决定；拿定主意"
+    },
+    {
       "term": "decimal",
       "normalizedTerm": "decimal",
       "category": "daily-reference-extended",
@@ -11441,10 +11475,9 @@
     {
       "term": "delay",
       "normalizedTerm": "delay",
-      "category": "daily-reference-basic",
-      "pos": "n. v.",
-      "techMeaning": "n. 耽搁, 迟滞；v. 耽搁, 延迟",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "n.; v.",
+      "techMeaning": "延误；推迟"
     },
     {
       "term": "delay start",
@@ -11549,10 +11582,9 @@
     {
       "term": "delivery",
       "normalizedTerm": "delivery",
-      "category": "daily-reference-basic",
+      "category": "daily-services",
       "pos": "n.",
-      "techMeaning": "n. 递送, 交付, 分娩, 交货, 引渡",
-      "detailLevel": "reference"
+      "techMeaning": "配送；送达"
     },
     {
       "term": "delude",
@@ -11660,10 +11692,9 @@
     {
       "term": "dentist",
       "normalizedTerm": "dentist",
-      "category": "daily-reference-basic",
+      "category": "daily-health",
       "pos": "n.",
-      "techMeaning": "n. 牙科医生",
-      "detailLevel": "reference"
+      "techMeaning": "牙医"
     },
     {
       "term": "deny",
@@ -11707,10 +11738,9 @@
     {
       "term": "departure",
       "normalizedTerm": "departure",
-      "category": "daily-reference-common",
+      "category": "daily-transport",
       "pos": "n.",
-      "techMeaning": "n. 离开, 出发, 违背, 偏离",
-      "detailLevel": "reference"
+      "techMeaning": "出发；离开"
     },
     {
       "term": "depend",
@@ -11868,10 +11898,9 @@
     {
       "term": "describe",
       "normalizedTerm": "describe",
-      "category": "daily-reference-common",
-      "pos": "vt.",
-      "techMeaning": "vt. 描述, 描绘, 画",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "描述；形容"
     },
     {
       "term": "description",
@@ -12005,6 +12034,13 @@
       "pos": "n. prep.",
       "techMeaning": "n. 轻视, 憎恨；prep. 虽然, 尽管",
       "detailLevel": "reference"
+    },
+    {
+      "term": "dessert",
+      "normalizedTerm": "dessert",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "甜点"
     },
     {
       "term": "destination",
@@ -12632,6 +12668,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "disappointed",
+      "normalizedTerm": "disappointed",
+      "category": "daily-feelings",
+      "pos": "adj.",
+      "techMeaning": "失望的"
+    },
+    {
       "term": "disaster",
       "normalizedTerm": "disaster",
       "category": "daily-reference-basic",
@@ -12795,6 +12838,13 @@
       "pos": "n. vi. vt.",
       "techMeaning": "n. 厌恶, 嫌恶；vi. 令人厌恶；vt. 使作呕",
       "detailLevel": "reference"
+    },
+    {
+      "term": "dish",
+      "normalizedTerm": "dish",
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "菜肴；盘碟"
     },
     {
       "term": "dishwasher",
@@ -13265,6 +13315,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "door",
+      "normalizedTerm": "door",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "门；入口"
+    },
+    {
       "term": "door interlock",
       "normalizedTerm": "door interlock",
       "category": "home-appliances",
@@ -13567,10 +13624,9 @@
     {
       "term": "drop",
       "normalizedTerm": "drop",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 滴, 微量, 落下, 空投；vi. 放下, 掉下, 下降；vt. 使滴下, 放下, 丢失, 遗漏",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "掉落；顺路送；下降"
     },
     {
       "term": "drop-off",
@@ -13749,6 +13805,13 @@
       "pos": "n.",
       "techMeaning": "n. 持续时间, 持续",
       "detailLevel": "reference"
+    },
+    {
+      "term": "during",
+      "normalizedTerm": "during",
+      "category": "daily-time",
+      "pos": "prep.",
+      "techMeaning": "在……期间"
     },
     {
       "term": "dust",
@@ -15653,10 +15716,9 @@
     {
       "term": "exchange",
       "normalizedTerm": "exchange",
-      "category": "daily-reference-basic",
-      "pos": "n. v.",
-      "techMeaning": "n. 交换, (电话)交换局, 交换机, 汇兑, 交易所；v. 交换, 交易, 兑换",
-      "detailLevel": "reference"
+      "category": "daily-shopping",
+      "pos": "v.; n.",
+      "techMeaning": "交换；换货；兑换"
     },
     {
       "term": "excited",
@@ -15901,6 +15963,13 @@
       "category": "home-appliances",
       "pos": "n.",
       "techMeaning": "制冷/热泵循环中的节流降压器件（现代变频系统常采用步进电机驱动的电子膨胀阀 **EEV**，由控制固件按过热度实时微调开度）"
+    },
+    {
+      "term": "expect",
+      "normalizedTerm": "expect",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "预料；期待"
     },
     {
       "term": "expectancy",
@@ -16633,10 +16702,9 @@
     {
       "term": "fare",
       "normalizedTerm": "fare",
-      "category": "daily-reference-basic",
-      "pos": "n. vi.",
-      "techMeaning": "n. 费用, 旅客, 食物；vi. 进展, 进步, 经营, 过活",
-      "detailLevel": "reference"
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "车费；票价"
     },
     {
       "term": "farewell",
@@ -16856,10 +16924,9 @@
     {
       "term": "fee",
       "normalizedTerm": "fee",
-      "category": "daily-reference-basic",
-      "pos": "n. vt.",
-      "techMeaning": "n. 费用, 小费, 封地, 所有权；vt. 付费给",
-      "detailLevel": "reference"
+      "category": "daily-money",
+      "pos": "n.",
+      "techMeaning": "费用；手续费；服务费"
     },
     {
       "term": "feed",
@@ -17277,10 +17344,9 @@
     {
       "term": "fit",
       "normalizedTerm": "fit",
-      "category": "daily-reference-basic",
-      "pos": "n. adj. vt. vi.",
-      "techMeaning": "n. 适宜, 合身, 发作, 痉挛；a. 适宜的, 对的, 准备好的；vt. 适合, 安装, 使合身, 使适应, 使合格；vi. 适合, 符合, 合身",
-      "detailLevel": "reference"
+      "category": "daily-shopping",
+      "pos": "v.; adj.",
+      "techMeaning": "合身；装得下；健康的"
     },
     {
       "term": "fitness",
@@ -17524,6 +17590,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "floor",
+      "normalizedTerm": "floor",
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "地板；楼层"
+    },
+    {
       "term": "floors",
       "normalizedTerm": "floors",
       "category": "daily-reference-extended",
@@ -17699,10 +17772,9 @@
     {
       "term": "follow",
       "normalizedTerm": "follow",
-      "category": "daily-reference-common",
-      "pos": "vt. vi. n.",
-      "techMeaning": "vt. 跟随, 沿行, 遵循, 追求；vi. 跟随, 接着；n. 跟随, 追随",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "跟随；遵循；听懂"
     },
     {
       "term": "follow up",
@@ -17782,10 +17854,9 @@
     {
       "term": "forecast",
       "normalizedTerm": "forecast",
-      "category": "daily-reference-basic",
-      "pos": "n. vt.",
-      "techMeaning": "n. 预想, 预测, 预报；vt. 预想, 预测, 预报",
-      "detailLevel": "reference"
+      "category": "daily-weather",
+      "pos": "n.; v.",
+      "techMeaning": "预报；预测"
     },
     {
       "term": "forehead",
@@ -18209,6 +18280,13 @@
       "techMeaning": "封版期、变更冻结期（在黑五网一大促、年终节假日或重大赛事保障期间，除紧急线上故障热修复外禁止一切常规代码发布与架构变更的静默保护期）"
     },
     {
+      "term": "freezing",
+      "normalizedTerm": "freezing",
+      "category": "daily-weather",
+      "pos": "adj.",
+      "techMeaning": "极冷的；冰点附近或以下的"
+    },
+    {
       "term": "freight",
       "normalizedTerm": "freight",
       "category": "daily-reference-extended",
@@ -18273,10 +18351,9 @@
     {
       "term": "fridge",
       "normalizedTerm": "fridge",
-      "category": "daily-reference-basic",
+      "category": "daily-home",
       "pos": "n.",
-      "techMeaning": "n. 电冰箱",
-      "detailLevel": "reference"
+      "techMeaning": "冰箱"
     },
     {
       "term": "friend",
@@ -18335,10 +18412,9 @@
     {
       "term": "fry",
       "normalizedTerm": "fry",
-      "category": "daily-reference-basic",
-      "pos": "n. v.",
-      "techMeaning": "n. 油炸食物, 鱼苗；v. 油炸, 煎",
-      "detailLevel": "reference"
+      "category": "daily-food",
+      "pos": "v.",
+      "techMeaning": "煎；炸；炒"
     },
     {
       "term": "fuel",
@@ -19375,10 +19451,9 @@
     {
       "term": "grateful",
       "normalizedTerm": "grateful",
-      "category": "daily-reference-common",
+      "category": "daily-feelings",
       "pos": "adj.",
-      "techMeaning": "a. 感谢的, 感激的, 令人快意的, 受欢迎的",
-      "detailLevel": "reference"
+      "techMeaning": "感激的"
     },
     {
       "term": "gratitude",
@@ -19916,10 +19991,9 @@
     {
       "term": "happen",
       "normalizedTerm": "happen",
-      "category": "daily-reference-common",
-      "pos": "vi.",
-      "techMeaning": "vi. 发生, 发生, 恰巧",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "发生；碰巧"
     },
     {
       "term": "happiness",
@@ -20845,6 +20919,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "hope",
+      "normalizedTerm": "hope",
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "希望；期望"
+    },
+    {
       "term": "horizon",
       "normalizedTerm": "horizon",
       "category": "daily-reference-common",
@@ -21072,6 +21153,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "humid",
+      "normalizedTerm": "humid",
+      "category": "daily-weather",
+      "pos": "adj.",
+      "techMeaning": "闷湿的；潮湿的（空气）"
+    },
+    {
       "term": "humidity",
       "normalizedTerm": "humidity",
       "category": "daily-reference-extended",
@@ -21135,12 +21223,18 @@
       "detailLevel": "reference"
     },
     {
+      "term": "hurry",
+      "normalizedTerm": "hurry",
+      "category": "daily-time",
+      "pos": "v.; n.",
+      "techMeaning": "赶紧；匆忙"
+    },
+    {
       "term": "hurt",
       "normalizedTerm": "hurt",
-      "category": "daily-reference-common",
-      "pos": "n. v.",
-      "techMeaning": "n. 伤害, 创伤, 损害；v. 伤害, (使)伤心, 危害, 刺痛",
-      "detailLevel": "reference"
+      "category": "daily-health",
+      "pos": "v.",
+      "techMeaning": "疼；弄伤；伤害感情"
     },
     {
       "term": "hybrid cloud",
@@ -21677,10 +21771,9 @@
     {
       "term": "improve",
       "normalizedTerm": "improve",
-      "category": "daily-reference-common",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 改良, 提高...的价值, 改善, 利用；vi. 变得更好, 增加",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "提高；改善"
     },
     {
       "term": "improvement",
@@ -22202,10 +22295,9 @@
     {
       "term": "information",
       "normalizedTerm": "information",
-      "category": "daily-reference-basic",
+      "category": "daily-services",
       "pos": "n.",
-      "techMeaning": "n. 消息, 知识, 通知, 情报, 信息, 问讯处, 起诉",
-      "detailLevel": "reference"
+      "techMeaning": "信息；资料"
     },
     {
       "term": "informative",
@@ -22247,10 +22339,9 @@
     {
       "term": "ingredient",
       "normalizedTerm": "ingredient",
-      "category": "daily-reference-basic",
+      "category": "daily-food",
       "pos": "n.",
-      "techMeaning": "n. 成分, 因素",
-      "detailLevel": "reference"
+      "techMeaning": "食材；成分"
     },
     {
       "term": "ingress",
@@ -23033,10 +23124,9 @@
     {
       "term": "introduce",
       "normalizedTerm": "introduce",
-      "category": "daily-reference-common",
-      "pos": "vt.",
-      "techMeaning": "vt. 介绍, 引入, 采用, 输入",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "介绍；引入"
     },
     {
       "term": "introduction",
@@ -23488,6 +23578,13 @@
       "pos": "n. v.",
       "techMeaning": "n. 轻推, 轻撞, 慢跑；v. 轻推, (使)蹒跚行进, (使)慢跑",
       "detailLevel": "reference"
+    },
+    {
+      "term": "join",
+      "normalizedTerm": "join",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "加入；参加；与……一起"
     },
     {
       "term": "joint",
@@ -24125,10 +24222,9 @@
     {
       "term": "later",
       "normalizedTerm": "later",
-      "category": "daily-reference-common",
-      "pos": "adv.",
-      "techMeaning": "adv. 以后, 随后",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "adv.; adj.",
+      "techMeaning": "稍后；后来；更晚"
     },
     {
       "term": "lateral",
@@ -24508,6 +24604,13 @@
       "pos": "n.",
       "techMeaning": "n. 柠檬, 柠檬树, 柠檬色",
       "detailLevel": "reference"
+    },
+    {
+      "term": "lend",
+      "normalizedTerm": "lend",
+      "category": "daily-money",
+      "pos": "v.",
+      "techMeaning": "借出；借给"
     },
     {
       "term": "lender",
@@ -25064,10 +25167,9 @@
     {
       "term": "location",
       "normalizedTerm": "location",
-      "category": "daily-reference-basic",
+      "category": "daily-services",
       "pos": "n.",
-      "techMeaning": "n. 位置, 场所, 特定区域",
-      "detailLevel": "reference"
+      "techMeaning": "位置；地点"
     },
     {
       "term": "lock",
@@ -25269,10 +25371,9 @@
     {
       "term": "lose",
       "normalizedTerm": "lose",
-      "category": "daily-reference-common",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 遗失, 损失, 丢失, 使失去, 错过, 浪费, 迷失, 使迷路, 输去, 使沉溺于；vi. 受损失, 失败",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "丢失；失去；输掉"
     },
     {
       "term": "loss",
@@ -26154,6 +26255,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "matter",
+      "normalizedTerm": "matter",
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "要紧；有关系；事情"
+    },
+    {
       "term": "matter protocol",
       "normalizedTerm": "matter protocol",
       "category": "home-appliances",
@@ -26203,18 +26311,16 @@
     {
       "term": "meal",
       "normalizedTerm": "meal",
-      "category": "daily-reference-basic",
-      "pos": "n. vi.",
-      "techMeaning": "n. 一餐, 膳食, 粗粉；vi. 进餐",
-      "detailLevel": "reference"
+      "category": "daily-food",
+      "pos": "n.",
+      "techMeaning": "一餐；饭食"
     },
     {
       "term": "mean",
       "normalizedTerm": "mean",
-      "category": "daily-reference-basic",
-      "pos": "adj. vt. vi. n.",
-      "techMeaning": "a. 低劣的, 卑贱的, 简陋的, 吝啬的, 惭愧的, 平均的, 中间的, 普通的；vt. 意谓, 想要, 意欲, 预定；vi. 用意, 有意义；n. 平均数, 中间, 中庸",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; adj.",
+      "techMeaning": "意味着；意指；打算；刻薄的"
     },
     {
       "term": "mean time to recovery",
@@ -27131,6 +27237,13 @@
       "pos": "n. vt. vi.",
       "techMeaning": "n. 雾, 迷蒙, 朦胧不清；vt. 使模糊, 使蒙上雾；vi. 变模糊, 下雾",
       "detailLevel": "reference"
+    },
+    {
+      "term": "mistake",
+      "normalizedTerm": "mistake",
+      "category": "daily-learning",
+      "pos": "n.; v.",
+      "techMeaning": "错误；误认为"
     },
     {
       "term": "mitigate",
@@ -29142,10 +29255,9 @@
     {
       "term": "offer",
       "normalizedTerm": "offer",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 给予(物), 出价, 提议, 意图, 报价；vt. 提供, 出价, 奉献, 试图, 使出现, 演出；vi. 出现, 献祭, 提议, 求婚",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "主动提供；提出；优惠"
     },
     {
       "term": "office",
@@ -31443,10 +31555,9 @@
     {
       "term": "pharmacy",
       "normalizedTerm": "pharmacy",
-      "category": "daily-reference-extended",
+      "category": "daily-health",
       "pos": "n.",
-      "techMeaning": "n. 药房, 配药学, 制药业",
-      "detailLevel": "reference"
+      "techMeaning": "药店；药房"
     },
     {
       "term": "phase",
@@ -31529,10 +31640,9 @@
     {
       "term": "phrase",
       "normalizedTerm": "phrase",
-      "category": "daily-reference-common",
-      "pos": "n. vt.",
-      "techMeaning": "n. 惯用语, 词组, 成语, 措词, 乐句；vt. 用短语表达, 把(乐曲)分成短句",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "n.; v.",
+      "techMeaning": "短语；表达方式；措辞"
     },
     {
       "term": "physical",
@@ -31601,10 +31711,9 @@
     {
       "term": "pick",
       "normalizedTerm": "pick",
-      "category": "daily-reference-basic",
-      "pos": "n. v.",
-      "techMeaning": "n. 精选, 选择, 掘, 精华, 牙签, 鹤嘴锄；v. 摘, 掘, 凿, 挖, 挑选",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "挑选；摘；接人"
     },
     {
       "term": "picture",
@@ -31896,10 +32005,9 @@
     {
       "term": "plan",
       "normalizedTerm": "plan",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 计划, 方案, 策略, 方法, 进度表, 程序表, 平面图, 设计图, 轮廓, 示意图；vt. 计划, 设计, 意欲；vi. 订计划",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "n.; v.",
+      "techMeaning": "计划；打算"
     },
     {
       "term": "planet",
@@ -31976,10 +32084,9 @@
     {
       "term": "platform",
       "normalizedTerm": "platform",
-      "category": "daily-reference-basic",
+      "category": "daily-transport",
       "pos": "n.",
-      "techMeaning": "n. 站台, 月台, 讲台, 论坛, 平台",
-      "detailLevel": "reference"
+      "techMeaning": "站台；平台"
     },
     {
       "term": "platitude",
@@ -32893,10 +33000,9 @@
     {
       "term": "prefer",
       "normalizedTerm": "prefer",
-      "category": "daily-reference-common",
-      "pos": "vt.",
-      "techMeaning": "vt. 宁可, 较喜欢, 提出",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "更喜欢；宁愿"
     },
     {
       "term": "preference",
@@ -33710,6 +33816,13 @@
       "pos": "adj.",
       "techMeaning": "a. 俯伏的, 面向下的, 有...倾向的",
       "detailLevel": "reference"
+    },
+    {
+      "term": "pronounce",
+      "normalizedTerm": "pronounce",
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "发音；正式宣布"
     },
     {
       "term": "proof",
@@ -35060,10 +35173,9 @@
     {
       "term": "reception",
       "normalizedTerm": "reception",
-      "category": "daily-reference-basic",
+      "category": "daily-services",
       "pos": "n.",
-      "techMeaning": "n. 接待, 接受, 招待会",
-      "detailLevel": "reference"
+      "techMeaning": "接待处；接收；欢迎会"
     },
     {
       "term": "recession",
@@ -35076,10 +35188,9 @@
     {
       "term": "recipe",
       "normalizedTerm": "recipe",
-      "category": "daily-reference-extended",
+      "category": "daily-food",
       "pos": "n.",
-      "techMeaning": "n. 食谱, 处方, 秘诀",
-      "detailLevel": "reference"
+      "techMeaning": "食谱；烹饪方法"
     },
     {
       "term": "recipient",
@@ -35427,10 +35538,9 @@
     {
       "term": "refund",
       "normalizedTerm": "refund",
-      "category": "daily-reference-extended",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 偿还；vt. 付还, 偿还借款；vi. 归还, 偿还",
-      "detailLevel": "reference"
+      "category": "daily-shopping",
+      "pos": "n.; v.",
+      "techMeaning": "退款；退还款项"
     },
     {
       "term": "refusal",
@@ -35968,10 +36078,9 @@
     {
       "term": "repair",
       "normalizedTerm": "repair",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 修理, 补救, 修复；vt. 修理, 修补, 补救, 恢复, 补偿；vi. 修理, 修补, 补救, 恢复, 去, 常去, 集合",
-      "detailLevel": "reference"
+      "category": "daily-home",
+      "pos": "v.; n.",
+      "techMeaning": "修理；维修"
     },
     {
       "term": "repatriate",
@@ -35984,10 +36093,9 @@
     {
       "term": "repeat",
       "normalizedTerm": "repeat",
-      "category": "daily-reference-common",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 重复, 反复；vt. 重做, 重复, 复述, 使再现, 复制；vi. 重复",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "v.; n.",
+      "techMeaning": "重复；再说一遍"
     },
     {
       "term": "repeatedly",
@@ -36054,10 +36162,9 @@
     {
       "term": "reply",
       "normalizedTerm": "reply",
-      "category": "daily-reference-common",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 答复, 回答, 答辩；vi. 答复, 回答, 回击, 反响, 答辩；vt. 回答",
-      "detailLevel": "reference"
+      "category": "daily-social",
+      "pos": "v.; n.",
+      "techMeaning": "回复；回答"
     },
     {
       "term": "report",
@@ -36541,6 +36648,13 @@
       "pos": "n.",
       "techMeaning": "n. 限制, 限定, 约束",
       "detailLevel": "reference"
+    },
+    {
+      "term": "restroom",
+      "normalizedTerm": "restroom",
+      "category": "daily-services",
+      "pos": "n.",
+      "techMeaning": "公共洗手间（美式）"
     },
     {
       "term": "result",
@@ -37220,10 +37334,9 @@
     {
       "term": "route",
       "normalizedTerm": "route",
-      "category": "daily-reference-basic",
-      "pos": "n. vt.",
-      "techMeaning": "n. 路径, 途径, 路线；vt. 确定路线, 按规定路线发送",
-      "detailLevel": "reference"
+      "category": "daily-transport",
+      "pos": "n.; v.",
+      "techMeaning": "路线；路径"
     },
     {
       "term": "routine",
@@ -37366,10 +37479,9 @@
     {
       "term": "rush",
       "normalizedTerm": "rush",
-      "category": "daily-reference-common",
-      "pos": "n. vi. vt. adj.",
-      "techMeaning": "n. 匆促, 冲进, 急流, 灯心草；vi. 冲, 奔, 闯, 赶紧, 匆促行事, 涌现；vt. 使冲, 匆忙地做, 突袭, 飞跃, 用灯心草做；a. 紧急的",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "v.; n.",
+      "techMeaning": "匆忙；赶时间；高峰"
     },
     {
       "term": "ruthless",
@@ -37854,10 +37966,9 @@
     {
       "term": "schedule",
       "normalizedTerm": "schedule",
-      "category": "daily-reference-basic",
-      "pos": "n. vt.",
-      "techMeaning": "n. 时间表, 一览表, 计划表, 议事日程；vt. 预定, 编制目录, 制...表, 安排",
-      "detailLevel": "reference"
+      "category": "daily-time",
+      "pos": "n.; v.",
+      "techMeaning": "日程；安排"
     },
     {
       "term": "scheduler",
@@ -38149,10 +38260,9 @@
     {
       "term": "seat",
       "normalizedTerm": "seat",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 座, 座位, 位子, 席位, 所在地；vt. 使坐下, 使就座, 为...设座于, 使就职；vi. 安装在底座上",
-      "detailLevel": "reference"
+      "category": "daily-transport",
+      "pos": "n.; v.",
+      "techMeaning": "座位；使就座"
     },
     {
       "term": "seclude",
@@ -38302,6 +38412,13 @@
       "pos": "vt. vi.",
       "techMeaning": "vt. 寻求, 寻找, 探索, 追求, 搜索, 请求；vi. 寻找, 搜索",
       "detailLevel": "reference"
+    },
+    {
+      "term": "seem",
+      "normalizedTerm": "seem",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "似乎；好像"
     },
     {
       "term": "seemingly",
@@ -38458,6 +38575,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "send",
+      "normalizedTerm": "send",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "发送；寄"
+    },
+    {
       "term": "senior",
       "normalizedTerm": "senior",
       "category": "daily-reference-basic",
@@ -38492,10 +38616,9 @@
     {
       "term": "sentence",
       "normalizedTerm": "sentence",
-      "category": "daily-reference-common",
-      "pos": "n. vt.",
-      "techMeaning": "n. 句子, 命题, 宣判；vt. 宣判, 判决",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "n.; v.",
+      "techMeaning": "句子；判决"
     },
     {
       "term": "sentences",
@@ -38616,10 +38739,9 @@
     {
       "term": "service",
       "normalizedTerm": "service",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. adj.",
-      "techMeaning": "n. 服务, 贡献, 雇佣, 公职, 服役, 功劳, 仪式, 送达, 行政部门；vt. 保养, 维修；a. 武装部队的, 服务性的, 仆人的, 耐用的",
-      "detailLevel": "reference"
+      "category": "daily-services",
+      "pos": "n.; v.",
+      "techMeaning": "服务；公共服务；维修保养"
     },
     {
       "term": "service degradation",
@@ -38799,10 +38921,9 @@
     {
       "term": "shade",
       "normalizedTerm": "shade",
-      "category": "daily-reference-common",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 荫, 阴暗, 遮光物, 灯罩, 帘, 浓淡, 微量, 底纹；vi. 渐变；vt. 使阴暗, 使渐变, 遮蔽, 微减",
-      "detailLevel": "reference"
+      "category": "daily-weather",
+      "pos": "n.; v.",
+      "techMeaning": "阴凉处；阴影；色调"
     },
     {
       "term": "shader",
@@ -38876,10 +38997,9 @@
     {
       "term": "share",
       "normalizedTerm": "share",
-      "category": "daily-reference-common",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 部分, 参与, 一份, 参股, 份额；vt. 均分, 分担, 分享, 分配, 共有；vi. 分享",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "分享；共同使用；份额"
     },
     {
       "term": "sharp",
@@ -39117,12 +39237,18 @@
       "detailLevel": "reference"
     },
     {
+      "term": "show",
+      "normalizedTerm": "show",
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "给……看；展示；演出"
+    },
+    {
       "term": "shower",
       "normalizedTerm": "shower",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 阵雨, 淋浴, 一阵, 展出者, 显示者；vi. 淋浴, 下阵雨；vt. 淋湿, 倾注",
-      "detailLevel": "reference"
+      "category": "daily-home",
+      "pos": "n.; v.",
+      "techMeaning": "淋浴；阵雨"
     },
     {
       "term": "shred",
@@ -39454,10 +39580,9 @@
     {
       "term": "sink",
       "normalizedTerm": "sink",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 藏垢的场所, 沟渠, 污水槽；vi. 下沉, 沉没, 下陷, 减弱, 衰退, 消沉, 堕落, 渗透；vt. 使低落, 使下沉, 陷于, 投入(资金等), 挖掘",
-      "detailLevel": "reference"
+      "category": "daily-home",
+      "pos": "n.; v.",
+      "techMeaning": "水槽；下沉"
     },
     {
       "term": "site",
@@ -39895,6 +40020,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "snack",
+      "normalizedTerm": "snack",
+      "category": "daily-food",
+      "pos": "n.; v.",
+      "techMeaning": "零食；少量加餐"
+    },
+    {
       "term": "snake",
       "normalizedTerm": "snake",
       "category": "daily-reference-common",
@@ -40191,10 +40323,9 @@
     {
       "term": "sore",
       "normalizedTerm": "sore",
-      "category": "daily-reference-basic",
-      "pos": "adj. n.",
-      "techMeaning": "a. 悲伤的, 痛的, 引起痛苦的；n. 痛处, 溃疡, 疮",
-      "detailLevel": "reference"
+      "category": "daily-health",
+      "pos": "adj.; n.",
+      "techMeaning": "疼痛的；酸痛的；痛处"
     },
     {
       "term": "sorry",
@@ -40222,10 +40353,9 @@
     {
       "term": "sound",
       "normalizedTerm": "sound",
-      "category": "daily-reference-basic",
-      "pos": "n. adj. adv. vi.",
-      "techMeaning": "n. 声音, 语音, 吵闹, 声调, 听力范围, 探条, 海峡；a. 健全的, 可靠的, 合理的, 健康的, 彻底的, 资金充实的；adv. 彻底地, 充分地；vi. 发出声音, 回响, 测深, 试探, 听起来",
-      "detailLevel": "reference"
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "听起来；声音"
     },
     {
       "term": "soundproof",
@@ -40514,6 +40644,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "spend",
+      "normalizedTerm": "spend",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "花费；度过"
+    },
+    {
       "term": "spending",
       "normalizedTerm": "spending",
       "category": "daily-reference-extended",
@@ -40535,6 +40672,13 @@
       "category": "embedded-ui",
       "pos": "n.",
       "techMeaning": "高频短距离全双工同步串行总线（广泛用于驱动小型 TFT/OLED 彩屏、外挂 NOR Flash 字库与触控芯片）"
+    },
+    {
+      "term": "spicy",
+      "normalizedTerm": "spicy",
+      "category": "daily-food",
+      "pos": "adj.",
+      "techMeaning": "辛辣的；香料味浓的"
     },
     {
       "term": "spider",
@@ -40624,10 +40768,9 @@
     {
       "term": "split",
       "normalizedTerm": "split",
-      "category": "daily-reference-basic",
-      "pos": "n. adj. vi. vt.",
-      "techMeaning": "n. 劈开, 裂片, 裂缝, 分裂, 派系, 派别, 柳条；a. 劈开的；vi. 分离, 分开, 裂开, 被劈开；vt. 劈开, 切开, 使分裂, 使分离",
-      "detailLevel": "reference"
+      "category": "daily-money",
+      "pos": "v.; n.",
+      "techMeaning": "分开；平分；分摊"
     },
     {
       "term": "split-brain",
@@ -41219,6 +41362,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "stay",
+      "normalizedTerm": "stay",
+      "category": "daily-core",
+      "pos": "v.; n.",
+      "techMeaning": "停留；保持；住宿"
+    },
+    {
       "term": "steadfast",
       "normalizedTerm": "steadfast",
       "category": "daily-reference-extended",
@@ -41441,10 +41591,9 @@
     {
       "term": "stock",
       "normalizedTerm": "stock",
-      "category": "daily-reference-basic",
-      "pos": "n. adj. vt. vi.",
-      "techMeaning": "n. 树干, 祖先, 血统, 原料, 备料, 库存, 牲畜, 股票, 股份, 保留剧目；a. 存货的, 常备的, 平凡的, 普通的, 股票的, 保留剧目的, 繁殖用的；vt. 装把手于, 进货, 备有, 放牧；vi. 出新芽, 备货, 囤积",
-      "detailLevel": "reference"
+      "category": "daily-shopping",
+      "pos": "n.; v.",
+      "techMeaning": "库存；存货"
     },
     {
       "term": "stomach",
@@ -41495,10 +41644,9 @@
     {
       "term": "store",
       "normalizedTerm": "store",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi. adj.",
-      "techMeaning": "n. 商店, 贮藏, 仓库, 备用品, 存储器；vt. 储存, 贮藏, 供给；vi. 贮藏；a. 贮藏的, 现成的",
-      "detailLevel": "reference"
+      "category": "daily-shopping",
+      "pos": "n.; v.",
+      "techMeaning": "商店；储存"
     },
     {
       "term": "stored procedure",
@@ -42020,6 +42168,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "subway",
+      "normalizedTerm": "subway",
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "地铁（美式）；地下通道（英式）"
+    },
+    {
       "term": "succeed",
       "normalizedTerm": "succeed",
       "category": "daily-reference-common",
@@ -42140,6 +42295,13 @@
       "detailLevel": "reference"
     },
     {
+      "term": "suggest",
+      "normalizedTerm": "suggest",
+      "category": "daily-social",
+      "pos": "v.",
+      "techMeaning": "建议；暗示"
+    },
+    {
       "term": "suggestion",
       "normalizedTerm": "suggestion",
       "category": "code-review",
@@ -42173,10 +42335,9 @@
     {
       "term": "suitcase",
       "normalizedTerm": "suitcase",
-      "category": "daily-reference-basic",
+      "category": "daily-transport",
       "pos": "n.",
-      "techMeaning": "n. 手提箱",
-      "detailLevel": "reference"
+      "techMeaning": "行李箱"
     },
     {
       "term": "suite",
@@ -43059,10 +43220,9 @@
     {
       "term": "taste",
       "normalizedTerm": "taste",
-      "category": "daily-reference-common",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 味道, 品味, 味觉, 感受, 体验, 爱好, 审美, 少量；vt. 尝, 察觉...的味道, 体会；vi. 品尝, 察觉味道, 有某种味道",
-      "detailLevel": "reference"
+      "category": "daily-food",
+      "pos": "v.; n.",
+      "techMeaning": "尝；尝起来；味道"
     },
     {
       "term": "tax",
@@ -43083,10 +43243,9 @@
     {
       "term": "taxi",
       "normalizedTerm": "taxi",
-      "category": "daily-reference-basic",
-      "pos": "n. vi. vt.",
-      "techMeaning": "n. 出租车；vi. 乘出租车；vt. 用出租车送",
-      "detailLevel": "reference"
+      "category": "daily-transport",
+      "pos": "n.",
+      "techMeaning": "出租车"
     },
     {
       "term": "tbd",
@@ -43278,10 +43437,9 @@
     {
       "term": "temperature",
       "normalizedTerm": "temperature",
-      "category": "daily-reference-basic",
+      "category": "daily-weather",
       "pos": "n.",
-      "techMeaning": "n. 温度, 发烧, 热度",
-      "detailLevel": "reference"
+      "techMeaning": "温度；体温"
     },
     {
       "term": "temple",
@@ -43922,6 +44080,13 @@
       "category": "project-progress",
       "pos": "n.",
       "techMeaning": "（系统架构中）单位时间内成功处理的请求或数据吞吐量；（看板研发管理中）单位周期内交付完成的工单数量"
+    },
+    {
+      "term": "throw",
+      "normalizedTerm": "throw",
+      "category": "daily-core",
+      "pos": "v.",
+      "techMeaning": "扔；投；丢掉"
     },
     {
       "term": "thumb",
@@ -44742,10 +44907,9 @@
     {
       "term": "transfer",
       "normalizedTerm": "transfer",
-      "category": "daily-reference-basic",
-      "pos": "n. vt. vi.",
-      "techMeaning": "n. 迁移, 移动, 传递, 转让, 转移, 过户, 汇兑, 换车；vt. 使转移, 调转, 调任, 改变, 传递, 转让；vi. 转移, 转学, 转职, 换车",
-      "detailLevel": "reference"
+      "category": "daily-transport",
+      "pos": "v.; n.",
+      "techMeaning": "换乘；转移；转账"
     },
     {
       "term": "transform",
@@ -44797,10 +44961,9 @@
     {
       "term": "translate",
       "normalizedTerm": "translate",
-      "category": "daily-reference-common",
-      "pos": "vt. vi.",
-      "techMeaning": "vt. 翻译, 解释, 转化, 转变为, 调动；vi. 翻译, 被译",
-      "detailLevel": "reference"
+      "category": "daily-learning",
+      "pos": "v.",
+      "techMeaning": "翻译"
     },
     {
       "term": "translation",
@@ -46051,6 +46214,13 @@
       "techMeaning": "取消订阅并清理监听器（在组件卸载 `unmount`、连接断开或生命周期结束时注销事件回调、关闭 WebSocket 频道订阅或释放 RxJS 流句柄，是防范前端与常驻进程内存泄漏的核心收尾动作）"
     },
     {
+      "term": "until",
+      "normalizedTerm": "until",
+      "category": "daily-time",
+      "pos": "prep.; conj.",
+      "techMeaning": "直到……为止"
+    },
+    {
       "term": "untold",
       "normalizedTerm": "untold",
       "category": "daily-reference-extended",
@@ -46131,10 +46301,9 @@
     {
       "term": "upset",
       "normalizedTerm": "upset",
-      "category": "daily-reference-basic",
-      "pos": "adj. vt. vi.",
-      "techMeaning": "a. 弄翻的, 混乱的, 心烦的；vt. 弄翻, 颠覆, 推翻, 打乱, 使不适, 使心烦；vi. 翻倒",
-      "detailLevel": "reference"
+      "category": "daily-feelings",
+      "pos": "adj.; v.",
+      "techMeaning": "不开心的；烦乱的；使难过"
     },
     {
       "term": "upstairs",
@@ -47928,10 +48097,9 @@
     {
       "term": "window",
       "normalizedTerm": "window",
-      "category": "daily-reference-basic",
-      "pos": "n. vt.",
-      "techMeaning": "n. 窗户, 窗子, 窗口；vt. 给...开窗",
-      "detailLevel": "reference"
+      "category": "daily-home",
+      "pos": "n.",
+      "techMeaning": "窗户；窗口"
     },
     {
       "term": "wine",

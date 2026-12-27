@@ -6398,5 +6398,3845 @@
         "zh": "度假出发前我会清空信箱。"
       }
     ]
+  },
+  {
+    "term": "send",
+    "normalizedTerm": "send",
+    "phonetic": "/sɛnd/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "发送；寄",
+    "techMeaning": "发送；寄",
+    "usages": [
+      "send a message 发消息",
+      "send sth to sb 把某物发给某人",
+      "send it back 寄回去"
+    ],
+    "usageNote": "send me the photo 或 send the photo to me；过去式 sent。",
+    "examples": [
+      {
+        "scenario": "约会",
+        "en": "Send me the address when you get there.",
+        "zh": "你到那儿之后把地址发给我。"
+      },
+      {
+        "scenario": "网购",
+        "en": "Can I send this jacket back?",
+        "zh": "我能把这件夹克寄回去吗？"
+      },
+      {
+        "scenario": "家人",
+        "en": "I've already sent Dad the photos.",
+        "zh": "我已经把照片发给爸爸了。"
+      }
+    ]
+  },
+  {
+    "term": "show",
+    "normalizedTerm": "show",
+    "phonetic": "/ʃoʊ/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "给……看；展示；演出",
+    "techMeaning": "给……看；展示；演出",
+    "usages": [
+      "show me how 教我怎么做",
+      "show sb around 带某人参观",
+      "show up 到场"
+    ],
+    "usageNote": "show sb sth 或 show sth to sb；show up 是到场。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "Could you show me where we are on the map?",
+        "zh": "你能在地图上指出我们现在的位置吗？"
+      },
+      {
+        "scenario": "厨房",
+        "en": "I'll show you how to cut an onion.",
+        "zh": "我来教你怎么切洋葱。"
+      },
+      {
+        "scenario": "聚会",
+        "en": "Only three people showed up at first.",
+        "zh": "起初只有三个人到场。"
+      }
+    ]
+  },
+  {
+    "term": "spend",
+    "normalizedTerm": "spend",
+    "phonetic": "/spɛnd/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "花费；度过",
+    "techMeaning": "花费；度过",
+    "usages": [
+      "spend money on 花钱买",
+      "spend time doing 花时间做",
+      "spend the weekend 度过周末"
+    ],
+    "usageNote": "spend + 钱 + on sth；spend + 时间 + doing，不用 to do。过去式 spent。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "I spent too much money on clothes this month.",
+        "zh": "这个月我买衣服花了太多钱。"
+      },
+      {
+        "scenario": "亲子",
+        "en": "We spend an hour reading together every night.",
+        "zh": "我们每晚一起读一小时书。"
+      },
+      {
+        "scenario": "周末",
+        "en": "How did you spend your weekend?",
+        "zh": "你周末怎么过的？"
+      }
+    ]
+  },
+  {
+    "term": "pick",
+    "normalizedTerm": "pick",
+    "phonetic": "/pɪk/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "挑选；摘；接人",
+    "techMeaning": "挑选；摘；接人",
+    "usages": [
+      "pick one 选一个",
+      "pick sb up 接某人",
+      "pick out 挑出"
+    ],
+    "usageNote": "pick up 可指拿起或接人；代词置中 pick him up。",
+    "examples": [
+      {
+        "scenario": "商店",
+        "en": "You can pick any color you like.",
+        "zh": "你可以挑任何喜欢的颜色。"
+      },
+      {
+        "scenario": "接人",
+        "en": "I'll pick you up outside the station.",
+        "zh": "我在车站外面接你。"
+      },
+      {
+        "scenario": "公园",
+        "en": "Please don't pick the flowers.",
+        "zh": "请不要摘花。"
+      }
+    ]
+  },
+  {
+    "term": "drop",
+    "normalizedTerm": "drop",
+    "phonetic": "/drɑp/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "掉落；顺路送；下降",
+    "techMeaning": "掉落；顺路送；下降",
+    "usages": [
+      "drop sth 掉落某物",
+      "drop sb off 顺路送某人",
+      "a drop of water 一滴水"
+    ],
+    "usageNote": "drop sb off 指送到目的地；drop by 是顺路拜访。",
+    "examples": [
+      {
+        "scenario": "居家",
+        "en": "Be careful not to drop your phone.",
+        "zh": "小心别把手机掉了。"
+      },
+      {
+        "scenario": "通勤",
+        "en": "Can you drop me off near the library?",
+        "zh": "你能顺路把我送到图书馆附近吗？"
+      },
+      {
+        "scenario": "天气",
+        "en": "The temperature dropped overnight.",
+        "zh": "气温在夜里下降了。"
+      }
+    ]
+  },
+  {
+    "term": "catch",
+    "normalizedTerm": "catch",
+    "phonetic": "/kætʃ/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "接住；赶上；听清；感染",
+    "techMeaning": "接住；赶上；听清；感染",
+    "usages": [
+      "catch a bus 赶公交",
+      "catch a cold 感冒",
+      "catch what sb said 听清某人所说的话"
+    ],
+    "usageNote": "过去式 caught；没听清说 I didn't catch that。",
+    "examples": [
+      {
+        "scenario": "出行",
+        "en": "We need to leave now to catch the last train.",
+        "zh": "我们得现在出发才能赶上末班车。"
+      },
+      {
+        "scenario": "沟通",
+        "en": "Sorry, I didn't catch your name.",
+        "zh": "不好意思，我没听清你的名字。"
+      },
+      {
+        "scenario": "健康",
+        "en": "I think I caught a cold on the trip.",
+        "zh": "我觉得旅行时感冒了。"
+      }
+    ]
+  },
+  {
+    "term": "lose",
+    "normalizedTerm": "lose",
+    "phonetic": "/luz/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "丢失；失去；输掉",
+    "techMeaning": "丢失；失去；输掉",
+    "usages": [
+      "lose my keys 丢钥匙",
+      "lose track of time 忘了时间",
+      "lose a game 输掉比赛"
+    ],
+    "usageNote": "lose 是动词，loose 是形容词「松的」；过去式 lost。",
+    "examples": [
+      {
+        "scenario": "居家",
+        "en": "I always lose my keys when I'm in a hurry.",
+        "zh": "我着急时总丢钥匙。"
+      },
+      {
+        "scenario": "阅读",
+        "en": "I lost track of time while reading.",
+        "zh": "我看书看得忘了时间。"
+      },
+      {
+        "scenario": "比赛",
+        "en": "It's okay to lose a game once in a while.",
+        "zh": "偶尔输一场比赛没什么。"
+      }
+    ]
+  },
+  {
+    "term": "share",
+    "normalizedTerm": "share",
+    "phonetic": "/ʃɛr/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "分享；共同使用；份额",
+    "techMeaning": "分享；共同使用；份额",
+    "usages": [
+      "share with 与……分享",
+      "share a room 合住一间房",
+      "share a meal 一起吃饭"
+    ],
+    "usageNote": "share sth with sb，不说 share sb sth。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "Would you like to share a dessert?",
+        "zh": "你想一起分一份甜点吗？"
+      },
+      {
+        "scenario": "沟通",
+        "en": "Can you share the link with me?",
+        "zh": "你能把链接发给我吗？"
+      },
+      {
+        "scenario": "旅行",
+        "en": "We shared a room to save money.",
+        "zh": "我们合住一间房来省钱。"
+      }
+    ]
+  },
+  {
+    "term": "follow",
+    "normalizedTerm": "follow",
+    "phonetic": "/ˈfɑloʊ/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "跟随；遵循；听懂",
+    "techMeaning": "跟随；遵循；听懂",
+    "usages": [
+      "follow me 跟我来",
+      "follow instructions 按说明操作",
+      "follow a conversation 跟上谈话"
+    ],
+    "usageNote": "I don't quite follow 表示没太听懂。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "Follow me, and I'll show you the way.",
+        "zh": "跟我来，我带你过去。"
+      },
+      {
+        "scenario": "电器",
+        "en": "Make sure you follow the instructions on the box.",
+        "zh": "务必按盒子上的说明操作。"
+      },
+      {
+        "scenario": "讨论",
+        "en": "I don't quite follow what you mean.",
+        "zh": "我不太明白你的意思。"
+      }
+    ]
+  },
+  {
+    "term": "check",
+    "normalizedTerm": "check",
+    "phonetic": "/tʃɛk/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "检查；确认；账单（美式）",
+    "techMeaning": "检查；确认；账单（美式）",
+    "usages": [
+      "check the time 看时间",
+      "check with sb 向某人确认",
+      "check in 办理入住或值机"
+    ],
+    "usageNote": "check with 表示向人确认；美式餐厅要账单可说 the check。",
+    "examples": [
+      {
+        "scenario": "约会",
+        "en": "Let me check my calendar first.",
+        "zh": "让我先看看日程。"
+      },
+      {
+        "scenario": "服务",
+        "en": "Could you check if my package has arrived?",
+        "zh": "你能帮我查一下包裹到了吗？"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "Could we get the check, please?",
+        "zh": "能给我们账单吗？"
+      }
+    ]
+  },
+  {
+    "term": "mean",
+    "normalizedTerm": "mean",
+    "phonetic": "/min/",
+    "pos": "v.; adj.",
+    "category": "daily-core",
+    "generalMeaning": "意味着；意指；打算；刻薄的",
+    "techMeaning": "意味着；意指；打算；刻薄的",
+    "usages": [
+      "what do you mean 你是什么意思",
+      "mean to do 打算做",
+      "mean a lot 意义重大"
+    ],
+    "usageNote": "mean to do 是打算做，mean doing 是意味着做；过去式 meant。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "What does this sign mean?",
+        "zh": "这个标志是什么意思？"
+      },
+      {
+        "scenario": "道歉",
+        "en": "I didn't mean to hurt your feelings.",
+        "zh": "我不是有意伤害你的感情。"
+      },
+      {
+        "scenario": "感谢",
+        "en": "Your help really means a lot to me.",
+        "zh": "你的帮助对我真的很重要。"
+      }
+    ]
+  },
+  {
+    "term": "sound",
+    "normalizedTerm": "sound",
+    "phonetic": "/saʊnd/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "听起来；声音",
+    "techMeaning": "听起来；声音",
+    "usages": [
+      "sound good 听起来不错",
+      "sound like 听起来像",
+      "a strange sound 奇怪的声音"
+    ],
+    "usageNote": "sound + 形容词；sound like + 名词或从句。",
+    "examples": [
+      {
+        "scenario": "约会",
+        "en": "Dinner at seven sounds good to me.",
+        "zh": "七点吃饭我觉得挺好。"
+      },
+      {
+        "scenario": "电话",
+        "en": "You sound a little tired today.",
+        "zh": "你今天听起来有点累。"
+      },
+      {
+        "scenario": "居家",
+        "en": "Did you hear that strange sound in the kitchen?",
+        "zh": "你听见厨房里那个奇怪的声音了吗？"
+      }
+    ]
+  },
+  {
+    "term": "decide",
+    "normalizedTerm": "decide",
+    "phonetic": "/dɪˈsaɪd/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "决定；拿定主意",
+    "techMeaning": "决定；拿定主意",
+    "usages": [
+      "decide to do 决定做",
+      "decide on 选定",
+      "can't decide 拿不定主意"
+    ],
+    "usageNote": "decide to + 动词，decide on + 名词。",
+    "examples": [
+      {
+        "scenario": "点餐",
+        "en": "I can't decide what to order.",
+        "zh": "我拿不定主意点什么。"
+      },
+      {
+        "scenario": "出行",
+        "en": "We decided to take the earlier train.",
+        "zh": "我们决定坐更早的一班火车。"
+      },
+      {
+        "scenario": "购物",
+        "en": "Have you decided on a color yet?",
+        "zh": "你已经选好颜色了吗？"
+      }
+    ]
+  },
+  {
+    "term": "stay",
+    "normalizedTerm": "stay",
+    "phonetic": "/steɪ/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "停留；保持；住宿",
+    "techMeaning": "停留；保持；住宿",
+    "usages": [
+      "stay at a hotel 住酒店",
+      "stay home 待在家",
+      "stay in touch 保持联系"
+    ],
+    "usageNote": "stay + 形容词表示保持状态；stay home 是美式常用表达。",
+    "examples": [
+      {
+        "scenario": "住宿",
+        "en": "We're staying at a hotel near the airport.",
+        "zh": "我们住在机场附近的酒店。"
+      },
+      {
+        "scenario": "健康",
+        "en": "I think I'll stay home and get some rest.",
+        "zh": "我想在家休息一下。"
+      },
+      {
+        "scenario": "告别",
+        "en": "Let's stay in touch after the trip.",
+        "zh": "旅行结束后我们保持联系吧。"
+      }
+    ]
+  },
+  {
+    "term": "expect",
+    "normalizedTerm": "expect",
+    "phonetic": "/ɪkˈspɛkt/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "预料；期待",
+    "techMeaning": "预料；期待",
+    "usages": [
+      "expect to arrive 预计到达",
+      "expect sb to do 预期某人做",
+      "what to expect 有什么可预期"
+    ],
+    "usageNote": "expect 多指预期，hope 是希望。",
+    "examples": [
+      {
+        "scenario": "物流",
+        "en": "I expect the package to arrive on Friday.",
+        "zh": "我预计包裹周五到。"
+      },
+      {
+        "scenario": "聚餐",
+        "en": "We're expecting six people for dinner.",
+        "zh": "我们预计有六个人来吃晚饭。"
+      },
+      {
+        "scenario": "体验",
+        "en": "I didn't know what to expect at my first lesson.",
+        "zh": "第一次上课前我不知道会是什么样。"
+      }
+    ]
+  },
+  {
+    "term": "hope",
+    "normalizedTerm": "hope",
+    "phonetic": "/hoʊp/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "希望；期望",
+    "techMeaning": "希望；期望",
+    "usages": [
+      "hope to see you 希望见到你",
+      "hope that 希望……",
+      "I hope so 我也希望如此"
+    ],
+    "usageNote": "hope to + 动词或 hope + 从句；不说 hope you to come。",
+    "examples": [
+      {
+        "scenario": "告别",
+        "en": "I hope we can have lunch together again soon.",
+        "zh": "希望我们很快能再一起吃午饭。"
+      },
+      {
+        "scenario": "天气",
+        "en": "I hope it doesn't rain tomorrow.",
+        "zh": "希望明天别下雨。"
+      },
+      {
+        "scenario": "祝愿",
+        "en": "Hope you feel better soon.",
+        "zh": "希望你早日好起来。"
+      }
+    ]
+  },
+  {
+    "term": "agree",
+    "normalizedTerm": "agree",
+    "phonetic": "/əˈɡri/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "同意；一致",
+    "techMeaning": "同意；一致",
+    "usages": [
+      "agree with sb 同意某人",
+      "agree on a plan 就计划达成一致",
+      "agree to do 同意做"
+    ],
+    "usageNote": "agree with 人或观点；agree on 事项；agree to + 提议或动词。",
+    "examples": [
+      {
+        "scenario": "聊天",
+        "en": "I agree with you about that.",
+        "zh": "这一点我同意你的看法。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Let's agree on a meeting place first.",
+        "zh": "我们先定好集合地点吧。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "She agreed to help me move on Saturday.",
+        "zh": "她同意周六帮我搬家。"
+      }
+    ]
+  },
+  {
+    "term": "prefer",
+    "normalizedTerm": "prefer",
+    "phonetic": "/prɪˈfɜr/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "更喜欢；宁愿",
+    "techMeaning": "更喜欢；宁愿",
+    "usages": [
+      "prefer A to B 比起B更喜欢A",
+      "prefer to do 更愿意做",
+      "would prefer 更愿意"
+    ],
+    "usageNote": "prefer A to B 不用 than；would prefer to do 常用于礼貌选择。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "I prefer tea to coffee in the evening.",
+        "zh": "晚上比起咖啡我更喜欢茶。"
+      },
+      {
+        "scenario": "出行",
+        "en": "I'd prefer to walk if it's not too far.",
+        "zh": "如果不太远，我更愿意走路。"
+      },
+      {
+        "scenario": "安排",
+        "en": "Would you prefer a table by the window?",
+        "zh": "您更喜欢靠窗的桌子吗？"
+      }
+    ]
+  },
+  {
+    "term": "schedule",
+    "normalizedTerm": "schedule",
+    "phonetic": "/ˈskɛdʒul/",
+    "pos": "n.; v.",
+    "category": "daily-time",
+    "generalMeaning": "日程；安排",
+    "techMeaning": "日程；安排",
+    "usages": [
+      "a busy schedule 繁忙的日程",
+      "schedule a visit 安排拜访",
+      "on schedule 按计划"
+    ],
+    "usageNote": "美式常读 /ˈskɛdʒul/；schedule an appointment 为预约安排时间。",
+    "examples": [
+      {
+        "scenario": "约诊",
+        "en": "I'd like to schedule a dental visit for next week.",
+        "zh": "我想预约下周看牙。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "My schedule is pretty full this week.",
+        "zh": "我这周日程挺满。"
+      },
+      {
+        "scenario": "交通",
+        "en": "The bus is running right on schedule.",
+        "zh": "公交车准点运行。"
+      }
+    ]
+  },
+  {
+    "term": "plan",
+    "normalizedTerm": "plan",
+    "phonetic": "/plæn/",
+    "pos": "n.; v.",
+    "category": "daily-time",
+    "generalMeaning": "计划；打算",
+    "techMeaning": "计划；打算",
+    "usages": [
+      "make plans 做安排",
+      "plan to do 计划做",
+      "change plans 改变计划"
+    ],
+    "usageNote": "plan to do 或 plan on doing；询问安排常说 Do you have any plans?。",
+    "examples": [
+      {
+        "scenario": "周末",
+        "en": "Do you have any plans for Sunday?",
+        "zh": "周日你有什么安排吗？"
+      },
+      {
+        "scenario": "旅行",
+        "en": "We're planning to visit Kyoto in April.",
+        "zh": "我们计划四月去京都。"
+      },
+      {
+        "scenario": "天气",
+        "en": "We'll have to change our plans if it rains.",
+        "zh": "如果下雨我们就得改变计划。"
+      }
+    ]
+  },
+  {
+    "term": "cancel",
+    "normalizedTerm": "cancel",
+    "phonetic": "/ˈkænsəl/",
+    "pos": "v.",
+    "category": "daily-time",
+    "generalMeaning": "取消",
+    "techMeaning": "取消",
+    "usages": [
+      "cancel a booking 取消预订",
+      "cancel an appointment 取消预约",
+      "cancel plans 取消计划"
+    ],
+    "usageNote": "直接说 cancel + 事项；可礼貌说明原因。",
+    "examples": [
+      {
+        "scenario": "酒店",
+        "en": "I'd like to cancel my reservation for tonight.",
+        "zh": "我想取消今晚的预订。"
+      },
+      {
+        "scenario": "诊所",
+        "en": "Can I cancel my appointment without a fee?",
+        "zh": "我能免费取消预约吗？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "Sorry, I have to cancel our plans at the last minute.",
+        "zh": "抱歉，我临时得取消我们的安排。"
+      }
+    ]
+  },
+  {
+    "term": "delay",
+    "normalizedTerm": "delay",
+    "phonetic": "/dɪˈleɪ/",
+    "pos": "n.; v.",
+    "category": "daily-time",
+    "generalMeaning": "延误；推迟",
+    "techMeaning": "延误；推迟",
+    "usages": [
+      "a flight delay 航班延误",
+      "be delayed 被延误",
+      "a short delay 短暂延迟"
+    ],
+    "usageNote": "delay doing 表示推迟做；航班常用 be delayed by two hours。",
+    "examples": [
+      {
+        "scenario": "机场",
+        "en": "Our flight has been delayed by two hours.",
+        "zh": "我们的航班延误了两小时。"
+      },
+      {
+        "scenario": "约见",
+        "en": "Sorry for the delay; the traffic was terrible.",
+        "zh": "抱歉耽误了，路上太堵。"
+      },
+      {
+        "scenario": "服务",
+        "en": "There may be a slight delay with your order.",
+        "zh": "您的订单可能会晚一点。"
+      }
+    ]
+  },
+  {
+    "term": "hurry",
+    "normalizedTerm": "hurry",
+    "phonetic": "/ˈhɜri/",
+    "pos": "v.; n.",
+    "category": "daily-time",
+    "generalMeaning": "赶紧；匆忙",
+    "techMeaning": "赶紧；匆忙",
+    "usages": [
+      "hurry up 快点",
+      "in a hurry 赶时间",
+      "there's no hurry 不用急"
+    ],
+    "usageNote": "Hurry up 可能显得催促；礼貌可说 We might need to hurry。",
+    "examples": [
+      {
+        "scenario": "赶车",
+        "en": "We need to hurry or we'll miss the bus.",
+        "zh": "我们得快点，不然会错过公交。"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "I'm in a hurry. Could I pay now?",
+        "zh": "我赶时间，可以现在结账吗？"
+      },
+      {
+        "scenario": "陪伴",
+        "en": "Take your time; there's no hurry.",
+        "zh": "慢慢来，不着急。"
+      }
+    ]
+  },
+  {
+    "term": "until",
+    "normalizedTerm": "until",
+    "phonetic": "/ənˈtɪl/",
+    "pos": "prep.; conj.",
+    "category": "daily-time",
+    "generalMeaning": "直到……为止",
+    "techMeaning": "直到……为止",
+    "usages": [
+      "wait until 等到……",
+      "not until 直到……才",
+      "until tomorrow 直到明天"
+    ],
+    "usageNote": "until 强调持续到某时间；by 强调不晚于某期限。",
+    "examples": [
+      {
+        "scenario": "商店",
+        "en": "The supermarket is open until ten tonight.",
+        "zh": "超市今晚营业到十点。"
+      },
+      {
+        "scenario": "约见",
+        "en": "I won't be free until after lunch.",
+        "zh": "我午饭后才有空。"
+      },
+      {
+        "scenario": "等候",
+        "en": "Wait here until I get back.",
+        "zh": "在这里等我回来。"
+      }
+    ]
+  },
+  {
+    "term": "door",
+    "normalizedTerm": "door",
+    "phonetic": "/dɔr/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "门；入口",
+    "techMeaning": "门；入口",
+    "usages": [
+      "front door 前门",
+      "lock the door 锁门",
+      "answer the door 去开门"
+    ],
+    "usageNote": "answer the door 指听见敲门时去开门。",
+    "examples": [
+      {
+        "scenario": "居家",
+        "en": "Did you lock the front door before we left?",
+        "zh": "我们出门前你锁前门了吗？"
+      },
+      {
+        "scenario": "来客",
+        "en": "Could you answer the door? I'm washing my hands.",
+        "zh": "你能去开门吗？我正在洗手。"
+      },
+      {
+        "scenario": "邻居",
+        "en": "We live two doors down from the bakery.",
+        "zh": "我们住在离面包店隔两户的地方。"
+      }
+    ]
+  },
+  {
+    "term": "floor",
+    "normalizedTerm": "floor",
+    "phonetic": "/flɔr/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "地板；楼层",
+    "techMeaning": "地板；楼层",
+    "usages": [
+      "on the floor 在地板上",
+      "ground floor 首层（英式）",
+      "second floor 二楼（美式）"
+    ],
+    "usageNote": "美国通常 first floor 为地面层；英国 ground floor 为地面层。",
+    "examples": [
+      {
+        "scenario": "清洁",
+        "en": "Please don't leave your shoes on the floor.",
+        "zh": "请别把鞋子留在地板上。"
+      },
+      {
+        "scenario": "商场",
+        "en": "The shoe store is on the second floor.",
+        "zh": "鞋店在二楼。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "I spilled some juice on the kitchen floor.",
+        "zh": "我把果汁洒在厨房地板上了。"
+      }
+    ]
+  },
+  {
+    "term": "window",
+    "normalizedTerm": "window",
+    "phonetic": "/ˈwɪndoʊ/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "窗户；窗口",
+    "techMeaning": "窗户；窗口",
+    "usages": [
+      "open a window 开窗",
+      "window seat 靠窗座位",
+      "look out the window 朝窗外看"
+    ],
+    "usageNote": "美式 look out the window，英式也常说 look out of the window。",
+    "examples": [
+      {
+        "scenario": "室内",
+        "en": "Would you mind if I opened the window?",
+        "zh": "你介意我开一下窗吗？"
+      },
+      {
+        "scenario": "乘车",
+        "en": "I'd love a window seat if there's one available.",
+        "zh": "如果有空位，我想坐靠窗的位置。"
+      },
+      {
+        "scenario": "天气",
+        "en": "Look out the window. It's snowing!",
+        "zh": "看看窗外，下雪了！"
+      }
+    ]
+  },
+  {
+    "term": "couch",
+    "normalizedTerm": "couch",
+    "phonetic": "/kaʊtʃ/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "沙发",
+    "techMeaning": "沙发",
+    "usages": [
+      "sit on the couch 坐在沙发上",
+      "sleep on the couch 睡沙发",
+      "couch cushion 沙发坐垫"
+    ],
+    "usageNote": "couch 和 sofa 都指沙发；couch 在美式口语很常见。",
+    "examples": [
+      {
+        "scenario": "休息",
+        "en": "Let's sit on the couch and watch a movie.",
+        "zh": "我们坐在沙发上看电影吧。"
+      },
+      {
+        "scenario": "找物",
+        "en": "I found the remote under a couch cushion.",
+        "zh": "我在沙发坐垫下面找到了遥控器。"
+      },
+      {
+        "scenario": "做客",
+        "en": "You can sleep on the couch if you'd like.",
+        "zh": "如果你愿意，可以睡沙发。"
+      }
+    ]
+  },
+  {
+    "term": "sink",
+    "normalizedTerm": "sink",
+    "phonetic": "/sɪŋk/",
+    "pos": "n.; v.",
+    "category": "daily-home",
+    "generalMeaning": "水槽；下沉",
+    "techMeaning": "水槽；下沉",
+    "usages": [
+      "kitchen sink 厨房水槽",
+      "bathroom sink 洗手池",
+      "sink into 下沉或陷入"
+    ],
+    "usageNote": "名词是水槽；动词过去式 sank。",
+    "examples": [
+      {
+        "scenario": "厨房",
+        "en": "Please put the dirty cups in the sink.",
+        "zh": "请把脏杯子放进水槽。"
+      },
+      {
+        "scenario": "住宿",
+        "en": "The bathroom sink isn't draining properly.",
+        "zh": "浴室的洗手池排水不畅。"
+      },
+      {
+        "scenario": "公园",
+        "en": "The little stone sank to the bottom of the pond.",
+        "zh": "小石头沉到了池底。"
+      }
+    ]
+  },
+  {
+    "term": "fridge",
+    "normalizedTerm": "fridge",
+    "phonetic": "/frɪdʒ/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "冰箱",
+    "techMeaning": "冰箱",
+    "usages": [
+      "in the fridge 在冰箱里",
+      "put it in the fridge 放进冰箱",
+      "empty fridge 空冰箱"
+    ],
+    "usageNote": "fridge 是 refrigerator 的日常说法；freezer 指冷冻室或冰柜。",
+    "examples": [
+      {
+        "scenario": "做饭",
+        "en": "There's some leftover rice in the fridge.",
+        "zh": "冰箱里有些剩米饭。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "Could you put the milk back in the fridge?",
+        "zh": "你能把牛奶放回冰箱吗？"
+      },
+      {
+        "scenario": "采购",
+        "en": "Our fridge is almost empty. Let's go shopping.",
+        "zh": "冰箱快空了，我们去买菜吧。"
+      }
+    ]
+  },
+  {
+    "term": "shower",
+    "normalizedTerm": "shower",
+    "phonetic": "/ˈʃaʊər/",
+    "pos": "n.; v.",
+    "category": "daily-home",
+    "generalMeaning": "淋浴；阵雨",
+    "techMeaning": "淋浴；阵雨",
+    "usages": [
+      "take a shower 洗澡（淋浴）",
+      "a quick shower 快速冲澡",
+      "rain shower 阵雨"
+    ],
+    "usageNote": "美式 take a shower，英式 have a shower 也常见。",
+    "examples": [
+      {
+        "scenario": "运动",
+        "en": "I'm going to take a shower after my run.",
+        "zh": "跑完步我要洗个澡。"
+      },
+      {
+        "scenario": "住宿",
+        "en": "There's no hot water in the shower.",
+        "zh": "淋浴没有热水。"
+      },
+      {
+        "scenario": "天气",
+        "en": "We got caught in a sudden rain shower.",
+        "zh": "我们突然遇到了一阵雨。"
+      }
+    ]
+  },
+  {
+    "term": "charger",
+    "normalizedTerm": "charger",
+    "phonetic": "/ˈtʃɑrdʒər/",
+    "pos": "n.",
+    "category": "daily-home",
+    "generalMeaning": "充电器",
+    "techMeaning": "充电器",
+    "usages": [
+      "phone charger 手机充电器",
+      "borrow a charger 借充电器",
+      "portable charger 便携充电器"
+    ],
+    "usageNote": "portable charger 也常指移动电源。",
+    "examples": [
+      {
+        "scenario": "办公室",
+        "en": "Could I borrow your phone charger for a minute?",
+        "zh": "我能借用一下你的手机充电器吗？"
+      },
+      {
+        "scenario": "旅行",
+        "en": "I left my charger in the hotel room.",
+        "zh": "我把充电器落在酒店房间里了。"
+      },
+      {
+        "scenario": "候车",
+        "en": "Do you have a portable charger with you?",
+        "zh": "你带移动电源了吗？"
+      }
+    ]
+  },
+  {
+    "term": "dish",
+    "normalizedTerm": "dish",
+    "phonetic": "/dɪʃ/",
+    "pos": "n.",
+    "category": "daily-food",
+    "generalMeaning": "菜肴；盘碟",
+    "techMeaning": "菜肴；盘碟",
+    "usages": [
+      "main dish 主菜",
+      "a side dish 配菜",
+      "do the dishes 洗碗"
+    ],
+    "usageNote": "dish 指具体一道菜，也指盘碟；do the dishes 包括洗餐具。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "What's your most popular dish?",
+        "zh": "你们最受欢迎的是哪道菜？"
+      },
+      {
+        "scenario": "聚餐",
+        "en": "We're having chicken with a side dish of vegetables.",
+        "zh": "我们吃鸡肉，配菜是蔬菜。"
+      },
+      {
+        "scenario": "家务",
+        "en": "I'll do the dishes if you clear the table.",
+        "zh": "你收拾餐桌，我来洗碗。"
+      }
+    ]
+  },
+  {
+    "term": "meal",
+    "normalizedTerm": "meal",
+    "phonetic": "/mil/",
+    "pos": "n.",
+    "category": "daily-food",
+    "generalMeaning": "一餐；饭食",
+    "techMeaning": "一餐；饭食",
+    "usages": [
+      "a light meal 简餐",
+      "cook a meal 做一餐",
+      "have a meal 吃饭"
+    ],
+    "usageNote": "meal 指一餐，不等于具体菜肴 dish。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "We had a light meal before boarding the plane.",
+        "zh": "登机前我们简单吃了一餐。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "Let's cook a meal together tonight.",
+        "zh": "今晚我们一起做饭吧。"
+      },
+      {
+        "scenario": "酒店",
+        "en": "Is the evening meal included in the price?",
+        "zh": "价格里包含晚餐吗？"
+      }
+    ]
+  },
+  {
+    "term": "recipe",
+    "normalizedTerm": "recipe",
+    "phonetic": "/ˈrɛsəpi/",
+    "pos": "n.",
+    "category": "daily-food",
+    "generalMeaning": "食谱；烹饪方法",
+    "techMeaning": "食谱；烹饪方法",
+    "usages": [
+      "follow a recipe 按食谱做",
+      "a family recipe 家传食谱",
+      "a recipe for soup 汤的食谱"
+    ],
+    "usageNote": "recipe 是食谱，receipt 是收据，拼写和发音不同。",
+    "examples": [
+      {
+        "scenario": "学做饭",
+        "en": "Could you send me the recipe for those cookies?",
+        "zh": "你能把那些饼干的食谱发给我吗？"
+      },
+      {
+        "scenario": "厨房",
+        "en": "I followed the recipe but added less sugar.",
+        "zh": "我照着食谱做，但少加了糖。"
+      },
+      {
+        "scenario": "聚餐",
+        "en": "This is my grandmother's recipe.",
+        "zh": "这是我奶奶的食谱。"
+      }
+    ]
+  },
+  {
+    "term": "ingredient",
+    "normalizedTerm": "ingredient",
+    "phonetic": "/ɪnˈɡridiənt/",
+    "pos": "n.",
+    "category": "daily-food",
+    "generalMeaning": "食材；成分",
+    "techMeaning": "食材；成分",
+    "usages": [
+      "fresh ingredients 新鲜食材",
+      "main ingredient 主要食材",
+      "list of ingredients 成分表"
+    ],
+    "usageNote": "可以指食物或其他产品的组成；可数名词。",
+    "examples": [
+      {
+        "scenario": "采购",
+        "en": "What ingredients do we need for dinner?",
+        "zh": "晚饭需要哪些食材？"
+      },
+      {
+        "scenario": "过敏",
+        "en": "Could I see the list of ingredients?",
+        "zh": "我可以看看成分表吗？"
+      },
+      {
+        "scenario": "厨房",
+        "en": "The main ingredient is sweet potato.",
+        "zh": "主要食材是红薯。"
+      }
+    ]
+  },
+  {
+    "term": "cook",
+    "normalizedTerm": "cook",
+    "phonetic": "/kʊk/",
+    "pos": "v.; n.",
+    "category": "daily-food",
+    "generalMeaning": "烹饪；做饭；厨师",
+    "techMeaning": "烹饪；做饭；厨师",
+    "usages": [
+      "cook dinner 做晚饭",
+      "cook at home 在家做饭",
+      "a good cook 擅长做饭的人"
+    ],
+    "usageNote": "cook 指做饭；职业厨师常称 chef，cooker 是某些炊具。",
+    "examples": [
+      {
+        "scenario": "家庭",
+        "en": "I'll cook dinner while you set the table.",
+        "zh": "你摆餐具，我来做晚饭。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "Do you cook at home most days?",
+        "zh": "你大多数日子都在家做饭吗？"
+      },
+      {
+        "scenario": "做客",
+        "en": "Your dad is a really good cook.",
+        "zh": "你爸爸真的很会做饭。"
+      }
+    ]
+  },
+  {
+    "term": "taste",
+    "normalizedTerm": "taste",
+    "phonetic": "/teɪst/",
+    "pos": "v.; n.",
+    "category": "daily-food",
+    "generalMeaning": "尝；尝起来；味道",
+    "techMeaning": "尝；尝起来；味道",
+    "usages": [
+      "taste good 味道好",
+      "taste like 尝起来像",
+      "have a taste 尝一口"
+    ],
+    "usageNote": "taste + 形容词；taste like + 名词。",
+    "examples": [
+      {
+        "scenario": "厨房",
+        "en": "Could you taste the soup and tell me if it needs salt?",
+        "zh": "你能尝尝汤，看看需不需要加盐吗？"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "This sauce tastes a little sweet.",
+        "zh": "这个酱汁尝起来有点甜。"
+      },
+      {
+        "scenario": "甜品",
+        "en": "Would you like a taste of my ice cream?",
+        "zh": "你想尝一口我的冰淇淋吗？"
+      }
+    ]
+  },
+  {
+    "term": "spicy",
+    "normalizedTerm": "spicy",
+    "phonetic": "/ˈspaɪsi/",
+    "pos": "adj.",
+    "category": "daily-food",
+    "generalMeaning": "辛辣的；香料味浓的",
+    "techMeaning": "辛辣的；香料味浓的",
+    "usages": [
+      "spicy food 辛辣食物",
+      "too spicy 太辣",
+      "mildly spicy 微辣"
+    ],
+    "usageNote": "spicy 指辛辣或带香料味；hot 也可表示辣。",
+    "examples": [
+      {
+        "scenario": "点餐",
+        "en": "Is this dish very spicy?",
+        "zh": "这道菜很辣吗？"
+      },
+      {
+        "scenario": "改口味",
+        "en": "Could you make it a little less spicy?",
+        "zh": "能做得稍微不那么辣吗？"
+      },
+      {
+        "scenario": "家庭",
+        "en": "My kids don't eat spicy food yet.",
+        "zh": "我的孩子们暂时不吃辣。"
+      }
+    ]
+  },
+  {
+    "term": "dessert",
+    "normalizedTerm": "dessert",
+    "phonetic": "/dɪˈzɜrt/",
+    "pos": "n.",
+    "category": "daily-food",
+    "generalMeaning": "甜点",
+    "techMeaning": "甜点",
+    "usages": [
+      "have dessert 吃甜点",
+      "dessert menu 甜品菜单",
+      "fruit for dessert 水果作甜点"
+    ],
+    "usageNote": "dessert 重音在第二音节；desert（沙漠）重音通常在第一音节。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "Could we see the dessert menu, please?",
+        "zh": "能给我们看一下甜品菜单吗？"
+      },
+      {
+        "scenario": "家庭",
+        "en": "We usually have fruit for dessert.",
+        "zh": "我们通常吃水果作餐后甜点。"
+      },
+      {
+        "scenario": "聚餐",
+        "en": "I'm too full for dessert, but thank you.",
+        "zh": "我太饱了，吃不下甜点了，谢谢。"
+      }
+    ]
+  },
+  {
+    "term": "store",
+    "normalizedTerm": "store",
+    "phonetic": "/stɔr/",
+    "pos": "n.; v.",
+    "category": "daily-shopping",
+    "generalMeaning": "商店；储存",
+    "techMeaning": "商店；储存",
+    "usages": [
+      "grocery store 食品杂货店",
+      "convenience store 便利店",
+      "store food 储存食物"
+    ],
+    "usageNote": "美式 store 常见；英式也常说 shop。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "Is there a grocery store within walking distance?",
+        "zh": "附近步行可到的地方有食品杂货店吗？"
+      },
+      {
+        "scenario": "时间",
+        "en": "What time does the store close tonight?",
+        "zh": "这家店今晚几点关门？"
+      },
+      {
+        "scenario": "居家",
+        "en": "Store the remaining rice in a covered container.",
+        "zh": "把剩饭放在有盖的容器里储存。"
+      }
+    ]
+  },
+  {
+    "term": "cashier",
+    "normalizedTerm": "cashier",
+    "phonetic": "/kæˈʃɪr/",
+    "pos": "n.",
+    "category": "daily-shopping",
+    "generalMeaning": "收银员",
+    "techMeaning": "收银员",
+    "usages": [
+      "ask the cashier 问收银员",
+      "cashier's counter 收银台",
+      "pay the cashier 向收银员付款"
+    ],
+    "usageNote": "cashier 是人，checkout 是结账处或结账过程。",
+    "examples": [
+      {
+        "scenario": "超市",
+        "en": "The cashier asked if I wanted a bag.",
+        "zh": "收银员问我要不要袋子。"
+      },
+      {
+        "scenario": "退货",
+        "en": "You can take your receipt to the cashier.",
+        "zh": "你可以拿着收据去找收银员。"
+      },
+      {
+        "scenario": "付款",
+        "en": "I left my change at the cashier's counter.",
+        "zh": "我把找零落在收银台了。"
+      }
+    ]
+  },
+  {
+    "term": "checkout",
+    "normalizedTerm": "checkout",
+    "phonetic": "/ˈtʃɛkaʊt/",
+    "pos": "n.",
+    "category": "daily-shopping",
+    "generalMeaning": "结账处；结账流程",
+    "techMeaning": "结账处；结账流程",
+    "usages": [
+      "at the checkout 在收银处",
+      "self-checkout 自助结账",
+      "online checkout 在线结账"
+    ],
+    "usageNote": "名词 checkout 连写；动词 check out 分开，也可指退房。",
+    "examples": [
+      {
+        "scenario": "超市",
+        "en": "There's a long line at the checkout.",
+        "zh": "收银处排了很长的队。"
+      },
+      {
+        "scenario": "付款",
+        "en": "Does this store have self-checkout machines?",
+        "zh": "这家店有自助结账机吗？"
+      },
+      {
+        "scenario": "网购",
+        "en": "Enter the discount code at checkout.",
+        "zh": "结账时输入折扣码。"
+      }
+    ]
+  },
+  {
+    "term": "fit",
+    "normalizedTerm": "fit",
+    "phonetic": "/fɪt/",
+    "pos": "v.; adj.",
+    "category": "daily-shopping",
+    "generalMeaning": "合身；装得下；健康的",
+    "techMeaning": "合身；装得下；健康的",
+    "usages": [
+      "fit well 很合身",
+      "fit into a bag 装进包里",
+      "stay fit 保持健康"
+    ],
+    "usageNote": "fit 指尺寸合适，suit 指适合风格或需求；衣服作主语。",
+    "examples": [
+      {
+        "scenario": "试衣",
+        "en": "These jeans fit me really well.",
+        "zh": "这条牛仔裤很合我的身。"
+      },
+      {
+        "scenario": "打包",
+        "en": "Will all of this fit in your suitcase?",
+        "zh": "这些东西都能装进你的行李箱吗？"
+      },
+      {
+        "scenario": "运动",
+        "en": "I walk every day to stay fit.",
+        "zh": "我每天散步来保持健康。"
+      }
+    ]
+  },
+  {
+    "term": "exchange",
+    "normalizedTerm": "exchange",
+    "phonetic": "/ɪksˈtʃeɪndʒ/",
+    "pos": "v.; n.",
+    "category": "daily-shopping",
+    "generalMeaning": "交换；换货；兑换",
+    "techMeaning": "交换；换货；兑换",
+    "usages": [
+      "exchange for a larger size 换大一码",
+      "exchange rate 汇率",
+      "exchange contact details 交换联系方式"
+    ],
+    "usageNote": "exchange A for B 表示用 A 换 B。",
+    "examples": [
+      {
+        "scenario": "退换货",
+        "en": "Can I exchange this shirt for a larger size?",
+        "zh": "我能把这件衬衫换大一码吗？"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Where can I exchange dollars for yen?",
+        "zh": "哪里可以把美元换成日元？"
+      },
+      {
+        "scenario": "社交",
+        "en": "Let's exchange contact details before you leave.",
+        "zh": "你走之前我们交换下联系方式吧。"
+      }
+    ]
+  },
+  {
+    "term": "refund",
+    "normalizedTerm": "refund",
+    "phonetic": "/ˈrifʌnd/; /rɪˈfʌnd/",
+    "pos": "n.; v.",
+    "category": "daily-shopping",
+    "generalMeaning": "退款；退还款项",
+    "techMeaning": "退款；退还款项",
+    "usages": [
+      "get a refund 获得退款",
+      "a full refund 全额退款",
+      "refund the payment 退还款项"
+    ],
+    "usageNote": "名词常重读首音节，动词重读第二音节。",
+    "examples": [
+      {
+        "scenario": "退货",
+        "en": "I'd like a refund rather than an exchange.",
+        "zh": "我想退款，而不是换货。"
+      },
+      {
+        "scenario": "航班",
+        "en": "Will I get a full refund if the airline cancels the flight?",
+        "zh": "航空公司取消航班的话，我能拿到全额退款吗？"
+      },
+      {
+        "scenario": "网购",
+        "en": "They refunded the money to my card.",
+        "zh": "他们把钱退到了我的卡上。"
+      }
+    ]
+  },
+  {
+    "term": "available",
+    "normalizedTerm": "available",
+    "phonetic": "/əˈveɪləbəl/",
+    "pos": "adj.",
+    "category": "daily-shopping",
+    "generalMeaning": "有货的；可获得的；有空的",
+    "techMeaning": "有货的；可获得的；有空的",
+    "usages": [
+      "available in blue 有蓝色款",
+      "available online 网上可买",
+      "available tomorrow 明天有空"
+    ],
+    "usageNote": "available in 表示有某种款式；也用来询问时间。",
+    "examples": [
+      {
+        "scenario": "商店",
+        "en": "Is this jacket available in black?",
+        "zh": "这件夹克有黑色的吗？"
+      },
+      {
+        "scenario": "预约",
+        "en": "Do you have any tables available tonight?",
+        "zh": "今晚还有空桌吗？"
+      },
+      {
+        "scenario": "约朋友",
+        "en": "Are you available tomorrow afternoon?",
+        "zh": "你明天下午有空吗？"
+      }
+    ]
+  },
+  {
+    "term": "stock",
+    "normalizedTerm": "stock",
+    "phonetic": "/stɑk/",
+    "pos": "n.; v.",
+    "category": "daily-shopping",
+    "generalMeaning": "库存；存货",
+    "techMeaning": "库存；存货",
+    "usages": [
+      "in stock 有货",
+      "out of stock 缺货",
+      "back in stock 重新到货"
+    ],
+    "usageNote": "in/out of stock 是固定搭配；stock 也可指股票。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "Do you have this model in stock?",
+        "zh": "这种型号有现货吗？"
+      },
+      {
+        "scenario": "网购",
+        "en": "The shoes I wanted are out of stock.",
+        "zh": "我想要的鞋缺货了。"
+      },
+      {
+        "scenario": "店员",
+        "en": "When will the blue one be back in stock?",
+        "zh": "蓝色款什么时候重新到货？"
+      }
+    ]
+  },
+  {
+    "term": "taxi",
+    "normalizedTerm": "taxi",
+    "phonetic": "/ˈtæksi/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "出租车",
+    "techMeaning": "出租车",
+    "usages": [
+      "take a taxi 坐出租车",
+      "call a taxi 叫出租车",
+      "taxi stand 出租车候车点"
+    ],
+    "usageNote": "美式口语也常说 cab。",
+    "examples": [
+      {
+        "scenario": "酒店",
+        "en": "Could you call a taxi for us, please?",
+        "zh": "能帮我们叫辆出租车吗？"
+      },
+      {
+        "scenario": "赶车",
+        "en": "Let's take a taxi instead of waiting for the bus.",
+        "zh": "我们打车吧，别等公交了。"
+      },
+      {
+        "scenario": "机场",
+        "en": "Where's the nearest taxi stand?",
+        "zh": "最近的出租车候车点在哪儿？"
+      }
+    ]
+  },
+  {
+    "term": "subway",
+    "normalizedTerm": "subway",
+    "phonetic": "/ˈsʌbweɪ/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "地铁（美式）；地下通道（英式）",
+    "techMeaning": "地铁（美式）；地下通道（英式）",
+    "usages": [
+      "take the subway 坐地铁",
+      "subway line 地铁线路",
+      "subway entrance 地铁入口"
+    ],
+    "usageNote": "美式 subway 为地铁；伦敦常说 the Underground 或 the Tube。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "Which subway line goes to the museum?",
+        "zh": "哪条地铁线去博物馆？"
+      },
+      {
+        "scenario": "通勤",
+        "en": "Taking the subway is quicker than driving at this time of day.",
+        "zh": "这个时段坐地铁比开车快。"
+      },
+      {
+        "scenario": "会合",
+        "en": "I'll meet you at the subway entrance.",
+        "zh": "我在地铁入口等你。"
+      }
+    ]
+  },
+  {
+    "term": "platform",
+    "normalizedTerm": "platform",
+    "phonetic": "/ˈplætfɔrm/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "站台；平台",
+    "techMeaning": "站台；平台",
+    "usages": [
+      "train platform 火车站台",
+      "platform three 三号站台",
+      "wait on the platform 在站台等"
+    ],
+    "usageNote": "去某号站台可说 from platform 3；站台不是车厢。",
+    "examples": [
+      {
+        "scenario": "火车站",
+        "en": "Which platform does the train to Osaka leave from?",
+        "zh": "去大阪的火车从哪个站台发车？"
+      },
+      {
+        "scenario": "候车",
+        "en": "Please stay behind the yellow line on the platform.",
+        "zh": "请站在站台黄色警戒线后面。"
+      },
+      {
+        "scenario": "广播",
+        "en": "The train will now depart from platform six.",
+        "zh": "列车现在从六号站台发车。"
+      }
+    ]
+  },
+  {
+    "term": "route",
+    "normalizedTerm": "route",
+    "phonetic": "/rut/; /raʊt/",
+    "pos": "n.; v.",
+    "category": "daily-transport",
+    "generalMeaning": "路线；路径",
+    "techMeaning": "路线；路径",
+    "usages": [
+      "bus route 公交线路",
+      "take a different route 走不同路线",
+      "the quickest route 最快路线"
+    ],
+    "usageNote": "美式 route 有两种常见发音；指路线，不一定指具体道路。",
+    "examples": [
+      {
+        "scenario": "通勤",
+        "en": "Is there a bus route that goes past the hospital?",
+        "zh": "有经过医院的公交线路吗？"
+      },
+      {
+        "scenario": "出行",
+        "en": "Let's take a different route to avoid the traffic.",
+        "zh": "我们走另一条路避开拥堵吧。"
+      },
+      {
+        "scenario": "地图",
+        "en": "What's the quickest route to the airport?",
+        "zh": "去机场最快的路线是什么？"
+      }
+    ]
+  },
+  {
+    "term": "transfer",
+    "normalizedTerm": "transfer",
+    "phonetic": "/trænsˈfɜr/; /ˈtrænsfər/",
+    "pos": "v.; n.",
+    "category": "daily-transport",
+    "generalMeaning": "换乘；转移；转账",
+    "techMeaning": "换乘；转移；转账",
+    "usages": [
+      "transfer to another line 换乘另一条线",
+      "make a transfer 进行换乘",
+      "bank transfer 银行转账"
+    ],
+    "usageNote": "动词常重读第二音节，名词常重读第一音节。",
+    "examples": [
+      {
+        "scenario": "地铁",
+        "en": "Where do I transfer to the green line?",
+        "zh": "我在哪里换乘绿线？"
+      },
+      {
+        "scenario": "巴士",
+        "en": "Do I need to pay again when I transfer?",
+        "zh": "换乘时需要再付费吗？"
+      },
+      {
+        "scenario": "付款",
+        "en": "Can I pay by bank transfer instead?",
+        "zh": "我可以改用银行转账付款吗？"
+      }
+    ]
+  },
+  {
+    "term": "fare",
+    "normalizedTerm": "fare",
+    "phonetic": "/fɛr/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "车费；票价",
+    "techMeaning": "车费；票价",
+    "usages": [
+      "bus fare 公交车费",
+      "taxi fare 出租车费",
+      "round-trip fare 往返票价"
+    ],
+    "usageNote": "fare 专指交通费用，不是门票 admission fee。",
+    "examples": [
+      {
+        "scenario": "公交",
+        "en": "How much is the fare to the city center?",
+        "zh": "去市中心的车费是多少？"
+      },
+      {
+        "scenario": "出行",
+        "en": "Shall we split the taxi fare?",
+        "zh": "我们平摊出租车费好吗？"
+      },
+      {
+        "scenario": "地铁",
+        "en": "The fare depends on how far you travel.",
+        "zh": "车费取决于你坐多远。"
+      }
+    ]
+  },
+  {
+    "term": "departure",
+    "normalizedTerm": "departure",
+    "phonetic": "/dɪˈpɑrtʃər/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "出发；离开",
+    "techMeaning": "出发；离开",
+    "usages": [
+      "departure time 出发时间",
+      "departure gate 登机口",
+      "departure board 发车信息屏"
+    ],
+    "usageNote": "departure 与 arrival 相对；leave 更口语。",
+    "examples": [
+      {
+        "scenario": "机场",
+        "en": "What's the departure time for our flight?",
+        "zh": "我们的航班几点起飞？"
+      },
+      {
+        "scenario": "火车站",
+        "en": "Check the departure board for the latest information.",
+        "zh": "请查看发车信息屏了解最新信息。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "We arrived at the airport two hours before departure.",
+        "zh": "我们在飞机起飞前两小时到达机场。"
+      }
+    ]
+  },
+  {
+    "term": "seat",
+    "normalizedTerm": "seat",
+    "phonetic": "/sit/",
+    "pos": "n.; v.",
+    "category": "daily-transport",
+    "generalMeaning": "座位；使就座",
+    "techMeaning": "座位；使就座",
+    "usages": [
+      "window seat 靠窗座位",
+      "take a seat 请坐",
+      "save a seat 留座"
+    ],
+    "usageNote": "take a seat 是邀请坐下；seat 与 sit 不同。",
+    "examples": [
+      {
+        "scenario": "飞机",
+        "en": "Could we have two seats together?",
+        "zh": "我们可以要两个挨着的座位吗？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I'll save you a seat near the front.",
+        "zh": "我会在靠前的位置给你留个座。"
+      },
+      {
+        "scenario": "诊所",
+        "en": "Please take a seat. The doctor will be with you shortly.",
+        "zh": "请坐，医生很快来见您。"
+      }
+    ]
+  },
+  {
+    "term": "suitcase",
+    "normalizedTerm": "suitcase",
+    "phonetic": "/ˈsutkeɪs/",
+    "pos": "n.",
+    "category": "daily-transport",
+    "generalMeaning": "行李箱",
+    "techMeaning": "行李箱",
+    "usages": [
+      "pack a suitcase 收拾行李箱",
+      "carry-on suitcase 登机箱",
+      "unpack a suitcase 打开行李箱整理"
+    ],
+    "usageNote": "suitcase 可数，luggage 和 baggage 通常不可数。",
+    "examples": [
+      {
+        "scenario": "出门",
+        "en": "I haven't finished packing my suitcase yet.",
+        "zh": "我还没收拾完行李箱。"
+      },
+      {
+        "scenario": "机场",
+        "en": "My suitcase is a little over the weight limit.",
+        "zh": "我的行李箱有点超重。"
+      },
+      {
+        "scenario": "酒店",
+        "en": "Can we leave our suitcases here until check-in?",
+        "zh": "我们能把行李箱寄存在这里直到入住吗？"
+      }
+    ]
+  },
+  {
+    "term": "introduce",
+    "normalizedTerm": "introduce",
+    "phonetic": "/ˌɪntrəˈdus/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "介绍；引入",
+    "techMeaning": "介绍；引入",
+    "usages": [
+      "introduce yourself 自我介绍",
+      "introduce A to B 把A介绍给B",
+      "introduce a topic 引出话题"
+    ],
+    "usageNote": "introduce sb to sb，不能把两个宾语直接并列。",
+    "examples": [
+      {
+        "scenario": "初次见面",
+        "en": "Let me introduce myself. I'm Ethan.",
+        "zh": "让我自我介绍一下，我叫伊森。"
+      },
+      {
+        "scenario": "聚会",
+        "en": "I'd like to introduce you to my sister.",
+        "zh": "我想把你介绍给我姐姐。"
+      },
+      {
+        "scenario": "学习",
+        "en": "Our teacher introduced a new topic today.",
+        "zh": "老师今天引入了一个新话题。"
+      }
+    ]
+  },
+  {
+    "term": "join",
+    "normalizedTerm": "join",
+    "phonetic": "/dʒɔɪn/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "加入；参加；与……一起",
+    "techMeaning": "加入；参加；与……一起",
+    "usages": [
+      "join us 加入我们",
+      "join a club 加入俱乐部",
+      "join in 参与活动"
+    ],
+    "usageNote": "join + 人或组织；join in + 活动。",
+    "examples": [
+      {
+        "scenario": "邀请",
+        "en": "Would you like to join us for lunch?",
+        "zh": "你想和我们一起吃午饭吗？"
+      },
+      {
+        "scenario": "兴趣",
+        "en": "I'm thinking about joining a local running club.",
+        "zh": "我在考虑加入当地的跑步俱乐部。"
+      },
+      {
+        "scenario": "聚会",
+        "en": "Feel free to join in whenever you're ready.",
+        "zh": "你准备好时随时加入。"
+      }
+    ]
+  },
+  {
+    "term": "conversation",
+    "normalizedTerm": "conversation",
+    "phonetic": "/ˌkɑnvərˈseɪʃən/",
+    "pos": "n.",
+    "category": "daily-social",
+    "generalMeaning": "交谈；会话",
+    "techMeaning": "交谈；会话",
+    "usages": [
+      "have a conversation 交谈",
+      "start a conversation 开始谈话",
+      "keep a conversation going 让交谈继续"
+    ],
+    "usageNote": "have a conversation with sb about sth；chat 更轻松。",
+    "examples": [
+      {
+        "scenario": "聊天",
+        "en": "We had a lovely conversation over coffee.",
+        "zh": "我们喝咖啡时聊得很开心。"
+      },
+      {
+        "scenario": "学习",
+        "en": "It's hard to start a conversation in a new language.",
+        "zh": "用新学的语言主动聊天不容易。"
+      },
+      {
+        "scenario": "见面",
+        "en": "Ask open questions to keep the conversation going.",
+        "zh": "问一些开放式问题，让谈话继续。"
+      }
+    ]
+  },
+  {
+    "term": "contact",
+    "normalizedTerm": "contact",
+    "phonetic": "/ˈkɑntækt/",
+    "pos": "v.; n.",
+    "category": "daily-social",
+    "generalMeaning": "联系；联系人；接触",
+    "techMeaning": "联系；联系人；接触",
+    "usages": [
+      "contact sb 联系某人",
+      "contact details 联系方式",
+      "stay in contact 保持联络"
+    ],
+    "usageNote": "动词 contact 直接接人，不需要 with；名词 be in contact with。",
+    "examples": [
+      {
+        "scenario": "服务",
+        "en": "Who should I contact if I have a problem?",
+        "zh": "如果有问题，我该联系谁？"
+      },
+      {
+        "scenario": "告别",
+        "en": "Here's my number. Let's stay in contact.",
+        "zh": "这是我的号码，我们保持联系吧。"
+      },
+      {
+        "scenario": "预约",
+        "en": "Please contact me if the time changes.",
+        "zh": "如果时间有变，请联系我。"
+      }
+    ]
+  },
+  {
+    "term": "reply",
+    "normalizedTerm": "reply",
+    "phonetic": "/rɪˈplaɪ/",
+    "pos": "v.; n.",
+    "category": "daily-social",
+    "generalMeaning": "回复；回答",
+    "techMeaning": "回复；回答",
+    "usages": [
+      "reply to a message 回复消息",
+      "wait for a reply 等回复",
+      "a quick reply 快速回复"
+    ],
+    "usageNote": "reply to + 人或消息；answer a question 可直接接宾语。",
+    "examples": [
+      {
+        "scenario": "短信",
+        "en": "Sorry I didn't reply to your message sooner.",
+        "zh": "不好意思，我没早点回复你的消息。"
+      },
+      {
+        "scenario": "客服",
+        "en": "I'm still waiting for a reply from customer service.",
+        "zh": "我还在等客服回复。"
+      },
+      {
+        "scenario": "约会",
+        "en": "Please reply by Friday so I can book a table.",
+        "zh": "请周五前回复，方便我订桌。"
+      }
+    ]
+  },
+  {
+    "term": "accept",
+    "normalizedTerm": "accept",
+    "phonetic": "/əkˈsɛpt/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "接受；认可",
+    "techMeaning": "接受；认可",
+    "usages": [
+      "accept an invitation 接受邀请",
+      "accept an apology 接受道歉",
+      "accept payment 接受付款"
+    ],
+    "usageNote": "accept 指主动接受；receive 只表示收到。",
+    "examples": [
+      {
+        "scenario": "聚会",
+        "en": "Thank you. I'd be happy to accept your invitation.",
+        "zh": "谢谢，我很乐意接受你的邀请。"
+      },
+      {
+        "scenario": "商店",
+        "en": "Do you accept credit cards here?",
+        "zh": "你们这里接受信用卡吗？"
+      },
+      {
+        "scenario": "道歉",
+        "en": "She accepted my apology, and we talked things through.",
+        "zh": "她接受了我的道歉，我们把事情说开了。"
+      }
+    ]
+  },
+  {
+    "term": "apologize",
+    "normalizedTerm": "apologize",
+    "phonetic": "/əˈpɑlədʒaɪz/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "道歉",
+    "techMeaning": "道歉",
+    "usages": [
+      "apologize for doing 为做某事道歉",
+      "apologize to sb 向某人道歉",
+      "I'd like to apologize 我想道个歉"
+    ],
+    "usageNote": "apologize to sb for sth；Sorry 更简洁，apologize 稍正式。",
+    "examples": [
+      {
+        "scenario": "约会",
+        "en": "I apologize for keeping you waiting.",
+        "zh": "抱歉让你久等了。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I need to apologize to her for what I said.",
+        "zh": "我需要为自己说的话向她道歉。"
+      },
+      {
+        "scenario": "客服",
+        "en": "We apologize for the inconvenience.",
+        "zh": "很抱歉给您带来不便。"
+      }
+    ]
+  },
+  {
+    "term": "appreciate",
+    "normalizedTerm": "appreciate",
+    "phonetic": "/əˈpriʃieɪt/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "感谢；欣赏；理解价值",
+    "techMeaning": "感谢；欣赏；理解价值",
+    "usages": [
+      "appreciate your help 感谢你的帮助",
+      "really appreciate it 非常感谢",
+      "appreciate sb doing 感谢某人做某事"
+    ],
+    "usageNote": "appreciate + 名词或 doing，不说 appreciate to do。",
+    "examples": [
+      {
+        "scenario": "邻居",
+        "en": "I really appreciate you looking after my cat.",
+        "zh": "非常感谢你帮忙照顾我的猫。"
+      },
+      {
+        "scenario": "服务",
+        "en": "I appreciate your patience while we sort this out.",
+        "zh": "感谢您在我们处理问题时耐心等待。"
+      },
+      {
+        "scenario": "告别",
+        "en": "Thanks for the ride. I really appreciate it.",
+        "zh": "谢谢你送我一程，真的很感激。"
+      }
+    ]
+  },
+  {
+    "term": "suggest",
+    "normalizedTerm": "suggest",
+    "phonetic": "/səˈdʒɛst/",
+    "pos": "v.",
+    "category": "daily-social",
+    "generalMeaning": "建议；暗示",
+    "techMeaning": "建议；暗示",
+    "usages": [
+      "suggest doing 建议做",
+      "suggest a place 推荐地方",
+      "suggest that 建议……"
+    ],
+    "usageNote": "suggest doing 或 suggest that sb do；不用 suggest sb to do。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "I suggest taking the train instead of driving.",
+        "zh": "我建议坐火车而不是开车。"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "Could you suggest a good place for lunch?",
+        "zh": "你能推荐一个吃午饭的好地方吗？"
+      },
+      {
+        "scenario": "安排",
+        "en": "She suggested that we meet at the station.",
+        "zh": "她建议我们在车站见面。"
+      }
+    ]
+  },
+  {
+    "term": "clinic",
+    "normalizedTerm": "clinic",
+    "phonetic": "/ˈklɪnɪk/",
+    "pos": "n.",
+    "category": "daily-health",
+    "generalMeaning": "诊所；门诊",
+    "techMeaning": "诊所；门诊",
+    "usages": [
+      "a walk-in clinic 无需预约的诊所",
+      "visit a clinic 去诊所",
+      "clinic hours 诊所营业时间"
+    ],
+    "usageNote": "clinic 指门诊机构；hospital 可提供住院及更大型服务。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "Is there a clinic near the hotel?",
+        "zh": "酒店附近有诊所吗？"
+      },
+      {
+        "scenario": "预约",
+        "en": "What are the clinic's opening hours?",
+        "zh": "诊所几点开门、几点关门？"
+      },
+      {
+        "scenario": "就诊",
+        "en": "Do I need an appointment at this clinic?",
+        "zh": "来这家诊所需要预约吗？"
+      }
+    ]
+  },
+  {
+    "term": "dentist",
+    "normalizedTerm": "dentist",
+    "phonetic": "/ˈdɛntəst/",
+    "pos": "n.",
+    "category": "daily-health",
+    "generalMeaning": "牙医",
+    "techMeaning": "牙医",
+    "usages": [
+      "see a dentist 看牙医",
+      "dentist's appointment 牙医预约",
+      "go to the dentist 去看牙"
+    ],
+    "usageNote": "go to the dentist 指去看牙；dental 是形容词。",
+    "examples": [
+      {
+        "scenario": "预约",
+        "en": "I'd like to see a dentist as soon as possible.",
+        "zh": "我想尽快看牙医。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I have a dentist's appointment tomorrow morning.",
+        "zh": "我明天上午预约了牙医。"
+      },
+      {
+        "scenario": "就诊",
+        "en": "I've had a toothache since yesterday, so I'm going to the dentist.",
+        "zh": "我从昨天开始牙疼，所以准备去看牙。"
+      }
+    ]
+  },
+  {
+    "term": "pharmacy",
+    "normalizedTerm": "pharmacy",
+    "phonetic": "/ˈfɑrməsi/",
+    "pos": "n.",
+    "category": "daily-health",
+    "generalMeaning": "药店；药房",
+    "techMeaning": "药店；药房",
+    "usages": [
+      "nearest pharmacy 最近的药店",
+      "go to the pharmacy 去药店",
+      "pick up a prescription 取处方药"
+    ],
+    "usageNote": "美式 pharmacy 或 drugstore；药剂师是 pharmacist。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "Could you tell me where the nearest pharmacy is?",
+        "zh": "能告诉我最近的药店在哪儿吗？"
+      },
+      {
+        "scenario": "就医",
+        "en": "There's a pharmacy across from the hospital.",
+        "zh": "医院对面有家药店。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Is the pharmacy at the airport open late?",
+        "zh": "机场的药店营业到很晚吗？"
+      }
+    ]
+  },
+  {
+    "term": "allergy",
+    "normalizedTerm": "allergy",
+    "phonetic": "/ˈælərdʒi/",
+    "pos": "n.",
+    "category": "daily-health",
+    "generalMeaning": "过敏；过敏反应",
+    "techMeaning": "过敏；过敏反应",
+    "usages": [
+      "food allergy 食物过敏",
+      "have an allergy to 对……过敏",
+      "allergy information 过敏信息"
+    ],
+    "usageNote": "形容词 allergic to；名词 allergy to；说明过敏应指出具体物品。",
+    "examples": [
+      {
+        "scenario": "点餐",
+        "en": "I have an allergy to peanuts. Does this contain any?",
+        "zh": "我对花生过敏，这里面含有花生吗？"
+      },
+      {
+        "scenario": "就医",
+        "en": "Do you have any known allergies?",
+        "zh": "你有已知的过敏情况吗？"
+      },
+      {
+        "scenario": "外出",
+        "en": "Where can I find the food allergy information?",
+        "zh": "在哪里能找到食品过敏信息？"
+      }
+    ]
+  },
+  {
+    "term": "sore",
+    "normalizedTerm": "sore",
+    "phonetic": "/sɔr/",
+    "pos": "adj.; n.",
+    "category": "daily-health",
+    "generalMeaning": "疼痛的；酸痛的；痛处",
+    "techMeaning": "疼痛的；酸痛的；痛处",
+    "usages": [
+      "a sore throat 喉咙痛",
+      "sore muscles 肌肉酸痛",
+      "feel sore 感觉酸痛"
+    ],
+    "usageNote": "sore 描述触痛或酸痛；pain 是名词，painful 是形容词。",
+    "examples": [
+      {
+        "scenario": "就诊",
+        "en": "I've had a sore throat for two days.",
+        "zh": "我喉咙痛了两天。"
+      },
+      {
+        "scenario": "运动",
+        "en": "My legs are sore after yesterday's walk.",
+        "zh": "昨天走路后我的腿很酸。"
+      },
+      {
+        "scenario": "日常",
+        "en": "My shoulders feel sore after sitting at the desk all day.",
+        "zh": "在桌前坐了一天后，我的肩膀酸痛。"
+      }
+    ]
+  },
+  {
+    "term": "hurt",
+    "normalizedTerm": "hurt",
+    "phonetic": "/hɜrt/",
+    "pos": "v.",
+    "category": "daily-health",
+    "generalMeaning": "疼；弄伤；伤害感情",
+    "techMeaning": "疼；弄伤；伤害感情",
+    "usages": [
+      "my back hurts 我背疼",
+      "hurt yourself 弄伤自己",
+      "hurt sb's feelings 伤害某人感情"
+    ],
+    "usageNote": "hurt 的过去式与原形相同；身体部位可直接作主语。",
+    "examples": [
+      {
+        "scenario": "就诊",
+        "en": "My ankle hurts when I put weight on it.",
+        "zh": "我的脚踝一承重就疼。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "Did you hurt yourself when you fell?",
+        "zh": "你摔倒的时候有没有受伤？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I didn't want to hurt your feelings.",
+        "zh": "我不想伤害你的感情。"
+      }
+    ]
+  },
+  {
+    "term": "borrow",
+    "normalizedTerm": "borrow",
+    "phonetic": "/ˈbɑroʊ/",
+    "pos": "v.",
+    "category": "daily-money",
+    "generalMeaning": "借入；借用",
+    "techMeaning": "借入；借用",
+    "usages": [
+      "borrow from 从……借",
+      "borrow money 借钱",
+      "borrow a pen 借笔"
+    ],
+    "usageNote": "borrow 从别人处借入；lend 给别人借出。",
+    "examples": [
+      {
+        "scenario": "课堂",
+        "en": "Could I borrow a pen for a moment?",
+        "zh": "我能借支笔用一下吗？"
+      },
+      {
+        "scenario": "图书馆",
+        "en": "How many books can I borrow at a time?",
+        "zh": "我一次能借几本书？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I borrowed an umbrella from my neighbor.",
+        "zh": "我向邻居借了一把伞。"
+      }
+    ]
+  },
+  {
+    "term": "lend",
+    "normalizedTerm": "lend",
+    "phonetic": "/lɛnd/",
+    "pos": "v.",
+    "category": "daily-money",
+    "generalMeaning": "借出；借给",
+    "techMeaning": "借出；借给",
+    "usages": [
+      "lend me sth 借给我某物",
+      "lend sth to sb 把某物借给某人",
+      "lend a hand 搭把手"
+    ],
+    "usageNote": "lend sb sth 或 lend sth to sb；过去式 lent，与 borrow 方向相反。",
+    "examples": [
+      {
+        "scenario": "办公室",
+        "en": "Could you lend me your charger until lunch?",
+        "zh": "你能把充电器借给我用到午饭时吗？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I lent my brother some money last week.",
+        "zh": "上周我借给弟弟一些钱。"
+      },
+      {
+        "scenario": "搬家",
+        "en": "Thanks for lending me a hand with those boxes.",
+        "zh": "谢谢你帮我搬那些箱子。"
+      }
+    ]
+  },
+  {
+    "term": "cost",
+    "normalizedTerm": "cost",
+    "phonetic": "/kɔst/",
+    "pos": "v.; n.",
+    "category": "daily-money",
+    "generalMeaning": "花费；成本；价格",
+    "techMeaning": "花费；成本；价格",
+    "usages": [
+      "how much does it cost 多少钱",
+      "cost too much 太贵",
+      "the total cost 总花费"
+    ],
+    "usageNote": "cost 作动词时物品为主语；人 spend money on sth。过去式 cost。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "How much does it cost to replace the battery?",
+        "zh": "换电池要多少钱？"
+      },
+      {
+        "scenario": "旅游",
+        "en": "The trip cost more than we expected.",
+        "zh": "旅行花费比我们预想的多。"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "Could you tell us the total cost including tax?",
+        "zh": "能告诉我们含税总价吗？"
+      }
+    ]
+  },
+  {
+    "term": "afford",
+    "normalizedTerm": "afford",
+    "phonetic": "/əˈfɔrd/",
+    "pos": "v.",
+    "category": "daily-money",
+    "generalMeaning": "负担得起；有余力做",
+    "techMeaning": "负担得起；有余力做",
+    "usages": [
+      "can afford 买得起",
+      "can't afford to do 负担不起做",
+      "afford the rent 付得起房租"
+    ],
+    "usageNote": "afford 常与 can/could 连用，接名词或 to do。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "I can't afford that coat right now.",
+        "zh": "我现在买不起那件外套。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Can we afford to stay an extra night?",
+        "zh": "我们负担得起多住一晚吗？"
+      },
+      {
+        "scenario": "居住",
+        "en": "We're looking for an apartment we can afford.",
+        "zh": "我们在找负担得起的公寓。"
+      }
+    ]
+  },
+  {
+    "term": "fee",
+    "normalizedTerm": "fee",
+    "phonetic": "/fi/",
+    "pos": "n.",
+    "category": "daily-money",
+    "generalMeaning": "费用；手续费；服务费",
+    "techMeaning": "费用；手续费；服务费",
+    "usages": [
+      "service fee 服务费",
+      "entrance fee 入场费",
+      "cancellation fee 取消费用"
+    ],
+    "usageNote": "fee 常用于服务、资格或手续收费；fare 是交通票价。",
+    "examples": [
+      {
+        "scenario": "预约",
+        "en": "Is there a cancellation fee if I change my booking?",
+        "zh": "更改预订需要付取消费用吗？"
+      },
+      {
+        "scenario": "景点",
+        "en": "Does the museum charge an entrance fee?",
+        "zh": "博物馆收门票吗？"
+      },
+      {
+        "scenario": "银行",
+        "en": "Is there a fee for using this ATM?",
+        "zh": "使用这台取款机会收手续费吗？"
+      }
+    ]
+  },
+  {
+    "term": "charge",
+    "normalizedTerm": "charge",
+    "phonetic": "/tʃɑrdʒ/",
+    "pos": "v.; n.",
+    "category": "daily-money",
+    "generalMeaning": "收费；费用；充电",
+    "techMeaning": "收费；费用；充电",
+    "usages": [
+      "charge for 为……收费",
+      "extra charge 额外费用",
+      "charge my phone 给手机充电"
+    ],
+    "usageNote": "charge sb for sth 是向某人收取费用；另有充电含义。",
+    "examples": [
+      {
+        "scenario": "酒店",
+        "en": "Do you charge extra for breakfast?",
+        "zh": "早餐需要额外收费吗？"
+      },
+      {
+        "scenario": "账单",
+        "en": "There's a charge on my bill that I don't recognize.",
+        "zh": "我的账单上有一笔我不认识的费用。"
+      },
+      {
+        "scenario": "候车",
+        "en": "Is there somewhere I can charge my phone?",
+        "zh": "有没有地方能给我的手机充电？"
+      }
+    ]
+  },
+  {
+    "term": "split",
+    "normalizedTerm": "split",
+    "phonetic": "/splɪt/",
+    "pos": "v.; n.",
+    "category": "daily-money",
+    "generalMeaning": "分开；平分；分摊",
+    "techMeaning": "分开；平分；分摊",
+    "usages": [
+      "split the bill 分摊账单",
+      "split the cost 平摊费用",
+      "split sth in half 把某物分成两半"
+    ],
+    "usageNote": "split 的过去式仍是 split；各付各的可说 separate checks。",
+    "examples": [
+      {
+        "scenario": "聚餐",
+        "en": "Would you like to split the bill?",
+        "zh": "你想我们平摊账单吗？"
+      },
+      {
+        "scenario": "合住",
+        "en": "We split the rent equally every month.",
+        "zh": "我们每月平均分摊房租。"
+      },
+      {
+        "scenario": "分享",
+        "en": "Let's split this sandwich in half.",
+        "zh": "我们把这个三明治分成两半吧。"
+      }
+    ]
+  },
+  {
+    "term": "upset",
+    "normalizedTerm": "upset",
+    "phonetic": "/ʌpˈsɛt/",
+    "pos": "adj.; v.",
+    "category": "daily-feelings",
+    "generalMeaning": "不开心的；烦乱的；使难过",
+    "techMeaning": "不开心的；烦乱的；使难过",
+    "usages": [
+      "be upset about 为……不开心",
+      "be upset with 对……不满",
+      "upset sb 让某人难过"
+    ],
+    "usageNote": "upset 泛指难过、生气或烦乱；不只指发怒。",
+    "examples": [
+      {
+        "scenario": "朋友",
+        "en": "I'm a little upset about what happened yesterday.",
+        "zh": "我对昨天的事有点不开心。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "Are you upset with me for forgetting?",
+        "zh": "你是不是因为我忘了而不高兴？"
+      },
+      {
+        "scenario": "道歉",
+        "en": "I'm sorry if I upset you earlier.",
+        "zh": "如果我刚才让你难过了，对不起。"
+      }
+    ]
+  },
+  {
+    "term": "anxious",
+    "normalizedTerm": "anxious",
+    "phonetic": "/ˈæŋkʃəs/",
+    "pos": "adj.",
+    "category": "daily-feelings",
+    "generalMeaning": "焦虑的；担忧的；急切的",
+    "techMeaning": "焦虑的；担忧的；急切的",
+    "usages": [
+      "anxious about 对……焦虑",
+      "feel anxious 感到焦虑",
+      "anxious to do 急切想做"
+    ],
+    "usageNote": "anxious about 表示担忧；anxious to do 有时表示急切盼望。",
+    "examples": [
+      {
+        "scenario": "考试",
+        "en": "I feel anxious about speaking in front of the class.",
+        "zh": "我对在全班面前发言感到紧张。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "She was anxious about missing her connection.",
+        "zh": "她担心错过转乘。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "It's natural to feel anxious before an interview.",
+        "zh": "面试前感到紧张很正常。"
+      }
+    ]
+  },
+  {
+    "term": "calm",
+    "normalizedTerm": "calm",
+    "phonetic": "/kɑm/",
+    "pos": "adj.; v.; n.",
+    "category": "daily-feelings",
+    "generalMeaning": "平静的；使平静",
+    "techMeaning": "平静的；使平静",
+    "usages": [
+      "stay calm 保持冷静",
+      "calm down 平静下来",
+      "a calm voice 平静的声音"
+    ],
+    "usageNote": "calm down 可能像命令；可改说 Let's take a moment。",
+    "examples": [
+      {
+        "scenario": "安慰",
+        "en": "Take your time and try to stay calm.",
+        "zh": "慢慢来，尽量保持冷静。"
+      },
+      {
+        "scenario": "居家",
+        "en": "The music helps me calm down after a busy day.",
+        "zh": "忙了一天后，音乐帮我平静下来。"
+      },
+      {
+        "scenario": "社交",
+        "en": "She explained the problem in a calm voice.",
+        "zh": "她用平静的语气解释问题。"
+      }
+    ]
+  },
+  {
+    "term": "disappointed",
+    "normalizedTerm": "disappointed",
+    "phonetic": "/ˌdɪsəˈpɔɪntəd/",
+    "pos": "adj.",
+    "category": "daily-feelings",
+    "generalMeaning": "失望的",
+    "techMeaning": "失望的",
+    "usages": [
+      "disappointed with 对……失望",
+      "disappointed that 因……而失望",
+      "a bit disappointed 有点失望"
+    ],
+    "usageNote": "人的感受用 disappointed，令人失望的事物用 disappointing。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "I'm disappointed that we can't go to the beach today.",
+        "zh": "今天不能去海滩，我有点失望。"
+      },
+      {
+        "scenario": "购物",
+        "en": "I was disappointed with the quality of this bag.",
+        "zh": "我对这个包的质量有点失望。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "Don't be too disappointed. We can try again next week.",
+        "zh": "别太失望，下周我们还能再试。"
+      }
+    ]
+  },
+  {
+    "term": "grateful",
+    "normalizedTerm": "grateful",
+    "phonetic": "/ˈɡreɪtfəl/",
+    "pos": "adj.",
+    "category": "daily-feelings",
+    "generalMeaning": "感激的",
+    "techMeaning": "感激的",
+    "usages": [
+      "grateful for 感激某事",
+      "grateful to 感激某人",
+      "really grateful 非常感激"
+    ],
+    "usageNote": "grateful to sb for sth；thankful 也可表达感谢。",
+    "examples": [
+      {
+        "scenario": "邻居",
+        "en": "I'm really grateful for your help yesterday.",
+        "zh": "昨天你帮了我，我真的非常感激。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "We're grateful to you for making us feel welcome.",
+        "zh": "谢谢你让我们感到宾至如归。"
+      },
+      {
+        "scenario": "日常",
+        "en": "I feel grateful to have such supportive friends.",
+        "zh": "有这么支持我的朋友，我觉得很感恩。"
+      }
+    ]
+  },
+  {
+    "term": "confused",
+    "normalizedTerm": "confused",
+    "phonetic": "/kənˈfjuzd/",
+    "pos": "adj.",
+    "category": "daily-feelings",
+    "generalMeaning": "困惑的；不明白的",
+    "techMeaning": "困惑的；不明白的",
+    "usages": [
+      "confused about 对……困惑",
+      "get confused 搞混",
+      "a little confused 有点迷糊"
+    ],
+    "usageNote": "confused 描述人，confusing 描述令人困惑的事物。",
+    "examples": [
+      {
+        "scenario": "问路",
+        "en": "I'm a little confused about which line to take.",
+        "zh": "我有点不清楚该坐哪条线。"
+      },
+      {
+        "scenario": "学习",
+        "en": "I always get confused by these two words.",
+        "zh": "我总被这两个词搞糊涂。"
+      },
+      {
+        "scenario": "客服",
+        "en": "I'm confused about the extra charge on my bill.",
+        "zh": "我不明白账单上为什么有额外费用。"
+      }
+    ]
+  },
+  {
+    "term": "forecast",
+    "normalizedTerm": "forecast",
+    "phonetic": "/ˈfɔrkæst/",
+    "pos": "n.; v.",
+    "category": "daily-weather",
+    "generalMeaning": "预报；预测",
+    "techMeaning": "预报；预测",
+    "usages": [
+      "weather forecast 天气预报",
+      "forecast rain 预报有雨",
+      "check the forecast 查看预报"
+    ],
+    "usageNote": "forecast 指预测，不保证一定发生。",
+    "examples": [
+      {
+        "scenario": "出行",
+        "en": "Have you checked the forecast for tomorrow?",
+        "zh": "你看过明天的天气预报了吗？"
+      },
+      {
+        "scenario": "计划",
+        "en": "The forecast says it'll be sunny this weekend.",
+        "zh": "预报说这个周末会是晴天。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Rain is forecast for the afternoon.",
+        "zh": "预报下午有雨。"
+      }
+    ]
+  },
+  {
+    "term": "temperature",
+    "normalizedTerm": "temperature",
+    "phonetic": "/ˈtɛmprətʃər/",
+    "pos": "n.",
+    "category": "daily-weather",
+    "generalMeaning": "温度；体温",
+    "techMeaning": "温度；体温",
+    "usages": [
+      "outside temperature 室外温度",
+      "high temperature 高温或发烧",
+      "take sb's temperature 测体温"
+    ],
+    "usageNote": "温度可用 degrees Celsius 或 Fahrenheit。",
+    "examples": [
+      {
+        "scenario": "天气",
+        "en": "What's the temperature going to be this afternoon?",
+        "zh": "今天下午气温会是多少？"
+      },
+      {
+        "scenario": "居家",
+        "en": "Could you turn the temperature down a little?",
+        "zh": "你能把温度调低一点吗？"
+      },
+      {
+        "scenario": "就诊",
+        "en": "The nurse took my temperature when I arrived.",
+        "zh": "我到时护士给我测了体温。"
+      }
+    ]
+  },
+  {
+    "term": "humid",
+    "normalizedTerm": "humid",
+    "phonetic": "/ˈhjumɪd/",
+    "pos": "adj.",
+    "category": "daily-weather",
+    "generalMeaning": "闷湿的；潮湿的（空气）",
+    "techMeaning": "闷湿的；潮湿的（空气）",
+    "usages": [
+      "hot and humid 炎热潮湿",
+      "humid weather 潮湿天气",
+      "feel humid 感觉闷湿"
+    ],
+    "usageNote": "humid 主要描述空气；物体潮湿用 damp 或 wet。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "It's really hot and humid here in summer.",
+        "zh": "这里夏天又热又潮湿。"
+      },
+      {
+        "scenario": "日常",
+        "en": "The air feels humid after the rain.",
+        "zh": "雨后空气感觉很湿润。"
+      },
+      {
+        "scenario": "出门",
+        "en": "It gets so humid that my glasses fog up.",
+        "zh": "湿度大到眼镜都起雾了。"
+      }
+    ]
+  },
+  {
+    "term": "shade",
+    "normalizedTerm": "shade",
+    "phonetic": "/ʃeɪd/",
+    "pos": "n.; v.",
+    "category": "daily-weather",
+    "generalMeaning": "阴凉处；阴影；色调",
+    "techMeaning": "阴凉处；阴影；色调",
+    "usages": [
+      "in the shade 在阴凉处",
+      "find some shade 找阴凉处",
+      "a shade of blue 一种蓝色色调"
+    ],
+    "usageNote": "shade 常指遮挡阳光的阴凉处；shadow 指物体投下的影子。",
+    "examples": [
+      {
+        "scenario": "公园",
+        "en": "Let's sit in the shade for a while.",
+        "zh": "我们在阴凉处坐一会儿吧。"
+      },
+      {
+        "scenario": "户外",
+        "en": "Is there anywhere to find some shade near the playground?",
+        "zh": "游乐场附近有阴凉的地方吗？"
+      },
+      {
+        "scenario": "购物",
+        "en": "I like this darker shade of green.",
+        "zh": "我喜欢这种更深的绿色。"
+      }
+    ]
+  },
+  {
+    "term": "freezing",
+    "normalizedTerm": "freezing",
+    "phonetic": "/ˈfrizɪŋ/",
+    "pos": "adj.",
+    "category": "daily-weather",
+    "generalMeaning": "极冷的；冰点附近或以下的",
+    "techMeaning": "极冷的；冰点附近或以下的",
+    "usages": [
+      "freezing cold 冷极了",
+      "freezing outside 外面冻人",
+      "below freezing 低于冰点"
+    ],
+    "usageNote": "口语 I'm freezing 表示我冻坏了，不一定真的低于冰点。",
+    "examples": [
+      {
+        "scenario": "居家",
+        "en": "I'm freezing. Could we turn up the heat?",
+        "zh": "我冷坏了，能把暖气调高一点吗？"
+      },
+      {
+        "scenario": "出门",
+        "en": "It's freezing outside, so take your gloves.",
+        "zh": "外面冻人，带上手套吧。"
+      },
+      {
+        "scenario": "天气",
+        "en": "The temperature fell below freezing last night.",
+        "zh": "昨晚气温降到了冰点以下。"
+      }
+    ]
+  },
+  {
+    "term": "location",
+    "normalizedTerm": "location",
+    "phonetic": "/loʊˈkeɪʃən/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "位置；地点",
+    "techMeaning": "位置；地点",
+    "usages": [
+      "share your location 分享位置",
+      "exact location 准确位置",
+      "convenient location 便利的位置"
+    ],
+    "usageNote": "location 指地点；location sharing 是共享位置。",
+    "examples": [
+      {
+        "scenario": "约见",
+        "en": "Could you share your location with me?",
+        "zh": "你能把你的位置发给我吗？"
+      },
+      {
+        "scenario": "住宿",
+        "en": "The hotel is in a really convenient location.",
+        "zh": "这家酒店位置很方便。"
+      },
+      {
+        "scenario": "配送",
+        "en": "Can you confirm the exact location of the entrance?",
+        "zh": "你能确认入口的准确位置吗？"
+      }
+    ]
+  },
+  {
+    "term": "information",
+    "normalizedTerm": "information",
+    "phonetic": "/ˌɪnfərˈmeɪʃən/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "信息；资料",
+    "techMeaning": "信息；资料",
+    "usages": [
+      "some information 一些信息",
+      "information desk 问讯处",
+      "more information 更多信息"
+    ],
+    "usageNote": "information 不可数；不说 an information 或 informations。",
+    "examples": [
+      {
+        "scenario": "旅游",
+        "en": "Where's the tourist information desk?",
+        "zh": "旅游问讯处在哪里？"
+      },
+      {
+        "scenario": "电话",
+        "en": "Could you give me some more information about the tour?",
+        "zh": "能给我多介绍一点这个旅游项目吗？"
+      },
+      {
+        "scenario": "登记",
+        "en": "I need to update my contact information.",
+        "zh": "我需要更新联系方式。"
+      }
+    ]
+  },
+  {
+    "term": "service",
+    "normalizedTerm": "service",
+    "phonetic": "/ˈsɜrvɪs/",
+    "pos": "n.; v.",
+    "category": "daily-services",
+    "generalMeaning": "服务；公共服务；维修保养",
+    "techMeaning": "服务；公共服务；维修保养",
+    "usages": [
+      "customer service 客服",
+      "room service 客房送餐",
+      "service charge 服务费"
+    ],
+    "usageNote": "service 可指服务质量，也可指公共交通服务。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "The food was good, and the service was excellent.",
+        "zh": "食物不错，服务也特别好。"
+      },
+      {
+        "scenario": "酒店",
+        "en": "What time does room service finish tonight?",
+        "zh": "今晚客房送餐服务几点结束？"
+      },
+      {
+        "scenario": "通勤",
+        "en": "Is there a bus service to the airport?",
+        "zh": "有去机场的公交服务吗？"
+      }
+    ]
+  },
+  {
+    "term": "reception",
+    "normalizedTerm": "reception",
+    "phonetic": "/rɪˈsɛpʃən/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "接待处；接收；欢迎会",
+    "techMeaning": "接待处；接收；欢迎会",
+    "usages": [
+      "at reception 在前台",
+      "reception desk 接待台",
+      "phone reception 手机信号接收"
+    ],
+    "usageNote": "酒店里 at reception 或 at the front desk 都自然；也可指信号接收。",
+    "examples": [
+      {
+        "scenario": "入住",
+        "en": "Please leave your room key at reception when you check out.",
+        "zh": "退房时请把房卡留在前台。"
+      },
+      {
+        "scenario": "咨询",
+        "en": "You can ask at the reception desk for a city map.",
+        "zh": "你可以向前台索要城市地图。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "I get poor phone reception inside this building.",
+        "zh": "我在这栋楼里手机信号很差。"
+      }
+    ]
+  },
+  {
+    "term": "confirm",
+    "normalizedTerm": "confirm",
+    "phonetic": "/kənˈfɜrm/",
+    "pos": "v.",
+    "category": "daily-services",
+    "generalMeaning": "确认；证实",
+    "techMeaning": "确认；证实",
+    "usages": [
+      "confirm a booking 确认预订",
+      "confirm the time 确认时间",
+      "confirmation email 确认邮件"
+    ],
+    "usageNote": "confirm + 名词或 that 从句；confirmation 是名词。",
+    "examples": [
+      {
+        "scenario": "酒店",
+        "en": "I'd like to confirm my booking for tomorrow.",
+        "zh": "我想确认明天的预订。"
+      },
+      {
+        "scenario": "约会",
+        "en": "Can you confirm what time we should meet?",
+        "zh": "你能确认一下我们几点见面吗？"
+      },
+      {
+        "scenario": "邮寄",
+        "en": "Please confirm that this is your correct address.",
+        "zh": "请确认这是您的正确地址。"
+      }
+    ]
+  },
+  {
+    "term": "delivery",
+    "normalizedTerm": "delivery",
+    "phonetic": "/dɪˈlɪvəri/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "配送；送达",
+    "techMeaning": "配送；送达",
+    "usages": [
+      "food delivery 外卖配送",
+      "delivery fee 配送费",
+      "delivery address 收货地址"
+    ],
+    "usageNote": "delivery 为名词，deliver 为动词；home delivery 指送货上门。",
+    "examples": [
+      {
+        "scenario": "外卖",
+        "en": "How long does delivery usually take?",
+        "zh": "配送一般要多久？"
+      },
+      {
+        "scenario": "网购",
+        "en": "Can I change the delivery address after placing the order?",
+        "zh": "下单后我可以修改收货地址吗？"
+      },
+      {
+        "scenario": "餐厅",
+        "en": "Is there a delivery fee for orders under twenty dollars?",
+        "zh": "低于二十美元的订单需要配送费吗？"
+      }
+    ]
+  },
+  {
+    "term": "restroom",
+    "normalizedTerm": "restroom",
+    "phonetic": "/ˈrɛstrum/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "公共洗手间（美式）",
+    "techMeaning": "公共洗手间（美式）",
+    "usages": [
+      "where's the restroom 洗手间在哪",
+      "public restroom 公共洗手间",
+      "use the restroom 使用洗手间"
+    ],
+    "usageNote": "美式公共场合 restroom 很礼貌；英国常用 toilet 或 loo（口语）。",
+    "examples": [
+      {
+        "scenario": "餐厅",
+        "en": "Excuse me, where's the restroom?",
+        "zh": "劳驾，洗手间在哪里？"
+      },
+      {
+        "scenario": "车站",
+        "en": "Is there a public restroom in this station?",
+        "zh": "这个车站有公共洗手间吗？"
+      },
+      {
+        "scenario": "做客",
+        "en": "Would it be okay if I used your restroom?",
+        "zh": "我可以借用一下洗手间吗？"
+      }
+    ]
+  },
+  {
+    "term": "connection",
+    "normalizedTerm": "connection",
+    "phonetic": "/kəˈnɛkʃən/",
+    "pos": "n.",
+    "category": "daily-services",
+    "generalMeaning": "连接；联系；转乘",
+    "techMeaning": "连接；联系；转乘",
+    "usages": [
+      "internet connection 网络连接",
+      "make a connection 赶上转乘",
+      "a connection between ……之间的联系"
+    ],
+    "usageNote": "miss a connection 常指没赶上联程交通。",
+    "examples": [
+      {
+        "scenario": "住宿",
+        "en": "The internet connection in my room keeps dropping.",
+        "zh": "我房间的网络连接总是断开。"
+      },
+      {
+        "scenario": "旅行",
+        "en": "We missed our connection because the first flight was late.",
+        "zh": "第一班飞机晚点，我们错过了转机。"
+      },
+      {
+        "scenario": "聊天",
+        "en": "There's a strong connection between the two communities.",
+        "zh": "这两个社区之间联系紧密。"
+      }
+    ]
+  },
+  {
+    "term": "repeat",
+    "normalizedTerm": "repeat",
+    "phonetic": "/rɪˈpit/",
+    "pos": "v.; n.",
+    "category": "daily-learning",
+    "generalMeaning": "重复；再说一遍",
+    "techMeaning": "重复；再说一遍",
+    "usages": [
+      "repeat that 再说一遍",
+      "repeat after me 跟我读",
+      "repeat a question 重复问题"
+    ],
+    "usageNote": "没听清时 Could you repeat that, please? 礼貌自然。",
+    "examples": [
+      {
+        "scenario": "课堂",
+        "en": "Could you repeat that a little more slowly?",
+        "zh": "你能稍微慢一点再说一遍吗？"
+      },
+      {
+        "scenario": "练习",
+        "en": "Listen first, then repeat after me.",
+        "zh": "先听，再跟我读。"
+      },
+      {
+        "scenario": "电话",
+        "en": "Would you mind repeating the last part?",
+        "zh": "你介意把最后一部分再说一遍吗？"
+      }
+    ]
+  },
+  {
+    "term": "pronounce",
+    "normalizedTerm": "pronounce",
+    "phonetic": "/prəˈnaʊns/",
+    "pos": "v.",
+    "category": "daily-learning",
+    "generalMeaning": "发音；正式宣布",
+    "techMeaning": "发音；正式宣布",
+    "usages": [
+      "pronounce a word 给单词发音",
+      "pronounce a name 念名字",
+      "pronounce it correctly 正确发音"
+    ],
+    "usageNote": "名词 pronunciation 拼写没有 pronounce 中的 ou。",
+    "examples": [
+      {
+        "scenario": "学习",
+        "en": "How do you pronounce your name?",
+        "zh": "你的名字怎么念？"
+      },
+      {
+        "scenario": "课堂",
+        "en": "I'm not sure how to pronounce this word.",
+        "zh": "我不确定这个词怎么读。"
+      },
+      {
+        "scenario": "见面",
+        "en": "Did I pronounce your surname correctly?",
+        "zh": "你的姓我念对了吗？"
+      }
+    ]
+  },
+  {
+    "term": "mistake",
+    "normalizedTerm": "mistake",
+    "phonetic": "/mɪˈsteɪk/",
+    "pos": "n.; v.",
+    "category": "daily-learning",
+    "generalMeaning": "错误；误认为",
+    "techMeaning": "错误；误认为",
+    "usages": [
+      "make a mistake 犯错",
+      "by mistake 不小心",
+      "mistake A for B 把A误认为B"
+    ],
+    "usageNote": "make a mistake，不用 do；mistook 是过去式。",
+    "examples": [
+      {
+        "scenario": "学习",
+        "en": "Don't worry if you make a mistake while speaking.",
+        "zh": "说话时犯错也不用担心。"
+      },
+      {
+        "scenario": "购物",
+        "en": "I took your shopping bag by mistake.",
+        "zh": "我不小心拿了你的购物袋。"
+      },
+      {
+        "scenario": "认识",
+        "en": "I mistook him for someone I knew.",
+        "zh": "我把他误认成一个认识的人了。"
+      }
+    ]
+  },
+  {
+    "term": "sentence",
+    "normalizedTerm": "sentence",
+    "phonetic": "/ˈsɛntəns/",
+    "pos": "n.; v.",
+    "category": "daily-learning",
+    "generalMeaning": "句子；判决",
+    "techMeaning": "句子；判决",
+    "usages": [
+      "make a sentence 造句",
+      "a complete sentence 完整句子",
+      "use it in a sentence 在句子中使用"
+    ],
+    "usageNote": "sentence 是完整句子，phrase 是短语。",
+    "examples": [
+      {
+        "scenario": "课堂",
+        "en": "Could you use that word in a sentence?",
+        "zh": "你能用那个单词造个句子吗？"
+      },
+      {
+        "scenario": "学习",
+        "en": "Try to answer in a complete sentence.",
+        "zh": "试着用完整的一句话回答。"
+      },
+      {
+        "scenario": "写作",
+        "en": "The first sentence of your message is clear.",
+        "zh": "你消息的第一句话很清楚。"
+      }
+    ]
+  },
+  {
+    "term": "phrase",
+    "normalizedTerm": "phrase",
+    "phonetic": "/freɪz/",
+    "pos": "n.; v.",
+    "category": "daily-learning",
+    "generalMeaning": "短语；表达方式；措辞",
+    "techMeaning": "短语；表达方式；措辞",
+    "usages": [
+      "a useful phrase 有用的短语",
+      "common phrase 常用表达",
+      "phrase a question 给问题措辞"
+    ],
+    "usageNote": "phrase 指一组词，也可作动词表示措辞。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "That's a useful phrase to learn before going abroad.",
+        "zh": "出国前学会这个实用表达很有帮助。"
+      },
+      {
+        "scenario": "学习",
+        "en": "What does this phrase mean in everyday English?",
+        "zh": "这个短语在日常英语里是什么意思？"
+      },
+      {
+        "scenario": "沟通",
+        "en": "I'm not sure how to phrase my request politely.",
+        "zh": "我不太确定怎样礼貌地表达我的请求。"
+      }
+    ]
+  },
+  {
+    "term": "translate",
+    "normalizedTerm": "translate",
+    "phonetic": "/trænzˈleɪt/",
+    "pos": "v.",
+    "category": "daily-learning",
+    "generalMeaning": "翻译",
+    "techMeaning": "翻译",
+    "usages": [
+      "translate into English 翻译成英文",
+      "translate from Japanese 从日语翻译",
+      "translate for sb 为某人翻译"
+    ],
+    "usageNote": "translate from A into B；interpret 也可指口头翻译。",
+    "examples": [
+      {
+        "scenario": "菜单",
+        "en": "Could you translate this menu into English for me?",
+        "zh": "你能帮我把这个菜单翻译成英文吗？"
+      },
+      {
+        "scenario": "学习",
+        "en": "Try not to translate every word in your head.",
+        "zh": "尽量别在脑中逐字翻译。"
+      },
+      {
+        "scenario": "出行",
+        "en": "My friend helped translate what the driver said.",
+        "zh": "朋友帮我翻译了司机说的话。"
+      }
+    ]
+  },
+  {
+    "term": "improve",
+    "normalizedTerm": "improve",
+    "phonetic": "/ɪmˈpruv/",
+    "pos": "v.",
+    "category": "daily-learning",
+    "generalMeaning": "提高；改善",
+    "techMeaning": "提高；改善",
+    "usages": [
+      "improve my English 提高我的英语",
+      "improve at sth 在某方面进步",
+      "improve over time 随时间改善"
+    ],
+    "usageNote": "improve my pronunciation 或 my pronunciation has improved 都自然。",
+    "examples": [
+      {
+        "scenario": "学习",
+        "en": "I want to improve my spoken English for everyday situations.",
+        "zh": "我想提高日常情境中的英语口语。"
+      },
+      {
+        "scenario": "运动",
+        "en": "Your balance will improve with practice.",
+        "zh": "通过练习，你的平衡能力会提高。"
+      },
+      {
+        "scenario": "反馈",
+        "en": "How can I improve this sentence?",
+        "zh": "我怎样能把这个句子表达得更好？"
+      }
+    ]
+  },
+  {
+    "term": "describe",
+    "normalizedTerm": "describe",
+    "phonetic": "/dɪˈskraɪb/",
+    "pos": "v.",
+    "category": "daily-learning",
+    "generalMeaning": "描述；形容",
+    "techMeaning": "描述；形容",
+    "usages": [
+      "describe sth 描述某事",
+      "describe how 描述如何……",
+      "describe sb as 形容某人为……"
+    ],
+    "usageNote": "describe sth to sb，不说 describe sb sth。",
+    "examples": [
+      {
+        "scenario": "服务",
+        "en": "Could you describe the bag you lost?",
+        "zh": "你能描述一下你丢失的包吗？"
+      },
+      {
+        "scenario": "课堂",
+        "en": "Try to describe your daily routine in English.",
+        "zh": "试着用英语描述你的日常作息。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "How would you describe the weather there?",
+        "zh": "你会怎么形容那里的天气？"
+      }
+    ]
+  },
+  {
+    "term": "throw",
+    "normalizedTerm": "throw",
+    "phonetic": "/θroʊ/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "扔；投；丢掉",
+    "techMeaning": "扔；投；丢掉",
+    "usages": [
+      "throw it away 把它扔掉",
+      "throw a ball 投球",
+      "throw a party 举办聚会"
+    ],
+    "usageNote": "throw away 指丢弃，代词置中 throw it away；过去式 threw。",
+    "examples": [
+      {
+        "scenario": "清理",
+        "en": "Don't throw away that box; I still need it.",
+        "zh": "别把那个盒子扔掉，我还需要它。"
+      },
+      {
+        "scenario": "公园",
+        "en": "Can you throw the ball back to me?",
+        "zh": "你能把球扔回给我吗？"
+      },
+      {
+        "scenario": "生日",
+        "en": "We're throwing a small party for Maya.",
+        "zh": "我们要给玛雅办个小型派对。"
+      }
+    ]
+  },
+  {
+    "term": "happen",
+    "normalizedTerm": "happen",
+    "phonetic": "/ˈhæpən/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "发生；碰巧",
+    "techMeaning": "发生；碰巧",
+    "usages": [
+      "what happened 发生了什么",
+      "happen to sb 发生在某人身上",
+      "happen to know 碰巧知道"
+    ],
+    "usageNote": "happen to + 动词表示碰巧；happen 不用被动形式表示发生。",
+    "examples": [
+      {
+        "scenario": "朋友",
+        "en": "What happened to your bicycle?",
+        "zh": "你的自行车怎么了？"
+      },
+      {
+        "scenario": "商店",
+        "en": "Do you happen to know where the nearest pharmacy is?",
+        "zh": "你碰巧知道最近的药店在哪儿吗？"
+      },
+      {
+        "scenario": "安慰",
+        "en": "These things happen sometimes.",
+        "zh": "这种事有时难免发生。"
+      }
+    ]
+  },
+  {
+    "term": "seem",
+    "normalizedTerm": "seem",
+    "phonetic": "/sim/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "似乎；好像",
+    "techMeaning": "似乎；好像",
+    "usages": [
+      "seem to be 似乎是",
+      "seem fine 看起来没问题",
+      "it seems like 看起来好像"
+    ],
+    "usageNote": "seem + 形容词或 to do；表示判断而非确定事实。",
+    "examples": [
+      {
+        "scenario": "购物",
+        "en": "This size seems a bit too small for me.",
+        "zh": "这个尺码似乎对我来说有点小。"
+      },
+      {
+        "scenario": "约会",
+        "en": "It seems like everyone is busy tonight.",
+        "zh": "看起来今晚大家都很忙。"
+      },
+      {
+        "scenario": "服务",
+        "en": "The Wi-Fi seems to be working now.",
+        "zh": "无线网络似乎现在能用了。"
+      }
+    ]
+  },
+  {
+    "term": "matter",
+    "normalizedTerm": "matter",
+    "phonetic": "/ˈmætər/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "要紧；有关系；事情",
+    "techMeaning": "要紧；有关系；事情",
+    "usages": [
+      "it doesn't matter 没关系",
+      "what matters 重要的是",
+      "what's the matter 怎么了"
+    ],
+    "usageNote": "It doesn't matter 可表示不介意。",
+    "examples": [
+      {
+        "scenario": "点餐",
+        "en": "It doesn't matter which table we sit at.",
+        "zh": "我们坐哪张桌子都无所谓。"
+      },
+      {
+        "scenario": "安慰",
+        "en": "What matters is that everyone is safe.",
+        "zh": "重要的是大家都平安。"
+      },
+      {
+        "scenario": "关心",
+        "en": "You look upset. What's the matter?",
+        "zh": "你看起来不开心，怎么了？"
+      }
+    ]
+  },
+  {
+    "term": "allow",
+    "normalizedTerm": "allow",
+    "phonetic": "/əˈlaʊ/",
+    "pos": "v.",
+    "category": "daily-core",
+    "generalMeaning": "允许；留出（时间）",
+    "techMeaning": "允许；留出（时间）",
+    "usages": [
+      "allow sb to do 允许某人做",
+      "be allowed to 被允许",
+      "allow extra time 留出额外时间"
+    ],
+    "usageNote": "allow sb to do；没有具体人作宾语时可用 allow doing。",
+    "examples": [
+      {
+        "scenario": "公共场所",
+        "en": "Are we allowed to bring food inside?",
+        "zh": "我们可以带食物进去吗？"
+      },
+      {
+        "scenario": "旅行",
+        "en": "Allow extra time to get through security.",
+        "zh": "预留额外时间通过安检。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "My parents allow me to have friends over.",
+        "zh": "我父母允许我邀请朋友来家里。"
+      }
+    ]
+  },
+  {
+    "term": "offer",
+    "normalizedTerm": "offer",
+    "phonetic": "/ˈɔfər/",
+    "pos": "v.; n.",
+    "category": "daily-core",
+    "generalMeaning": "主动提供；提出；优惠",
+    "techMeaning": "主动提供；提出；优惠",
+    "usages": [
+      "offer help 主动帮助",
+      "offer to do 主动提出做",
+      "special offer 特价优惠"
+    ],
+    "usageNote": "offer to do 强调主动提出，不等于 ask sb to do。",
+    "examples": [
+      {
+        "scenario": "邻居",
+        "en": "My neighbor offered to carry the boxes upstairs.",
+        "zh": "邻居主动提出帮我把箱子搬上楼。"
+      },
+      {
+        "scenario": "待客",
+        "en": "Can I offer you something to drink?",
+        "zh": "我能给你拿点喝的吗？"
+      },
+      {
+        "scenario": "商店",
+        "en": "Is this special offer still available?",
+        "zh": "这个优惠现在还有吗？"
+      }
+    ]
+  },
+  {
+    "term": "rush",
+    "normalizedTerm": "rush",
+    "phonetic": "/rʌʃ/",
+    "pos": "v.; n.",
+    "category": "daily-time",
+    "generalMeaning": "匆忙；赶时间；高峰",
+    "techMeaning": "匆忙；赶时间；高峰",
+    "usages": [
+      "in a rush 匆忙",
+      "rush hour 高峰期",
+      "no rush 不着急"
+    ],
+    "usageNote": "No rush 是安抚对方、不必着急的自然口语。",
+    "examples": [
+      {
+        "scenario": "出门",
+        "en": "I'm in a rush, so I'll eat on the way.",
+        "zh": "我赶时间，就在路上吃吧。"
+      },
+      {
+        "scenario": "通勤",
+        "en": "Try to avoid the subway during rush hour.",
+        "zh": "尽量避开地铁高峰期。"
+      },
+      {
+        "scenario": "朋友",
+        "en": "No rush. I'll be here for another hour.",
+        "zh": "别着急，我还会在这儿待一个小时。"
+      }
+    ]
+  },
+  {
+    "term": "during",
+    "normalizedTerm": "during",
+    "phonetic": "/ˈdʊrɪŋ/",
+    "pos": "prep.",
+    "category": "daily-time",
+    "generalMeaning": "在……期间",
+    "techMeaning": "在……期间",
+    "usages": [
+      "during the trip 旅行期间",
+      "during the night 夜间",
+      "during the meeting 会议期间"
+    ],
+    "usageNote": "during + 名词；while + 从句。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "It rained a lot during our holiday.",
+        "zh": "我们度假期间经常下雨。"
+      },
+      {
+        "scenario": "电话",
+        "en": "Can I call you back during my lunch break?",
+        "zh": "我能在午休时给你回电话吗？"
+      },
+      {
+        "scenario": "影院",
+        "en": "Please keep your phone silent during the movie.",
+        "zh": "电影播放期间请把手机调成静音。"
+      }
+    ]
+  },
+  {
+    "term": "calendar",
+    "normalizedTerm": "calendar",
+    "phonetic": "/ˈkæləndər/",
+    "pos": "n.",
+    "category": "daily-time",
+    "generalMeaning": "日历；日程表",
+    "techMeaning": "日历；日程表",
+    "usages": [
+      "check my calendar 查看日程",
+      "mark the calendar 在日历上标记",
+      "put it on my calendar 加入日程"
+    ],
+    "usageNote": "calendar 可指纸质日历或电子日程。",
+    "examples": [
+      {
+        "scenario": "预约",
+        "en": "Let me put our appointment on my calendar.",
+        "zh": "我把我们的预约记到日历上。"
+      },
+      {
+        "scenario": "家庭",
+        "en": "I marked your birthday on the kitchen calendar.",
+        "zh": "我把你的生日标在厨房的日历上了。"
+      },
+      {
+        "scenario": "沟通",
+        "en": "My calendar is clear on Thursday afternoon.",
+        "zh": "我周四下午的日程是空的。"
+      }
+    ]
+  },
+  {
+    "term": "later",
+    "normalizedTerm": "later",
+    "phonetic": "/ˈleɪtər/",
+    "pos": "adv.; adj.",
+    "category": "daily-time",
+    "generalMeaning": "稍后；后来；更晚",
+    "techMeaning": "稍后；后来；更晚",
+    "usages": [
+      "see you later 回头见",
+      "talk later 晚点聊",
+      "later today 今天晚些时候"
+    ],
+    "usageNote": "later 表相对时间，late 表迟到或时间已晚。",
+    "examples": [
+      {
+        "scenario": "电话",
+        "en": "I'm cooking right now. Can we talk later?",
+        "zh": "我正在做饭，我们晚点聊好吗？"
+      },
+      {
+        "scenario": "朋友",
+        "en": "I'll send you the details later today.",
+        "zh": "我今天晚些时候把详细信息发给你。"
+      },
+      {
+        "scenario": "告别",
+        "en": "See you later at the station.",
+        "zh": "回头车站见。"
+      }
+    ]
+  },
+  {
+    "term": "repair",
+    "normalizedTerm": "repair",
+    "phonetic": "/rɪˈpɛr/",
+    "pos": "v.; n.",
+    "category": "daily-home",
+    "generalMeaning": "修理；维修",
+    "techMeaning": "修理；维修",
+    "usages": [
+      "repair a bike 修自行车",
+      "under repair 正在维修",
+      "repair shop 修理店"
+    ],
+    "usageNote": "日常口语 fix 往往更常见。",
+    "examples": [
+      {
+        "scenario": "交通",
+        "en": "I need to get my bike repaired.",
+        "zh": "我得把自行车送去修。"
+      },
+      {
+        "scenario": "公寓",
+        "en": "The washing machine is still under repair.",
+        "zh": "洗衣机还在维修中。"
+      },
+      {
+        "scenario": "问路",
+        "en": "Is there a shoe repair shop nearby?",
+        "zh": "附近有修鞋店吗？"
+      }
+    ]
+  },
+  {
+    "term": "boil",
+    "normalizedTerm": "boil",
+    "phonetic": "/bɔɪl/",
+    "pos": "v.; n.",
+    "category": "daily-food",
+    "generalMeaning": "煮沸；水煮",
+    "techMeaning": "煮沸；水煮",
+    "usages": [
+      "boil water 烧开水",
+      "boiled eggs 水煮蛋",
+      "bring to a boil 煮至沸腾"
+    ],
+    "usageNote": "The water is boiling 表示水正在沸腾；boil an egg 是水煮鸡蛋。",
+    "examples": [
+      {
+        "scenario": "厨房",
+        "en": "Could you boil some water for the tea?",
+        "zh": "你能烧点水泡茶吗？"
+      },
+      {
+        "scenario": "早餐",
+        "en": "I usually have a boiled egg for breakfast.",
+        "zh": "我早餐通常吃一个水煮蛋。"
+      },
+      {
+        "scenario": "做汤",
+        "en": "Bring the soup to a boil, then turn down the heat.",
+        "zh": "把汤煮开，然后调小火。"
+      }
+    ]
+  },
+  {
+    "term": "fry",
+    "normalizedTerm": "fry",
+    "phonetic": "/fraɪ/",
+    "pos": "v.",
+    "category": "daily-food",
+    "generalMeaning": "煎；炸；炒",
+    "techMeaning": "煎；炸；炒",
+    "usages": [
+      "fry an egg 煎鸡蛋",
+      "fried rice 炒饭",
+      "pan-fry 用平底锅煎"
+    ],
+    "usageNote": "fry 不一定是油炸；deep-fry 才是浸油炸。",
+    "examples": [
+      {
+        "scenario": "早餐",
+        "en": "Could you fry an egg for me, please?",
+        "zh": "你能帮我煎个鸡蛋吗？"
+      },
+      {
+        "scenario": "点餐",
+        "en": "I'd like the chicken fried rice, please.",
+        "zh": "请给我一份鸡肉炒饭。"
+      },
+      {
+        "scenario": "学做饭",
+        "en": "Pan-fry the fish until the skin is crisp.",
+        "zh": "把鱼用平底锅煎到鱼皮酥脆。"
+      }
+    ]
+  },
+  {
+    "term": "snack",
+    "normalizedTerm": "snack",
+    "phonetic": "/snæk/",
+    "pos": "n.; v.",
+    "category": "daily-food",
+    "generalMeaning": "零食；少量加餐",
+    "techMeaning": "零食；少量加餐",
+    "usages": [
+      "grab a snack 吃点零食",
+      "a light snack 少量加餐",
+      "snack on 吃……作零食"
+    ],
+    "usageNote": "snack 可以是水果等，不只指薯片；grab a snack 是口语。",
+    "examples": [
+      {
+        "scenario": "旅行",
+        "en": "Let's grab a snack before we get on the train.",
+        "zh": "我们上车前吃点东西吧。"
+      },
+      {
+        "scenario": "上班",
+        "en": "I keep a few snacks in my desk drawer.",
+        "zh": "我在办公桌抽屉里放了些零食。"
+      },
+      {
+        "scenario": "做客",
+        "en": "Would you like a snack while you wait?",
+        "zh": "等的时候要不要吃点东西？"
+      }
+    ]
   }
 ]

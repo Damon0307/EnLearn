@@ -37,6 +37,21 @@ describe('daily learning', () => {
     expect(recordDailyCompletion(one, 'words', 'a').words).toEqual(['a']);
     expect(parseDailyProgress(JSON.stringify(one), '2026-12-27')).toEqual(emptyDailyProgress('2026-12-27'));
   });
+  it('keeps due reference reviews first, then prioritizes full everyday cards before new reference-only words', () => {
+    const detailed = ['a', 'b'].map(id => ({ ...word(id), category: 'daily-home' as const }));
+    const reference = ['c', 'd'].map(id => ({ ...word(id), category: 'daily-reference-basic' as const, detailLevel: 'reference' as const }));
+    const result = dailyWordQueue([...reference, ...detailed], [saved('c', 10)], emptyDailyProgress(date), 100, 'everyday');
+    expect(result[0].term).toBe('c');
+    expect(new Set(result.slice(1, 3).map(entry => entry.term))).toEqual(new Set(['a', 'b']));
+    expect(result[3].term).toBe('d');
+  });
+  it('preserves prior daily tasks when upgrading from old progress and records each scenario once', () => {
+    const legacy = parseDailyProgress(JSON.stringify({ date, words: ['word'], phrases: ['phrase'], meetings: ['meeting'] }), date);
+    expect(legacy).toEqual({ date, words: ['word'], phrases: ['phrase'], meetings: ['meeting'], scenarios: [] });
+    const done = recordDailyCompletion(legacy, 'scenarios', 'restaurant');
+    expect(recordDailyCompletion(done, 'scenarios', 'restaurant').scenarios).toEqual(['restaurant']);
+    expect(parseDailyProgress(JSON.stringify(done), date)).toEqual(done);
+  });
   it('limits new tasks based on work already completed', () => {
     let progress = emptyDailyProgress(date);
     for (let i = 0; i < 9; i++) progress = recordDailyCompletion(progress, 'words', 'done-' + i);

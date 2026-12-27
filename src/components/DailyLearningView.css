@@ -80,5 +80,19 @@
 .learn-track p { margin:.2rem 0 0; }
 .learn-track-buttons { display:flex; gap:.45rem; flex-wrap:wrap; }
 .learn-session-top { flex-wrap:wrap; }
+.everyday-scene-card-head { display:flex; justify-content:space-between; align-items:center; width:100%; gap:.5rem; }
+.everyday-scene-card-head .learn-done { color:var(--sage-accent); }
+.everyday-session .learn-meeting-head strong { display:flex; align-items:center; gap:.45rem; }
+.everyday-goal { padding:.75rem; border-left:3px solid var(--accent-primary); background:var(--accent-soft); border-radius:var(--radius-sm); }
+.everyday-goal h3 { font-size:1.05rem; margin-top:.25rem; }
+.everyday-feedback { display:grid; gap:.5rem; }
+.everyday-feedback > .btn, .everyday-alt > .btn { justify-self:start; }
+.everyday-alt, .everyday-transfer { padding:.8rem; border:1px solid var(--border-subtle); background:var(--bg-surface); border-radius:var(--radius-md); }
+.everyday-transfer { border-color:var(--accent-primary); }
+.everyday-recap { padding:.7rem .9rem; margin:.5rem 0; background:var(--bg-surface); border-radius:var(--radius-md); }
+.everyday-recap summary { cursor:pointer; font-weight:600; }
+.learn-active-question h3 { overflow-wrap:anywhere; }
+.learn-quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:530px) { .learn-quick-grid { grid-template-columns:1fr; } }
 .app-shell:has(.learn-session[data-focus="true"]) > .topbar { display:none; }
 .app-shell:has(.learn-session[data-focus="true"]) > .main-container { padding-top:2rem; }

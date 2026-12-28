@@ -5,7 +5,7 @@ import type { CommunicationPattern } from '../types/phrases';
 import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { makeClozeSentence } from '../utils/highlightTerm';
-import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, type LearningTrack } from '../utils/dailyLearning';
+import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, loadWordPracticeHistory, persistWordPracticeHistory, recordWordPractice, practicedDay, wordPracticeCoverage, type LearningTrack, type EverydayPriority } from '../utils/dailyLearning';
 import { MeetingPracticeView } from './MeetingPracticeView';
 import { EverydayPracticeView } from './EverydayPracticeView';
 import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS, type EverydayPattern } from '../data/everydayScenarios';
@@ -36,10 +36,26 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
       return value === 'professional' || value === 'mixed' ? value : 'everyday';
     } catch { return 'everyday'; }
   });
+  const [priority, setPriority] = useState<EverydayPriority>(() => {
+    try {
+      const value = localStorage.getItem('enlearn_everyday_priority');
+      return value === 'balanced' || value === 'scene' ? value : 'core';
+    } catch { return 'core'; }
+  });
+  const [history, setHistory] = useState(() => {
+    let saved = loadWordPracticeHistory();
+    // Today's completed word IDs from the previous version are still valid.
+    for (const id of progress.words) saved = recordWordPractice(saved, id, progress.date);
+    return saved;
+  });
+  const [historyPersistFailed, setHistoryPersistFailed] = useState(false);
   const [focus, setFocus] = useState(false);
   useEffect(() => {
     try { localStorage.setItem('enlearn_learning_track', track); } catch { /* optional preference */ }
   }, [track]);
+  useEffect(() => {
+    try { localStorage.setItem('enlearn_everyday_priority', priority); } catch { /* optional preference */ }
+  }, [priority]);
   const [mode, setMode] = useState<Mode>('overview');
   const [revealed, setRevealed] = useState(false);
   const [wordDraft, setWordDraft] = useState('');
@@ -68,12 +84,13 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     };
   }, []);
 
-  const words = useMemo(() => dailyWordQueue(entries, savedWords, progress, undefined, track), [entries, savedWords, progress, track]);
+  const words = useMemo(() => dailyWordQueue(entries, savedWords, progress, undefined, track, history, priority), [entries, savedWords, progress, track, history, priority]);
   const phrases = useMemo(() => {
     const pool: (CommunicationPattern | EverydayPattern)[] = track === 'everyday' ? EVERYDAY_PATTERNS :
       track === 'professional' ? patterns : [...EVERYDAY_PATTERNS, ...patterns];
     return dailyPhraseQueue(pool, savedPhraseIds, progress);
   }, [patterns, savedPhraseIds, progress, track]);
+  const coverage = useMemo(() => wordPracticeCoverage(entries, history), [entries, history]);
   const currentWord = words[0];
   const currentPhrase = phrases.find((item) => !deferred.includes(item.id)) ?? phrases[0];
   const wordCount = Math.min(progress.words.length, DAILY_WORD_GOAL);
@@ -112,6 +129,9 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
       } else if (status !== 'mastered') {
         await onEnsureBookmarkedAndMark(entry, status);
       }
+      const nextHistory = recordWordPractice(history, entry.normalizedTerm, localDay());
+      setHistory(nextHistory);
+      setHistoryPersistFailed(!persistWordPracticeHistory(nextHistory));
       record('words', entry.normalizedTerm);
       setRevealed(false);
       pronunciationEngine.stop();
@@ -167,6 +187,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
         ) : isWord && currentWord ? (
           <div className="learn-practice-card">
             <span className="learn-muted">{CATEGORY_META[currentWord.category]?.label} · {everydayWord && example ? '情景主动表达' : '先想再揭晓'}</span>
+            {practicedDay(history, currentWord.normalizedTerm) && <p className="learn-muted">上次完成主动训练：{practicedDay(history, currentWord.normalizedTerm)}</p>}
             <h2>{isEverydayCategory(currentWord.category) ? currentWord.generalMeaning : currentWord.techMeaning}</h2>
             {example && (everydayWord ? (
               <div className="learn-active-question">
@@ -232,6 +253,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
             ) : <button type="button" className="btn btn-primary learn-start" onClick={() => { setRevealed(true); setError(''); }}>查看地道表达</button>}
           </div>
         ) : null}
+        {historyPersistFailed && <p role="alert" className="learn-error">累计练习记录无法保存，刷新后可能丢失。</p>}
         {error && <p role="status" className="learn-muted">{error}</p>}
       </section>
     );
@@ -264,13 +286,28 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
         </div>
       </header>
       <div className="learn-track" role="group" aria-label="选择新词学习方向">
-        <div><strong>学习方向</strong><p className="learn-muted">到期生词优先；新词优先完整词卡。句式和实战随方向调整。</p></div>
+        <div><strong>学习方向</strong><p className="learn-muted">到期生词优先；新词先练尚未完成过的完整词卡。句式和实战随方向调整。</p></div>
         <div className="learn-track-buttons">
           {([['everyday', '日常英语'], ['professional', '专业英语'], ['mixed', '双轨混合']] as const).map(([value, label]) => (
             <button type="button" key={value} className={'btn ' + (track === value ? 'btn-primary' : '')} aria-pressed={track === value} onClick={() => setTrack(value)}>{label}</button>
           ))}
         </div>
       </div>
+      {track !== 'professional' && <section className="learn-coverage">
+        <div className="learn-coverage-heading">
+          <div><h3>完整日常词卡 · 练习覆盖</h3><p className="learn-muted">仅统计本版起在今日学习中完成的词卡（不含停学词），不是掌握率。</p></div>
+          <strong>{ready ? coverage.practiced + ' / ' + coverage.total : '…'}</strong>
+        </div>
+        <progress className="learn-progress" aria-label="日常词卡练习覆盖" value={coverage.practiced} max={Math.max(1, coverage.total)} />
+        <div className="learn-priority">
+          <div><strong>新词优先顺序</strong><p className="learn-muted">先复习到期词，再按下列偏好安排未练完整词卡；核心优先约每两词搭配一个生活场景词。</p></div>
+          <div className="learn-track-buttons" role="group" aria-label="日常新词优先顺序">
+            {([['core', '核心优先'], ['balanced', '均衡轮换'], ['scene', '场景优先']] as const).map(([value, label]) => (
+              <button key={value} type="button" className={'btn btn-sm ' + (priority === value ? 'btn-primary' : '')} aria-pressed={priority === value} onClick={() => setPriority(value)}>{label}</button>
+            ))}
+          </div>
+        </div>
+      </section>}
       <div className="learn-title-row"><h3>今日训练</h3><span className="learn-muted">建议按顺序进行，也可自由选择</span></div>
       <div className="learn-task-grid">
         {tasks.map((task) => {
@@ -296,6 +333,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
         <button type="button" onClick={() => onQuickAction('polish')}><Sparkles size={20} /><span>AI 表达润色<small>Slack、会议或邮件</small></span></button>
         <button type="button" onClick={() => onQuickAction('emails')}><Mail size={20} /><span>邮件往来<small>实战模板</small></span></button>
       </div>
+      {historyPersistFailed && <p role="alert" className="learn-error">累计练习记录无法保存，刷新后可能丢失。</p>}
       {persistFailed && <p role="alert" className="learn-error">无法保存今日进度。本次仍可练习，但刷新后进度可能丢失。</p>}
     </div>
   );

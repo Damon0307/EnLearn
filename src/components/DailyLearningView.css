@@ -107,3 +107,10 @@
 .scene-progress-tags .scene-due { color:var(--accent-text); background:var(--accent-soft); }
 .scene-progress-tags .scene-weak { color:var(--danger-accent); background:var(--danger-soft); }
 @media (max-width:400px) { .scene-review-dashboard > div { padding:.55rem; } .scene-review-dashboard span { font-size:.72rem; } }
+
+.learn-coverage { display:grid; gap:.8rem; padding:1rem 1.2rem; border:1px solid var(--border-subtle); border-radius:var(--radius-lg); background:var(--bg-surface); }
+.learn-coverage-heading,.learn-priority { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.7rem 1rem; }
+.learn-coverage-heading h3 { font-size:1rem; }
+.learn-coverage-heading p,.learn-priority p { margin:.25rem 0 0; }
+.learn-coverage-heading > strong { font-size:1.35rem; font-variant-numeric:tabular-nums; color:var(--accent-text); }
+.learn-priority { border-top:1px solid var(--border-subtle); padding-top:.8rem; }

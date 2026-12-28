@@ -3,9 +3,9 @@ import { CATEGORY_META, isEverydayCategory } from '../../types/vocabulary';
 import { loadBuiltinSeedWords } from '../seedWords';
 
 describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', () => {
-  it('preserves professional cards, upgrades reference cards and includes at least 320 full everyday cards without duplicates', async () => {
+  it('preserves professional cards, upgrades reference cards and includes at least 512 full everyday cards without duplicates', async () => {
     const words = await loadBuiltinSeedWords();
-    expect(words.length).toBeGreaterThanOrEqual(6273);
+    expect(words.length).toBeGreaterThanOrEqual(6378);
 
     const validCategories = new Set(Object.keys(CATEGORY_META));
     const seen = new Set<string>();
@@ -53,9 +53,9 @@ describe('Pre-populated Software Engineering, Embedded UI & Appliance Lexicon', 
       }
     }
 
-    expect(everydayCount).toBeGreaterThanOrEqual(320);
-    expect(everydayCount + referenceCount).toBeGreaterThanOrEqual(5000);
-    expect(referenceCount).toBeLessThanOrEqual(4800);
+    expect(everydayCount).toBeGreaterThanOrEqual(512);
+    expect(everydayCount + referenceCount).toBeGreaterThanOrEqual(5141);
+    expect(referenceCount).toBeLessThanOrEqual(4629);
     expect(everydayCategories.size).toBe(13);
     expect(words.length - everydayCount - referenceCount).toBeGreaterThanOrEqual(1237);
     expect(embeddedUiCount).toBeGreaterThanOrEqual(120);

@@ -96,3 +96,14 @@
 @media (max-width:530px) { .learn-quick-grid { grid-template-columns:1fr; } }
 .app-shell:has(.learn-session[data-focus="true"]) > .topbar { display:none; }
 .app-shell:has(.learn-session[data-focus="true"]) > .main-container { padding-top:2rem; }
+
+.scene-review-dashboard { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
+.scene-review-dashboard > div { display:flex; flex-direction:column; gap:.15rem; padding:.75rem .9rem; border:1px solid var(--border-subtle); background:var(--bg-surface); border-radius:var(--radius-md); }
+.scene-review-dashboard strong { font-size:1.55rem; color:var(--accent-text); font-variant-numeric:tabular-nums; }
+.scene-review-dashboard span { font-size:.8rem; color:var(--text-secondary); }
+.scene-review-filters,.scene-progress-tags { display:flex; flex-wrap:wrap; gap:.45rem; }
+.scene-progress-tags { align-items:center; width:100%; margin-top:.3rem; }
+.scene-progress-tags span { padding:.15rem .4rem; font-size:.75rem; border-radius:var(--radius-sm); background:var(--bg-surface); color:var(--text-secondary); }
+.scene-progress-tags .scene-due { color:var(--accent-text); background:var(--accent-soft); }
+.scene-progress-tags .scene-weak { color:var(--danger-accent); background:var(--danger-soft); }
+@media (max-width:400px) { .scene-review-dashboard > div { padding:.55rem; } .scene-review-dashboard span { font-size:.72rem; } }

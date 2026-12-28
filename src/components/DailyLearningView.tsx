@@ -1,3 +1,4 @@
+import { loadScenarioReviews, orderedScenes } from '../utils/scenarioReview';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, BookOpenCheck, CheckCircle2, Layers, Mail, MessagesSquare, Search, Sparkles, Volume2 } from 'lucide-react';
 import type { CommunicationPattern } from '../types/phrases';
@@ -7,7 +8,7 @@ import { makeClozeSentence } from '../utils/highlightTerm';
 import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, type LearningTrack } from '../utils/dailyLearning';
 import { MeetingPracticeView } from './MeetingPracticeView';
 import { EverydayPracticeView } from './EverydayPracticeView';
-import { EVERYDAY_PATTERNS, type EverydayPattern } from '../data/everydayScenarios';
+import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS, type EverydayPattern } from '../data/everydayScenarios';
 import './DailyLearningView.css';
 
 type Mode = 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
@@ -236,12 +237,16 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     );
   }
 
+  const sceneReviews = loadScenarioReviews();
+  const sceneDueCount = orderedScenes(EVERYDAY_SCENARIOS, sceneReviews, localDay(), 'due').length;
+  const sceneWeakCount = orderedScenes(EVERYDAY_SCENARIOS, sceneReviews, localDay(), 'weak').length;
+  const sceneDescription = sceneDueCount ? `有 ${sceneDueCount} 个场景到期复习，优先完整练习，再巩固薄弱轮。` : sceneWeakCount ? `有 ${sceneWeakCount} 个场景含薄弱轮，可单独复练；也可开展完整训练。` : `${EVERYDAY_SCENARIOS.length} 个日常对话场景，先听后说，再举一反三。`;
   const tasks = [
     { id: 'words' as const, icon: Layers, title: '词汇主动表达', desc: dueCount ? '优先复习 ' + dueCount + ' 个到期生词，再按方向优先学习完整词卡。' : '看中文情景，先开口再对照，跟读后尝试换个条件表达。', count: wordCount, total: DAILY_WORD_GOAL, duration: '5–8 分钟' },
     { id: 'phrases' as const, icon: BookOpenCheck, title: track === 'everyday' ? '生活句式' : '沟通句式', desc: '先尝试英文表达，再对照自然句式与用法，替换条件举一反三。', count: phraseCount, total: DAILY_PHRASE_GOAL, duration: '3 分钟' },
     ...(track === 'professional'
       ? [{ id: 'meeting' as const, icon: MessagesSquare, title: '会议模拟', desc: '站会、HMI 技术讨论、需求变更或排障复盘。', count: practicalCount, total: 1, duration: '7 分钟' }]
-      : [{ id: 'scene' as const, icon: MessagesSquare, title: '生活实战', desc: '点餐、出行、购物、酒店等三轮对话，先听后说，再举一反三。', count: practicalCount, total: 1, duration: '3–5 分钟' }]),
+      : [{ id: 'scene' as const, icon: MessagesSquare, title: '生活实战', desc: sceneDescription, count: practicalCount, total: 1, duration: '3–5 分钟' }]),
   ];
   return (
     <div className="learn-dashboard">
@@ -286,7 +291,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
       </div>
       <h3 className="learn-quick-title">更多练习与快捷入口</h3>
       <div className="learn-quick-grid">
-        <button type="button" onClick={() => navigate(track === 'professional' ? 'scene' : 'meeting')}><MessagesSquare size={20} /><span>{track === 'professional' ? '生活实战' : '工作会议模拟'}<small>{track === 'professional' ? '十个日常对话情境' : '离线引导或 AI 自适应'}</small></span></button>
+        <button type="button" onClick={() => navigate(track === 'professional' ? 'scene' : 'meeting')}><MessagesSquare size={20} /><span>{track === 'professional' ? '生活实战' : '工作会议模拟'}<small>{track === 'professional' ? `${EVERYDAY_SCENARIOS.length} 个日常对话情境` : '离线引导或 AI 自适应'}</small></span></button>
         <button type="button" onClick={() => onQuickAction('lookup')}><Search size={20} /><span>快速查词<small>支持 / 快捷键</small></span></button>
         <button type="button" onClick={() => onQuickAction('polish')}><Sparkles size={20} /><span>AI 表达润色<small>Slack、会议或邮件</small></span></button>
         <button type="button" onClick={() => onQuickAction('emails')}><Mail size={20} /><span>邮件往来<small>实战模板</small></span></button>

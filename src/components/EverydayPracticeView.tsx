@@ -3,6 +3,8 @@ import { ArrowLeft, CheckCircle2, Headphones, MessagesSquare, Volume2 } from 'lu
 import { EVERYDAY_SCENARIOS } from '../data/everydayScenarios';
 import { useActiveAudio } from '../hooks/useActiveAudio';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
+import { localDay } from '../utils/dailyLearning';
+import { completeScenarioReview, loadScenarioReviews, mergeWeakResults, orderedScenes, persistScenarioReviews, sceneReviewState, weakTurnIndices, type ScenarioFilter } from '../utils/scenarioReview';
 
 interface Props {
   speed: PlaybackSpeed;
@@ -13,16 +15,34 @@ interface Props {
 type Result = { draft: string; confident: boolean };
 
 export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }: Props) {
-  const [scenarioId, setScenarioId] = useState(EVERYDAY_SCENARIOS.find(item => !completedIds.includes(item.id))?.id ?? EVERYDAY_SCENARIOS[0].id);
+  const [reviews, setReviews] = useState(loadScenarioReviews);
+  const [persistFailed, setPersistFailed] = useState(false);
+  const [filter, setFilter] = useState<ScenarioFilter>('all');
+  const [scenarioId, setScenarioId] = useState(() => {
+    const ranked = orderedScenes(EVERYDAY_SCENARIOS, reviews, localDay());
+    return ranked[0]?.id ?? EVERYDAY_SCENARIOS[0].id;
+  });
   const [started, setStarted] = useState(false);
+  const [sessionMode, setSessionMode] = useState<'full' | 'weak'>('full');
+  const [turnIndices, setTurnIndices] = useState<number[]>([]);
   const [results, setResults] = useState<Result[]>([]);
   const [draft, setDraft] = useState('');
   const [transcript, setTranscript] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const activeAudio = useActiveAudio();
-  const scenario = EVERYDAY_SCENARIOS.find(item => item.id === scenarioId) ?? EVERYDAY_SCENARIOS[0];
-  const current = scenario.turns[results.length];
-  const complete = !current;
+  const today = localDay();
+  const ranked = orderedScenes(EVERYDAY_SCENARIOS, reviews, today);
+  const visible = orderedScenes(EVERYDAY_SCENARIOS, reviews, today, filter);
+  const dueCount = orderedScenes(EVERYDAY_SCENARIOS, reviews, today, 'due').length;
+  const weakCount = orderedScenes(EVERYDAY_SCENARIOS, reviews, today, 'weak').length;
+  const newCount = orderedScenes(EVERYDAY_SCENARIOS, reviews, today, 'new').length;
+  const scenario = started
+    ? EVERYDAY_SCENARIOS.find(item => item.id === scenarioId) ?? EVERYDAY_SCENARIOS[0]
+    : visible.find(item => item.id === scenarioId) ?? visible[0] ?? ranked[0];
+  const weakIndices = weakTurnIndices(reviews[scenario.id], scenario.turns.length);
+  const current = started ? scenario.turns[turnIndices[results.length]] : undefined;
+  const complete = started && turnIndices.length > 0 && results.length === turnIndices.length;
+  const assessment = sceneReviewState(reviews[scenario.id], scenario.turns.length, today) !== 'new' ? reviews[scenario.id] : undefined;
 
   useEffect(() => () => pronunciationEngine.stop(), []);
   function play(text: string, id: string) {
@@ -34,9 +54,14 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
     setTranscript(false);
     setRevealed(false);
   }
-  function start() {
+  function start(nextMode: 'full' | 'weak' = 'full') {
+    const indices = nextMode === 'weak' ? weakIndices : scenario.turns.map((_, i) => i);
+    if (!indices.length) return;
     resetTurn();
+    setScenarioId(scenario.id);
     setResults([]);
+    setTurnIndices(indices);
+    setSessionMode(nextMode);
     setStarted(true);
   }
   function finishTurn(confident: boolean) {
@@ -44,7 +69,16 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
     const next = [...results, { draft: draft.trim(), confident }];
     setResults(next);
     resetTurn();
-    if (next.length === scenario.turns.length) onComplete(scenario.id);
+    if (next.length === turnIndices.length) {
+      const answers = next.map(item => item.confident);
+      const combined = sessionMode === 'full' ? answers : mergeWeakResults(reviews[scenario.id], turnIndices, answers, scenario.turns.length);
+      if (combined) {
+        const updated = completeScenarioReview(reviews, scenario.id, combined, localDay(), sessionMode);
+        setReviews(updated);
+        setPersistFailed(!persistScenarioReviews(updated));
+      }
+      if (sessionMode === 'full') onComplete(scenario.id);
+    }
   }
 
   return <section className="learn-session everyday-session">
@@ -55,22 +89,51 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
     {!started ? <>
       <div className="learn-section-intro">
         <h2>把生活里的真实需求说出来</h2>
-        <p>先听对方说什么，按中文任务开口回答，再对照参考表达、跟读，并换一个条件重新说。无需 API，不自动评分。</p>
+        <p>先听、再开口、对照和迁移。每轮按你自己的表达情况标记；薄弱轮可单独复练，完成全场后按间隔安排复习。</p>
       </div>
+      <div className="scene-review-dashboard" aria-label="场景复习概况">
+        <div><strong>{dueCount}</strong><span>到期场景</span></div>
+        <div><strong>{weakCount}</strong><span>有薄弱轮的场景</span></div>
+        <div><strong>{newCount}</strong><span>尚未练习</span></div>
+      </div>
+      <div className="scene-review-filters" role="group" aria-label="筛选生活场景">
+        {([['all', '全部'], ['due', '到期复习'], ['weak', '薄弱轮'], ['new', '未练习']] as const).map(([value, label]) => (
+          <button key={value} type="button" className={'btn btn-sm ' + (filter === value ? 'btn-primary' : '')} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
+        ))}
+      </div>
+      {visible.length === 0 && <div className="learn-brief"><p>{filter === 'due' ? '没有到期场景，可以提前复练或学习新场景。' : filter === 'weak' ? '暂无标记的薄弱轮，可以继续完整练习。' : '所有场景都已经练过，可以继续复习。'}</p><button type="button" className="btn btn-sm" onClick={() => setFilter('all')}>查看全部场景</button></div>}
       <div className="learn-scenario-grid">
-        {EVERYDAY_SCENARIOS.map(item => <button key={item.id} type="button" aria-pressed={scenarioId === item.id} className={'learn-scenario ' + (scenarioId === item.id ? 'selected' : '')} onClick={() => setScenarioId(item.id)}>
-          <div className="everyday-scene-card-head"><MessagesSquare size={20}/>{completedIds.includes(item.id) && <span className="learn-done"><CheckCircle2 size={14}/> 今日已练</span>}</div>
-          <strong>{item.title}</strong><span>{item.situation}</span>
-        </button>)}
+        {visible.map(item => {
+          const state = sceneReviewState(reviews[item.id], item.turns.length, today);
+          const record = state !== 'new' ? reviews[item.id] : undefined;
+          const weak = weakTurnIndices(record, item.turns.length);
+          return <button key={item.id} type="button" aria-pressed={scenario.id === item.id} className={'learn-scenario ' + (scenario.id === item.id ? 'selected' : '')} onClick={() => setScenarioId(item.id)}>
+            <div className="everyday-scene-card-head"><MessagesSquare size={20}/>{completedIds.includes(item.id) && <span className="learn-done"><CheckCircle2 size={14}/> 今日已练</span>}</div>
+            <strong>{item.title}</strong><span>{item.situation}</span>
+            <div className="scene-progress-tags">
+              {state === 'due' && <span className="scene-due">到期复习</span>}
+              {state === 'new' && <span>未练习</span>}
+              {record && <span>自评 {record.results.filter(Boolean).length}/{item.turns.length} · {record.attempts} 次</span>}
+              {!!weak.length && <span className="scene-weak">{weak.length} 个薄弱轮</span>}
+              {state === 'scheduled' && record && <span>下次 {record.nextDay.slice(5)}</span>}
+            </div>
+          </button>;
+        })}
       </div>
-      <div className="learn-brief"><strong>本场景：{scenario.title}</strong><p>{scenario.turns.length} 轮 · 对话方：{scenario.role} · 约 3–5 分钟</p></div>
-      <button type="button" className="btn btn-primary learn-start" onClick={start}>开始生活实战</button>
+      {visible.length > 0 && <>
+        <div className="learn-brief"><strong>本场景：{scenario.title}</strong><p>{scenario.turns.length} 轮 · 对话方：{scenario.role} · 约 3–5 分钟</p>
+          {assessment && <p className="learn-muted">下次完整复习：{assessment.nextDay}。自评和复习日期仅保存在本浏览器。</p>}</div>
+        <div className="learn-action-row">
+          <button type="button" className="btn btn-primary learn-start" onClick={() => start('full')}>开始完整实战</button>
+          {!!weakIndices.length && <button type="button" className="btn" onClick={() => start('weak')}>只练 {weakIndices.length} 个薄弱轮</button>}
+        </div>
+      </>}
     </> : <>
       <div className="learn-meeting-head">
-        <div><span className="learn-muted">{scenario.role} · {scenario.title}</span><h2>{complete ? '场景练习完成' : '第 ' + (results.length + 1) + ' 轮'}</h2></div>
-        <span className="learn-count">{results.length} / {scenario.turns.length}</span>
+        <div><span className="learn-muted">{scenario.role} · {scenario.title} · {sessionMode === 'weak' ? '薄弱轮复练' : '完整实战'}</span><h2>{complete ? '场景练习完成' : '原场景第 ' + (turnIndices[results.length] + 1) + ' 轮'}</h2></div>
+        <span className="learn-count">{results.length} / {turnIndices.length}</span>
       </div>
-      <progress className="learn-progress" aria-label="生活实战进度" value={results.length} max={scenario.turns.length}/>
+      <progress className="learn-progress" aria-label="生活实战进度" value={results.length} max={turnIndices.length}/>
       {current && (() => {
         const promptId = 'everyday-' + scenario.id + '-prompt-' + results.length;
         const sampleId = 'everyday-' + scenario.id + '-sample-' + results.length;
@@ -105,16 +168,20 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
         </>;
       })()}
       {complete && <div className="learn-completed">
-        <CheckCircle2 size={28}/><h3>{scenario.title} · 三轮完成</h3>
-        <p>独立表达自评：{results.filter(r => r.confident).length} / {results.length} 轮。今日完成状态已记录在本机。</p>
-        {scenario.turns.map((turn, i) => <details key={i} className="everyday-recap"><summary>第 {i + 1} 轮 · {results[i].confident ? '能独立表达' : '还需练习'}</summary>
+        <CheckCircle2 size={28}/><h3>{scenario.title} · {sessionMode === 'weak' ? '薄弱轮复练完成' : '完整实战完成'}</h3>
+        <p>本次独立表达自评：{results.filter(r => r.confident).length} / {results.length} 轮。{sessionMode === 'full' ? '计入当日完整场景任务。' : '仅更新薄弱轮，不替代完整场景任务。'}</p>
+        {assessment && <div className="learn-brief"><strong>下次完整复习：{assessment.nextDay}</strong><p>{weakIndices.length > 0 ? '建议先重练尚不熟练的轮次。' : '本场景各轮均已自评能表达，下次复习尝试再次脱稿。'}</p></div>}
+        {turnIndices.map((turnIndex, i) => { const turn = scenario.turns[turnIndex]; return <details key={turnIndex} className="everyday-recap"><summary>原场景第 {turnIndex + 1} 轮 · {results[i].confident ? '能独立表达' : '还需练习'}</summary>
           <p>{turn.goal}</p>{results[i].draft && <p className="learn-answer">我的回答：{results[i].draft}</p>}
           <p className="learn-english">{turn.sample}</p><p>{turn.sampleZh}</p><p>{turn.tip}</p>
           <button type="button" className="btn btn-sm" onClick={() => play(turn.sample, 'everyday-recap-' + i)}><Volume2 size={15}/> {activeAudio === 'everyday-recap-' + i ? '停止' : '复听'}</button>
-        </details>)}
-        <div className="learn-action-row"><button type="button" className="btn btn-primary" onClick={onBack}>返回今日学习</button><button type="button" className="btn" onClick={() => { resetTurn(); setStarted(false); setResults([]); }}>选择其他场景</button></div>
+        </details>; })}
+        <div className="learn-action-row"><button type="button" className="btn btn-primary" onClick={onBack}>返回今日学习</button>
+          {!!weakIndices.length && <button type="button" className="btn" onClick={() => start('weak')}>立即重练 {weakIndices.length} 个薄弱轮</button>}
+          <button type="button" className="btn" onClick={() => { resetTurn(); setStarted(false); setResults([]); setFilter('all'); setScenarioId(ranked.find(item => item.id !== scenario.id)?.id ?? scenario.id); }}>选择其他场景</button></div>
       </div>}
     </>}
+    {persistFailed && <p role="alert" className="learn-error">复习记录无法保存到浏览器，本次仍可继续，刷新后可能丢失。</p>}
   </section>;
 }
 

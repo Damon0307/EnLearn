@@ -3,9 +3,9 @@ import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS } from '../everydayScenarios';
 import { dailyPhraseQueue, emptyDailyProgress } from '../../utils/dailyLearning';
 
 describe('everyday speaking practice', () => {
-  it('offers ten distinct three-turn scenes with bilingual prompts and answers, an alternative and a transfer exercise', () => {
-    expect(EVERYDAY_SCENARIOS).toHaveLength(10);
-    expect(new Set(EVERYDAY_SCENARIOS.map(s => s.id)).size).toBe(10);
+  it('offers eighteen distinct three-turn scenes with bilingual prompts and answers, an alternative and a transfer exercise', () => {
+    expect(EVERYDAY_SCENARIOS).toHaveLength(18);
+    expect(new Set(EVERYDAY_SCENARIOS.map(s => s.id)).size).toBe(18);
     for (const scenario of EVERYDAY_SCENARIOS) {
       expect(scenario.category.startsWith('daily-')).toBe(true);
       expect(scenario.turns).toHaveLength(3);
@@ -16,8 +16,8 @@ describe('everyday speaking practice', () => {
     }
   });
   it('provides independently usable everyday sentence patterns in the existing daily queue', () => {
-    expect(EVERYDAY_PATTERNS).toHaveLength(18);
-    expect(new Set(EVERYDAY_PATTERNS.map(p => p.id)).size).toBe(18);
+    expect(EVERYDAY_PATTERNS).toHaveLength(30);
+    expect(new Set(EVERYDAY_PATTERNS.map(p => p.id)).size).toBe(30);
     for (const pattern of EVERYDAY_PATTERNS) {
       expect(pattern.id.startsWith('everyday-')).toBe(true);
       expect(pattern.pattern).toBeTruthy();

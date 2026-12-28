@@ -76,6 +76,46 @@ export const EVERYDAY_SCENARIOS: EverydayScenario[] = [
     ['Sure! I said I run errands, like doing the shopping.', '当然！我说我外出办杂事，比如购物。', '询问 run errands 是什么意思。', 'What does “run errands” mean exactly?', 'run errands 具体是什么意思？', 'Could you explain what “run errands” means?', 'what does … mean?；嵌入从句用 what … means。', '改成询问 pick up a prescription 的含义。'],
     ["It means going out to do small tasks, like picking up groceries.", '意思是外出办小事，比如买食品杂货。', '用自己的话确认理解，并感谢对方。', "So it's like going out to do a few things you need to do, right? Thanks for explaining.", '所以就是出去办几件需要做的事，对吧？谢谢你的解释。', 'Got it. You mean everyday tasks outside the home. Thanks!', '用 So…right? 核实理解，用 Got it 表示懂了。', '再用自己的生活举一个 run errands 的例子。'],
   ]),
+  scene('supermarket', 'daily-shopping', '超市自助结账', '选购食材后，在自助结账区处理条码与付款问题。', '结账区工作人员', [
+    ['Do you need a bag?', '您需要袋子吗？', '要一个袋子，并询问是否需要付费。', 'Yes, one bag, please. Is there a charge for it?', '是的，请给我一个袋子。袋子收费吗？', 'Could I have a bag? Do I need to pay for it?', 'charge 指额外收费；这里 bag 是购物袋。', '换成自己带了袋子，回应 No, thanks.'],
+    ['Are you having trouble with the scanner?', '扫描器使用有困难吗？', '说明商品条码扫不出来，请对方帮忙。', "Yes, this barcode won't scan. Could you help me?", '是的，这个条码扫不出来。能帮帮我吗？', "I can't get the scanner to read this barcode.", 'get + 宾语 + to do 表示让某事完成。', '改成不小心把一个商品扫了两次。'],
+    ['You can pay by card now.', '您现在可以刷卡了。', '确认可否感应付款，并询问小票在哪里领取。', 'Can I tap my card? And where do I get the receipt?', '可以感应刷卡吗？在哪里拿小票？', 'Is contactless payment available? Where does the receipt come out?', 'receipt 是收据；contactless payment 表示非接触式付款。', '换成询问是否接受现金。'],
+  ]),
+  scene('airport', 'daily-transport', '机场办理值机', '你带一件托运行李和一个随身包，询问航班及登机信息。', '值机工作人员', [
+    ['Are you checking in any bags today?', '您今天有需要托运的行李吗？', '说明有一件行李要托运，一个包随身带。', "Yes, I'd like to check in this suitcase. I'll carry this backpack with me.", '是的，我想托运这个行李箱。这个背包我随身带。', 'One checked bag and one carry-on, please.', 'check in a bag 是托运行李；carry-on 表示随身行李。', '改成只有随身行李。'],
+    ['Your flight is delayed by about an hour.', '您的航班大约延误一小时。', '询问最新预计登机时间并确认登机口是否改变。', 'What time is boarding expected to start now? Has the gate changed?', '现在预计几点开始登机？登机口有变化吗？', 'Could you tell me the updated boarding time and gate?', 'boarding time 和 departure time 不同。', '改成询问航班最新起飞时间。'],
+    ['Please check the departure screens for updates.', '请查看出发信息屏幕上的最新消息。', '表示明白并询问怎样到安检区。', 'Got it, thanks. How do I get to security from here?', '明白了，谢谢。从这里怎么去安检区？', 'Thank you. Could you point me toward the security checkpoint?', 'get to 用于问怎么到达某处。', '换成询问怎样到登机口。'],
+  ]),
+  scene('cafe', 'daily-food', '咖啡店点单与外带', '你想点一杯适合自己口味的咖啡，并选择外带。', '咖啡店员', [
+    ['What can I get for you?', '您想要点什么？', '点一杯中杯拿铁，不加糖浆。', "Could I get a medium latte with no syrup, please?", '请给我一杯中杯拿铁，不加糖浆。', "I'd like a medium latte, without any syrup.", 'with no / without 都可以表达不加某配料。', '换成小杯冰美式。'],
+    ['For here or to go?', '在这里喝还是带走？', '表示外带，询问是否可以换燕麦奶。', 'To go, please. Could you make it with oat milk?', '外带，谢谢。能换成燕麦奶吗？', 'Takeaway, please. Is oat milk an option?', '美式 to go，英式 takeaway；make it with 表示用某原料制作。', '改成在店里喝，并询问是否有无乳糖奶。'],
+    ['Anything else today?', '今天还需要别的吗？', '不再加点，询问在哪里取咖啡。', "That's all, thanks. Where should I pick up my drink?", '就这些，谢谢。我该在哪里取咖啡？', 'No, thank you. Where do I collect my order?', 'pick up / collect an order 都表示取餐。', '改成再加一个三明治，并询问等待时间。'],
+  ]),
+  scene('library', 'daily-learning', '图书馆借书与续借', '你第一次来图书馆，想办理借书证并借阅一本书。', '图书馆管理员', [
+    ['Do you have a library card?', '您有借书证吗？', '说自己还没有，询问如何办理。', "Not yet. How can I get a library card?", '还没有。我怎样办理借书证？', "No, this is my first visit. Could I sign up for one?", 'sign up for 表示报名、注册或办理。', '改成借书证丢了，问能否补办。'],
+    ['What kind of books are you looking for?', '您在找哪类书？', '说明想找适合英语初学者的小说，请推荐一本。', "I'm looking for a novel that's easy to read in English. Could you recommend one?", '我在找一本英语易读小说，能推荐一本吗？', 'Do you have any novels for beginner English readers?', 'recommend one 中 one 代替一本书。', '换成寻找关于旅行的英文读物。'],
+    ['You can borrow this book for three weeks.', '这本书可以借三周。', '询问什么时候到期，以及能否在线续借。', 'When is it due back? Can I renew it online?', '什么时候要归还？可以在线续借吗？', 'Could you tell me the due date and whether I can renew it online?', 'due back 表示应归还；renew 表示续借。', '改成询问哪里可以归还书。'],
+  ]),
+  scene('repair', 'daily-home', '联系居家维修', '家中的水龙头漏水，你需要用英语描述故障并安排上门检查。', '维修接待员', [
+    ['Can you describe the problem?', '能描述一下问题吗？', '说明厨房水龙头即使关上也一直滴水。', 'The kitchen tap keeps dripping even when it is turned off.', '厨房水龙头即使关上也一直滴水。', "The kitchen faucet is leaking. It doesn't stop when I turn it off.", 'keep doing 表示持续做；tap（英）/ faucet（美）指水龙头。', '改成洗衣机无法排水。'],
+    ['Would tomorrow morning be a good time for a visit?', '明天上午适合上门吗？', '说明上午在上班，询问下午是否有时间。', "I'll be at work in the morning. Is anyone available in the afternoon?", '我上午要上班。下午有人有空吗？', 'Could someone come in the afternoon instead?', 'available 可指有空的人或时间。', '改成只有周末有空。'],
+    ['We can send someone between two and four.', '我们可以安排人员两点到四点间上门。', '接受时间，并请对方来之前打电话。', "That works for me. Could you ask them to call before they arrive?", '这个时间可以。能请他们到达前打个电话吗？', 'That would be great. Please have the technician call me first.', 'ask someone to do 表示请某人做某事。', '改成请对方提前发短信。'],
+  ]),
+  scene('lost-item', 'daily-services', '寻找遗失物品', '你刚离开公共场所发现少了一件物品，联系失物招领处。', '失物招领工作人员', [
+    ['What have you lost?', '您丢失了什么？', '说明可能把黑色背包忘在了候车区。', 'I think I left my black backpack in the waiting area.', '我想我把黑色背包落在候车区了。', 'I may have left a black bag in the waiting area.', 'leave something somewhere 表示把物品落在某处。', '换成雨伞落在咖啡店。'],
+    ['Can you describe the bag?', '能描述一下这个包吗？', '说明正面有蓝色口袋，里面有一本笔记本。', "It has a blue pocket on the front, and there's a notebook inside.", '正面有蓝色口袋，里面有一本笔记本。', "It's black with a blue front pocket. There's a notebook in it.", 'with 可附加物品的外观特征。', '换成红色行李箱，带绿色标签。'],
+    ["We have something that matches that description.", '我们有一件符合描述的物品。', '询问在哪里领取、需要带什么证明。', 'Where can I collect it? Do I need to bring anything as proof of ownership?', '我可以在哪里领取？需要带什么证明所有权的材料吗？', 'How can I pick it up, and what identification do I need?', 'match a description 表示符合描述；collect / pick up 表示领取。', '改成询问失物招领处的开放时间。'],
+  ]),
+  scene('small-talk', 'daily-social', '轻松闲聊与追问', '你遇到一位新认识的朋友，用开放式问题自然延续交流。', '新朋友', [
+    ['Hi! Have you been here before?', '你好！你以前来过这里吗？', '说明第一次来，反问对方是否经常来。', "No, it's my first time here. Do you come here often?", '没有，我第一次来这里。你经常来吗？', "This is my first visit. How about you?", 'first time here 适合很多初次到访的场合。', '改成之前来过一次。'],
+    ["I usually come at weekends. What do you do in your free time?", '我通常周末来。你空闲时做什么？', '说自己喜欢散步和做饭，问对方喜欢什么。', 'I enjoy going for walks and cooking. What about you?', '我喜欢散步和做饭。你呢？', "I like to cook and explore new places on foot. What are you into?", 'enjoy 后用 doing；be into 是口语中表示感兴趣。', '换成看电影和骑自行车，再问对方。'],
+    ["I like hiking. There's a great trail near here.", '我喜欢徒步。这附近有一条不错的步道。', '表示感兴趣，询问步道是否适合初学者。', 'That sounds great! Is the trail suitable for beginners?', '听起来很棒！这条步道适合初学者吗？', "I'd love to try it. Is it an easy hike?", 'That sounds… 用于对他人分享做出自然回应。', '改成询问徒步大概需要多久。'],
+  ]),
+  scene('weather-plans', 'daily-time', '天气变化与调整安排', '你和朋友原本计划户外活动，但天气可能不适合，需要提出备选。', '朋友', [
+    ['It looks like it might rain this afternoon.', '看样子今天下午可能下雨。', '表达担心，并建议查看天气预报。', "That's a shame. Let's check the forecast before we leave.", '真可惜。我们出发前看看天气预报吧。', 'Maybe we should check the weather forecast first.', 'might 表示可能；forecast 指预报。', '改成天气可能太热，建议早点出发。'],
+    ['What should we do if it rains?', '如果下雨我们做什么？', '建议如果下雨，就去室内博物馆。', 'If it rains, we could go to a museum instead.', '如果下雨，我们可以改去博物馆。', 'How about visiting a museum if the weather turns bad?', 'if 从句常用一般现在时表达未来条件。', '改成备选计划是去看电影。'],
+    ['Good idea. Shall we decide at lunchtime?', '好主意。我们午饭时再决定吗？', '同意，并约定届时互相确认。', "Sounds good. I'll message you around noon to confirm.", '可以。我中午左右发消息和你确认。', "Let's check in with each other at lunchtime.", 'around noon 表示中午左右；check in with 指联系确认情况。', '改成早上九点确认。'],
+  ]),
 ];
 
 export interface EverydayPattern {
@@ -106,6 +146,18 @@ const patterns: PatternRow[] = [
   ['apology','为具体事情道歉',"I'm sorry for…",'为造成的不便表示抱歉。','for 后接名词或 doing。',"I'm sorry for the late reply.",'抱歉这么晚才回复。'],
   ['experience','表达持续状态',"I've had…for/since…",'描述持续至今的状态。','for + 时长；since + 起点。',"I've had this phone for three years.",'这部手机我用了三年。'],
   ['suggestion','提出建议','How about…?','抛出一个可协商的提议。','后接名词或 doing。','How about taking a walk after dinner?','晚饭后散散步怎么样？'],
+  ['availability','询问是否有空','Do you have any…available?','询问有没有合适的选项或时段。','available 放在名词后作补充。','Do you have any rooms available tonight?','今晚有空房吗？'],
+  ['request-permission','询问是否可以','Is it okay if I…?','用较口语的方式征求许可。','if 后用陈述语序。','Is it okay if I leave my bag here?','我可以把包放在这里吗？'],
+  ['offer-help','主动提供帮助','Would you like me to…?','询问是否需要由自己帮忙。','me to 后接动词原形。','Would you like me to carry that for you?','需要我帮你拿那个吗？'],
+  ['uncertainty','表达不确定',"I'm not sure whether…",'说明自己还不能确定某件事。','whether 或 if 可引导间接疑问。',"I'm not sure whether the shop is still open.",'我不确定这家店是否还开着。'],
+  ['reason','说明原因',"The reason is that…",'在需要解释时明确说出原因。','that 后接完整的陈述句。','The reason is that I have another appointment.','原因是我还有一个预约。'],
+  ['condition','提出条件与备选','If…, we could…','根据可能发生的条件提出方案。','表示未来条件时 if 从句用一般现在时。','If the train is late, we could take a bus.','如果火车晚点，我们可以坐公交。'],
+  ['reminder','请别人提醒','Could you remind me to…?','请对方提醒自己做一件事。','remind someone to do 表示提醒行动。','Could you remind me to bring my umbrella?','能提醒我带伞吗？'],
+  ['follow-up','主动跟进',"I'll let you know when…",'告知对方自己之后会提供消息。','when 从句谈未来时常用一般现在时。',"I'll let you know when I get home.",'我到家后告诉你。'],
+  ['comparison','比较需求','Is there a…that…?','寻找满足条件的另一选项。','that 引导从句补充名词信息。','Is there a bus that goes straight to the airport?','有没有直达机场的公交车？'],
+  ['checking','请对方核实','Could you check whether…?','请对方核实某件事是否属实。','whether 后使用陈述语序。','Could you check whether my order is ready?','能帮我查一下订单是否准备好了吗？'],
+  ['accident','说明无意发生的事',"I accidentally…",'说明某个动作并非故意。','accidentally 通常放在实义动词前。','I accidentally ordered the wrong size.','我不小心订错了尺码。'],
+  ['past-intention','说明原本的打算','I was going to…, but…','说明没能按原计划行动。','was going to 指过去的打算。','I was going to call you, but my phone ran out of battery.','我本来要给你打电话，但手机没电了。'],
 ];
 export const EVERYDAY_PATTERNS: EverydayPattern[] = patterns.map(([id, intent, pattern, zhSummary, whyItWorks, en, zh]) => ({
   id: 'everyday-' + id, intent, pattern, zhSummary, whyItWorks, examples: [{context: '日常对话', en, zh}],

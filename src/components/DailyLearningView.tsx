@@ -1,5 +1,5 @@
 import { loadScenarioReviews, orderedScenes } from '../utils/scenarioReview';
-import { useEffect, useMemo, useState } from 'react';
+import { useContext, useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowLeftRight, BookOpenCheck, CheckCircle2, Layers, Mail, MessagesSquare, Search, Sparkles, Volume2 } from 'lucide-react';
 import type { CommunicationPattern } from '../types/phrases';
 import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
@@ -10,10 +10,19 @@ import { MeetingPracticeView } from './MeetingPracticeView';
 import { EverydayPracticeView } from './EverydayPracticeView';
 import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS, type EverydayPattern } from '../data/everydayScenarios';
 import './DailyLearningView.css';
+import { type Checkpoint, clearCheckpoint, listCheckpoints, saveCheckpoint } from '../utils/trainingResume';
+import { useTrainingFocus, useTrainingKeys, WorkspaceContext } from '../hooks/useTrainingControls';
+import { FocusToggle, TrainingKeyHint } from './TrainingControls';
+import { ResumePanel } from './ResumePanel';
+import { type QuickEntry } from '../utils/workspacePreferences';
 
 type Mode = 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
 export type DailyQuickAction = 'lookup' | 'polish' | 'emails' | 'review' | 'contrast';
 interface Props {
+  initialMode?: Mode;
+  resumeRequest?: Checkpoint | null;
+  onResume: (checkpoint: Checkpoint) => void;
+  onReturnHome?: () => void;
   entries: WordEntry[];
   savedWords: SavedWordRecord[];
   patterns: CommunicationPattern[];
@@ -28,7 +37,7 @@ interface Props {
   onOpenSettings: () => void;
 }
 
-export function DailyLearningView({ entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onExcludeWord, onQuickAction, onOpenSettings }: Props) {
+export function DailyLearningView({ initialMode = 'overview', resumeRequest, onResume, onReturnHome, entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onExcludeWord, onQuickAction, onOpenSettings }: Props) {
   const [progress, setProgress] = useState(loadDailyProgress);
   const [track, setTrack] = useState<LearningTrack>(() => {
     try {
@@ -49,14 +58,18 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     return saved;
   });
   const [historyPersistFailed, setHistoryPersistFailed] = useState(false);
-  const [focus, setFocus] = useState(false);
+  const preferences = useContext(WorkspaceContext);
+  const [resumeWarning, setResumeWarning] = useState(false);
+  const [, refreshCheckpoints] = useState(0);
   useEffect(() => {
     try { localStorage.setItem('enlearn_learning_track', track); } catch { /* optional preference */ }
   }, [track]);
   useEffect(() => {
     try { localStorage.setItem('enlearn_everyday_priority', priority); } catch { /* optional preference */ }
   }, [priority]);
-  const [mode, setMode] = useState<Mode>('overview');
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [resumeTarget, setResumeTarget] = useState(resumeRequest && 'itemId' in resumeRequest ? resumeRequest.itemId : '');
+  const focus = useTrainingFocus(mode === 'words' || mode === 'phrases');
   const [revealed, setRevealed] = useState(false);
   const [wordDraft, setWordDraft] = useState('');
   const [exampleIndex, setExampleIndex] = useState(0);
@@ -91,8 +104,8 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     return dailyPhraseQueue(pool, savedPhraseIds, progress);
   }, [patterns, savedPhraseIds, progress, track]);
   const coverage = useMemo(() => wordPracticeCoverage(entries, history), [entries, history]);
-  const currentWord = words[0];
-  const currentPhrase = phrases.find((item) => !deferred.includes(item.id)) ?? phrases[0];
+  const currentWord = words.find(item => item.normalizedTerm === resumeTarget) ?? words[0];
+  const currentPhrase = phrases.find(item => item.id === resumeTarget && !deferred.includes(item.id)) ?? phrases.find((item) => !deferred.includes(item.id)) ?? phrases[0];
   const wordCount = Math.min(progress.words.length, DAILY_WORD_GOAL);
   const phraseCount = Math.min(progress.phrases.length, DAILY_PHRASE_GOAL);
   const meetingCount = progress.meetings.length > 0 ? 1 : 0;
@@ -107,12 +120,24 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     if (mode === 'words') setRevealed(false);
   }, [currentWord?.normalizedTerm, mode]);
 
+  useEffect(() => {
+    if (!ready || (mode !== 'words' && mode !== 'phrases')) return;
+    const itemId = mode === 'words' ? currentWord?.normalizedTerm : currentPhrase?.id;
+    const saved = itemId ? saveCheckpoint({ kind: mode, date: progress.date, itemId }) : clearCheckpoint(mode);
+    let current = true;
+    queueMicrotask(() => { if (current) setResumeWarning(!saved); });
+    return () => { current = false; };
+  }, [mode, ready, currentWord?.normalizedTerm, currentPhrase?.id, progress.date]);
+
   function record(kind: 'words' | 'phrases' | 'meetings' | 'scenarios', id: string) {
     setProgress((prev) => recordDailyCompletion(prev.date === localDay() ? prev : loadDailyProgress(), kind, id));
   }
 
   function navigate(next: Mode) {
     pronunciationEngine.stop();
+    if (next === 'overview' && onReturnHome) { onReturnHome(); return; }
+    focus.reset();
+    setResumeTarget('');
     setMode(next);
     setRevealed(false);
     setError('');
@@ -162,8 +187,31 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     pronunciationEngine.stop();
   }
 
+  useTrainingKeys((mode === 'words' || mode === 'phrases') && ready && !busy, key => {
+    if (key === 'Enter' && !revealed && (mode === 'words' ? currentWord : currentPhrase)) {
+      setRevealed(true); setError(''); return true;
+    }
+    if (key === ' ' && revealed) {
+      if (mode === 'words' && currentWord) {
+        const example = currentWord.examples[exampleIndex] ?? currentWord.examples[0];
+        if (example) void pronunciationEngine.playSentence(example.en, 'daily-example', speed);
+        else void pronunciationEngine.playWord(currentWord.term, 'daily-word', speed, currentWord.audioUrl);
+        return true;
+      }
+      if (mode === 'phrases' && currentPhrase?.examples[0]) { void pronunciationEngine.playSentence(currentPhrase.examples[0].en, 'daily-phrase', speed); return true; }
+    }
+    if (revealed && mode === 'words' && currentWord && ['1','2','3'].includes(key)) {
+      void finishWord(key === '1' ? 'new' : key === '2' ? 'learning' : 'mastered'); return true;
+    }
+    if (revealed && mode === 'phrases' && currentPhrase && ['1','2'].includes(key)) {
+      if (key === '1') deferPhrase(); else finishPhrase();
+      return true;
+    }
+    return false;
+  });
+
   if (mode === 'meeting') return <MeetingPracticeView speed={speed} onComplete={(id) => record('meetings', id)} onBack={() => navigate('overview')} onOpenSettings={onOpenSettings} />;
-  if (mode === 'scene') return <EverydayPracticeView speed={speed} completedIds={progress.scenarios} onComplete={(id) => record('scenarios', id)} onBack={() => navigate('overview')} />;
+  if (mode === 'scene') return <EverydayPracticeView resumeRequest={resumeRequest?.kind === 'scene' ? resumeRequest : null} speed={speed} completedIds={progress.scenarios} onComplete={(id) => record('scenarios', id)} onBack={() => navigate('overview')} />;
 
   if (mode !== 'overview') {
     const isWord = mode === 'words';
@@ -172,10 +220,10 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
     const cloze = currentWord && example ? makeClozeSentence(example.en, currentWord.term) : null;
     const finished = isWord ? !currentWord : !currentPhrase;
     return (
-      <section className="learn-session" data-focus={focus ? "true" : "false"}>
+      <section className="learn-session" data-focus={focus.focus ? "true" : "false"}>
         <div className="learn-session-top">
           <button className="btn btn-sm btn-ghost" type="button" disabled={busy} onClick={() => navigate('overview')}><ArrowLeft size={16} /> 返回今日学习</button>
-          <button className="btn btn-sm" type="button" aria-pressed={focus} onClick={() => setFocus(v => !v)}>{focus ? '退出专注' : '专注模式'}</button>
+          <FocusToggle focus={focus.focus} toggle={focus.toggle}/>
           <span className="learn-count">{isWord ? wordCount + ' / ' + DAILY_WORD_GOAL : phraseCount + ' / ' + DAILY_PHRASE_GOAL}</span>
         </div>
         <progress className="learn-progress" aria-label="今日任务进度" value={isWord ? wordCount : phraseCount} max={isWord ? DAILY_WORD_GOAL : DAILY_PHRASE_GOAL} />
@@ -253,6 +301,8 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
             ) : <button type="button" className="btn btn-primary learn-start" onClick={() => { setRevealed(true); setError(''); }}>查看地道表达</button>}
           </div>
         ) : null}
+        <TrainingKeyHint><kbd>Enter</kbd> 揭晓 · 揭晓后 <kbd>Space</kbd> 朗读 · <kbd>{isWord ? '1/2/3' : '1/2'}</kbd> {isWord ? '自评熟练度' : '稍后练 / 可以表达'}</TrainingKeyHint>
+        {resumeWarning && <p role="alert" className="learn-error">续学断点无法保存，已完成的学习记录不受影响。</p>}
         {historyPersistFailed && <p role="alert" className="learn-error">累计练习记录无法保存，刷新后可能丢失。</p>}
         {error && <p role="status" className="learn-muted">{error}</p>}
       </section>
@@ -276,7 +326,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
         <div className="learn-hero-copy">
           <span className="learn-date">{progress.date} · 今日学习</span>
           <h2>{doneTasks === 3 ? '今天的学习计划已完成' : '把学过的英语，变成开口表达的能力'}</h2>
-          <p>每天约 15 分钟：主动回忆、自然句式、{track === 'professional' ? '工作会议' : track === 'mixed' ? '生活实战或工作会议' : '生活实战'}。练习实际表达，而不只是认词。</p>
+          <p>约 15 分钟 · 主动回忆、自然句式、{track === 'professional' ? '工作会议' : track === 'mixed' ? '生活实战或工作会议' : '生活实战'}。</p>
           <progress className="learn-progress" aria-label="今日任务整体进度" value={doneTasks} max={3} />
           <span className="learn-muted">{doneTasks} / 3 项任务完成 · 进度保存在当前浏览器</span>
         </div>
@@ -285,6 +335,27 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
           <button type="button" className="btn btn-sm" disabled={!ready} onClick={() => onQuickAction('review')}>完整闪卡复习</button>
         </div>
       </header>
+      <ResumePanel checkpoints={listCheckpoints()} onResume={onResume} onDismiss={checkpoint => { setResumeWarning(!clearCheckpoint(checkpoint.kind)); refreshCheckpoints(v => v+1); }}/>
+      {resumeWarning && <p role="alert" className="learn-error">无法更新续学断点。</p>}
+      <div className="learn-title-row"><h3>今日训练</h3><span className="learn-muted">建议按顺序进行，也可自由选择</span></div>
+      <div className="learn-task-grid">
+        {tasks.map((task) => {
+          const finished = task.count >= task.total;
+          const TaskIcon = task.icon;
+          return (
+            <article className="learn-task" key={task.id}>
+              <div className="learn-task-top"><span className="learn-task-icon"><TaskIcon size={22} /></span><span className="learn-muted">{task.duration}</span></div>
+              <h3>{task.title}</h3><p>{task.desc}</p>
+              <div className="learn-task-progress"><span>{task.count} / {task.total} {task.id === 'words' ? '个词' : task.id === 'phrases' ? '条句式' : '场实战'}</span>{finished && <span className="learn-done"><CheckCircle2 size={14} /> 已完成</span>}</div>
+              <progress aria-label={task.title + '进度'} className="learn-progress" value={task.count} max={task.total} />
+              <button type="button" className={'btn ' + (finished ? '' : 'btn-primary')} disabled={(!ready || finished) && (task.id === 'words' || task.id === 'phrases')} onClick={() => navigate(task.id)}>
+                {finished ? (task.id === 'meeting' || task.id === 'scene' ? '再练一场' : '今日已完成') : task.count > 0 ? '继续训练' : '开始训练'}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+      <details className="daily-plan-settings"><summary>学习计划与词卡覆盖</summary>
       <div className="learn-track" role="group" aria-label="选择新词学习方向">
         <div><strong>学习方向</strong><p className="learn-muted">到期生词优先；新词先练尚未完成过的完整词卡。句式和实战随方向调整。</p></div>
         <div className="learn-track-buttons">
@@ -308,32 +379,23 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
           </div>
         </div>
       </section>}
-      <div className="learn-title-row"><h3>今日训练</h3><span className="learn-muted">建议按顺序进行，也可自由选择</span></div>
-      <div className="learn-task-grid">
-        {tasks.map((task) => {
-          const finished = task.count >= task.total;
-          const TaskIcon = task.icon;
-          return (
-            <article className="learn-task" key={task.id}>
-              <div className="learn-task-top"><span className="learn-task-icon"><TaskIcon size={22} /></span><span className="learn-muted">{task.duration}</span></div>
-              <h3>{task.title}</h3><p>{task.desc}</p>
-              <div className="learn-task-progress"><span>{task.count} / {task.total} {task.id === 'words' ? '个词' : task.id === 'phrases' ? '条句式' : '场实战'}</span>{finished && <span className="learn-done"><CheckCircle2 size={14} /> 已完成</span>}</div>
-              <progress aria-label={task.title + '进度'} className="learn-progress" value={task.count} max={task.total} />
-              <button type="button" className={'btn ' + (finished ? '' : 'btn-primary')} disabled={(!ready || finished) && (task.id === 'words' || task.id === 'phrases')} onClick={() => navigate(task.id)}>
-                {finished ? (task.id === 'meeting' || task.id === 'scene' ? '再练一场' : '今日已完成') : task.count > 0 ? '继续训练' : '开始训练'}
-              </button>
-            </article>
-          );
-        })}
-      </div>
-      <h3 className="learn-quick-title">更多练习与快捷入口</h3>
-      <div className="learn-quick-grid">
-        <button type="button" onClick={() => onQuickAction('contrast')}><ArrowLeftRight size={20}/><span>近义词辨析<small>情境选词、主动表达与薄弱项复练</small></span></button>
-        <button type="button" onClick={() => navigate(track === 'professional' ? 'scene' : 'meeting')}><MessagesSquare size={20} /><span>{track === 'professional' ? '生活实战' : '工作会议模拟'}<small>{track === 'professional' ? `${EVERYDAY_SCENARIOS.length} 个日常对话情境` : '离线引导或 AI 自适应'}</small></span></button>
-        <button type="button" onClick={() => onQuickAction('lookup')}><Search size={20} /><span>快速查词<small>支持 / 快捷键</small></span></button>
-        <button type="button" onClick={() => onQuickAction('polish')}><Sparkles size={20} /><span>AI 表达润色<small>Slack、会议或邮件</small></span></button>
-        <button type="button" onClick={() => onQuickAction('emails')}><Mail size={20} /><span>邮件往来<small>实战模板</small></span></button>
-      </div>
+      </details>
+      {preferences.quickOrder.some(id => !preferences.hiddenQuick.includes(id)) && <>
+        <div className="learn-title-row"><h3>更多练习</h3></div>
+        <div className="learn-quick-grid">
+          {preferences.quickOrder.filter(id => !preferences.hiddenQuick.includes(id)).map(id => {
+            const quick: Record<QuickEntry, {icon: typeof ArrowLeftRight; title: string; desc: string; action: () => void}> = {
+              contrast: { icon: ArrowLeftRight, title: '近义词辨析', desc: '情境选词与薄弱项复练', action: () => onQuickAction('contrast') },
+              extra: { icon: MessagesSquare, title: track === 'professional' ? '生活实战' : '工作会议模拟', desc: track === 'professional' ? '日常对话情境' : '离线引导或 AI 自适应', action: () => navigate(track === 'professional' ? 'scene' : 'meeting') },
+              lookup: { icon: Search, title: '快速查词', desc: '支持 / 快捷键', action: () => onQuickAction('lookup') },
+              polish: { icon: Sparkles, title: 'AI 表达润色', desc: 'Slack、会议或邮件', action: () => onQuickAction('polish') },
+              emails: { icon: Mail, title: '邮件往来', desc: '实用表达模板', action: () => onQuickAction('emails') },
+            };
+            const item = quick[id];
+            return <button key={id} type="button" onClick={item.action}><item.icon size={20}/><span>{item.title}<small>{item.desc}</small></span></button>;
+          })}
+        </div>
+      </>}
       {historyPersistFailed && <p role="alert" className="learn-error">累计练习记录无法保存，刷新后可能丢失。</p>}
       {persistFailed && <p role="alert" className="learn-error">无法保存今日进度。本次仍可练习，但刷新后进度可能丢失。</p>}
     </div>

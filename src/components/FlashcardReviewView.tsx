@@ -23,6 +23,8 @@ import {
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { makeClozeSentence } from '../utils/highlightTerm';
 import { isWordDueForReview } from '../utils/srs';
+import { useTrainingFocus, useTrainingKeys } from '../hooks/useTrainingControls';
+import { FocusToggle, TrainingKeyHint } from './TrainingControls';
 
 export type ReviewDeckSource = 'due' | 'saved' | 'pronunciation' | EngineeringCategory;
 
@@ -189,59 +191,24 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
     setCurrentIndex((idx) => idx + 1);
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      const tag = target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) {
-        return;
-      }
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-      if (e.code === 'Space') {
-        if ((reviewMode === 'words' && currentEntry) || (reviewMode === 'phrases' && currentPhrase)) {
-          e.preventDefault();
-          if (!revealed) {
-            handleReveal();
-          } else if (reviewMode === 'words') {
-            advanceWordNext('mastered');
-          } else {
-            advancePhraseNext();
-          }
-        }
-      } else if (e.key.toLowerCase() === 'r') {
-        e.preventDefault();
-        speakCurrent();
-      } else if (revealed && (e.key === '1' || e.key === '2' || e.key === '3')) {
-        e.preventDefault();
-        if (reviewMode === 'words' && currentEntry) {
-          const status: MasteryStatus =
-            e.key === '1' ? 'new' : e.key === '2' ? 'learning' : 'mastered';
-          advanceWordNext(status);
-        } else if (reviewMode === 'phrases' && currentPhrase) {
-          advancePhraseNext();
-        }
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    reviewMode,
-    currentEntry,
-    currentPhrase,
-    revealed,
-    handleReveal,
-    advanceWordNext,
-    advancePhraseNext,
-    speakCurrent,
-  ]);
+  const focus = useTrainingFocus(true, false);
+  useTrainingKeys(true, key => {
+    if (!(reviewMode === 'words' ? currentEntry : currentPhrase)) return false;
+    if (key === 'Enter' && !revealed) { handleReveal(); return true; }
+    if (revealed && (key === ' ' || key.toLowerCase() === 'r')) { speakCurrent(); return true; }
+    if (revealed && reviewMode === 'words' && ['1','2','3'].includes(key)) {
+      advanceWordNext(key === '1' ? 'new' : key === '2' ? 'learning' : 'mastered'); return true;
+    }
+    if (revealed && reviewMode === 'phrases' && key === 'Enter') { advancePhraseNext(); return true; }
+    return false;
+  });
+  useEffect(() => () => pronunciationEngine.stop(), []);
 
   const deckCount = reviewMode === 'words' ? wordDeck.length : phraseList.length;
   const activePos = reviewMode === 'words' ? safeWordIdx : safePhraseIdx;
 
   return (
-    <div className="review-stage">
+    <div className="review-stage" data-focus={focus.focus ? 'true' : 'false'}>
       <div className="review-mode-tabs">
         <div className="mastery-segmented" role="tablist" aria-label="切换闪卡练习模式">
           <button
@@ -274,9 +241,8 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
           </button>
         </div>
 
-        <span className="review-shortcut-hint">
-          快捷键：<kbd>Space</kbd> 揭晓/下一题 · <kbd>R</kbd> 重播 · <kbd>1/2/3</kbd> 标记熟练度
-        </span>
+        <FocusToggle focus={focus.focus} toggle={focus.toggle}/>
+        <TrainingKeyHint><kbd>Enter</kbd> 揭晓{reviewMode === 'phrases' ? ' / 下一题' : ''} · 揭晓后 <kbd>Space</kbd> / <kbd>R</kbd> 朗读{reviewMode === 'words' ? ' · 1/2/3 自评' : ''}</TrainingKeyHint>
       </div>
 
       <div className="review-Deck-bar">

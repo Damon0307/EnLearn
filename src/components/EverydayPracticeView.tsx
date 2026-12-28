@@ -6,7 +6,13 @@ import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciati
 import { localDay } from '../utils/dailyLearning';
 import { completeScenarioReview, loadScenarioReviews, mergeWeakResults, orderedScenes, persistScenarioReviews, sceneReviewState, weakTurnIndices, type ScenarioFilter } from '../utils/scenarioReview';
 
+import { type Checkpoint, clearCheckpoint, readCheckpoint, saveCheckpoint, validTurnCheckpoint } from '../utils/trainingResume';
+import { useTrainingFocus, useTrainingKeys } from '../hooks/useTrainingControls';
+import { FocusToggle, TrainingKeyHint } from './TrainingControls';
+import { ResumePanel } from './ResumePanel';
+
 interface Props {
+  resumeRequest?: Checkpoint | null;
   speed: PlaybackSpeed;
   completedIds: string[];
   onComplete: (id: string) => void;
@@ -14,18 +20,28 @@ interface Props {
 }
 type Result = { draft: string; confident: boolean };
 
-export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }: Props) {
+export function EverydayPracticeView({ speed, completedIds, onComplete, onBack, resumeRequest }: Props) {
   const [reviews, setReviews] = useState(loadScenarioReviews);
   const [persistFailed, setPersistFailed] = useState(false);
+  const [resumeWarning, setResumeWarning] = useState(false);
+  const [checkpoint, setCheckpoint] = useState(() => readCheckpoint('scene'));
+  function validate(value: Checkpoint | null | undefined) {
+    if (value?.kind !== 'scene') return null;
+    const item = EVERYDAY_SCENARIOS.find(scene => scene.id === value.id);
+    if (!item) return null;
+    const plan = value.mode === 'weak' ? weakTurnIndices(reviews[item.id], item.turns.length) : item.turns.map((_,i) => i);
+    return validTurnCheckpoint(value, 'scene', item.id, plan, reviews[item.id]?.attempts ?? 0) ? value : null;
+  }
+  const initial = validate(resumeRequest);
   const [filter, setFilter] = useState<ScenarioFilter>('all');
   const [scenarioId, setScenarioId] = useState(() => {
     const ranked = orderedScenes(EVERYDAY_SCENARIOS, reviews, localDay());
-    return ranked[0]?.id ?? EVERYDAY_SCENARIOS[0].id;
+    return initial?.id ?? ranked[0]?.id ?? EVERYDAY_SCENARIOS[0].id;
   });
-  const [started, setStarted] = useState(false);
-  const [sessionMode, setSessionMode] = useState<'full' | 'weak'>('full');
-  const [turnIndices, setTurnIndices] = useState<number[]>([]);
-  const [results, setResults] = useState<Result[]>([]);
+  const [started, setStarted] = useState(!!initial);
+  const [sessionMode, setSessionMode] = useState<'full' | 'weak'>(initial?.mode ?? 'full');
+  const [turnIndices, setTurnIndices] = useState<number[]>(initial?.indices ?? []);
+  const [results, setResults] = useState<Result[]>(initial?.answers.map(answer => ({ draft:'', confident:answer.correct })) ?? []);
   const [draft, setDraft] = useState('');
   const [transcript, setTranscript] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -42,6 +58,8 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
   const weakIndices = weakTurnIndices(reviews[scenario.id], scenario.turns.length);
   const current = started ? scenario.turns[turnIndices[results.length]] : undefined;
   const complete = started && turnIndices.length > 0 && results.length === turnIndices.length;
+  const focus = useTrainingFocus(started && !complete);
+  const resumable = validate(checkpoint);
   const assessment = sceneReviewState(reviews[scenario.id], scenario.turns.length, today) !== 'new' ? reviews[scenario.id] : undefined;
 
   useEffect(() => () => pronunciationEngine.stop(), []);
@@ -63,6 +81,9 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
     setTurnIndices(indices);
     setSessionMode(nextMode);
     setStarted(true);
+    focus.reset();
+    setResumeWarning(!saveCheckpoint({kind:'scene',id:scenario.id,label:scenario.title,mode:nextMode,indices,answers:[],attempts:reviews[scenario.id]?.attempts ?? 0}));
+    setCheckpoint(readCheckpoint('scene'));
   }
   function finishTurn(confident: boolean) {
     if (!current || !revealed) return;
@@ -78,19 +99,39 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
         setPersistFailed(!persistScenarioReviews(updated));
       }
       if (sessionMode === 'full') onComplete(scenario.id);
+      setResumeWarning(!clearCheckpoint('scene'));
+      setCheckpoint(readCheckpoint('scene'));
+    } else {
+      setResumeWarning(!saveCheckpoint({kind:'scene',id:scenario.id,label:scenario.title,mode:sessionMode,indices:turnIndices,answers:next.map(r => ({correct:r.confident})),attempts:reviews[scenario.id]?.attempts ?? 0}));
     }
   }
 
-  return <section className="learn-session everyday-session">
+  function resumeScene() {
+    if (!resumable) return;
+    resetTurn(); focus.reset();
+    setScenarioId(resumable.id); setSessionMode(resumable.mode); setTurnIndices(resumable.indices);
+    setResults(resumable.answers.map(answer => ({draft:'',confident:answer.correct}))); setStarted(true);
+  }
+  useTrainingKeys(started && !complete && !!current, key => {
+    if (!current) return false;
+    if (key === ' ') { play(revealed ? current.sample : current.partner, 'everyday-' + scenario.id + (revealed ? '-sample-' : '-prompt-') + results.length); return true; }
+    if (key === 'Enter' && !revealed) { pronunciationEngine.stop(); setRevealed(true); return true; }
+    if (revealed && (key === '1' || key === '2')) { finishTurn(key === '2'); return true; }
+    return false;
+  });
+
+  return <section className="learn-session everyday-session" data-focus={focus.focus ? 'true' : 'false'}>
     <div className="learn-session-top">
       <button type="button" className="btn btn-sm btn-ghost" onClick={onBack}><ArrowLeft size={16} /> 返回今日学习</button>
-      <span className="learn-muted">生活实战 · 离线引导</span>
+      <span className="learn-muted">生活实战 · 离线引导</span>{started && !complete && <FocusToggle focus={focus.focus} toggle={focus.toggle}/>}
     </div>
     {!started ? <>
       <div className="learn-section-intro">
         <h2>把生活里的真实需求说出来</h2>
         <p>先听、再开口、对照和迁移。每轮按你自己的表达情况标记；薄弱轮可单独复练，完成全场后按间隔安排复习。</p>
       </div>
+      {checkpoint && resumable && <ResumePanel checkpoints={[checkpoint]} onResume={resumeScene} onDismiss={() => { setResumeWarning(!clearCheckpoint('scene')); setCheckpoint(readCheckpoint('scene')); }}/>}
+      {checkpoint && !resumable && <p className="learn-muted">上次断点已不适用。<button type="button" className="learn-text-button" onClick={() => {setResumeWarning(!clearCheckpoint('scene')); setCheckpoint(null);}}>清除失效断点</button></p>}
       <div className="scene-review-dashboard" aria-label="场景复习概况">
         <div><strong>{dueCount}</strong><span>到期场景</span></div>
         <div><strong>{weakCount}</strong><span>有薄弱轮的场景</span></div>
@@ -167,6 +208,7 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
           </div>}
         </>;
       })()}
+      {!complete && <TrainingKeyHint><kbd>Space</kbd> 朗读 · <kbd>Enter</kbd> 对照表达 · 揭晓后 <kbd>1/2</kbd> 还需练习 / 能独立表达</TrainingKeyHint>}
       {complete && <div className="learn-completed">
         <CheckCircle2 size={28}/><h3>{scenario.title} · {sessionMode === 'weak' ? '薄弱轮复练完成' : '完整实战完成'}</h3>
         <p>本次独立表达自评：{results.filter(r => r.confident).length} / {results.length} 轮。{sessionMode === 'full' ? '计入当日完整场景任务。' : '仅更新薄弱轮，不替代完整场景任务。'}</p>
@@ -181,6 +223,7 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack }
           <button type="button" className="btn" onClick={() => { resetTurn(); setStarted(false); setResults([]); setFilter('all'); setScenarioId(ranked.find(item => item.id !== scenario.id)?.id ?? scenario.id); }}>选择其他场景</button></div>
       </div>}
     </>}
+    {resumeWarning && <p className="learn-error" role="alert">续学断点无法更新。</p>}
     {persistFailed && <p role="alert" className="learn-error">复习记录无法保存到浏览器，本次仍可继续，刷新后可能丢失。</p>}
   </section>;
 }

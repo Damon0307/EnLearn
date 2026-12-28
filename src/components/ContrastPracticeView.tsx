@@ -12,8 +12,13 @@ import {
 } from '../utils/contrastTraining';
 import './DailyLearningView.css';
 import './ContrastPracticeView.css';
+import { type Checkpoint, readCheckpoint, saveCheckpoint, clearCheckpoint, validTurnCheckpoint } from '../utils/trainingResume';
+import { useTrainingFocus, useTrainingKeys } from '../hooks/useTrainingControls';
+import { FocusToggle, TrainingKeyHint } from './TrainingControls';
+import { ResumePanel } from './ResumePanel';
 
 interface Props {
+  resumeRequest?: Checkpoint | null;
   speed: PlaybackSpeed;
   excluded: ReadonlySet<string>;
   onBack: () => void;
@@ -24,6 +29,7 @@ interface SessionSpec {
   indices: number[];
   seed: number;
   serial: number;
+  resumed: SessionResult[];
 }
 interface SessionResult {
   index: number;
@@ -49,7 +55,8 @@ interface SessionProps {
   onRetry: () => void;
 }
 function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry }: SessionProps) {
-  const [results, setResults] = useState<SessionResult[]>([]);
+  const [results, setResults] = useState<SessionResult[]>(spec.resumed);
+  const [resumeWarning, setResumeWarning] = useState(false);
   const [choice, setChoice] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [draft, setDraft] = useState('');
@@ -61,6 +68,7 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
   const questionResults = results.filter(item => item.index < group.questions.length);
   const transferResult = results.find(item => item.index === group.questions.length);
   const weakCount = contrastWeakIndices(group, state).length;
+  const focus = useTrainingFocus(!complete);
   const review = state.records[group.id];
   const correct = question && submitted ? isContrastAnswer(question, choice) : false;
 
@@ -68,6 +76,11 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
     promptRef.current?.focus();
     return () => pronunciationEngine.stop();
   }, [index]);
+
+  function checkpoint(next: SessionResult[]) {
+    setResumeWarning(!saveCheckpoint({ kind: 'contrast', id: group.id, label: group.words.map(word => word.term).join(' / '), mode: spec.mode, indices: spec.indices,
+      attempts: spec.seed, answers: next.map(({correct,choice}) => ({correct,...(choice ? {choice} : {})})) }));
+  }
 
   function finish(result: SessionResult) {
     pronunciationEngine.stop();
@@ -77,13 +90,31 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
     setSubmitted(false);
     setDraft('');
     setRevealed(false);
-    if (next.length === spec.indices.length) onFinish(next.map(item => item.correct));
+    if (next.length === spec.indices.length) {
+      onFinish(next.map(item => item.correct));
+      setResumeWarning(!clearCheckpoint('contrast'));
+    } else checkpoint(next);
   }
 
-  return <section className="learn-session contrast-session" aria-label="近义词辨析训练">
+  useTrainingKeys(!complete, key => {
+    if (question) {
+      if (!submitted && /^[1-9]$/.test(key)) { const option = orderedChoices(question, spec.seed + index)[Number(key)-1]; if (option) { setChoice(option); return true; } }
+      if (key === 'Enter') {
+        if (!submitted && choice) { setSubmitted(true); return true; }
+        if (submitted) { finish({ index, correct, choice }); return true; }
+      }
+      if (key === ' ' && submitted) { void pronunciationEngine.playSentence(fillContrastSentence(question), 'contrast-question-' + group.id + '-' + index, speed); return true; }
+    } else if (index === group.questions.length) {
+      if (key === 'Enter' && !revealed) { setRevealed(true); return true; }
+      if (key === ' ' && revealed) { void pronunciationEngine.playSentence(group.transfer.sample, 'contrast-transfer-' + group.id, speed); return true; }
+    }
+    return false;
+  });
+  return <section className="learn-session contrast-session" aria-label="近义词辨析训练" data-focus={focus.focus ? 'true' : 'false'}>
     <div className="learn-session-top">
       <button type="button" className="btn btn-sm btn-ghost" onClick={onBack}><ArrowLeft size={16}/> 返回辨析列表</button>
-      <span className="learn-muted">{spec.mode === 'weak' ? '薄弱题复练' : '完整训练'}{!complete && ' · 未完成不会保存'}</span>
+      <span className="learn-muted">{spec.mode === 'weak' ? '薄弱题复练' : '完整训练'}{!complete && ' · 已完成项可续学'}</span>
+      {!complete && <FocusToggle focus={focus.focus} toggle={focus.toggle}/>}
       <span className="learn-count">{results.length} / {spec.indices.length}</span>
     </div>
     <progress className="learn-progress" aria-label="本组练习进度" value={results.length} max={Math.max(1, spec.indices.length)} />
@@ -96,7 +127,7 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
         <p className="learn-muted">{question.context}</p>
         <p className="contrast-cloze">{question.sentence.split('___')[0]}<span className="contrast-blank">{submitted ? question.answer : choice || '____'}</span>{question.sentence.split('___')[1]}</p>
         <div className="contrast-choices" role="group" aria-label="选择合适的词">
-          {orderedChoices(question, spec.seed + index).map(option => {
+          {orderedChoices(question, spec.seed + index).map((option, choiceIndex) => {
             const isTarget = submitted && option === question.answer;
             const accepted = submitted && question.alternatives.includes(option);
             const wrong = submitted && option === choice && !correct;
@@ -104,7 +135,7 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
               aria-pressed={choice === option}
               className={['contrast-choice', choice === option ? 'chosen' : '', isTarget || accepted ? 'correct' : '', wrong ? 'incorrect' : ''].filter(Boolean).join(' ')}
               onClick={() => setChoice(option)}>
-              <strong>{option}</strong>
+              <strong><span className="contrast-choice-number">{choiceIndex+1}.</span> {option}</strong>
               {isTarget && <span><CheckCircle2 size={14}/> 目标表达</span>}
               {accepted && <span><CheckCircle2 size={14}/> 亦可使用</span>}
               {wrong && <span><CircleAlert size={14}/> 需复练</span>}
@@ -146,6 +177,8 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
         </div>
       </div>}
     </div>}
+    {!complete && <TrainingKeyHint>{question ? <><kbd>1–4</kbd> 选词 · <kbd>Enter</kbd> 确认 / 下一项 · 答案揭晓后 <kbd>Space</kbd> 朗读</> : <><kbd>Enter</kbd> 对照表达 · <kbd>Space</kbd> 朗读参考答案</>}</TrainingKeyHint>}
+    {resumeWarning && <p className="learn-error" role="alert">续学断点无法更新，已完成的复习记录不受影响。</p>}
     {complete && <div className="contrast-result">
       <div className="contrast-result-summary">
         <CheckCircle2 size={30}/>
@@ -169,15 +202,28 @@ function ContrastSession({ group, spec, speed, state, onFinish, onBack, onRetry 
   </section>;
 }
 
-export function ContrastPracticeView({ speed, excluded, onBack }: Props) {
+export function ContrastPracticeView({ speed, excluded, onBack, resumeRequest }: Props) {
   const [state, setState] = useState(loadContrastState);
   const [filter, setFilter] = useState<ContrastFilter>('all');
   const [category, setCategory] = useState<ContrastCategory | 'all'>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState('');
-  const [session, setSession] = useState<SessionSpec | null>(null);
+  const [checkpoint, setCheckpoint] = useState(() => readCheckpoint('contrast'));
+  const [resumeWarning, setResumeWarning] = useState(false);
+  function specFromCheckpoint(value: Checkpoint | null | undefined, currentState: ContrastState): SessionSpec | null {
+    if (value?.kind !== 'contrast') return null;
+    const group = WORD_CONTRASTS.find(item => item.id === value.id);
+    if (!group || isContrastBlocked(group, excluded) || currentState.paused.includes(group.id)) return null;
+    const plan = contrastPlan(group, currentState, value.mode);
+    if (!validTurnCheckpoint(value, 'contrast', group.id, plan, currentState.records[group.id]?.attempts ?? 0)) return null;
+    const resumed = value.answers.map((answer, i) => ({index: plan[i], ...answer}));
+    if (resumed.some(item => { const q = group.questions[item.index]; return q ? !item.choice || !q.choices.includes(item.choice) || isContrastAnswer(q, item.choice) !== item.correct : item.choice !== undefined; })) return null;
+    return { id: group.id, mode: value.mode, indices: plan, seed: value.attempts, serial: 0, resumed };
+  }
+  const [session, setSession] = useState<SessionSpec | null>(() => specFromCheckpoint(resumeRequest, state));
   const [persistFailed, setPersistFailed] = useState(false);
   const serial = useRef(0);
+  const studyRef = useRef<HTMLElement>(null);
   const today = localDay();
   const ranked = orderedContrastGroups(WORD_CONTRASTS, state, today, excluded);
   const counts = useMemo(() => ({
@@ -205,19 +251,25 @@ export function ContrastPracticeView({ speed, excluded, onBack }: Props) {
     if (!indices.length) return;
     pronunciationEngine.stop();
     setSelectedId(group.id);
-    setSession({ id: group.id, indices, mode, seed: state.records[group.id]?.attempts ?? 0, serial: ++serial.current });
+    const seed = state.records[group.id]?.attempts ?? 0;
+    setSession({ id: group.id, indices, mode, seed, serial: ++serial.current, resumed: [] });
+    setResumeWarning(!saveCheckpoint({ kind:'contrast', id:group.id, label:group.words.map(word => word.term).join(' / '), mode, indices, answers:[], attempts:seed }));
+    setCheckpoint(readCheckpoint('contrast'));
   }
   function backToLibrary() {
     pronunciationEngine.stop();
     setSession(null);
+    setCheckpoint(readCheckpoint('contrast'));
   }
 
+  const resumeNotice = resumeWarning && <p role="alert" className="learn-error">续学断点无法保存或清除。</p>;
+  const resumable = specFromCheckpoint(checkpoint, state);
   const storageWarning = persistFailed && <p className="learn-error" role="alert">无法保存本次辨析记录，仍可继续训练，但刷新后可能丢失。</p>;
   if (current && session) return <>
     <ContrastSession key={session.serial} group={current} spec={session} speed={speed} state={state}
       onFinish={outcomes => save(finishContrastAttempt(state, current, session.indices, outcomes, localDay(), session.mode))}
       onBack={backToLibrary} onRetry={() => start(current, 'weak')}/>
-    {storageWarning}
+    {storageWarning}{resumeNotice}
   </>;
 
   return <section className="learn-dashboard contrast-page" aria-label="近义词辨析">
@@ -231,6 +283,9 @@ export function ContrastPracticeView({ speed, excluded, onBack }: Props) {
         {ranked[0] && <p className="learn-muted">推荐：{ranked[0].words.map(word => word.term).join(' / ')}</p>}
       </div>
     </header>
+    {checkpoint && resumable && <ResumePanel checkpoints={[checkpoint]} onResume={() => setSession({...resumable, serial:++serial.current})} onDismiss={() => { setResumeWarning(!clearCheckpoint('contrast')); setCheckpoint(readCheckpoint('contrast')); }}/>}
+    {(checkpoint && !resumable) && <p className="learn-muted">上次断点因停练、全局停学或复习记录变化而无法继续。<button type="button" className="learn-text-button" onClick={() => {setResumeWarning(!clearCheckpoint('contrast')); setCheckpoint(null);}}>清除失效断点</button></p>}
+    {resumeNotice}
     <div className="contrast-stat-grid" role="group" aria-label="辨析复习进度">
       {([['due','到期复习'], ['weak','有薄弱项'], ['new','尚未练习']] as const).map(([key,label]) =>
         <button key={key} type="button" aria-pressed={filter === key} className={'contrast-stat ' + (filter === key ? 'selected' : '')} onClick={() => setFilter(filter === key ? 'all' : key)}>
@@ -254,7 +309,11 @@ export function ContrastPracticeView({ speed, excluded, onBack }: Props) {
             const score = contrastQuizScore(group, state);
             const weak = contrastWeakIndices(group, state).length;
             return <button type="button" key={group.id} aria-pressed={selected?.id === group.id} className={'contrast-group-button ' + (selected?.id === group.id ? 'selected' : '')}
-              onClick={() => { pronunciationEngine.stop(); setSelectedId(group.id); }}>
+              onClick={() => {
+                pronunciationEngine.stop(); setSelectedId(group.id);
+                if (window.matchMedia('(max-width: 760px)').matches) window.requestAnimationFrame(() =>
+                  studyRef.current?.scrollIntoView({ block:'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+              }}>
               <strong>{group.words.map(word => word.term).join(' / ')}</strong><span>{group.title}</span>
               <div className="contrast-tags">
                 {state.paused.includes(group.id) ? <span>已停练</span> : <>
@@ -267,13 +326,13 @@ export function ContrastPracticeView({ speed, excluded, onBack }: Props) {
         </div>
         {!visible.length && <div className="learn-brief"><p>当前没有符合条件的词组。</p><button type="button" className="btn btn-sm" onClick={() => { setQuery(''); setCategory('all'); setFilter('all'); }}>清除筛选</button></div>}
       </aside>
-      <article className="contrast-study">
+      <article className="contrast-study" ref={studyRef}>
         {selected ? <>
           <div className="contrast-study-heading">
             <div><span className="learn-muted">{CONTRAST_CATEGORIES[selected.category]}</span><h2>{selected.words.map(word => word.term).join(' / ')}</h2><p>{selected.title}</p></div>
             {state.paused.includes(selected.id) ?
               <button className="btn btn-sm btn-primary" type="button" onClick={() => { save(setContrastPaused(state, selected.id, false)); setFilter('all'); }}>恢复训练</button> :
-              <button className="btn btn-sm btn-ghost" type="button" onClick={() => { pronunciationEngine.stop(); save(setContrastPaused(state, selected.id, true)); }}>不再练此组</button>}
+              <button className="btn btn-sm btn-ghost" type="button" onClick={() => { pronunciationEngine.stop(); save(setContrastPaused(state, selected.id, true)); if(checkpoint?.kind === 'contrast' && checkpoint.id === selected.id) { setResumeWarning(!clearCheckpoint('contrast')); setCheckpoint(readCheckpoint('contrast')); } }}>不再练此组</button>}
           </div>
           {state.paused.includes(selected.id) ? <p className="learn-brief">此组不会进入推荐和复习，也不会删除历史成绩。可随时恢复，不影响词库中的独立单词。</p> : <>
             {contrastQuizScore(selected, state) && <div className="contrast-last-review">

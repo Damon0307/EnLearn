@@ -4,6 +4,8 @@ import {
   Bookmark,
   BookOpenCheck,
   CalendarDays,
+  ChartNoAxesCombined,
+  Settings2,
   KeyRound,
   Layers,
   Mail,
@@ -61,10 +63,23 @@ import { FlashcardReviewView, type ReviewDeckSource } from './components/Flashca
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 import { DailyLearningView } from './components/DailyLearningView';
 import { APP_THEMES, loadAppTheme, parseAppTheme, persistAppTheme } from './utils/theme';
+import { loadWorkspacePreferences, persistWorkspacePreferences, type WorkspacePreferences } from './utils/workspacePreferences';
+import { WorkspaceContext } from './hooks/useTrainingControls';
+import { type Checkpoint } from './utils/trainingResume';
+import { ReadingPreferences } from './components/ReadingPreferences';
+import './Workspace.css';
 
 const ContrastPracticeView = React.lazy(() => import('./components/ContrastPracticeView').then(module => ({ default: module.ContrastPracticeView })));
 
-type NavTab = 'daily' | 'lookup' | 'lexicon' | 'contrast' | 'phrases' | 'emails' | 'saved' | 'review';
+const LearningRecordsView = React.lazy(() => import('./components/LearningRecordsView').then(module => ({ default: module.LearningRecordsView })));
+type NavTab = 'daily' | 'lookup' | 'lexicon' | 'contrast' | 'phrases' | 'emails' | 'scene' | 'meeting' | 'saved' | 'review' | 'records';
+const NAV_GROUPS = [
+  { id: 'daily', label: '今日学习', icon: CalendarDays, tabs: [{ id: 'daily', label: '今日学习', icon: CalendarDays }] },
+  { id: 'vocab', label: '词汇书房', icon: Layers, tabs: [{ id: 'lexicon', label: '核心词库', icon: Layers }, { id: 'lookup', label: '查词解析', icon: Search }, { id: 'contrast', label: '近义辨析', icon: ArrowLeftRight }] },
+  { id: 'expression', label: '表达训练', icon: MessagesSquare, tabs: [{ id: 'scene', label: '生活实战', icon: MessagesSquare }, { id: 'phrases', label: '沟通句式', icon: MessagesSquare }, { id: 'meeting', label: '会议模拟', icon: MessagesSquare }, { id: 'emails', label: '邮件往来', icon: Mail }] },
+  { id: 'review', label: '巩固复习', icon: BookOpenCheck, tabs: [{ id: 'review', label: '闪卡速刷', icon: BookOpenCheck }, { id: 'saved', label: '生词本', icon: Bookmark }] },
+  { id: 'records', label: '学习记录', icon: ChartNoAxesCombined, tabs: [{ id: 'records', label: '学习记录', icon: ChartNoAxesCombined }] },
+] as const;
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -85,7 +100,26 @@ const FEATURED_QUICK_TERMS = [
 ];
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('daily');
+  const [activeTab, setTab] = useState<NavTab>('daily');
+  const [viewSerial, setViewSerial] = useState(0);
+  const [resumeRequest, setResumeRequest] = useState<Checkpoint | null>(null);
+  const [preferences, setPreferences] = useState(loadWorkspacePreferences);
+  const [readingSettingsOpen, setReadingSettingsOpen] = useState(false);
+  const [preferencesError, setPreferencesError] = useState(false);
+  const setActiveTab = useCallback((tab: NavTab) => {
+    setResumeRequest(null);
+    setTab(tab);
+    setViewSerial(v => v + 1);
+  }, []);
+  function continueTraining(checkpoint: Checkpoint) {
+    setResumeRequest(checkpoint);
+    setTab(checkpoint.kind === 'contrast' ? 'contrast' : checkpoint.kind === 'scene' ? 'scene' : 'daily');
+    setViewSerial(v => v + 1);
+  }
+  function changePreferences(next: WorkspacePreferences) {
+    setPreferences(next);
+    setPreferencesError(!persistWorkspacePreferences(next));
+  }
   const [theme, setTheme] = useState(loadAppTheme);
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
@@ -136,6 +170,13 @@ export function App() {
     persistAppTheme(theme);
   }, [theme]);
 
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.readingFont = preferences.fontSize;
+    root.dataset.readingSpacing = preferences.lineSpacing;
+    root.dataset.readingWidth = preferences.readingWidth;
+  }, [preferences.fontSize, preferences.lineSpacing, preferences.readingWidth]);
+
   const reloadLocalData = useCallback(async () => {
     const [saved, custom] = await Promise.all([getAllSavedWords(), getAllCustomEntries()]);
     setSavedWords(saved);
@@ -172,6 +213,7 @@ export function App() {
 
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
+      if (readingSettingsOpen || e.isComposing || e.defaultPrevented) return;
       if (e.key === 'Escape' && modalState.open) {
         e.preventDefault();
         setModalState((s) => ({ ...s, open: false }));
@@ -183,7 +225,7 @@ export function App() {
       const isEditing =
         tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
 
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (!modalState.open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setActiveTab('lookup');
         window.setTimeout(() => {
@@ -193,7 +235,7 @@ export function App() {
         return;
       }
 
-      if (e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (preferences.shortcuts && e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setActiveTab('lookup');
         window.setTimeout(() => {
@@ -203,7 +245,7 @@ export function App() {
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [modalState.open]);
+  }, [modalState.open, readingSettingsOpen, preferences.shortcuts, setActiveTab]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -421,7 +463,15 @@ export function App() {
     [syncMeta, totalUserItems]
   );
 
+  const group = NAV_GROUPS.find(item => item.tabs.some(tab => tab.id === activeTab)) ?? NAV_GROUPS[0];
+  function navigateTab(tab: NavTab) {
+    if (tab === 'phrases') setPhrasesConfig(prev => ({ subMode: 'book', scenario: 'slack', seq: prev.seq + 1 }));
+    if (tab === 'review') setReviewDefaultDeck(undefined);
+    setActiveTab(tab);
+  }
+  const navCount = (tab: NavTab) => tab === 'lexicon' ? activeLearning.entries.length : tab === 'phrases' ? communicationPatterns.length : tab === 'emails' ? emailTemplates.length : tab === 'saved' ? activeLearning.saved.length : tab === 'review' ? dueCount || null : null;
   return (
+    <WorkspaceContext.Provider value={preferences}>
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
@@ -436,89 +486,6 @@ export function App() {
               </span>
             </div>
           </div>
-
-          <nav className="primary-nav" aria-label="主导航">
-            <button type="button" id="nav-tab-daily" className={`nav-tab ${activeTab === 'daily' ? 'active' : ''}`} onClick={() => setActiveTab('daily')}>
-              <CalendarDays size={14} /><span>今日学习</span>
-            </button>
-            <button
-              type="button"
-              id="nav-tab-lookup"
-              className={`nav-tab ${activeTab === 'lookup' ? 'active' : ''}`}
-              onClick={() => setActiveTab('lookup')}
-            >
-              <Search size={14} />
-              <span>查词解析</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-lexicon"
-              className={`nav-tab ${activeTab === 'lexicon' ? 'active' : ''}`}
-              onClick={() => setActiveTab('lexicon')}
-            >
-              <Layers size={14} />
-              <span>核心词库</span>
-              <span className="nav-count">{activeLearning.entries.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-contrast"
-              className={`nav-tab ${activeTab === 'contrast' ? 'active' : ''}`}
-              onClick={() => setActiveTab('contrast')}
-            >
-              <ArrowLeftRight size={14} />
-              <span>近义辨析</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-phrases"
-              className={`nav-tab ${activeTab === 'phrases' ? 'active' : ''}`}
-              onClick={() => {
-                setPhrasesConfig((prev) => ({ subMode: 'book', scenario: 'slack', seq: prev.seq + 1 }));
-                setActiveTab('phrases');
-              }}
-            >
-              <MessagesSquare size={14} />
-              <span>沟通句式</span>
-              <span className="nav-count">{communicationPatterns.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-emails"
-              className={`nav-tab ${activeTab === 'emails' ? 'active' : ''}`}
-              onClick={() => setActiveTab('emails')}
-            >
-              <Mail size={14} />
-              <span>邮件往来</span>
-              <span className="nav-count">{emailTemplates.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-saved"
-              className={`nav-tab ${activeTab === 'saved' ? 'active' : ''}`}
-              onClick={() => setActiveTab('saved')}
-            >
-              <Bookmark size={14} />
-              <span>生词本</span>
-              <span className="nav-count">{activeLearning.saved.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-review"
-              className={`nav-tab ${activeTab === 'review' ? 'active' : ''}`}
-              onClick={() => setActiveTab('review')}
-            >
-              <BookOpenCheck size={14} />
-              <span>闪卡速刷</span>
-              {dueCount > 0 && <span className="nav-count nav-count-amber">{dueCount}</span>}
-            </button>
-          </nav>
 
           <div className="toolbar-actions">
             <button
@@ -567,16 +534,33 @@ export function App() {
                 {APP_THEMES.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
               </select>
             </label>
+            <button type="button" className="btn reading-settings-button" onClick={() => setReadingSettingsOpen(true)} aria-label="阅读与学习设置" title="阅读与学习设置"><Settings2 size={16}/> <span>阅读设置</span></button>
           </div>
+          <nav className="primary-nav workspace-nav" aria-label="主导航">
+            {NAV_GROUPS.map(item => <button type="button" key={item.id} id={item.tabs.length === 1 ? 'nav-tab-' + item.tabs[0].id : 'nav-group-' + item.id}
+              className={'nav-tab ' + (group.id === item.id ? 'active' : '')}
+              aria-current={group.id === item.id ? 'true' : undefined}
+              onClick={() => navigateTab(item.tabs[0].id)}><item.icon size={16}/><span>{item.label}</span></button>)}
+          </nav>
+          {group.tabs.length > 1 && <nav className="workspace-subnav" aria-label={group.label + '子导航'}>
+            {group.tabs.map(tab => <button type="button" key={tab.id} id={'nav-tab-' + tab.id} className={'workspace-subtab ' + (activeTab === tab.id ? 'active' : '')}
+              aria-current={activeTab === tab.id ? 'page' : undefined} onClick={() => navigateTab(tab.id)}>{tab.label}{navCount(tab.id) !== null && <span className="nav-count">{navCount(tab.id)}</span>}</button>)}
+          </nav>}
         </div>
       </header>
 
       <main className="main-container">
         {exclusionError && <div className="status-banner error" role="alert">{exclusionError}</div>}
-        {activeTab === 'daily' && (
+        {preferencesError && <div className="status-banner error" role="alert">阅读偏好无法写入本地存储，刷新后可能丢失。</div>}
+        {(activeTab === 'daily' || activeTab === 'scene' || activeTab === 'meeting') && (
           <>
             {learningError && <div className="status-banner error" role="alert">无法加载本地学习资料。请刷新重试；会议模拟仍可使用。 <button className="btn btn-sm" type="button" onClick={() => window.location.reload()}>刷新</button></div>}
             <DailyLearningView
+              key={activeTab + ':' + viewSerial}
+              initialMode={activeTab === 'scene' ? 'scene' : activeTab === 'meeting' ? 'meeting' : resumeRequest?.kind === 'words' || resumeRequest?.kind === 'phrases' ? resumeRequest.kind : 'overview'}
+              resumeRequest={resumeRequest}
+              onResume={continueTraining}
+              onReturnHome={activeTab !== 'daily' ? () => setActiveTab('daily') : undefined}
               entries={activeLearning.entries}
               savedWords={activeLearning.saved}
               onExcludeWord={handleSetWordExcluded}
@@ -604,7 +588,9 @@ export function App() {
           </>
         )}
 
-        {activeTab === 'contrast' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载近义词辨析…</div>}><ContrastPracticeView speed={speed} excluded={excludedKeys} onBack={() => setActiveTab('daily')} /></React.Suspense>}
+        {activeTab === 'contrast' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载近义词辨析…</div>}><ContrastPracticeView key={viewSerial} speed={speed} excluded={excludedKeys} resumeRequest={resumeRequest} onBack={() => setActiveTab('daily')} /></React.Suspense>}
+
+        {activeTab === 'records' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载学习记录…</div>}><LearningRecordsView entries={activeLearning.entries} excluded={excludedKeys} dueCount={dueCount} ready={learningReady} onNavigate={navigateTab}/></React.Suspense>}
 
         {activeTab === 'lookup' && (
           <>
@@ -893,6 +879,7 @@ export function App() {
         )}
       </main>
 
+      {readingSettingsOpen && <ReadingPreferences value={preferences} onChange={changePreferences} onClose={() => setReadingSettingsOpen(false)}/>}
       {modalState.open && (
         <SyncAndSettingsModal
           initialTab={modalState.tab}
@@ -904,6 +891,7 @@ export function App() {
         />
       )}
     </div>
+    </WorkspaceContext.Provider>
   );
 }
 

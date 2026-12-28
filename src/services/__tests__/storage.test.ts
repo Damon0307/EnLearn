@@ -1,6 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   buildSyncPackage,
+  enrollWordForLearning,
+  saveCustomEntry,
+  getSavedWord,
   clearAllLocalData,
   getAllCustomEntries,
   getAllSavedWords,
@@ -22,6 +25,28 @@ import {
 describe('Home & Office PC Smart Merge Storage', () => {
   beforeEach(async () => {
     await clearAllLocalData();
+  });
+
+  it('enrolls lookup words only on explicit action and re-enrollment preserves prior progress', async () => {
+    const entry = { term:'durian', normalizedTerm:'durian', phonetic:'', pos:'n.', category:'daily-core' as const,
+      generalMeaning:'榴莲', techMeaning:'', usages:[], examples:[], usageNote:'', source:'deepseek' as const, lookupOnly:true };
+    await saveCustomEntry(entry);
+    expect(await getAllSavedWords()).toEqual([]);
+    const packageBefore = await buildSyncPackage();
+    expect(packageBefore.customEntries[0].lookupOnly).toBe(true);
+    await clearAllLocalData();
+    await importVocabularyData(JSON.stringify(packageBefore), 'merge');
+    expect((await getAllCustomEntries())[0].lookupOnly).toBe(true);
+    expect(await getAllSavedWords()).toEqual([]);
+    const joined = await enrollWordForLearning(entry, ['日常词','日常词']);
+    expect(joined.reviewCount).toBe(0);
+    expect(joined.masteryStatus).toBe('new');
+    expect(joined.nextReviewAt).toBeLessThanOrEqual(Date.now());
+    expect(joined.tags).toEqual(['日常词']);
+    await saveOrUpdateWord({...joined, personalNote:'keep my note', masteryStatus:'learning', reviewCount:2, nextReviewAt:100000});
+    const before = await getSavedWord(entry.normalizedTerm);
+    expect(await enrollWordForLearning(entry, ['new tag'])).toEqual(before);
+    expect((await getAllSavedWords())).toHaveLength(1);
   });
 
   it('round-trips exclusions and restores, resolving stale sync packages without deleting notes', async () => {

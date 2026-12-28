@@ -29,6 +29,7 @@ import {
   type WordEntry,
 } from './types/vocabulary';
 import {
+  enrollWordForLearning,
   getAllCustomEntries,
   getAllSavedWords,
   getSavedEmailIds,
@@ -54,6 +55,7 @@ import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
 import { isWordDueForReview } from './utils/srs';
 import { filterLearningData, getExcludedKeys } from './utils/wordExclusions';
+import { cleanLookupQuery, lookupKey, prepareLookupEntry, wordLookupMatches } from './utils/wordLookup';
 import { WordStudySheet } from './components/WordStudySheet';
 import { LexiconExplorerView } from './components/LexiconExplorerView';
 import { CommunicationPlaybookView } from './components/CommunicationPlaybookView';
@@ -139,7 +141,7 @@ export function App() {
     getSavedPolishedItems()
   );
   const [syncMeta, setSyncMeta] = useState<SyncMeta>(() => getSyncMeta());
-  const [selectedTermKey, setSelectedTermKey] = useState<string>('bandwidth');
+  const [selectedTermKey, setSelectedTermKey] = useState<string>('');
   const [phrasesConfig, setPhrasesConfig] = useState<{
     subMode: 'book' | 'polish';
     scenario: PolishScenario;
@@ -148,8 +150,11 @@ export function App() {
 
   // Search & DeepSeek Lookup State
   const [searchInput, setSearchInput] = useState('');
+  const [globalSearch, setGlobalSearch] = useState('');
+  const [submittedTerm, setSubmittedTerm] = useState('');
+  const lookupGeneration = useRef(0);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [highlightIdx, setHighlightIdx] = useState(0);
+  const [highlightIdx, setHighlightIdx] = useState(-1);
   const [isLookingUpAi, setIsLookingUpAi] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
 
@@ -164,6 +169,7 @@ export function App() {
 
   const searchBoxRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const globalSearchRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -225,22 +231,16 @@ export function App() {
       const isEditing =
         tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
 
-      if (!modalState.open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      const isLookupShortcut = (!modalState.open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') ||
+        (preferences.shortcuts && e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey);
+      if (isLookupShortcut) {
         e.preventDefault();
-        setActiveTab('lookup');
-        window.setTimeout(() => {
-          searchInputRef.current?.focus();
-          searchInputRef.current?.select();
-        }, 20);
-        return;
-      }
-
-      if (preferences.shortcuts && e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        e.preventDefault();
-        setActiveTab('lookup');
-        window.setTimeout(() => {
-          searchInputRef.current?.focus();
-        }, 20);
+        const quick = globalSearchRef.current;
+        if (quick && quick.getClientRects().length > 0) { quick.focus(); quick.select(); }
+        else {
+          setActiveTab('lookup');
+          window.setTimeout(() => { searchInputRef.current?.focus(); searchInputRef.current?.select(); },20);
+        }
       }
     };
     window.addEventListener('keydown', handleGlobalKey);
@@ -264,7 +264,9 @@ export function App() {
       map.set(entry.normalizedTerm, entry);
     }
     for (const custom of customEntries) {
-      map.set(custom.normalizedTerm, custom);
+      // If a future built-in vocabulary update includes a cached word, keep
+      // that core word eligible regardless of its old lookup-only flag.
+      map.set(custom.normalizedTerm, map.has(custom.normalizedTerm) ? { ...custom, lookupOnly:false } : custom);
     }
     return {
       allEntries: Array.from(map.values()),
@@ -292,92 +294,98 @@ export function App() {
     }
   }
 
-  const currentEntry =
-    dictionaryMap.get(selectedTermKey) ||
-    builtinWords[0] ||
-    BOOTSTRAP_ENTRY;
+  const currentEntry = dictionaryMap.get(selectedTermKey);
+  const suggestions = useMemo(() => wordLookupMatches(allEntries, searchInput), [searchInput, allEntries]);
+  const resultMatches = useMemo(() => wordLookupMatches(allEntries, submittedTerm, 12), [allEntries, submittedTerm]);
 
-  const suggestions = useMemo(() => {
-    const q = searchInput.trim().toLowerCase();
-    if (!q) return [];
-    const exactOrPrefix: WordEntry[] = [];
-    const containsTerm: WordEntry[] = [];
-    const containsMeaning: WordEntry[] = [];
+  function invalidateLookup() {
+    lookupGeneration.current += 1;
+    setIsLookingUpAi(false);
+    setLookupError(null);
+  }
 
-    for (const item of allEntries) {
-      if (item.normalizedTerm === q || item.normalizedTerm.startsWith(q)) {
-        exactOrPrefix.push(item);
-      } else if (item.normalizedTerm.includes(q)) {
-        containsTerm.push(item);
-      } else if (
-        item.techMeaning.toLowerCase().includes(q) ||
-        item.generalMeaning.toLowerCase().includes(q)
-      ) {
-        containsMeaning.push(item);
-      }
-    }
-
-    exactOrPrefix.sort((a, b) => a.normalizedTerm.length - b.normalizedTerm.length);
-    return [...exactOrPrefix, ...containsTerm, ...containsMeaning].slice(0, 10);
-  }, [searchInput, allEntries]);
+  function changeLookupInput(value: string) {
+    invalidateLookup();
+    setSearchInput(value);
+    setSelectedTermKey('');
+    setSubmittedTerm('');
+    setHighlightIdx(-1);
+    setShowDropdown(Boolean(value.trim()));
+  }
 
   const selectWordEntry = (entry: WordEntry) => {
+    invalidateLookup();
+    setSearchInput(entry.term);
+    setSubmittedTerm(entry.term);
     setSelectedTermKey(entry.normalizedTerm);
     setActiveTab('lookup');
     setShowDropdown(false);
-    setLookupError(null);
+    setHighlightIdx(-1);
   };
 
+  function searchWord(raw: string) {
+    const clean = cleanLookupQuery(raw);
+    if (!clean || (!learningReady && !learningError)) return;
+    const key = lookupKey(clean);
+    const exact = dictionaryMap.get(key) ?? wordLookupMatches(allEntries, clean).find(entry => lookupKey(entry.normalizedTerm) === key);
+    if (exact) { selectWordEntry(exact); return; }
+    invalidateLookup();
+    setSearchInput(clean);
+    setSubmittedTerm(clean);
+    setSelectedTermKey('');
+    setActiveTab('lookup');
+    setShowDropdown(false);
+    setHighlightIdx(-1);
+  }
+
   const handleDeepSeekLookup = async (rawTerm: string) => {
-    const clean = rawTerm.trim();
+    const clean = cleanLookupQuery(rawTerm);
     if (!clean) return;
+    const generation = ++lookupGeneration.current;
+    setSearchInput(clean);
+    setSubmittedTerm(clean);
+    setSelectedTermKey(dictionaryMap.has(lookupKey(clean)) ? lookupKey(clean) : '');
+    setActiveTab('lookup');
     setLookupError(null);
     setIsLookingUpAi(true);
     setShowDropdown(false);
     try {
-      const entry = await lookupWithDeepSeek(clean);
+      const result = await lookupWithDeepSeek(clean);
+      if (generation !== lookupGeneration.current) return;
+      const entry = prepareLookupEntry(result, dictionaryMap.get(result.normalizedTerm));
       await saveCustomEntry(entry);
+      if (generation !== lookupGeneration.current) return;
       await reloadLocalData();
+      if (generation !== lookupGeneration.current) return;
+      setSearchInput(entry.term);
+      setSubmittedTerm(entry.term);
       setSelectedTermKey(entry.normalizedTerm);
-      setActiveTab('lookup');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'DeepSeek 查词失败';
-      setLookupError(msg);
+      if (generation === lookupGeneration.current) setLookupError(err instanceof Error ? err.message : 'DeepSeek 查词失败');
     } finally {
-      setIsLookingUpAi(false);
+      if (generation === lookupGeneration.current) setIsLookingUpAi(false);
     }
   };
 
-  const handleSearchSubmit = async (e: React.FormEvent) => {
+  const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const clean = searchInput.trim();
-    if (!clean) return;
-    const norm = clean.toLowerCase();
-
-    if (showDropdown && suggestions[highlightIdx] && highlightIdx > 0) {
+    if (showDropdown && highlightIdx >= 0 && suggestions[highlightIdx]) {
       selectWordEntry(suggestions[highlightIdx]);
       return;
     }
-
-    const exact = dictionaryMap.get(norm);
-    if (exact) {
-      selectWordEntry(exact);
-      return;
-    }
-
-    if (suggestions.length > 0 && suggestions[0].normalizedTerm === norm) {
-      selectWordEntry(suggestions[0]);
-      return;
-    }
-
-    if (/[\u4e00-\u9fff]/.test(clean) && suggestions.length > 0) {
-      selectWordEntry(suggestions[highlightIdx] ?? suggestions[0]);
-      return;
-    }
-
-    // Not in local 1,000+ bank -> invoke DeepSeek lookup!
-    await handleDeepSeekLookup(clean);
+    searchWord(searchInput);
   };
+
+  async function handleEnrollWord(entry: WordEntry): Promise<boolean> {
+    try {
+      await enrollWordForLearning(entry, [CATEGORY_META[entry.category]?.label || '主动加入']);
+      const restored = !excludedKeys.has(entry.normalizedTerm) || handleSetWordExcluded(entry.normalizedTerm, false);
+      await reloadLocalData();
+      return restored;
+    } catch {
+      return false;
+    }
+  }
 
   const handleToggleBookmark = async (entry: WordEntry) => {
     const defaultTag = CATEGORY_META[entry.category]?.label
@@ -536,12 +544,25 @@ export function App() {
             </label>
             <button type="button" className="btn reading-settings-button" onClick={() => setReadingSettingsOpen(true)} aria-label="阅读与学习设置" title="阅读与学习设置"><Settings2 size={16}/> <span>阅读设置</span></button>
           </div>
+          <div className="workspace-nav-row">
           <nav className="primary-nav workspace-nav" aria-label="主导航">
             {NAV_GROUPS.map(item => <button type="button" key={item.id} id={item.tabs.length === 1 ? 'nav-tab-' + item.tabs[0].id : 'nav-group-' + item.id}
               className={'nav-tab ' + (group.id === item.id ? 'active' : '')}
               aria-current={group.id === item.id ? 'true' : undefined}
               onClick={() => navigateTab(item.tabs[0].id)}><item.icon size={16}/><span>{item.label}</span></button>)}
           </nav>
+          {activeTab !== 'lookup' && <form className="global-lookup" role="search" aria-label="全站快速查词" onSubmit={event => {
+            event.preventDefault();
+            if (!cleanLookupQuery(globalSearch)) { setActiveTab('lookup'); window.setTimeout(() => searchInputRef.current?.focus(),20); return; }
+            searchWord(globalSearch); setGlobalSearch('');
+          }}>
+            <Search size={17} aria-hidden="true" className="global-lookup-icon"/>
+            <input ref={globalSearchRef} id="input-global-lookup" aria-label="全站查词" type="search" value={globalSearch}
+              onChange={event => setGlobalSearch(event.target.value)} placeholder="输入单词或短语" autoComplete="off" maxLength={200}/>
+            {!globalSearch && preferences.shortcuts && <kbd className="global-lookup-key">/</kbd>}
+            <button type="submit" id="btn-global-lookup" className="btn btn-sm" disabled={!!globalSearch.trim() && !learningReady && !learningError}>查词</button>
+          </form>}
+          </div>
           {group.tabs.length > 1 && <nav className="workspace-subnav" aria-label={group.label + '子导航'}>
             {group.tabs.map(tab => <button type="button" key={tab.id} id={'nav-tab-' + tab.id} className={'workspace-subtab ' + (activeTab === tab.id ? 'active' : '')}
               aria-current={activeTab === tab.id ? 'page' : undefined} onClick={() => navigateTab(tab.id)}>{tab.label}{navCount(tab.id) !== null && <span className="nav-count">{navCount(tab.id)}</span>}</button>)}
@@ -594,188 +615,57 @@ export function App() {
 
         {activeTab === 'lookup' && (
           <>
-            {dueCount > 0 && (
-              <button
-                type="button"
-                id="btn-lookup-due-banner"
-                className="due-banner"
-                onClick={() => {
-                  setReviewDefaultDeck('due');
-                  setActiveTab('review');
-                }}
-              >
-                <span>
-                  📅 今日有 <strong>{dueCount}</strong> 个收藏词到期需要复习
-                </span>
-                <span className="due-banner-cta">立即闪卡复习 →</span>
-              </button>
-            )}
-
-            <section className="lookup-search-panel" aria-label="英语查词搜索">
-              <div ref={searchBoxRef} style={{ position: 'relative' }}>
+            <section className="lookup-search-panel lookup-main-panel" aria-label="英语查词搜索">
+              <div className="lookup-heading-row"><h2 className="lookup-heading">查词解析</h2>{dueCount > 0 && <button type="button" id="btn-lookup-due-banner" className="btn btn-sm btn-ghost" onClick={() => {setReviewDefaultDeck('due');setActiveTab('review');}}>到期复习 {dueCount} 个词</button>}</div>
+              <div ref={searchBoxRef} style={{position:'relative'}}>
                 <form className="search-bar-row" onSubmit={handleSearchSubmit}>
                   <div className="search-input-wrap">
-                    <Search size={18} className="search-icon" />
-                    <input
-                      ref={searchInputRef}
-                      id="input-word-lookup"
-                      type="text"
-                      className="search-input"
-                      value={searchInput}
-                      onFocus={() => setShowDropdown(true)}
-                      onChange={(e) => {
-                        setSearchInput(e.target.value);
-                        setHighlightIdx(0);
-                        setShowDropdown(true);
-                        if (lookupError) setLookupError(null);
+                    <Search size={18} className="search-icon"/>
+                    <input ref={searchInputRef} id="input-word-lookup" aria-label="搜索英文单词或中文释义" type="search" className="search-input"
+                      value={searchInput} onFocus={() => setShowDropdown(!!searchInput.trim())}
+                      onChange={event => changeLookupInput(event.target.value)}
+                      onKeyDown={event => {
+                        if (event.nativeEvent.isComposing) return;
+                        if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && suggestions.length > 0) {
+                          event.preventDefault(); setShowDropdown(true);
+                          setHighlightIdx(i => event.key === 'ArrowDown' ? (i+1)%suggestions.length : i < 0 ? suggestions.length-1 : (i-1+suggestions.length)%suggestions.length);
+                        } else if (event.key === 'Escape') { setShowDropdown(false); setHighlightIdx(-1); }
                       }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'ArrowDown' && suggestions.length > 0) {
-                          e.preventDefault();
-                          setHighlightIdx((i) => (i + 1) % suggestions.length);
-                        } else if (e.key === 'ArrowUp' && suggestions.length > 0) {
-                          e.preventDefault();
-                          setHighlightIdx((i) => (i - 1 + suggestions.length) % suggestions.length);
-                        } else if (e.key === 'Escape') {
-                          setShowDropdown(false);
-                        }
-                      }}
-                      placeholder={`输入英文单词、短语或中文释义（按 / 快速聚焦，内置 ${allEntries.length} 词）...`}
-                      autoComplete="off"
-                    />
-                    {!searchInput && <kbd className="kbd-hint">/</kbd>}
-                    {searchInput && (
-                      <button
-                        type="button"
-                        className="clear-search-btn"
-                        onClick={() => {
-                          setSearchInput('');
-                          setLookupError(null);
-                        }}
-                        aria-label="清空输入"
-                      >
-                        <X size={16} />
-                      </button>
-                    )}
+                      role="combobox" aria-autocomplete="list" aria-expanded={showDropdown && !!searchInput.trim()}
+                      aria-controls={showDropdown && searchInput.trim() ? 'lookup-suggestions' : undefined}
+                      aria-activedescendant={showDropdown && highlightIdx >= 0 ? 'lookup-option-'+highlightIdx : undefined}
+                      placeholder="输入英文单词、短语或中文释义" autoComplete="off" maxLength={200}/>
+                    {searchInput && <button type="button" className="clear-search-btn" onClick={() => { changeLookupInput(''); searchInputRef.current?.focus(); }} aria-label="清空输入"><X size={16}/></button>}
                   </div>
-
-                  <button
-                    type="submit"
-                    id="btn-submit-lookup"
-                    className="btn btn-primary"
-                    disabled={isLookingUpAi}
-                  >
-                    <Search size={16} />
-                    <span>{isLookingUpAi ? 'DeepSeek 解析中...' : '立即查词'}</span>
-                  </button>
-
-                  {searchInput.trim() && (
-                    <button
-                      type="button"
-                      id="btn-force-deepseek"
-                      className="btn"
-                      disabled={isLookingUpAi}
-                      onClick={() => handleDeepSeekLookup(searchInput)}
-                      title="直接调用 DeepSeek 生成全新语境解析与 3+ 场景例句"
-                    >
-                      <Sparkles size={15} />
-                      <span>AI 深度解析</span>
-                    </button>
-                  )}
+                  <button type="submit" id="btn-submit-lookup" className="btn btn-primary" disabled={!searchInput.trim() || (!learningReady && !learningError)}><Search size={16}/> 立即查词</button>
                 </form>
-
-                {showDropdown && searchInput.trim() && (
-                  <div className="suggestions-dropdown" role="listbox">
-                    {suggestions.map((item, idx) => (
-                      <button
-                        key={item.normalizedTerm}
-                        type="button"
-                        className={`suggestion-item ${idx === highlightIdx ? 'highlighted' : ''}`}
-                        onClick={() => {
-                          setSearchInput(item.term);
-                          selectWordEntry(item);
-                        }}
-                      >
-                        <span className="suggestion-left">
-                          <span className="suggestion-term">{item.term}</span>
-                          {item.phonetic && (
-                            <span className="suggestion-phonetic">{item.phonetic}</span>
-                          )}
-                          <span className="word-pos">{item.pos}</span>
-                        </span>
-                        <span className="suggestion-meaning">{item.techMeaning}</span>
-                      </button>
-                    ))}
-
-                    <button
-                      type="button"
-                      className="suggestion-item"
-                      style={{ borderTop: suggestions.length > 0 ? '1px solid var(--border-subtle)' : 'none' }}
-                      onClick={() => handleDeepSeekLookup(searchInput)}
-                    >
-                      <span className="suggestion-left">
-                        <Sparkles size={14} style={{ color: 'var(--accent-text)' }} />
-                        <span className="suggestion-term" style={{ color: 'var(--accent-text)' }}>
-                          使用 DeepSeek 解析 “{searchInput.trim()}”
-                        </span>
-                      </span>
-                      <span className="suggestion-meaning">生成语境释义与 3+ 场景例句并缓存本地</span>
-                    </button>
-                  </div>
-                )}
+                {showDropdown && searchInput.trim() && <div className="suggestions-dropdown" id="lookup-suggestions" role="listbox" aria-label="本地匹配词条">
+                  {suggestions.map((item,idx) => <button type="button" role="option" aria-selected={idx === highlightIdx} id={'lookup-option-'+idx} key={item.normalizedTerm}
+                    className={'suggestion-item '+(idx===highlightIdx?'highlighted':'')} onClick={() => selectWordEntry(item)}>
+                    <span className="suggestion-left"><span className="suggestion-term">{item.term}</span>{item.pos && <span className="word-pos">{item.pos}</span>}</span>
+                    <span className="suggestion-meaning">{item.generalMeaning}</span>
+                  </button>)}
+                  {!suggestions.length && <div className="lookup-no-suggestion">暂无本地匹配，按回车查看进一步查词选项。</div>}
+                </div>}
               </div>
-
-              <div className="quick-chips-row">
-                <span className="quick-label">跨国协作高频热词：</span>
-                {FEATURED_QUICK_TERMS.map((term) => {
-                  const exists = dictionaryMap.get(term);
-                  return (
-                    <button
-                      key={term}
-                      type="button"
-                      className={`term-chip ${currentEntry?.normalizedTerm === term ? 'active' : ''}`}
-                      onClick={() => {
-                        if (exists) {
-                          setSearchInput('');
-                          selectWordEntry(exists);
-                        } else {
-                          setSearchInput(term);
-                          handleDeepSeekLookup(term);
-                        }
-                      }}
-                    >
-                      {term}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {lookupError && (
-                <div
-                  className="status-banner error"
-                  style={{
-                    marginTop: '0.9rem',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.75rem',
-                    flexWrap: 'wrap',
-                  }}
-                >
-                  <span>{lookupError}</span>
-                  {lookupError.includes('Key') && (
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => setModalState({ open: true, tab: 'deepseek' })}
-                    >
-                      立即配置 DeepSeek Key
-                    </button>
-                  )}
-                </div>
-              )}
+              {!searchInput && !currentEntry && <><p className="lookup-helper">支持 {learningReady ? allEntries.length + ' 个本地词目' : '本地词库'}。查阅不改变学习计划，遇到值得记住的词再加入学习。</p>
+                <details className="lookup-quick-terms"><summary>常用研发词快捷入口</summary><div className="quick-chips-row">
+                  {FEATURED_QUICK_TERMS.map(term => <button key={term} type="button" className="term-chip" onClick={() => searchWord(term)}>{term}</button>)}
+                </div></details></>}
+              {isLookingUpAi && <p className="lookup-helper" role="status">正在使用 DeepSeek 解析「{submittedTerm}」…</p>}
+              {lookupError && <div className="status-banner error lookup-error" role="alert"><span>{lookupError}</span>
+                {/(Key|配置)/i.test(lookupError) && <button type="button" className="btn btn-sm" onClick={() => setModalState({open:true,tab:'deepseek'})}>配置 DeepSeek</button>}
+              </div>}
             </section>
-
+            {submittedTerm && !currentEntry && !isLookingUpAi && <section className="lookup-search-panel lookup-results" aria-label="查词结果">
+              <h3>{/[\u4e00-\u9fff]/.test(submittedTerm) && resultMatches.length ? '本地检索结果' : '本地词库未找到精确词条'}</h3>
+              <p className="lookup-helper">“{submittedTerm}”{resultMatches.length ? '：选择下方相关词条，或继续 AI 解析。' : ' 暂无本地释义，可检查拼写或使用已配置的 DeepSeek 解析。'}</p>
+              {!!resultMatches.length && <div className="lookup-result-list">{resultMatches.map(item => <button type="button" className="lookup-result-row" key={item.normalizedTerm} onClick={() => selectWordEntry(item)}>
+                <strong>{item.term}</strong><span>{item.generalMeaning || item.techMeaning}</span>
+              </button>)}</div>}
+              <button id="btn-force-deepseek" className="btn btn-primary" type="button" disabled={isLookingUpAi} onClick={() => void handleDeepSeekLookup(submittedTerm)}><Sparkles size={16}/> 使用 DeepSeek 解析</button>
+              <p className="lookup-helper">新词解析后默认仅查阅；主动加入学习才进入复习队列。AI 释义可能有误，请结合实际语境。</p>
+            </section>}
             {currentEntry && (
               <WordStudySheet
                 key={`${currentEntry.normalizedTerm}:${savedMap.get(currentEntry.normalizedTerm)?.updatedAt ?? 0}`}
@@ -785,7 +675,8 @@ export function App() {
                 onSetExcluded={handleSetWordExcluded}
                 speed={speed}
                 isRefreshingDeepSeek={isLookingUpAi}
-                onToggleBookmark={handleToggleBookmark}
+                onEnroll={handleEnrollWord}
+                onRemoveSaved={handleRemoveSaved}
                 onChangeMastery={handleChangeMastery}
                 onSaveNoteAndTags={handleSaveNoteAndTags}
                 onRefreshWithDeepSeek={handleDeepSeekLookup}
@@ -796,7 +687,7 @@ export function App() {
 
         {activeTab === 'lexicon' && (
           <LexiconExplorerView
-            allEntries={allEntries}
+            allEntries={activeLearning.catalog}
             savedMap={savedMap}
             excludedKeys={excludedKeys}
             onSetExcluded={handleSetWordExcluded}
@@ -846,9 +737,7 @@ export function App() {
                 selectWordEntry(entry);
               } else {
                 const term = savedMap.get(norm)?.term || norm;
-                setActiveTab('lookup');
-                setSearchInput(term);
-                handleDeepSeekLookup(term);
+                searchWord(term);
               }
             }}
             onChangeMastery={handleChangeMastery}

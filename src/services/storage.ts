@@ -89,6 +89,35 @@ export async function saveOrUpdateWord(
   return normalized;
 }
 
+/** Idempotent explicit enrollment: new words are due immediately, and
+ * existing notes, tags, mastery and schedule are left untouched. */
+export async function enrollWordForLearning(
+  entry: Pick<WordEntry, 'term' | 'normalizedTerm'>,
+  initialTags: string[] = []
+): Promise<SavedWordRecord> {
+  const key = entry.normalizedTerm.trim().toLowerCase();
+  const now = Date.now();
+  const created: SavedWordRecord = {
+    normalizedTerm: key, term: entry.term, masteryStatus: 'new',
+    tags: Array.from(new Set(initialTags.map(tag => tag.trim()).filter(Boolean))),
+    personalNote: '', reviewCount: 0, nextReviewAt: now, favoritedAt: now, updatedAt: now,
+  };
+  if (!hasIndexedDb()) {
+    const existing = memorySaved.get(key);
+    if (existing) return existing;
+    memorySaved.set(key, created);
+  } else {
+    const db = await getDb();
+    const tx = db.transaction(SAVED_STORE, 'readwrite');
+    const existing = (await tx.store.get(key)) as SavedWordRecord | undefined;
+    if (existing) { await tx.done; return existing; }
+    await tx.store.put(created);
+    await tx.done;
+  }
+  recordLocalDataChange();
+  return created;
+}
+
 export async function toggleBookmarkWord(
   entry: Pick<WordEntry, 'term' | 'normalizedTerm'>,
   initialTags: string[] = []
@@ -99,20 +128,7 @@ export async function toggleBookmarkWord(
     await removeSavedWord(key);
     return { saved: false };
   }
-  const now = Date.now();
-  const created: SavedWordRecord = {
-    normalizedTerm: key,
-    term: entry.term,
-    masteryStatus: 'new',
-    tags: initialTags,
-    personalNote: '',
-    reviewCount: 0,
-    nextReviewAt: now,
-    favoritedAt: now,
-    updatedAt: now,
-  };
-  await saveOrUpdateWord(created);
-  return { saved: true, record: created };
+  return { saved: true, record: await enrollWordForLearning(entry, initialTags) };
 }
 
 export async function updateWordMastery(

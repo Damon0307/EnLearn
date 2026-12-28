@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CATEGORY_LABELS, exportExistingWordlists } from './export-existing-words.mjs';
+import { CATEGORY_LABELS, EVERYDAY_PATH, exportExistingWordlists } from './export-existing-words.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -27,7 +27,9 @@ if (!fs.existsSync(resolvedInput)) {
   process.exit(1);
 }
 
-const existing = JSON.parse(fs.readFileSync(SEED_PATH, 'utf-8'));
+const professional = JSON.parse(fs.readFileSync(SEED_PATH, 'utf-8'));
+const everyday = JSON.parse(fs.readFileSync(EVERYDAY_PATH, 'utf-8'));
+const existing = [...professional, ...everyday];
 const existingKeys = new Set(existing.map((e) => String(e.normalizedTerm || e.term).trim().toLowerCase()));
 const existingSentences = new Set(
   existing.flatMap((e) => (e.examples || []).map((ex) => String(ex.en || '').trim()))
@@ -93,7 +95,7 @@ for (let i = 0; i < incoming.length; i++) {
   if (!generalMeaning) entryErrors.push('缺少 generalMeaning（通用中文释义）');
 
   const techMeaning = String(raw.techMeaning ?? '').trim();
-  if (!techMeaning) entryErrors.push('缺少 techMeaning（工程/家电场景专属释义）');
+  if (!techMeaning) entryErrors.push('缺少 techMeaning（场景释义；日常词可用常用含义）');
 
   const usages = Array.isArray(raw.usages)
     ? raw.usages.map((u) => String(u ?? '').trim()).filter(Boolean)
@@ -158,7 +160,7 @@ console.log(`  待新增有效词条: ${toAdd.length}`);
 console.log(`  校验错误: ${errors.length}`);
 
 if (errors.length > 0) {
-  console.error('\n发现以下格式或质量错误，未写入 seedWords.json:');
+  console.error('\n发现以下格式或质量错误，未写入内置词库:');
   for (const err of errors) {
     console.error(`  - ${err}`);
   }
@@ -171,11 +173,14 @@ if (dryRun) {
 }
 
 if (toAdd.length === 0) {
-  console.log('\n没有新的非重复词条需要合并，seedWords.json 保持不变。');
+  console.log('\n没有新的非重复词条需要合并，内置词库保持不变。');
   process.exit(0);
 }
 
 const merged = [...existing, ...toAdd];
-fs.writeFileSync(SEED_PATH, JSON.stringify(merged, null, 2) + '\n', 'utf-8');
-console.log(`\n已成功将 ${toAdd.length} 个新词条合入 seedWords.json（总词条: ${merged.length}，总例句: ${merged.reduce((s, e) => s + e.examples.length, 0)}）。`);
+const newEveryday = toAdd.filter(entry => entry.category.startsWith('daily-'));
+const newProfessional = toAdd.filter(entry => !entry.category.startsWith('daily-'));
+if (newProfessional.length) fs.writeFileSync(SEED_PATH, JSON.stringify([...professional, ...newProfessional], null, 2) + '\n', 'utf-8');
+if (newEveryday.length) fs.writeFileSync(EVERYDAY_PATH, JSON.stringify([...everyday, ...newEveryday], null, 2) + '\n', 'utf-8');
+console.log(`\n已成功将 ${toAdd.length} 个新词条合入对应的内置词库（总词条: ${merged.length}，总例句: ${merged.reduce((s, e) => s + e.examples.length, 0)}）。`);
 exportExistingWordlists();

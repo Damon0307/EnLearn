@@ -4,6 +4,8 @@ import { MEETING_SCENARIOS } from '../data/meetingScenarios';
 import { requestMeetingFeedback } from '../services/meetingPractice';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
+import { useTrainingFocus, useTrainingKeys } from '../hooks/useTrainingControls';
+import { FocusToggle, TrainingKeyHint } from './TrainingControls';
 import { MEETING_TURN_LIMIT, type MeetingFeedback, type MeetingTurn } from '../utils/meetingCoach';
 
 interface Recognition {
@@ -50,6 +52,7 @@ export function MeetingPracticeView({ speed, onComplete, onBack, onOpenSettings 
   const activeAudio = useActiveAudio();
   const scenario = MEETING_SCENARIOS.find((item) => item.id === scenarioId) ?? MEETING_SCENARIOS[0];
   const complete = history.length >= MEETING_TURN_LIMIT;
+  const focus = useTrainingFocus(started && !complete);
   const currentPromptId = 'meeting-question-' + scenario.id + '-' + history.length;
   const SpeechRecognition = typeof window !== 'undefined' ?
     (window as RecognitionWindow).SpeechRecognition || (window as RecognitionWindow).webkitSpeechRecognition : undefined;
@@ -66,6 +69,7 @@ export function MeetingPracticeView({ speed, onComplete, onBack, onOpenSettings 
 
   function startSession() {
     setStarted(true);
+    focus.reset();
     setHistory([]);
     setQuestion(scenario.prompts[0].question);
     setShowQuestion(false);
@@ -138,12 +142,17 @@ export function MeetingPracticeView({ speed, onComplete, onBack, onOpenSettings 
     if (final) onComplete(scenario.id);
   }
 
+  useTrainingKeys(started && !complete && !recording && !pending, key => {
+    if (key === ' ' && question) { playQuestion(question,currentPromptId); return true; }
+    return false;
+  });
   return (
-    <section className="learn-session">
+    <section className="learn-session" data-focus={focus.focus ? 'true' : 'false'}>
       <div className="learn-session-top">
         <button type="button" className="btn btn-sm btn-ghost" onClick={onBack}><ArrowLeft size={16} /> 返回今日学习</button>
-        <span className="learn-muted">实战会议 · {MEETING_TURN_LIMIT} 轮</span>
+        <span className="learn-muted">实战会议 · {MEETING_TURN_LIMIT} 轮</span>{started && !complete && <FocusToggle focus={focus.focus} toggle={focus.toggle}/>}
       </div>
+      {started && !complete && <TrainingKeyHint><kbd>Space</kbd> 朗读对方的问题</TrainingKeyHint>}
       {!started ? (
         <>
           <div className="learn-section-intro">

@@ -8,6 +8,8 @@ import {
   getSavedPhraseIds,
   getSavedPolishedItems,
   getSyncMeta,
+  getWordExclusions,
+  setWordExcluded,
   importVocabularyData,
   markSyncExported,
   saveOrUpdateWord,
@@ -20,6 +22,25 @@ import {
 describe('Home & Office PC Smart Merge Storage', () => {
   beforeEach(async () => {
     await clearAllLocalData();
+  });
+
+  it('round-trips exclusions and restores, resolving stale sync packages without deleting notes', async () => {
+    await saveOrUpdateWord({
+      normalizedTerm: 'hello', term: 'hello', masteryStatus: 'learning', tags: [],
+      personalNote: 'keep this note', reviewCount: 2, favoritedAt: 1, updatedAt: 2,
+    });
+    setWordExcluded(' Hello ', true, 100);
+    const oldPackage = await buildSyncPackage();
+    expect(oldPackage.wordExclusions).toEqual([{ normalizedTerm: 'hello', excluded: true, updatedAt: 100 }]);
+    setWordExcluded('hello', false, 200);
+    await importVocabularyData(JSON.stringify(oldPackage), 'merge');
+    expect(getWordExclusions()[0].excluded).toBe(false);
+    expect((await getAllSavedWords())[0].personalNote).toBe('keep this note');
+    await importVocabularyData(JSON.stringify({ version: 1, savedWords: [], customEntries: [],
+      wordExclusions: [{ normalizedTerm: 'hello', excluded: true, updatedAt: 300 }] }), 'merge');
+    expect(getWordExclusions()[0].excluded).toBe(true);
+    await importVocabularyData(JSON.stringify({ version: 1, savedWords: [], customEntries: [] }), 'merge');
+    expect(getWordExclusions()[0].excluded).toBe(true);
   });
 
   it('merges saved words, tags, notes, mastery status, and DeepSeek custom entries across computers without data loss', async () => {

@@ -23,6 +23,7 @@ interface SavedNotebookViewProps {
   onSelectWord: (normalizedTerm: string) => void;
   onChangeMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onRemoveSaved: (normalizedTerm: string) => void;
+  onSetExcluded: (normalizedTerm: string, excluded: boolean) => boolean;
   onOpenSyncModal: () => void;
   onStartReviewSaved: (deck?: 'due' | 'saved') => void;
 }
@@ -34,6 +35,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
   onSelectWord,
   onChangeMastery,
   onRemoveSaved,
+  onSetExcluded,
   onOpenSyncModal,
   onStartReviewSaved,
 }) => {
@@ -235,7 +237,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
         <div className="empty-state-box">
           <p style={{ margin: '0 0 0.75rem', fontWeight: 600 }}>生词本暂时为空</p>
           <p style={{ margin: '0 0 1.1rem', fontSize: '0.9rem' }}>
-            你可以在「查词解析」或「千词题库」中一键收藏高频表达，也可以直接导入另一台电脑导出的词表同步包。
+            你可以在「查词解析」或「核心词库」中一键收藏高频表达，也可以直接导入另一台电脑导出的词表同步包。
           </p>
           <button type="button" className="btn btn-primary" onClick={onOpenSyncModal}>
             <ArrowLeftRight size={15} />
@@ -289,7 +291,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
 
                   {entry && (
                     <p className="vocab-row-meaning">
-                      <strong>研发释义：</strong>
+                      <strong>场景释义：</strong>
                       {entry.techMeaning}
                     </p>
                   )}
@@ -327,6 +329,12 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
                     <option value="mastered">已掌握</option>
                   </select>
 
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-ghost"
+                    onClick={() => { player.stop(); onSetExcluded(item.normalizedTerm, true); }}
+                    title="保留收藏与笔记，但以后不参加学习和复习"
+                  >不再学习</button>
                   <button
                     type="button"
                     className="btn btn-sm btn-ghost"

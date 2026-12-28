@@ -4,14 +4,15 @@ import {
   Bookmark,
   BookOpenCheck,
   CalendarDays,
+  ChartNoAxesCombined,
+  Settings2,
   KeyRound,
   Layers,
   Mail,
   MessagesSquare,
-  Moon,
+  Palette,
   Search,
   Sparkles,
-  Sun,
   X,
 } from 'lucide-react';
 import './App.css';
@@ -34,6 +35,8 @@ import {
   getSavedPhraseIds,
   getSavedPolishedItems,
   getSyncMeta,
+  getWordExclusions,
+  setWordExcluded,
   removePolishedItem,
   removeSavedWord,
   saveCustomEntry,
@@ -50,6 +53,7 @@ import {
 import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
 import { isWordDueForReview } from './utils/srs';
+import { filterLearningData, getExcludedKeys } from './utils/wordExclusions';
 import { WordStudySheet } from './components/WordStudySheet';
 import { LexiconExplorerView } from './components/LexiconExplorerView';
 import { CommunicationPlaybookView } from './components/CommunicationPlaybookView';
@@ -58,8 +62,24 @@ import { SavedNotebookView } from './components/SavedNotebookView';
 import { FlashcardReviewView, type ReviewDeckSource } from './components/FlashcardReviewView';
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 import { DailyLearningView } from './components/DailyLearningView';
+import { APP_THEMES, loadAppTheme, parseAppTheme, persistAppTheme } from './utils/theme';
+import { loadWorkspacePreferences, persistWorkspacePreferences, type WorkspacePreferences } from './utils/workspacePreferences';
+import { WorkspaceContext } from './hooks/useTrainingControls';
+import { type Checkpoint } from './utils/trainingResume';
+import { ReadingPreferences } from './components/ReadingPreferences';
+import './Workspace.css';
 
-type NavTab = 'daily' | 'lookup' | 'lexicon' | 'phrases' | 'emails' | 'saved' | 'review';
+const ContrastPracticeView = React.lazy(() => import('./components/ContrastPracticeView').then(module => ({ default: module.ContrastPracticeView })));
+
+const LearningRecordsView = React.lazy(() => import('./components/LearningRecordsView').then(module => ({ default: module.LearningRecordsView })));
+type NavTab = 'daily' | 'lookup' | 'lexicon' | 'contrast' | 'phrases' | 'emails' | 'scene' | 'meeting' | 'saved' | 'review' | 'records';
+const NAV_GROUPS = [
+  { id: 'daily', label: '今日学习', icon: CalendarDays, tabs: [{ id: 'daily', label: '今日学习', icon: CalendarDays }] },
+  { id: 'vocab', label: '词汇书房', icon: Layers, tabs: [{ id: 'lexicon', label: '核心词库', icon: Layers }, { id: 'lookup', label: '查词解析', icon: Search }, { id: 'contrast', label: '近义辨析', icon: ArrowLeftRight }] },
+  { id: 'expression', label: '表达训练', icon: MessagesSquare, tabs: [{ id: 'scene', label: '生活实战', icon: MessagesSquare }, { id: 'phrases', label: '沟通句式', icon: MessagesSquare }, { id: 'meeting', label: '会议模拟', icon: MessagesSquare }, { id: 'emails', label: '邮件往来', icon: Mail }] },
+  { id: 'review', label: '巩固复习', icon: BookOpenCheck, tabs: [{ id: 'review', label: '闪卡速刷', icon: BookOpenCheck }, { id: 'saved', label: '生词本', icon: Bookmark }] },
+  { id: 'records', label: '学习记录', icon: ChartNoAxesCombined, tabs: [{ id: 'records', label: '学习记录', icon: ChartNoAxesCombined }] },
+] as const;
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -80,14 +100,27 @@ const FEATURED_QUICK_TERMS = [
 ];
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<NavTab>('daily');
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('enlearn_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-    }
-    return 'light';
-  });
+  const [activeTab, setTab] = useState<NavTab>('daily');
+  const [viewSerial, setViewSerial] = useState(0);
+  const [resumeRequest, setResumeRequest] = useState<Checkpoint | null>(null);
+  const [preferences, setPreferences] = useState(loadWorkspacePreferences);
+  const [readingSettingsOpen, setReadingSettingsOpen] = useState(false);
+  const [preferencesError, setPreferencesError] = useState(false);
+  const setActiveTab = useCallback((tab: NavTab) => {
+    setResumeRequest(null);
+    setTab(tab);
+    setViewSerial(v => v + 1);
+  }, []);
+  function continueTraining(checkpoint: Checkpoint) {
+    setResumeRequest(checkpoint);
+    setTab(checkpoint.kind === 'contrast' ? 'contrast' : checkpoint.kind === 'scene' ? 'scene' : 'daily');
+    setViewSerial(v => v + 1);
+  }
+  function changePreferences(next: WorkspacePreferences) {
+    setPreferences(next);
+    setPreferencesError(!persistWorkspacePreferences(next));
+  }
+  const [theme, setTheme] = useState(loadAppTheme);
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
   // Vocabulary, Phrases, Emails & User Data State
@@ -96,6 +129,8 @@ export function App() {
   const [builtinWords, setBuiltinWords] = useState<WordEntry[]>([BOOTSTRAP_ENTRY]);
   const [customEntries, setCustomEntries] = useState<WordEntry[]>([]);
   const [savedWords, setSavedWords] = useState<SavedWordRecord[]>([]);
+  const [wordExclusions, setWordExclusions] = useState(getWordExclusions);
+  const [exclusionError, setExclusionError] = useState('');
   const [communicationPatterns, setCommunicationPatterns] = useState<CommunicationPattern[]>([]);
   const [emailTemplates, setEmailTemplates] = useState<EmailTemplate[]>([]);
   const [savedPhraseIds, setSavedPhraseIds] = useState<string[]>(() => getSavedPhraseIds());
@@ -132,8 +167,15 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('enlearn_theme', theme);
+    persistAppTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.readingFont = preferences.fontSize;
+    root.dataset.readingSpacing = preferences.lineSpacing;
+    root.dataset.readingWidth = preferences.readingWidth;
+  }, [preferences.fontSize, preferences.lineSpacing, preferences.readingWidth]);
 
   const reloadLocalData = useCallback(async () => {
     const [saved, custom] = await Promise.all([getAllSavedWords(), getAllCustomEntries()]);
@@ -142,6 +184,7 @@ export function App() {
     setSavedPhraseIds(getSavedPhraseIds());
     setSavedEmailIds(getSavedEmailIds());
     setSavedPolishedItems(getSavedPolishedItems());
+    setWordExclusions(getWordExclusions());
     setSyncMeta(getSyncMeta());
   }, []);
 
@@ -170,6 +213,7 @@ export function App() {
 
   useEffect(() => {
     const handleGlobalKey = (e: KeyboardEvent) => {
+      if (readingSettingsOpen || e.isComposing || e.defaultPrevented) return;
       if (e.key === 'Escape' && modalState.open) {
         e.preventDefault();
         setModalState((s) => ({ ...s, open: false }));
@@ -181,7 +225,7 @@ export function App() {
       const isEditing =
         tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable;
 
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (!modalState.open && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setActiveTab('lookup');
         window.setTimeout(() => {
@@ -191,7 +235,7 @@ export function App() {
         return;
       }
 
-      if (e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (preferences.shortcuts && e.key === '/' && !isEditing && !modalState.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
         e.preventDefault();
         setActiveTab('lookup');
         window.setTimeout(() => {
@@ -201,7 +245,7 @@ export function App() {
     };
     window.addEventListener('keydown', handleGlobalKey);
     return () => window.removeEventListener('keydown', handleGlobalKey);
-  }, [modalState.open]);
+  }, [modalState.open, readingSettingsOpen, preferences.shortcuts, setActiveTab]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -232,6 +276,21 @@ export function App() {
     () => new Map(savedWords.map((item) => [item.normalizedTerm, item])),
     [savedWords]
   );
+
+  const excludedKeys = useMemo(() => getExcludedKeys(wordExclusions), [wordExclusions]);
+  const activeLearning = useMemo(() => filterLearningData(allEntries, savedWords, excludedKeys), [allEntries, savedWords, excludedKeys]);
+
+  function handleSetWordExcluded(normalizedTerm: string, excluded: boolean): boolean {
+    try {
+      setWordExclusions(setWordExcluded(normalizedTerm, excluded));
+      setSyncMeta(getSyncMeta());
+      setExclusionError('');
+      return true;
+    } catch {
+      setExclusionError('无法保存停学设置，请检查浏览器存储空间后重试。');
+      return false;
+    }
+  }
 
   const currentEntry =
     dictionaryMap.get(selectedTermKey) ||
@@ -387,8 +446,8 @@ export function App() {
   };
 
   const dueCount = useMemo(
-    () => savedWords.filter((w) => isWordDueForReview(w)).length,
-    [savedWords]
+    () => activeLearning.saved.filter((w) => isWordDueForReview(w)).length,
+    [activeLearning.saved]
   );
 
   const totalUserItems =
@@ -396,14 +455,23 @@ export function App() {
     customEntries.length +
     savedPhraseIds.length +
     savedEmailIds.length +
-    savedPolishedItems.length;
+    savedPolishedItems.length +
+    wordExclusions.length;
 
   const syncReminder = useMemo(
     () => shouldShowSyncReminder(syncMeta, totalUserItems),
     [syncMeta, totalUserItems]
   );
 
+  const group = NAV_GROUPS.find(item => item.tabs.some(tab => tab.id === activeTab)) ?? NAV_GROUPS[0];
+  function navigateTab(tab: NavTab) {
+    if (tab === 'phrases') setPhrasesConfig(prev => ({ subMode: 'book', scenario: 'slack', seq: prev.seq + 1 }));
+    if (tab === 'review') setReviewDefaultDeck(undefined);
+    setActiveTab(tab);
+  }
+  const navCount = (tab: NavTab) => tab === 'lexicon' ? activeLearning.entries.length : tab === 'phrases' ? communicationPatterns.length : tab === 'emails' ? emailTemplates.length : tab === 'saved' ? activeLearning.saved.length : tab === 'review' ? dueCount || null : null;
   return (
+    <WorkspaceContext.Provider value={preferences}>
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
@@ -412,85 +480,12 @@ export function App() {
               EN
             </div>
             <div className="brand-title-wrap">
-              <h1 className="brand-title">EnLearn 研发英语工作台</h1>
+              <h1 className="brand-title">EnLearn 个人英语书房</h1>
               <span className="brand-subtitle">
-                跨国研发沟通 · 嵌入式 UI & 家电 · 美音跟读 · 双端同步
+                日常英语 · 专业研发英语 · 美音跟读
               </span>
             </div>
           </div>
-
-          <nav className="primary-nav" aria-label="主导航">
-            <button type="button" id="nav-tab-daily" className={`nav-tab ${activeTab === 'daily' ? 'active' : ''}`} onClick={() => setActiveTab('daily')}>
-              <CalendarDays size={14} /><span>今日学习</span>
-            </button>
-            <button
-              type="button"
-              id="nav-tab-lookup"
-              className={`nav-tab ${activeTab === 'lookup' ? 'active' : ''}`}
-              onClick={() => setActiveTab('lookup')}
-            >
-              <Search size={14} />
-              <span>查词解析</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-lexicon"
-              className={`nav-tab ${activeTab === 'lexicon' ? 'active' : ''}`}
-              onClick={() => setActiveTab('lexicon')}
-            >
-              <Layers size={14} />
-              <span>千词题库</span>
-              <span className="nav-count">{allEntries.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-phrases"
-              className={`nav-tab ${activeTab === 'phrases' ? 'active' : ''}`}
-              onClick={() => {
-                setPhrasesConfig((prev) => ({ subMode: 'book', scenario: 'slack', seq: prev.seq + 1 }));
-                setActiveTab('phrases');
-              }}
-            >
-              <MessagesSquare size={14} />
-              <span>沟通句式</span>
-              <span className="nav-count">{communicationPatterns.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-emails"
-              className={`nav-tab ${activeTab === 'emails' ? 'active' : ''}`}
-              onClick={() => setActiveTab('emails')}
-            >
-              <Mail size={14} />
-              <span>邮件往来</span>
-              <span className="nav-count">{emailTemplates.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-saved"
-              className={`nav-tab ${activeTab === 'saved' ? 'active' : ''}`}
-              onClick={() => setActiveTab('saved')}
-            >
-              <Bookmark size={14} />
-              <span>生词本</span>
-              <span className="nav-count">{savedWords.length}</span>
-            </button>
-
-            <button
-              type="button"
-              id="nav-tab-review"
-              className={`nav-tab ${activeTab === 'review' ? 'active' : ''}`}
-              onClick={() => setActiveTab('review')}
-            >
-              <BookOpenCheck size={14} />
-              <span>闪卡速刷</span>
-              {dueCount > 0 && <span className="nav-count nav-count-amber">{dueCount}</span>}
-            </button>
-          </nav>
 
           <div className="toolbar-actions">
             <button
@@ -533,27 +528,42 @@ export function App() {
               <span>DeepSeek</span>
             </button>
 
-            <button
-              type="button"
-              id="btn-toggle-theme"
-              className="btn btn-ghost"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              aria-label="切换明暗主题"
-              title="切换明暗主题"
-            >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
+            <label className="theme-selector" title="选择网站主题">
+              <Palette size={16} aria-hidden="true" />
+              <select id="btn-toggle-theme" value={theme} onChange={event => setTheme(parseAppTheme(event.target.value))} aria-label="网站主题">
+                {APP_THEMES.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
+            <button type="button" className="btn reading-settings-button" onClick={() => setReadingSettingsOpen(true)} aria-label="阅读与学习设置" title="阅读与学习设置"><Settings2 size={16}/> <span>阅读设置</span></button>
           </div>
+          <nav className="primary-nav workspace-nav" aria-label="主导航">
+            {NAV_GROUPS.map(item => <button type="button" key={item.id} id={item.tabs.length === 1 ? 'nav-tab-' + item.tabs[0].id : 'nav-group-' + item.id}
+              className={'nav-tab ' + (group.id === item.id ? 'active' : '')}
+              aria-current={group.id === item.id ? 'true' : undefined}
+              onClick={() => navigateTab(item.tabs[0].id)}><item.icon size={16}/><span>{item.label}</span></button>)}
+          </nav>
+          {group.tabs.length > 1 && <nav className="workspace-subnav" aria-label={group.label + '子导航'}>
+            {group.tabs.map(tab => <button type="button" key={tab.id} id={'nav-tab-' + tab.id} className={'workspace-subtab ' + (activeTab === tab.id ? 'active' : '')}
+              aria-current={activeTab === tab.id ? 'page' : undefined} onClick={() => navigateTab(tab.id)}>{tab.label}{navCount(tab.id) !== null && <span className="nav-count">{navCount(tab.id)}</span>}</button>)}
+          </nav>}
         </div>
       </header>
 
       <main className="main-container">
-        {activeTab === 'daily' && (
+        {exclusionError && <div className="status-banner error" role="alert">{exclusionError}</div>}
+        {preferencesError && <div className="status-banner error" role="alert">阅读偏好无法写入本地存储，刷新后可能丢失。</div>}
+        {(activeTab === 'daily' || activeTab === 'scene' || activeTab === 'meeting') && (
           <>
             {learningError && <div className="status-banner error" role="alert">无法加载本地学习资料。请刷新重试；会议模拟仍可使用。 <button className="btn btn-sm" type="button" onClick={() => window.location.reload()}>刷新</button></div>}
             <DailyLearningView
-              entries={allEntries}
-              savedWords={savedWords}
+              key={activeTab + ':' + viewSerial}
+              initialMode={activeTab === 'scene' ? 'scene' : activeTab === 'meeting' ? 'meeting' : resumeRequest?.kind === 'words' || resumeRequest?.kind === 'phrases' ? resumeRequest.kind : 'overview'}
+              resumeRequest={resumeRequest}
+              onResume={continueTraining}
+              onReturnHome={activeTab !== 'daily' ? () => setActiveTab('daily') : undefined}
+              entries={activeLearning.entries}
+              savedWords={activeLearning.saved}
+              onExcludeWord={handleSetWordExcluded}
               patterns={communicationPatterns}
               savedPhraseIds={savedPhraseIds}
               dueCount={dueCount}
@@ -567,7 +577,7 @@ export function App() {
                   setPhrasesConfig((prev) => ({ subMode: 'polish', scenario: 'slack', seq: prev.seq + 1 }));
                   setActiveTab('phrases');
                 } else if (action === 'review') {
-                  setReviewDefaultDeck(dueCount > 0 ? 'due' : savedWords.length > 0 ? 'saved' : 'project-progress');
+                  setReviewDefaultDeck(dueCount > 0 ? 'due' : activeLearning.saved.length > 0 ? 'saved' : 'daily-core');
                   setActiveTab('review');
                 } else {
                   setActiveTab(action);
@@ -577,6 +587,10 @@ export function App() {
             />
           </>
         )}
+
+        {activeTab === 'contrast' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载近义词辨析…</div>}><ContrastPracticeView key={viewSerial} speed={speed} excluded={excludedKeys} resumeRequest={resumeRequest} onBack={() => setActiveTab('daily')} /></React.Suspense>}
+
+        {activeTab === 'records' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载学习记录…</div>}><LearningRecordsView entries={activeLearning.entries} excluded={excludedKeys} dueCount={dueCount} ready={learningReady} onNavigate={navigateTab}/></React.Suspense>}
 
         {activeTab === 'lookup' && (
           <>
@@ -597,7 +611,7 @@ export function App() {
               </button>
             )}
 
-            <section className="lookup-search-panel" aria-label="研发英语查词搜索">
+            <section className="lookup-search-panel" aria-label="英语查词搜索">
               <div ref={searchBoxRef} style={{ position: 'relative' }}>
                 <form className="search-bar-row" onSubmit={handleSearchSubmit}>
                   <div className="search-input-wrap">
@@ -662,7 +676,7 @@ export function App() {
                       className="btn"
                       disabled={isLookingUpAi}
                       onClick={() => handleDeepSeekLookup(searchInput)}
-                      title="直接调用 DeepSeek 生成全新研发语境解析与 3+ 场景例句"
+                      title="直接调用 DeepSeek 生成全新语境解析与 3+ 场景例句"
                     >
                       <Sparkles size={15} />
                       <span>AI 深度解析</span>
@@ -705,7 +719,7 @@ export function App() {
                           使用 DeepSeek 解析 “{searchInput.trim()}”
                         </span>
                       </span>
-                      <span className="suggestion-meaning">生成研发语境释义与 3+ 场景例句并缓存本地</span>
+                      <span className="suggestion-meaning">生成语境释义与 3+ 场景例句并缓存本地</span>
                     </button>
                   </div>
                 )}
@@ -767,6 +781,8 @@ export function App() {
                 key={`${currentEntry.normalizedTerm}:${savedMap.get(currentEntry.normalizedTerm)?.updatedAt ?? 0}`}
                 entry={currentEntry}
                 savedRecord={savedMap.get(currentEntry.normalizedTerm)}
+                excluded={excludedKeys.has(currentEntry.normalizedTerm)}
+                onSetExcluded={handleSetWordExcluded}
                 speed={speed}
                 isRefreshingDeepSeek={isLookingUpAi}
                 onToggleBookmark={handleToggleBookmark}
@@ -782,6 +798,8 @@ export function App() {
           <LexiconExplorerView
             allEntries={allEntries}
             savedMap={savedMap}
+            excludedKeys={excludedKeys}
+            onSetExcluded={handleSetWordExcluded}
             speed={speed}
             onSelectEntry={selectWordEntry}
             onToggleBookmark={handleToggleBookmark}
@@ -819,7 +837,7 @@ export function App() {
 
         {activeTab === 'saved' && (
           <SavedNotebookView
-            savedWords={savedWords}
+            savedWords={activeLearning.saved}
             dictionaryMap={dictionaryMap}
             speed={speed}
             onSelectWord={(norm) => {
@@ -835,6 +853,7 @@ export function App() {
             }}
             onChangeMastery={handleChangeMastery}
             onRemoveSaved={handleRemoveSaved}
+            onSetExcluded={handleSetWordExcluded}
             onOpenSyncModal={() => setModalState({ open: true, tab: 'sync' })}
             onStartReviewSaved={(deck) => {
               setReviewDefaultDeck(deck || 'saved');
@@ -845,8 +864,9 @@ export function App() {
 
         {activeTab === 'review' && (
           <FlashcardReviewView
-            allEntries={allEntries}
-            savedWords={savedWords}
+            allEntries={activeLearning.entries}
+            savedWords={activeLearning.saved}
+            onExcludeWord={handleSetWordExcluded}
             dictionaryMap={dictionaryMap}
             patterns={communicationPatterns}
             savedPhraseIds={savedPhraseIds}
@@ -859,6 +879,7 @@ export function App() {
         )}
       </main>
 
+      {readingSettingsOpen && <ReadingPreferences value={preferences} onChange={changePreferences} onClose={() => setReadingSettingsOpen(false)}/>}
       {modalState.open && (
         <SyncAndSettingsModal
           initialTab={modalState.tab}
@@ -870,6 +891,7 @@ export function App() {
         />
       )}
     </div>
+    </WorkspaceContext.Provider>
   );
 }
 

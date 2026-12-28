@@ -8,10 +8,9 @@ import {
   Layers,
   Mail,
   MessagesSquare,
-  Moon,
+  Palette,
   Search,
   Sparkles,
-  Sun,
   X,
 } from 'lucide-react';
 import './App.css';
@@ -61,8 +60,11 @@ import { SavedNotebookView } from './components/SavedNotebookView';
 import { FlashcardReviewView, type ReviewDeckSource } from './components/FlashcardReviewView';
 import { SyncAndSettingsModal } from './components/SyncAndSettingsModal';
 import { DailyLearningView } from './components/DailyLearningView';
+import { APP_THEMES, loadAppTheme, parseAppTheme, persistAppTheme } from './utils/theme';
 
-type NavTab = 'daily' | 'lookup' | 'lexicon' | 'phrases' | 'emails' | 'saved' | 'review';
+const ContrastPracticeView = React.lazy(() => import('./components/ContrastPracticeView').then(module => ({ default: module.ContrastPracticeView })));
+
+type NavTab = 'daily' | 'lookup' | 'lexicon' | 'contrast' | 'phrases' | 'emails' | 'saved' | 'review';
 
 const FEATURED_QUICK_TERMS = [
   'framebuffer',
@@ -84,13 +86,7 @@ const FEATURED_QUICK_TERMS = [
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('daily');
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('enlearn_theme');
-      if (saved === 'dark' || saved === 'light') return saved;
-    }
-    return 'light';
-  });
+  const [theme, setTheme] = useState(loadAppTheme);
   const [speed, setSpeed] = useState<PlaybackSpeed>(1.0);
 
   // Vocabulary, Phrases, Emails & User Data State
@@ -137,7 +133,7 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('enlearn_theme', theme);
+    persistAppTheme(theme);
   }, [theme]);
 
   const reloadLocalData = useCallback(async () => {
@@ -468,6 +464,16 @@ export function App() {
 
             <button
               type="button"
+              id="nav-tab-contrast"
+              className={`nav-tab ${activeTab === 'contrast' ? 'active' : ''}`}
+              onClick={() => setActiveTab('contrast')}
+            >
+              <ArrowLeftRight size={14} />
+              <span>近义辨析</span>
+            </button>
+
+            <button
+              type="button"
               id="nav-tab-phrases"
               className={`nav-tab ${activeTab === 'phrases' ? 'active' : ''}`}
               onClick={() => {
@@ -555,16 +561,12 @@ export function App() {
               <span>DeepSeek</span>
             </button>
 
-            <button
-              type="button"
-              id="btn-toggle-theme"
-              className="btn btn-ghost"
-              onClick={() => setTheme((t) => (t === 'light' ? 'dark' : 'light'))}
-              aria-label="切换温暖书房 / 深夜专注主题"
-              title="切换温暖书房 / 深夜专注主题"
-            >
-              {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
-            </button>
+            <label className="theme-selector" title="选择网站主题">
+              <Palette size={16} aria-hidden="true" />
+              <select id="btn-toggle-theme" value={theme} onChange={event => setTheme(parseAppTheme(event.target.value))} aria-label="网站主题">
+                {APP_THEMES.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </label>
           </div>
         </div>
       </header>
@@ -601,6 +603,8 @@ export function App() {
             />
           </>
         )}
+
+        {activeTab === 'contrast' && <React.Suspense fallback={<div className="status-banner" role="status">正在加载近义词辨析…</div>}><ContrastPracticeView speed={speed} excluded={excludedKeys} onBack={() => setActiveTab('daily')} /></React.Suspense>}
 
         {activeTab === 'lookup' && (
           <>

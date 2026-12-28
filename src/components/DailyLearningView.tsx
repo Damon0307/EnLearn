@@ -1,6 +1,6 @@
 import { loadScenarioReviews, orderedScenes } from '../utils/scenarioReview';
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, BookOpenCheck, CheckCircle2, Layers, Mail, MessagesSquare, Search, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, BookOpenCheck, CheckCircle2, Layers, Mail, MessagesSquare, Search, Sparkles, Volume2 } from 'lucide-react';
 import type { CommunicationPattern } from '../types/phrases';
 import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRecord, type WordEntry } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
@@ -12,7 +12,7 @@ import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS, type EverydayPattern } from '../
 import './DailyLearningView.css';
 
 type Mode = 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
-export type DailyQuickAction = 'lookup' | 'polish' | 'emails' | 'review';
+export type DailyQuickAction = 'lookup' | 'polish' | 'emails' | 'review' | 'contrast';
 interface Props {
   entries: WordEntry[];
   savedWords: SavedWordRecord[];
@@ -328,6 +328,7 @@ export function DailyLearningView({ entries, savedWords, patterns, savedPhraseId
       </div>
       <h3 className="learn-quick-title">更多练习与快捷入口</h3>
       <div className="learn-quick-grid">
+        <button type="button" onClick={() => onQuickAction('contrast')}><ArrowLeftRight size={20}/><span>近义词辨析<small>情境选词、主动表达与薄弱项复练</small></span></button>
         <button type="button" onClick={() => navigate(track === 'professional' ? 'scene' : 'meeting')}><MessagesSquare size={20} /><span>{track === 'professional' ? '生活实战' : '工作会议模拟'}<small>{track === 'professional' ? `${EVERYDAY_SCENARIOS.length} 个日常对话情境` : '离线引导或 AI 自适应'}</small></span></button>
         <button type="button" onClick={() => onQuickAction('lookup')}><Search size={20} /><span>快速查词<small>支持 / 快捷键</small></span></button>
         <button type="button" onClick={() => onQuickAction('polish')}><Sparkles size={20} /><span>AI 表达润色<small>Slack、会议或邮件</small></span></button>

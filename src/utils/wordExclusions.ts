@@ -25,8 +25,13 @@ export function getExcludedKeys(records: WordExclusion[]): Set<string> {
 }
 
 export function filterLearningData(entries: WordEntry[], saved: SavedWordRecord[], excluded: ReadonlySet<string>) {
+  const savedKeys = new Set(saved.map(record => record.normalizedTerm));
+  // Cache-only entries can still be searched, and explicitly excluded ones
+  // remain visible under 已停学 so that the decision can be reversed.
+  const catalog = entries.filter(entry => entry.lookupOnly !== true || savedKeys.has(entry.normalizedTerm) || excluded.has(entry.normalizedTerm));
   return {
-    entries: entries.filter(entry => !excluded.has(entry.normalizedTerm)),
+    catalog,
+    entries: catalog.filter(entry => !excluded.has(entry.normalizedTerm)),
     saved: saved.filter(record => !excluded.has(record.normalizedTerm)),
   };
 }

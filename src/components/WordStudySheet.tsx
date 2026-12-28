@@ -22,6 +22,7 @@ import {
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
 import { renderHighlightedSentence } from '../utils/highlightTerm';
+import { formatDueStatusLabel } from '../utils/srs';
 
 interface WordStudySheetProps {
   entry: WordEntry;
@@ -30,7 +31,8 @@ interface WordStudySheetProps {
   onSetExcluded: (normalizedTerm: string, excluded: boolean) => boolean;
   speed: PlaybackSpeed;
   isRefreshingDeepSeek?: boolean;
-  onToggleBookmark: (entry: WordEntry) => void;
+  onEnroll: (entry: WordEntry) => Promise<boolean>;
+  onRemoveSaved: (normalizedTerm: string) => Promise<void>;
   onChangeMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onSaveNoteAndTags: (normalizedTerm: string, updates: { personalNote?: string; tags?: string[] }) => void;
   onRefreshWithDeepSeek?: (term: string) => void;
@@ -43,7 +45,8 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
   onSetExcluded,
   speed,
   isRefreshingDeepSeek = false,
-  onToggleBookmark,
+  onEnroll,
+  onRemoveSaved,
   onChangeMastery,
   onSaveNoteAndTags,
   onRefreshWithDeepSeek,
@@ -57,7 +60,30 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
   const isWordPlaying = activeAudioId === wordAudioId;
   const categoryInfo = CATEGORY_META[entry.category] ?? CATEGORY_META['cross-team-comms'];
   const everyday = isEverydayCategory(entry.category);
-  const isBookmarked = Boolean(savedRecord);
+  const [savingDecision, setSavingDecision] = useState(false);
+  const [decisionError, setDecisionError] = useState('');
+  const dueLabel = savedRecord ? formatDueStatusLabel(savedRecord).label : '';
+  const learningLabel = excluded ? '已停学' : savedRecord ? '已加入学习' : entry.lookupOnly ? '仅查阅' : '核心词库 · 未加入生词本';
+  const decisionDescription = excluded ? '不进入每日学习或闪卡复习；原笔记和学习记录保留。'
+    : savedRecord ? dueLabel + ' · 已进入个人生词本，按复习计划安排。'
+    : entry.lookupOnly ? '暂不进入训练；只有主动加入学习才会安排复习。'
+    : '查阅不改变原词库学习计划。主动加入后会进入生词本，优先安排到期复习。';
+  async function enroll() {
+    if (savingDecision) return;
+    setSavingDecision(true); setDecisionError('');
+    try { if (!await onEnroll(entry)) setDecisionError('未能完成加入或恢复学习，请检查本地存储后再试。'); }
+    catch { setDecisionError('无法保存学习状态，请重试。'); }
+    finally { setSavingDecision(false); }
+  }
+  async function removeBookmark() {
+    if (savingDecision || !savedRecord) return;
+    if ((savedRecord.personalNote || savedRecord.reviewCount > 0) &&
+      !window.confirm('移出生词本会删除该词的个人笔记和复习记录。若只想停止学习，可选择「不再学习」。确定移出？')) return;
+    setSavingDecision(true); setDecisionError('');
+    try { await onRemoveSaved(entry.normalizedTerm); }
+    catch { setDecisionError('无法移出生词本，请重试。'); }
+    finally { setSavingDecision(false); }
+  }
 
   const handleTagToggle = (tag: string) => {
     if (!savedRecord) return;
@@ -98,16 +124,6 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
             <span className="badge">
               {entry.source === 'deepseek' ? 'DeepSeek AI 解析' : entry.detailLevel === 'reference' ? '通用速查词' : everyday ? '内置日常核心词库' : '内置高频研发词库'}
             </span>
-            {excluded && <span className="badge badge-amber">已停学 · 不参加复习</span>}
-            {savedRecord && (
-              <span className="badge badge-sage">
-                {savedRecord.masteryStatus === 'mastered'
-                  ? '已掌握'
-                  : savedRecord.masteryStatus === 'learning'
-                    ? '强化中'
-                    : '已收藏 · 待学习'}
-              </span>
-            )}
           </div>
 
           <div className="word-display-row">
@@ -136,25 +152,6 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
           >
             {isWordPlaying ? <Square size={15} /> : <Volume2 size={16} />}
             <span>{isWordPlaying ? '停止朗读' : `美音朗读 (${speed}x)`}</span>
-          </button>
-
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => onSetExcluded(entry.normalizedTerm, !excluded)}
-            title={excluded ? '恢复学习，保留原收藏与笔记' : '永久跳过此词，仍可查词或恢复'}
-          >
-            {excluded ? '恢复学习' : '不再学习'}
-          </button>
-
-          <button
-            type="button"
-            id="btn-toggle-bookmark"
-            className={`btn ${isBookmarked ? 'btn-amber' : 'btn-primary'}`}
-            onClick={() => onToggleBookmark(entry)}
-          >
-            {isBookmarked ? <BookmarkCheck size={16} /> : <Bookmark size={16} />}
-            <span>{isBookmarked ? '已收藏生词' : '收藏到生词本'}</span>
           </button>
 
           {onRefreshWithDeepSeek && (
@@ -190,6 +187,21 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
           </h3>
           <p className="general-meaning-text">{entry.generalMeaning}</p>
         </div>
+      </section>
+
+      <section className="word-learning-decision" aria-label="是否加入学习">
+        <div className="word-decision-copy">
+          <div className="word-decision-title"><h3>学习安排</h3><span role="status" className={'badge '+(excluded?'badge-amber':savedRecord?'badge-sage':'')}>{learningLabel}</span></div>
+          <p>{decisionDescription}</p>
+        </div>
+        <div className="word-decision-actions">
+          {(!savedRecord || excluded) && <button type="button" id="btn-toggle-bookmark" className="btn btn-primary" disabled={savingDecision} onClick={() => void enroll()}><Bookmark size={16}/>{savingDecision?'保存中…':excluded?savedRecord?'恢复学习':'恢复并加入学习':'加入学习'}</button>}
+          {savedRecord && !excluded && <span className="word-enrolled"><BookmarkCheck size={16}/> 已加入生词本</span>}
+          {!excluded && <button type="button" className="btn btn-ghost" disabled={savingDecision} onClick={() => { setDecisionError(''); if(!onSetExcluded(entry.normalizedTerm,true)) setDecisionError('无法保存停学状态。'); }}>不再学习</button>}
+          {excluded && !savedRecord && <button type="button" className="btn btn-ghost" disabled={savingDecision} onClick={() => { setDecisionError(''); if(!onSetExcluded(entry.normalizedTerm,false)) setDecisionError('无法恢复学习状态。'); }}>仅恢复原状态</button>}
+          {savedRecord && <button type="button" className="btn btn-sm btn-ghost" disabled={savingDecision} onClick={() => void removeBookmark()} title="移除个人收藏记录，不删除词条">移出生词本</button>}
+        </div>
+        {decisionError && <p className="status-banner error word-decision-error" role="alert">{decisionError}</p>}
       </section>
 
       {/* Common Usages & Workplace Collocations */}

@@ -153,6 +153,8 @@ export interface WordEntry {
   source?: 'builtin' | 'deepseek' | 'custom';
   createdAt?: number;
   detailLevel?: 'reference';
+  /** AI lookup cache only; a saved-word record opts it into learning. */
+  lookupOnly?: boolean;
 }
 
 /** A restored record is retained so an old sync package cannot revive an exclusion. */

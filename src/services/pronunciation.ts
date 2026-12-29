@@ -2,6 +2,55 @@ export type PlaybackSpeed = 1.0 | 0.8;
 
 type PlaybackListener = (activeId: string | null) => void;
 
+function splitTextForSpeech(text: string, maxLen = 175): string[] {
+  const normalized = text.replace(/\r\n/g, '\n').trim();
+  if (!normalized) return [];
+  if (normalized.length <= maxLen) return [normalized];
+
+  const paragraphs = normalized
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const chunks: string[] = [];
+  for (const para of paragraphs) {
+    if (para.length <= maxLen) {
+      chunks.push(para);
+      continue;
+    }
+    const sentences = para.split(/(?<=[.!?。！？;:])\s+/);
+    let buffer = '';
+    for (const sentence of sentences) {
+      if (!sentence.trim()) continue;
+      if (sentence.length > maxLen) {
+        if (buffer) {
+          chunks.push(buffer.trim());
+          buffer = '';
+        }
+        const words = sentence.split(/\s+/);
+        let sub = '';
+        for (const w of words) {
+          if ((sub + ' ' + w).trim().length > maxLen && sub) {
+            chunks.push(sub.trim());
+            sub = w;
+          } else {
+            sub = (sub + ' ' + w).trim();
+          }
+        }
+        if (sub) chunks.push(sub.trim());
+      } else if ((buffer + ' ' + sentence).trim().length > maxLen && buffer) {
+        chunks.push(buffer.trim());
+        buffer = sentence;
+      } else {
+        buffer = (buffer + ' ' + sentence).trim();
+      }
+    }
+    if (buffer) chunks.push(buffer.trim());
+  }
+
+  return chunks;
+}
+
 class UsPronunciationEngine {
   private activeId: string | null = null;
   private currentAudio: HTMLAudioElement | null = null;
@@ -126,32 +175,34 @@ class UsPronunciationEngine {
     }
   }
 
-  private speakViaWebSpeech(text: string, id: string, speed: PlaybackSpeed): Promise<void> {
+  private speakSingleChunk(chunk: string, id: string, speed: PlaybackSpeed): Promise<void> {
     return new Promise((resolve) => {
-      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
-        if (this.activeId === id) {
-          this.setActive(null);
-        }
+      if (typeof window === 'undefined' || !('speechSynthesis' in window) || this.activeId !== id) {
         resolve();
         return;
       }
 
       let settled = false;
+      const watchdogMs = Math.max(8000, Math.round((chunk.length * 140) / speed));
+      const watchdog = window.setTimeout(() => {
+        if (!settled) {
+          window.speechSynthesis.cancel();
+          finish();
+        }
+      }, watchdogMs);
+
       const finish = () => {
         if (settled) return;
         settled = true;
+        window.clearTimeout(watchdog);
         if (this.finishPending === finish) {
           this.finishPending = null;
-        }
-        if (this.activeId === id) {
-          this.setActive(null);
         }
         resolve();
       };
 
       this.finishPending = finish;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
+      const utterance = new SpeechSynthesisUtterance(chunk);
       utterance.lang = 'en-US';
       utterance.rate = speed;
       utterance.pitch = 1.0;
@@ -165,6 +216,32 @@ class UsPronunciationEngine {
       utterance.onerror = finish;
       window.speechSynthesis.speak(utterance);
     });
+  }
+
+  private async speakViaWebSpeech(text: string, id: string, speed: PlaybackSpeed): Promise<void> {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      if (this.activeId === id) {
+        this.setActive(null);
+      }
+      return;
+    }
+
+    const chunks = splitTextForSpeech(text);
+    if (chunks.length === 0) {
+      if (this.activeId === id) {
+        this.setActive(null);
+      }
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    for (const chunk of chunks) {
+      if (this.activeId !== id) return;
+      await this.speakSingleChunk(chunk, id, speed);
+    }
+    if (this.activeId === id) {
+      this.setActive(null);
+    }
   }
 
   async playWord(term: string, id: string, speed: PlaybackSpeed = 1.0, presetAudioUrl?: string): Promise<void> {

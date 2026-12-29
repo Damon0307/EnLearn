@@ -10,15 +10,20 @@ import {
   Trash2,
   Volume2,
 } from 'lucide-react';
-import type { MasteryStatus, SavedWordRecord, WordEntry } from '../types/vocabulary';
+import type { MasteryStatus, SavedWordRecord, StudyStats, WordEntry } from '../types/vocabulary';
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { useActiveAudio } from '../hooks/useActiveAudio';
 import { useShadowPlayer } from '../hooks/useShadowPlayer';
 import { formatDueStatusLabel, isWordDueForReview } from '../utils/srs';
+import { LearningProgressStrip } from './LearningProgressStrip';
 
 interface SavedNotebookViewProps {
+  allEntries: WordEntry[];
   savedWords: SavedWordRecord[];
   dictionaryMap: Map<string, WordEntry>;
+  totalPatterns: number;
+  masteredPhraseIds: string[];
+  studyStats: StudyStats;
   speed: PlaybackSpeed;
   onSelectWord: (normalizedTerm: string) => void;
   onChangeMastery: (normalizedTerm: string, status: MasteryStatus) => void;
@@ -29,8 +34,12 @@ interface SavedNotebookViewProps {
 }
 
 export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
+  allEntries,
   savedWords,
   dictionaryMap,
+  totalPatterns,
+  masteredPhraseIds,
+  studyStats,
   speed,
   onSelectWord,
   onChangeMastery,
@@ -90,7 +99,16 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
   const player = useShadowPlayer(playableEntries, speed);
 
   return (
-    <section className="list-panel" aria-label="我的生词收藏本">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+      <LearningProgressStrip
+        allEntries={allEntries}
+        savedWords={savedWords}
+        totalPatterns={totalPatterns}
+        masteredPhraseIds={masteredPhraseIds}
+        studyStats={studyStats}
+      />
+
+      <section className="list-panel" aria-label="我的生词收藏本">
       <div className="list-toolbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
           <input
@@ -349,6 +367,7 @@ export const SavedNotebookView: React.FC<SavedNotebookViewProps> = ({
           })}
         </div>
       )}
-    </section>
+      </section>
+    </div>
   );
 };

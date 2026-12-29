@@ -46,4 +46,11 @@ describe('local quick lookup', () => {
     const entries = [...Array.from({length: 20}, (_, i) => word('related-'+i, '咖啡相关词')), word('coffee', '咖啡')];
     expect(wordLookupMatches(entries, '咖啡', 12)[0].term).toBe('coffee');
   });
+  it('ranks head-segment Chinese tech meanings above incidental mentions', () => {
+    const entries = [
+      word('double buffering', '双缓冲机制；用于避免屏幕撕裂现象'),
+      word('screen tearing', '屏幕撕裂；刷新不同步导致画面错位'),
+    ];
+    expect(wordLookupMatches(entries, '撕裂', 5)[0].term).toBe('screen tearing');
+  });
 });

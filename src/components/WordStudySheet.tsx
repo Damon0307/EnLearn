@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Bookmark,
@@ -55,6 +55,15 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
   const [noteDraft, setNoteDraft] = useState(savedRecord?.personalNote ?? '');
   const [customTagInput, setCustomTagInput] = useState('');
   const [noteSavedToast, setNoteSavedToast] = useState(false);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const wordAudioId = `word:${entry.normalizedTerm}`;
   const isWordPlaying = activeAudioId === wordAudioId;
@@ -62,34 +71,90 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
   const everyday = isEverydayCategory(entry.category);
   const [savingDecision, setSavingDecision] = useState(false);
   const [decisionError, setDecisionError] = useState('');
+  const isNoteDirty = Boolean(savedRecord && noteDraft !== savedRecord.personalNote);
   const dueLabel = savedRecord ? formatDueStatusLabel(savedRecord).label : '';
-  const learningLabel = excluded ? '已停学' : savedRecord ? '已加入学习' : entry.lookupOnly ? '仅查阅' : '核心词库 · 未加入生词本';
-  const decisionDescription = excluded ? '不进入每日学习或闪卡复习；原笔记和学习记录保留。'
-    : savedRecord ? dueLabel + ' · 已进入个人生词本，按复习计划安排。'
-    : entry.lookupOnly ? '暂不进入训练；只有主动加入学习才会安排复习。'
-    : '查阅不改变原词库学习计划。主动加入后会进入生词本，优先安排到期复习。';
+  const learningLabel = excluded
+    ? '已停学'
+    : savedRecord
+      ? '已加入学习'
+      : entry.lookupOnly
+        ? '仅查阅'
+        : '核心词库 · 未加入生词本';
+  const decisionDescription = excluded
+    ? '不进入每日学习或闪卡复习；原笔记和学习记录保留。'
+    : savedRecord
+      ? dueLabel + ' · 已进入个人生词本，按复习计划安排。'
+      : entry.lookupOnly
+        ? '暂不进入训练；只有主动加入学习才会安排复习。'
+        : '查阅不改变原词库学习计划。主动加入后会进入生词本，优先安排到期复习。';
+
+  const sourceLabel =
+    entry.source === 'deepseek'
+      ? 'DeepSeek AI 解析'
+      : entry.source === 'custom'
+        ? '自定义导入词条'
+        : entry.detailLevel === 'reference'
+          ? '通用速查词'
+          : everyday
+            ? '内置日常核心词库'
+            : '内置高频研发词库';
+
+  const triggerSavedToast = () => {
+    setNoteSavedToast(true);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = window.setTimeout(() => {
+      setNoteSavedToast(false);
+      toastTimerRef.current = null;
+    }, 1600);
+  };
+
   async function enroll() {
     if (savingDecision) return;
-    setSavingDecision(true); setDecisionError('');
-    try { if (!await onEnroll(entry)) setDecisionError('未能完成加入或恢复学习，请检查本地存储后再试。'); }
-    catch { setDecisionError('无法保存学习状态，请重试。'); }
-    finally { setSavingDecision(false); }
+    setSavingDecision(true);
+    setDecisionError('');
+    try {
+      if (!(await onEnroll(entry))) {
+        setDecisionError('未能完成加入或恢复学习，请检查本地存储后再试。');
+      }
+    } catch {
+      setDecisionError('无法保存学习状态，请重试。');
+    } finally {
+      setSavingDecision(false);
+    }
   }
+
   async function removeBookmark() {
     if (savingDecision || !savedRecord) return;
-    if ((savedRecord.personalNote || savedRecord.reviewCount > 0) &&
-      !window.confirm('移出生词本会删除该词的个人笔记和复习记录。若只想停止学习，可选择「不再学习」。确定移出？')) return;
-    setSavingDecision(true); setDecisionError('');
-    try { await onRemoveSaved(entry.normalizedTerm); }
-    catch { setDecisionError('无法移出生词本，请重试。'); }
-    finally { setSavingDecision(false); }
+    if (
+      (savedRecord.personalNote || savedRecord.reviewCount > 0) &&
+      !window.confirm(
+        '移出生词本会删除该词的个人笔记和复习记录。若只想停止学习，可选择「不再学习」。确定移出？'
+      )
+    ) {
+      return;
+    }
+    setSavingDecision(true);
+    setDecisionError('');
+    try {
+      await onRemoveSaved(entry.normalizedTerm);
+    } catch {
+      setDecisionError('无法移出生词本，请重试。');
+    } finally {
+      setSavingDecision(false);
+    }
   }
 
   const handleTagToggle = (tag: string) => {
     if (!savedRecord) return;
     const exists = savedRecord.tags.includes(tag);
     const nextTags = exists ? savedRecord.tags.filter((t) => t !== tag) : [...savedRecord.tags, tag];
-    onSaveNoteAndTags(entry.normalizedTerm, { tags: nextTags });
+    const payload: { tags: string[]; personalNote?: string } = { tags: nextTags };
+    if (noteDraft !== savedRecord.personalNote) {
+      payload.personalNote = noteDraft;
+    }
+    onSaveNoteAndTags(entry.normalizedTerm, payload);
   };
 
   const handleAddCustomTag = (e: React.FormEvent) => {
@@ -97,7 +162,13 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
     const clean = customTagInput.trim().replace(/^#/, '');
     if (!clean || !savedRecord) return;
     if (!savedRecord.tags.includes(clean)) {
-      onSaveNoteAndTags(entry.normalizedTerm, { tags: [...savedRecord.tags, clean] });
+      const payload: { tags: string[]; personalNote?: string } = {
+        tags: [...savedRecord.tags, clean],
+      };
+      if (noteDraft !== savedRecord.personalNote) {
+        payload.personalNote = noteDraft;
+      }
+      onSaveNoteAndTags(entry.normalizedTerm, payload);
     }
     setCustomTagInput('');
   };
@@ -106,8 +177,7 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
     if (!savedRecord) return;
     if (noteDraft !== savedRecord.personalNote) {
       onSaveNoteAndTags(entry.normalizedTerm, { personalNote: noteDraft });
-      setNoteSavedToast(true);
-      setTimeout(() => setNoteSavedToast(false), 1600);
+      triggerSavedToast();
     }
   };
 
@@ -121,9 +191,16 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
         <div className="word-headline-group">
           <div className="word-meta-badges">
             <span className="badge badge-accent">{categoryInfo.label}</span>
-            <span className="badge">
-              {entry.source === 'deepseek' ? 'DeepSeek AI 解析' : entry.detailLevel === 'reference' ? '通用速查词' : everyday ? '内置日常核心词库' : '内置高频研发词库'}
-            </span>
+            <span className="badge">{sourceLabel}</span>
+            {savedRecord && (
+              <span className="badge badge-sage">
+                {savedRecord.masteryStatus === 'mastered'
+                  ? '已掌握'
+                  : savedRecord.masteryStatus === 'learning'
+                    ? '强化中'
+                    : '已收藏 · 待学习'}
+              </span>
+            )}
           </div>
 
           <div className="word-display-row">
@@ -305,7 +382,12 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
                   key={opt.id}
                   type="button"
                   className={`mastery-opt ${savedRecord.masteryStatus === opt.id ? 'active' : ''}`}
-                  onClick={() => onChangeMastery(entry.normalizedTerm, opt.id)}
+                  onClick={() => {
+                    if (isNoteDirty) {
+                      onSaveNoteAndTags(entry.normalizedTerm, { personalNote: noteDraft });
+                    }
+                    onChangeMastery(entry.normalizedTerm, opt.id);
+                  }}
                 >
                   {opt.label}
                 </button>
@@ -320,16 +402,30 @@ export const WordStudySheet: React.FC<WordStudySheetProps> = ({
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 marginBottom: '0.32rem',
+                gap: '0.5rem',
+                flexWrap: 'wrap',
               }}
             >
               <label htmlFor="textarea-personal-note" className="quick-label">
                 个人实战笔记（记录国外同事在会议 / PR / Slack 中的真实原句，跨电脑导出自动合并）：
               </label>
-              {noteSavedToast && (
-                <span style={{ fontSize: '0.78rem', color: 'var(--sage-accent)', fontWeight: 600 }}>
-                  已自动保存至本地
-                </span>
-              )}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+                {isNoteDirty && (
+                  <button
+                    type="button"
+                    id="btn-save-personal-note"
+                    className="btn btn-sm btn-primary"
+                    onClick={handleNoteBlurOrSave}
+                  >
+                    保存笔记
+                  </button>
+                )}
+                {noteSavedToast && (
+                  <span style={{ fontSize: '0.78rem', color: 'var(--sage-accent)', fontWeight: 600 }}>
+                    已自动保存至本地
+                  </span>
+                )}
+              </div>
             </div>
             <textarea
               id="textarea-personal-note"

@@ -27,9 +27,26 @@ export function useShadowPlayer(entries: WordEntry[], defaultSpeed: PlaybackSpee
   const timerRef = useRef<number | null>(null);
   const entriesRef = useRef<WordEntry[]>(entries);
 
+  const listSignature = `${entries.length}:${entries[0]?.normalizedTerm ?? ''}:${entries[entries.length - 1]?.normalizedTerm ?? ''}`;
+  const prevSigRef = useRef(listSignature);
+
   useEffect(() => {
     entriesRef.current = entries;
-  }, [entries]);
+    if (prevSigRef.current !== listSignature) {
+      prevSigRef.current = listSignature;
+      sessionRef.current += 1;
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      pronunciationEngine.stop();
+      queueMicrotask(() => {
+        setState((prev) =>
+          prev.isPlaying ? { ...prev, isPlaying: false, stepLabel: '' } : prev
+        );
+      });
+    }
+  }, [entries, listSignature]);
 
   const clearTimer = () => {
     if (timerRef.current !== null) {

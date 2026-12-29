@@ -10,6 +10,9 @@ import {
   X,
 } from 'lucide-react';
 import type { MergeSummary, SavedWordRecord, WordEntry } from '../types/vocabulary';
+import type { CommunicationPattern } from '../types/phrases';
+import type { EmailTemplate } from '../types/emails';
+import type { PolishResult } from '../types/polish';
 import {
   buildSyncPackage,
   formatExistingWordsJson,
@@ -31,6 +34,9 @@ interface SyncAndSettingsModalProps {
   initialTab: 'sync' | 'deepseek';
   savedWords: SavedWordRecord[];
   dictionaryMap: Map<string, WordEntry>;
+  savedPhrases?: CommunicationPattern[];
+  savedEmails?: EmailTemplate[];
+  savedPolished?: PolishResult[];
   syncReminder?: { remind: boolean; reason: string };
   onClose: () => void;
   onDataImported: () => Promise<void>;
@@ -40,6 +46,9 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   initialTab,
   savedWords,
   dictionaryMap,
+  savedPhrases = [],
+  savedEmails = [],
+  savedPolished = [],
   syncReminder,
   onClose,
   onDataImported,
@@ -50,6 +59,9 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   const [skipDuplicates, setSkipDuplicates] = useState(true);
   const [lexiconOnly, setLexiconOnly] = useState(true);
   const [pasteWordsText, setPasteWordsText] = useState('');
+  const [pendingReplace, setPendingReplace] = useState<{ fileName: string; content: string } | null>(
+    null
+  );
   const [syncMessage, setSyncMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(
     null
   );
@@ -86,12 +98,16 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
   };
 
   const handleExportMarkdown = () => {
-    const md = formatMarkdownHandbook(savedWords, dictionaryMap);
+    const md = formatMarkdownHandbook(savedWords, dictionaryMap, {
+      savedPhrases,
+      savedEmails,
+      savedPolished,
+    });
     const dateStr = new Date().toISOString().slice(0, 10);
     triggerFileDownload(`enlearn-handbook-${dateStr}.md`, md, 'text/markdown;charset=utf-8');
     setSyncMessage({
       type: 'success',
-      text: `已导出 Markdown 学习手册（共 ${savedWords.length} 词，含全部场景例句与个人笔记）。`,
+      text: `已导出完整 Markdown 实战手册（含 ${savedWords.length} 生词、${savedPhrases.length} 句式、${savedEmails.length} 邮件模板与 ${savedPolished.length} 条 AI 润色记录）。`,
     });
   };
 
@@ -149,8 +165,14 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     if (summary.addedPhrases && summary.addedPhrases > 0) {
       parts.push(`新增句式收藏 ${summary.addedPhrases} 条`);
     }
+    if (summary.addedCustomPhrases && summary.addedCustomPhrases > 0) {
+      parts.push(`新增个人句式 ${summary.addedCustomPhrases} 条`);
+    }
     if (summary.addedEmails && summary.addedEmails > 0) {
       parts.push(`新增邮件收藏 ${summary.addedEmails} 封`);
+    }
+    if (summary.addedCustomEmails && summary.addedCustomEmails > 0) {
+      parts.push(`新增个人邮件 ${summary.addedCustomEmails} 封`);
     }
     if (summary.addedPolished && summary.addedPolished > 0) {
       parts.push(`新增润色收藏 ${summary.addedPolished} 条`);
@@ -167,21 +189,39 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
     });
   };
 
+  const executeFileImport = async (content: string, mode: 'merge' | 'replace') => {
+    try {
+      const summary = await importVocabularyData(content, mode, dictionaryMap, {
+        skipExistingEntries: skipDuplicates,
+        autoBookmarkRichEntries: !lexiconOnly,
+      });
+      await onDataImported();
+      setPendingReplace(null);
+      applySummaryMessage(summary);
+    } catch (err) {
+      setPendingReplace(null);
+      setSyncMessage({
+        type: 'error',
+        text: err instanceof Error ? err.message : '导入失败，请检查文件格式。',
+      });
+    }
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     try {
       const content = await file.text();
-      const summary = await importVocabularyData(content, importMode, dictionaryMap, {
-        skipExistingEntries: skipDuplicates,
-        autoBookmarkRichEntries: !lexiconOnly,
-      });
-      await onDataImported();
-      applySummaryMessage(summary);
+      if (importMode === 'replace') {
+        setPendingReplace({ fileName: file.name, content });
+        setSyncMessage(null);
+        return;
+      }
+      await executeFileImport(content, 'merge');
     } catch (err) {
       setSyncMessage({
         type: 'error',
-        text: err instanceof Error ? err.message : '导入失败，请检查文件格式。',
+        text: err instanceof Error ? err.message : '读取文件失败，请重试。',
       });
     } finally {
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -348,7 +388,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
             <div className="form-field">
               <span className="form-label">2. 导入同步包或完整词条包（含例句校验与防重）</span>
               <p className="form-hint">
-                导入完整新词条 JSON 数组时会严格校验美式音标、双层释义、常用搭配及至少 3 条场景例句（规范见 `docs/VOCAB_IMPORT_SPEC.md`）。双电脑同步包支持「智能增量合并」。
+                导入完整新词条 JSON 数组时会与 CLI 保持一致，严格校验美式音标、双层释义、用法提示（usageNote）、至少 3 条常用搭配（usages）及至少 3 条场景例句（规范见 `docs/VOCAB_IMPORT_SPEC.md`）。双电脑同步包支持「智能增量合并」。
               </p>
 
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap', marginTop: '0.25rem' }}>
@@ -357,7 +397,11 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
                   className="form-input"
                   style={{ fontSize: '0.84rem' }}
                   value={importMode}
-                  onChange={(e) => setImportMode(e.target.value as 'merge' | 'replace')}
+                  onChange={(e) => {
+                    const next = e.target.value as 'merge' | 'replace';
+                    setImportMode(next);
+                    if (next === 'merge') setPendingReplace(null);
+                  }}
                 >
                   <option value="merge">智能增量合并（推荐 · 双端不丢数据）</option>
                   <option value="replace">全量覆盖本机数据</option>
@@ -381,6 +425,44 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
                   <span>选择 .json / .txt 文件导入</span>
                 </button>
               </div>
+
+              {pendingReplace && (
+                <div className="replace-confirm-box" role="alertdialog" aria-label="确认全量覆盖本机数据">
+                  <p className="replace-confirm-title">
+                    即将使用「{pendingReplace.fileName}」全量覆盖当前浏览器中的所有生词本、个人句式、邮件模板与复习记录！
+                  </p>
+                  <p className="replace-confirm-desc">
+                    覆盖前建议先导出一份当前本机备份；如导入文件格式无效，本机数据不会被清空。
+                  </p>
+                  <div className="replace-confirm-actions">
+                    <button
+                      type="button"
+                      id="btn-backup-before-replace"
+                      className="btn btn-sm"
+                      onClick={handleExportJson}
+                    >
+                      <FileJson size={14} />
+                      <span>先导出当前备份</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-confirm-replace"
+                      className="btn btn-sm btn-danger"
+                      onClick={() => executeFileImport(pendingReplace.content, 'replace')}
+                    >
+                      <span>确认覆盖本机数据</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-cancel-replace"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => setPendingReplace(null)}
+                    >
+                      <span>取消</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.32rem', marginTop: '0.35rem' }}>
                 <label

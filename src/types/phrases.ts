@@ -99,4 +99,5 @@ export interface CommunicationPattern {
   whyItWorks: string;
   variations: string[];
   examples: PhraseExample[];
+  source?: 'builtin' | 'custom';
 }

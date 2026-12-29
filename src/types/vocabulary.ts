@@ -1,4 +1,6 @@
 import type { PolishResult } from './polish';
+import type { CommunicationPattern } from './phrases';
+import type { EmailTemplate, UserEmailProfile } from './emails';
 
 export type EngineeringCategory =
   | 'embedded-ui'
@@ -179,6 +181,14 @@ export interface SavedWordRecord {
   updatedAt: number;
 }
 
+export interface StudyStats {
+  todayDate: string;
+  todayReviews: number;
+  streakDays: number;
+  lastStudyDate: string;
+  totalReviews: number;
+}
+
 export interface EnLearnSyncPackage {
   version: 1;
   exportedAt: string;
@@ -186,9 +196,14 @@ export interface EnLearnSyncPackage {
   savedWords: SavedWordRecord[];
   customEntries: WordEntry[];
   savedPhraseIds?: string[];
+  masteredPhraseIds?: string[];
   savedEmailIds?: string[];
   savedPolishedItems?: PolishResult[];
   wordExclusions?: WordExclusion[];
+  customPhrases?: CommunicationPattern[];
+  customEmails?: EmailTemplate[];
+  emailProfile?: UserEmailProfile;
+  studyStats?: StudyStats;
 }
 
 export interface MergeSummary {
@@ -200,6 +215,8 @@ export interface MergeSummary {
   addedEmails?: number;
   addedPolished?: number;
   updatedWordExclusions?: number;
+  addedCustomPhrases?: number;
+  addedCustomEmails?: number;
   totalSavedAfter: number;
 }
 

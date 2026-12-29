@@ -82,13 +82,17 @@ Rules:
 function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   return new Promise((resolve, reject) => {
     let raw = '';
+    let tooLarge = false;
     req.on('data', (chunk) => {
+      if (tooLarge) return;
       raw += chunk;
       if (raw.length > 100_000) {
-        reject(new Error('Request payload too large'));
+        tooLarge = true;
+        reject(Object.assign(new Error('Request payload too large'), { statusCode: 413 }));
       }
     });
     req.on('end', () => {
+      if (tooLarge) return;
       try {
         resolve(raw ? JSON.parse(raw) : {});
       } catch (err) {
@@ -103,6 +107,43 @@ function sendJson(res: ServerResponse, status: number, payload: unknown) {
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.end(JSON.stringify(payload));
+}
+
+function parseLlmJsonContent(raw: string): Record<string, unknown> {
+  let clean = raw.trim();
+  const fenceMatch = clean.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fenceMatch) {
+    clean = fenceMatch[1].trim();
+  }
+  try {
+    return JSON.parse(clean) as Record<string, unknown>;
+  } catch {
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      return JSON.parse(clean.slice(start, end + 1)) as Record<string, unknown>;
+    }
+    throw new Error('模型返回内容不是合法的 JSON 格式，请重试。');
+  }
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = 35_000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new Error(`DeepSeek 接口响应超时（超过 ${Math.round(timeoutMs / 1000)} 秒），请检查网络后重试。`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 async function fetchUsDictionaryAudio(term: string): Promise<{ audioUrl?: string; phonetic?: string }> {
@@ -171,13 +212,13 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
           }
           if (!apiKey) {
             sendJson(res, 401, {
-              error: '尚未配置 DeepSeek API Key。请在右上角「设置」中填入密钥，或在项目根目录 .env.local 中配置 DEEPSEEK_API_KEY。',
+              error: '尚未配置 DeepSeek API Key。请在右上角「DeepSeek」中填入密钥，或在项目根目录 .env.local 中配置 DEEPSEEK_API_KEY。',
             });
             return;
           }
 
           const [llmResp, dictMeta] = await Promise.all([
-            fetch(`${baseUrl}/chat/completions`, {
+            fetchWithTimeout(`${baseUrl}/chat/completions`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -216,7 +257,7 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
             return;
           }
 
-          const parsed = JSON.parse(content) as Record<string, unknown>;
+          const parsed = parseLlmJsonContent(content);
           const canonicalTerm = String(parsed.term || term).trim();
           const entry = {
             term: canonicalTerm,
@@ -237,8 +278,12 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
 
           sendJson(res, 200, { entry });
         } catch (err) {
+          const status =
+            err && typeof err === 'object' && 'statusCode' in err && typeof err.statusCode === 'number'
+              ? err.statusCode
+              : 500;
           const message = err instanceof Error ? err.message : '未知错误';
-          sendJson(res, 500, { error: `查词解析异常: ${message}` });
+          sendJson(res, status, { error: `查词解析异常: ${message}` });
         }
         return;
       }
@@ -281,7 +326,7 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
           const completion = await llmResp.json() as { choices?: { message?: { content?: string } }[] };
           const content = completion.choices?.[0]?.message?.content;
           if (!content) throw new Error('DeepSeek 返回内容为空');
-          const result = parseMeetingFeedback(JSON.parse(content), turns.length === MEETING_TURN_LIMIT);
+          const result = parseMeetingFeedback(parseLlmJsonContent(content), turns.length === MEETING_TURN_LIMIT);
           sendJson(res, 200, { result });
         } catch {
           sendJson(res, 502, { error: '会议训练暂时无法取得有效反馈，请重试或切换为离线练习。' });
@@ -314,7 +359,7 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
             return;
           }
 
-          const llmResp = await fetch(`${baseUrl}/chat/completions`, {
+          const llmResp = await fetchWithTimeout(`${baseUrl}/chat/completions`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -351,7 +396,7 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
             return;
           }
 
-          const parsed = JSON.parse(content) as Record<string, unknown>;
+          const parsed = parseLlmJsonContent(content);
           sendJson(res, 200, {
             result: {
               id: `polish-${Date.now()}`,
@@ -363,8 +408,12 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
             },
           });
         } catch (err) {
+          const status =
+            err && typeof err === 'object' && 'statusCode' in err && typeof err.statusCode === 'number'
+              ? err.statusCode
+              : 500;
           const message = err instanceof Error ? err.message : '未知错误';
-          sendJson(res, 500, { error: `表达润色异常: ${message}` });
+          sendJson(res, status, { error: `表达润色异常: ${message}` });
         }
         return;
       }

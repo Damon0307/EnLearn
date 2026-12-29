@@ -91,6 +91,43 @@ function normalizeEntry(raw: Partial<WordEntry>, fallbackTerm: string): WordEntr
   };
 }
 
+function parseLlmJson<T>(raw: string): T {
+  let clean = raw.trim();
+  const fenceMatch = clean.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fenceMatch) {
+    clean = fenceMatch[1].trim();
+  }
+  try {
+    return JSON.parse(clean) as T;
+  } catch {
+    const start = clean.indexOf('{');
+    const end = clean.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      return JSON.parse(clean.slice(start, end + 1)) as T;
+    }
+    throw new Error('DeepSeek 返回格式无法解析，请稍后重试。');
+  }
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs = 35_000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new Error(`DeepSeek 请求超时（超过 ${Math.round(timeoutMs / 1000)} 秒），请检查网络或重试。`);
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
   const config = loadDeepSeekConfig();
   const cleanTerm = term.trim();
@@ -100,7 +137,7 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
 
   // Prefer local Vite server proxy (/api/deepseek/lookup) to avoid CORS and support .env.local
   try {
-    const resp = await fetch('/api/deepseek/lookup', {
+    const resp = await fetchWithTimeout('/api/deepseek/lookup', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -124,8 +161,11 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
       }
     }
   } catch (err) {
-    // If server returned a structured error message (e.g. missing API key / 401), surface it directly
-    if (err instanceof Error && (err.message.includes('DeepSeek') || err.message.includes('尚未配置'))) {
+    // If server returned a structured error message (e.g. missing API key / timeout / 401), surface it directly
+    if (
+      err instanceof Error &&
+      (err.message.includes('DeepSeek') || err.message.includes('尚未配置') || err.message.includes('超时'))
+    ) {
       throw err;
     }
   }
@@ -135,7 +175,7 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
     throw new Error('该词条不在内置核心词库中。请先在右上角「API 与同步设置」中配置 DeepSeek API Key 以启用实时 AI 查词。');
   }
 
-  const directResp = await fetch(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+  const directResp = await fetchWithTimeout(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -172,7 +212,7 @@ export async function lookupWithDeepSeek(term: string): Promise<WordEntry> {
     throw new Error('DeepSeek 返回为空，请重试。');
   }
 
-  return normalizeEntry(JSON.parse(content) as Partial<WordEntry>, cleanTerm);
+  return normalizeEntry(parseLlmJson<Partial<WordEntry>>(content), cleanTerm);
 }
 
 const DEFAULT_TIER_LABELS: Record<'casual' | 'diplomatic' | 'formal', string> = {
@@ -231,7 +271,7 @@ export async function polishExpressionWithDeepSeek(
   }
 
   try {
-    const resp = await fetch('/api/deepseek/polish', {
+    const resp = await fetchWithTimeout('/api/deepseek/polish', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -253,7 +293,10 @@ export async function polishExpressionWithDeepSeek(
       }
     }
   } catch (err) {
-    if (err instanceof Error && (err.message.includes('DeepSeek') || err.message.includes('尚未配置'))) {
+    if (
+      err instanceof Error &&
+      (err.message.includes('DeepSeek') || err.message.includes('尚未配置') || err.message.includes('超时'))
+    ) {
       throw err;
     }
   }
@@ -262,7 +305,7 @@ export async function polishExpressionWithDeepSeek(
     throw new Error('请先在右上角「DeepSeek」中配置 API Key 以启用 AI 表达润色功能。');
   }
 
-  const directResp = await fetch(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
+  const directResp = await fetchWithTimeout(`${config.baseUrl.replace(/\/+$/, '')}/chat/completions`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -299,5 +342,5 @@ export async function polishExpressionWithDeepSeek(
     throw new Error('DeepSeek 返回为空，请重试。');
   }
 
-  return normalizePolishResult(JSON.parse(content) as Partial<PolishResult>, cleanDraft, scenario);
+  return normalizePolishResult(parseLlmJson<Partial<PolishResult>>(content), cleanDraft, scenario);
 }

@@ -86,4 +86,11 @@ export interface EmailTemplate {
   avoidExample: string;
   whyItWorks: string;
   annotations: EmailAnnotation[];
+  source?: 'builtin' | 'custom';
+}
+
+export interface UserEmailProfile {
+  senderName: string;
+  defaultProject: string;
+  defaultTeam: string;
 }

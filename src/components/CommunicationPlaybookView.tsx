@@ -6,8 +6,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Plus,
   Sparkles,
   Square,
+  Trash2,
   Volume2,
 } from 'lucide-react';
 import {
@@ -29,7 +31,10 @@ interface CommunicationPlaybookViewProps {
   speed: PlaybackSpeed;
   initialSubMode?: 'book' | 'polish';
   initialPolishScenario?: PolishScenario;
+  initialFocusPhraseId?: string;
   onToggleSavePhrase: (id: string) => void;
+  onAddCustomPhrase: (pattern: CommunicationPattern) => void;
+  onDeleteCustomPhrase: (id: string) => void;
   onSavePolishedItem: (item: PolishResult) => void;
   onRemovePolishedItem: (id: string) => void;
   onOpenDeepSeekSettings: () => void;
@@ -79,7 +84,10 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
   speed,
   initialSubMode = 'book',
   initialPolishScenario = 'slack',
+  initialFocusPhraseId,
   onToggleSavePhrase,
+  onAddCustomPhrase,
+  onDeleteCustomPhrase,
   onSavePolishedItem,
   onRemovePolishedItem,
   onOpenDeepSeekSettings,
@@ -94,6 +102,18 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
   const [page, setPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  // Add custom phrase form state
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [newCategory, setNewCategory] = useState<PhraseScenarioCategory>('hardware-ui-handoff');
+  const [newTone, setNewTone] = useState<CommunicationTone>('diplomatic');
+  const [newChannel, setNewChannel] = useState('Slack / 会议');
+  const [newIntent, setNewIntent] = useState('');
+  const [newPattern, setNewPattern] = useState('');
+  const [newZhSummary, setNewZhSummary] = useState('');
+  const [newAvoid, setNewAvoid] = useState('');
+  const [newWhy, setNewWhy] = useState('');
+  const [addError, setAddError] = useState<string | null>(null);
+
   const savedSet = useMemo(() => new Set(savedPhraseIds), [savedPhraseIds]);
 
   const categoryCounts = useMemo(() => {
@@ -106,7 +126,7 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
 
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    return patterns.filter((item) => {
+    const list = patterns.filter((item) => {
       if (selectedCategory === 'favorites' && !savedSet.has(item.id)) return false;
       if (
         selectedCategory !== 'all' &&
@@ -134,7 +154,17 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
         )
       );
     });
-  }, [patterns, savedSet, selectedCategory, selectedTone, keyword]);
+    if (initialFocusPhraseId && !q && selectedCategory === 'all') {
+      const idx = list.findIndex((p) => p.id === initialFocusPhraseId);
+      if (idx > 0) {
+        const copy = [...list];
+        const [focused] = copy.splice(idx, 1);
+        copy.unshift(focused);
+        return copy;
+      }
+    }
+    return list;
+  }, [patterns, savedSet, selectedCategory, selectedTone, keyword, initialFocusPhraseId]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -142,6 +172,38 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
 
   const handleCategoryChange = (cat: 'all' | 'favorites' | PhraseScenarioCategory) => {
     setSelectedCategory(cat);
+    setPage(1);
+  };
+
+  const handleCreateCustomPhrase = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newIntent.trim() || !newPattern.trim()) {
+      setAddError('请至少填写沟通意图与英文核心句式。');
+      return;
+    }
+    const created: CommunicationPattern = {
+      id: `custom-phrase-${Date.now()}`,
+      category: newCategory,
+      intent: newIntent.trim(),
+      pattern: newPattern.trim(),
+      zhSummary: newZhSummary.trim() || newIntent.trim(),
+      tone: newTone,
+      channel: newChannel.trim() || 'Slack / 会议',
+      avoidSaying: newAvoid.trim() || '（个人沉淀句式）',
+      whyItWorks: newWhy.trim() || '个人日常跨国协作收集的地道表达，支持一键复制、美音朗读与双端同步。',
+      variations: [],
+      examples: [],
+      source: 'custom',
+    };
+    onAddCustomPhrase(created);
+    setShowAddForm(false);
+    setNewIntent('');
+    setNewPattern('');
+    setNewZhSummary('');
+    setNewAvoid('');
+    setNewWhy('');
+    setAddError(null);
+    setSelectedCategory('all');
     setPage(1);
   };
 
@@ -255,7 +317,7 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
           </aside>
 
           <section className="list-panel" aria-label="职场与研发沟通句式库">
-            <div className="phrase-intro-strip">
+            <div className="phrase-intro-strip email-intro-flex">
               <div>
                 <h2 className="phrase-intro-title">
                   {selectedCategory === 'favorites'
@@ -272,7 +334,137 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
                       : '聚焦跨国研发沟通中的「表达得体性与合理性」——对比中式生硬直译与母语资深工程师地道说法，支持一键复制与美音跟读。'}
                 </p>
               </div>
+
+              <button
+                type="button"
+                id="btn-toggle-add-phrase"
+                className={`btn btn-sm ${showAddForm ? 'btn-playing' : ''}`}
+                onClick={() => setShowAddForm((v) => !v)}
+              >
+                <Plus size={14} />
+                <span>新建个人句式</span>
+              </button>
             </div>
+
+            {showAddForm && (
+              <form className="custom-drawer-panel" onSubmit={handleCreateCustomPhrase}>
+                <div className="email-fill-header">
+                  <span className="phrase-subsection-title">
+                    新建个人常用句式（支持 [占位符] 高亮与双端同步）
+                  </span>
+                </div>
+                {addError && <div className="status-banner error">{addError}</div>}
+                <div className="email-placeholder-grid" style={{ marginTop: '0.4rem' }}>
+                  <label className="email-field-item">
+                    <span className="email-field-label">沟通意图 *</span>
+                    <input
+                      id="input-custom-phrase-intent"
+                      type="text"
+                      className="form-input email-field-input"
+                      value={newIntent}
+                      onChange={(e) => setNewIntent(e.target.value)}
+                      placeholder="例如：提醒同事切记不要在中断里做耗时 UI 渲染"
+                    />
+                  </label>
+                  <label className="email-field-item">
+                    <span className="email-field-label">所属章节</span>
+                    <select
+                      className="form-input email-field-input"
+                      value={newCategory}
+                      onChange={(e) => setNewCategory(e.target.value as PhraseScenarioCategory)}
+                    >
+                      {(Object.keys(PHRASE_CATEGORY_META) as PhraseScenarioCategory[]).map((cat) => (
+                        <option key={cat} value={cat}>
+                          {PHRASE_CATEGORY_META[cat].label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="email-field-item">
+                    <span className="email-field-label">语气</span>
+                    <select
+                      className="form-input email-field-input"
+                      value={newTone}
+                      onChange={(e) => setNewTone(e.target.value as CommunicationTone)}
+                    >
+                      {(Object.keys(TONE_META) as CommunicationTone[]).map((t) => (
+                        <option key={t} value={t}>
+                          {TONE_META[t].label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="email-field-item">
+                    <span className="email-field-label">适用渠道</span>
+                    <input
+                      type="text"
+                      className="form-input email-field-input"
+                      value={newChannel}
+                      onChange={(e) => setNewChannel(e.target.value)}
+                      placeholder="站会口语 / Slack / PR 评审"
+                    />
+                  </label>
+                </div>
+                <label className="email-field-item" style={{ marginTop: '0.5rem' }}>
+                  <span className="email-field-label">英文核心句式 *</span>
+                  <input
+                    id="input-custom-phrase-pattern"
+                    type="text"
+                    className="form-input email-field-input"
+                    value={newPattern}
+                    onChange={(e) => setNewPattern(e.target.value)}
+                    placeholder="例如：Let's keep [operation] off the ISR path and post it to the UI queue instead."
+                  />
+                </label>
+                <div className="email-placeholder-grid" style={{ marginTop: '0.5rem' }}>
+                  <label className="email-field-item">
+                    <span className="email-field-label">中文大意</span>
+                    <input
+                      type="text"
+                      className="form-input email-field-input"
+                      value={newZhSummary}
+                      onChange={(e) => setNewZhSummary(e.target.value)}
+                      placeholder="简明中文解释"
+                    />
+                  </label>
+                  <label className="email-field-item">
+                    <span className="email-field-label">尽量避免（生硬说法，可选）</span>
+                    <input
+                      type="text"
+                      className="form-input email-field-input"
+                      value={newAvoid}
+                      onChange={(e) => setNewAvoid(e.target.value)}
+                      placeholder="例如：Don't write this in interrupt!"
+                    />
+                  </label>
+                </div>
+                <label className="email-field-item" style={{ marginTop: '0.5rem' }}>
+                  <span className="email-field-label">为什么更合理（可选）</span>
+                  <input
+                    type="text"
+                    className="form-input email-field-input"
+                    value={newWhy}
+                    onChange={(e) => setNewWhy(e.target.value)}
+                    placeholder="记录适用语境或为什么母语同事更爱这样说"
+                  />
+                </label>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.5rem', marginTop: '0.6rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-sm"
+                    onClick={() => {
+                      setShowAddForm(false);
+                      setAddError(null);
+                    }}
+                  >
+                    取消
+                  </button>
+                  <button type="submit" id="btn-submit-custom-phrase" className="btn btn-sm btn-primary">
+                    保存个人句式
+                  </button>
+                </div>
+              </form>
+            )}
 
         <div className="list-toolbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -338,6 +530,7 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
                         {toneMeta.label}
                       </span>
                       <span className="badge">{item.channel}</span>
+                      {item.source === 'custom' && <span className="badge badge-amber">个人句式</span>}
                     </div>
 
                     <div className="phrase-card-actions">
@@ -380,6 +573,17 @@ export const CommunicationPlaybookView: React.FC<CommunicationPlaybookViewProps>
                         {isSaved ? <BookmarkCheck size={14} /> : <Bookmark size={14} />}
                         <span>{isSaved ? '已收藏' : '收藏'}</span>
                       </button>
+
+                      {item.source === 'custom' && (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-ghost"
+                          onClick={() => onDeleteCustomPhrase(item.id)}
+                          title="删除个人句式"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      )}
                     </div>
                   </header>
 

@@ -11,8 +11,8 @@ if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
   exit 1
 fi
 
-if [ ! -d "node_modules" ]; then
-  echo "首次启动，正在安装项目依赖..."
+if [ ! -x "node_modules/.bin/vite" ]; then
+  echo "首次启动或依赖不完整，正在安装项目依赖..."
   npm install
 fi
 

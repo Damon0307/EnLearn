@@ -1,5 +1,7 @@
 import { openDB, type IDBPDatabase } from 'idb';
 import type { PolishResult } from '../types/polish';
+import type { CommunicationPattern } from '../types/phrases';
+import type { EmailTemplate, UserEmailProfile } from '../types/emails';
 import {
   CATEGORY_META,
   type EngineeringCategory,
@@ -7,6 +9,7 @@ import {
   type MasteryStatus,
   type MergeSummary,
   type SavedWordRecord,
+  type StudyStats,
   type WordEntry,
   type WordExclusion,
 } from '../types/vocabulary';
@@ -18,17 +21,23 @@ const DB_VERSION = 1;
 const SAVED_STORE = 'saved_words';
 const CUSTOM_ENTRIES_STORE = 'custom_entries';
 
-// In-memory fallback when IndexedDB is unavailable (e.g., Node Vitest environment)
+// In-memory fallback when IndexedDB is unavailable or blocked (Node Vitest / private mode)
 const memorySaved = new Map<string, SavedWordRecord>();
 const memoryCustom = new Map<string, WordEntry>();
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
+let idbUnavailable = false;
 
 function hasIndexedDb(): boolean {
-  return typeof indexedDB !== 'undefined';
+  return !idbUnavailable && typeof indexedDB !== 'undefined';
 }
 
-function getDb(): Promise<IDBPDatabase> {
+export function isUsingMemoryFallback(): boolean {
+  return idbUnavailable;
+}
+
+async function tryGetDb(): Promise<IDBPDatabase | null> {
+  if (!hasIndexedDb()) return null;
   if (!dbPromise) {
     dbPromise = openDB(DB_NAME, DB_VERSION, {
       upgrade(db) {
@@ -41,24 +50,30 @@ function getDb(): Promise<IDBPDatabase> {
       },
     });
   }
-  return dbPromise;
+  try {
+    return await dbPromise;
+  } catch {
+    dbPromise = null;
+    idbUnavailable = true;
+    return null;
+  }
 }
 
 export async function getAllSavedWords(): Promise<SavedWordRecord[]> {
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     return Array.from(memorySaved.values()).sort((a, b) => b.favoritedAt - a.favoritedAt);
   }
-  const db = await getDb();
   const all = (await db.getAll(SAVED_STORE)) as SavedWordRecord[];
   return all.sort((a, b) => b.favoritedAt - a.favoritedAt);
 }
 
 export async function getSavedWord(normalizedTerm: string): Promise<SavedWordRecord | undefined> {
   const key = normalizedTerm.trim().toLowerCase();
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     return memorySaved.get(key);
   }
-  const db = await getDb();
   return (await db.get(SAVED_STORE, key)) as SavedWordRecord | undefined;
 }
 
@@ -77,10 +92,10 @@ export async function saveOrUpdateWord(
         : computeNextReviewAt(record.masteryStatus || 'new', record.reviewCount || 0, record.favoritedAt || now),
     updatedAt: record.updatedAt || now,
   };
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     memorySaved.set(normalized.normalizedTerm, normalized);
   } else {
-    const db = await getDb();
     await db.put(SAVED_STORE, normalized);
   }
   if (trackChange) {
@@ -102,15 +117,18 @@ export async function enrollWordForLearning(
     tags: Array.from(new Set(initialTags.map(tag => tag.trim()).filter(Boolean))),
     personalNote: '', reviewCount: 0, nextReviewAt: now, favoritedAt: now, updatedAt: now,
   };
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     const existing = memorySaved.get(key);
     if (existing) return existing;
     memorySaved.set(key, created);
   } else {
-    const db = await getDb();
     const tx = db.transaction(SAVED_STORE, 'readwrite');
     const existing = (await tx.store.get(key)) as SavedWordRecord | undefined;
-    if (existing) { await tx.done; return existing; }
+    if (existing) {
+      await tx.done;
+      return existing;
+    }
     await tx.store.put(created);
     await tx.done;
   }
@@ -148,6 +166,9 @@ export async function updateWordMastery(
     nextReviewAt: computeNextReviewAt(masteryStatus, nextReviewCount, now),
     updatedAt: now,
   };
+  if (incrementReview) {
+    recordStudyReview(1);
+  }
   return saveOrUpdateWord(updated);
 }
 
@@ -168,10 +189,10 @@ export async function updateWordNoteAndTags(
 
 export async function removeSavedWord(normalizedTerm: string, trackChange = true): Promise<void> {
   const key = normalizedTerm.trim().toLowerCase();
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     memorySaved.delete(key);
   } else {
-    const db = await getDb();
     await db.delete(SAVED_STORE, key);
   }
   if (trackChange) {
@@ -180,10 +201,10 @@ export async function removeSavedWord(normalizedTerm: string, trackChange = true
 }
 
 export async function getAllCustomEntries(): Promise<WordEntry[]> {
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     return Array.from(memoryCustom.values());
   }
-  const db = await getDb();
   return (await db.getAll(CUSTOM_ENTRIES_STORE)) as WordEntry[];
 }
 
@@ -193,10 +214,10 @@ export async function saveCustomEntry(entry: WordEntry, trackChange = true): Pro
     normalizedTerm: entry.normalizedTerm.trim().toLowerCase(),
     createdAt: entry.createdAt || Date.now(),
   };
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     memoryCustom.set(normalized.normalizedTerm, normalized);
   } else {
-    const db = await getDb();
     await db.put(CUSTOM_ENTRIES_STORE, normalized);
   }
   if (trackChange) {
@@ -206,15 +227,31 @@ export async function saveCustomEntry(entry: WordEntry, trackChange = true): Pro
 }
 
 const SAVED_PHRASES_STORAGE_KEY = 'enlearn_saved_phrases_v1';
+const MASTERED_PHRASES_STORAGE_KEY = 'enlearn_mastered_phrases_v1';
+const CUSTOM_PHRASES_STORAGE_KEY = 'enlearn_custom_phrases_v1';
 const SAVED_EMAILS_STORAGE_KEY = 'enlearn_saved_emails_v1';
+const CUSTOM_EMAILS_STORAGE_KEY = 'enlearn_custom_emails_v1';
+const EMAIL_PROFILE_STORAGE_KEY = 'enlearn_email_profile_v1';
 const SAVED_POLISHED_STORAGE_KEY = 'enlearn_saved_polished_v1';
+const STUDY_STATS_STORAGE_KEY = 'enlearn_study_stats_v1';
 const SYNC_META_STORAGE_KEY = 'enlearn_sync_meta_v1';
 const WORD_EXCLUSIONS_KEY = 'enlearn_word_exclusions_v1';
 
 let memorySavedPhrases: string[] = [];
+let memoryMasteredPhrases: string[] = [];
+let memoryCustomPhrases: CommunicationPattern[] = [];
 let memorySavedEmails: string[] = [];
+let memoryCustomEmails: EmailTemplate[] = [];
+let memoryEmailProfile: UserEmailProfile = { senderName: '', defaultProject: '', defaultTeam: '' };
 let memorySavedPolished: PolishResult[] = [];
 let memoryWordExclusions: WordExclusion[] = [];
+let memoryStudyStats: StudyStats = {
+  todayDate: '',
+  todayReviews: 0,
+  streakDays: 0,
+  lastStudyDate: '',
+  totalReviews: 0,
+};
 let memorySyncMeta: SyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
 
 export interface SyncMeta {
@@ -451,25 +488,268 @@ export function removePolishedItem(id: string): PolishResult[] {
   return next;
 }
 
+export function getMasteredPhraseIds(): string[] {
+  if (!hasLocalStorage()) {
+    return [...memoryMasteredPhrases];
+  }
+  try {
+    const raw = window.localStorage.getItem(MASTERED_PHRASES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return Array.from(new Set(parsed.map((x) => String(x).trim()).filter(Boolean)));
+  } catch {
+    return [];
+  }
+}
+
+export function setMasteredPhraseIds(ids: string[]): string[] {
+  const unique = Array.from(new Set(ids.map((x) => String(x).trim()).filter(Boolean)));
+  if (!hasLocalStorage()) {
+    memoryMasteredPhrases = unique;
+    return [...unique];
+  }
+  window.localStorage.setItem(MASTERED_PHRASES_STORAGE_KEY, JSON.stringify(unique));
+  return unique;
+}
+
+export function markPhraseMastered(id: string, mastered: boolean): string[] {
+  const clean = id.trim();
+  const current = getMasteredPhraseIds();
+  const next = mastered
+    ? setMasteredPhraseIds([...current, clean])
+    : setMasteredPhraseIds(current.filter((x) => x !== clean));
+  recordStudyReview(1);
+  recordLocalDataChange();
+  return next;
+}
+
+export function getCustomPhrases(): CommunicationPattern[] {
+  if (!hasLocalStorage()) {
+    return [...memoryCustomPhrases];
+  }
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_PHRASES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as CommunicationPattern[]).filter(
+      (p) => p && typeof p.id === 'string' && typeof p.pattern === 'string'
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function setCustomPhrases(items: CommunicationPattern[]): CommunicationPattern[] {
+  const byId = new Map<string, CommunicationPattern>();
+  for (const item of items) {
+    if (item && typeof item.id === 'string' && item.id.trim()) {
+      byId.set(item.id, { ...item, source: 'custom' });
+    }
+  }
+  const list = Array.from(byId.values());
+  if (!hasLocalStorage()) {
+    memoryCustomPhrases = list;
+    return [...list];
+  }
+  window.localStorage.setItem(CUSTOM_PHRASES_STORAGE_KEY, JSON.stringify(list));
+  return list;
+}
+
+export function saveCustomPhrase(item: CommunicationPattern): CommunicationPattern[] {
+  const current = getCustomPhrases();
+  const next = setCustomPhrases([{ ...item, source: 'custom' }, ...current]);
+  recordLocalDataChange();
+  return next;
+}
+
+export function removeCustomPhrase(id: string): CommunicationPattern[] {
+  const current = getCustomPhrases();
+  const next = setCustomPhrases(current.filter((p) => p.id !== id));
+  recordLocalDataChange();
+  return next;
+}
+
+export function getCustomEmails(): EmailTemplate[] {
+  if (!hasLocalStorage()) {
+    return [...memoryCustomEmails];
+  }
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_EMAILS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return (parsed as EmailTemplate[]).filter(
+      (e) => e && typeof e.id === 'string' && typeof e.bodyTemplate === 'string'
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function setCustomEmails(items: EmailTemplate[]): EmailTemplate[] {
+  const byId = new Map<string, EmailTemplate>();
+  for (const item of items) {
+    if (item && typeof item.id === 'string' && item.id.trim()) {
+      byId.set(item.id, { ...item, source: 'custom' });
+    }
+  }
+  const list = Array.from(byId.values());
+  if (!hasLocalStorage()) {
+    memoryCustomEmails = list;
+    return [...list];
+  }
+  window.localStorage.setItem(CUSTOM_EMAILS_STORAGE_KEY, JSON.stringify(list));
+  return list;
+}
+
+export function saveCustomEmail(item: EmailTemplate): EmailTemplate[] {
+  const current = getCustomEmails();
+  const next = setCustomEmails([{ ...item, source: 'custom' }, ...current]);
+  recordLocalDataChange();
+  return next;
+}
+
+export function removeCustomEmail(id: string): EmailTemplate[] {
+  const current = getCustomEmails();
+  const next = setCustomEmails(current.filter((e) => e.id !== id));
+  recordLocalDataChange();
+  return next;
+}
+
+export function getEmailProfile(): UserEmailProfile {
+  if (!hasLocalStorage()) {
+    return { ...memoryEmailProfile };
+  }
+  try {
+    const raw = window.localStorage.getItem(EMAIL_PROFILE_STORAGE_KEY);
+    if (!raw) return { senderName: '', defaultProject: '', defaultTeam: '' };
+    const parsed = JSON.parse(raw) as Partial<UserEmailProfile>;
+    return {
+      senderName: String(parsed.senderName || ''),
+      defaultProject: String(parsed.defaultProject || ''),
+      defaultTeam: String(parsed.defaultTeam || ''),
+    };
+  } catch {
+    return { senderName: '', defaultProject: '', defaultTeam: '' };
+  }
+}
+
+export function saveEmailProfile(profile: UserEmailProfile, trackChange = true): UserEmailProfile {
+  const clean: UserEmailProfile = {
+    senderName: (profile.senderName || '').trim(),
+    defaultProject: (profile.defaultProject || '').trim(),
+    defaultTeam: (profile.defaultTeam || '').trim(),
+  };
+  if (!hasLocalStorage()) {
+    memoryEmailProfile = clean;
+  } else {
+    window.localStorage.setItem(EMAIL_PROFILE_STORAGE_KEY, JSON.stringify(clean));
+  }
+  if (trackChange) {
+    recordLocalDataChange();
+  }
+  return clean;
+}
+
+function getLocalDateKey(now = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function getStudyStats(now = new Date()): StudyStats {
+  const today = getLocalDateKey(now);
+  let raw: Partial<StudyStats> = memoryStudyStats;
+  if (hasLocalStorage()) {
+    try {
+      const str = window.localStorage.getItem(STUDY_STATS_STORAGE_KEY);
+      raw = str ? (JSON.parse(str) as Partial<StudyStats>) : {};
+    } catch {
+      raw = {};
+    }
+  }
+  const todayReviews = raw.todayDate === today ? Number(raw.todayReviews) || 0 : 0;
+  return {
+    todayDate: today,
+    todayReviews,
+    streakDays: Number(raw.streakDays) || 0,
+    lastStudyDate: String(raw.lastStudyDate || ''),
+    totalReviews: Number(raw.totalReviews) || 0,
+  };
+}
+
+function setStudyStats(next: StudyStats): StudyStats {
+  if (!hasLocalStorage()) {
+    memoryStudyStats = { ...next };
+    return { ...memoryStudyStats };
+  }
+  window.localStorage.setItem(STUDY_STATS_STORAGE_KEY, JSON.stringify(next));
+  return next;
+}
+
+export function recordStudyReview(count = 1, now = new Date()): StudyStats {
+  const prev = getStudyStats(now);
+  const today = getLocalDateKey(now);
+  const yesterdayDate = new Date(now);
+  yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+  const yesterday = getLocalDateKey(yesterdayDate);
+
+  let streakDays = prev.streakDays;
+  if (prev.lastStudyDate === today) {
+    streakDays = Math.max(1, prev.streakDays);
+  } else if (prev.lastStudyDate === yesterday) {
+    streakDays = prev.streakDays + 1;
+  } else {
+    streakDays = 1;
+  }
+
+  return setStudyStats({
+    todayDate: today,
+    todayReviews: prev.todayReviews + count,
+    streakDays,
+    lastStudyDate: today,
+    totalReviews: prev.totalReviews + count,
+  });
+}
+
 export async function clearAllLocalData(): Promise<void> {
   memorySavedPhrases = [];
+  memoryMasteredPhrases = [];
+  memoryCustomPhrases = [];
   memorySavedEmails = [];
+  memoryCustomEmails = [];
+  memoryEmailProfile = { senderName: '', defaultProject: '', defaultTeam: '' };
   memorySavedPolished = [];
   memoryWordExclusions = [];
+  memoryStudyStats = {
+    todayDate: '',
+    todayReviews: 0,
+    streakDays: 0,
+    lastStudyDate: '',
+    totalReviews: 0,
+  };
   memorySyncMeta = { lastModifiedAt: 0, lastExportedAt: 0, pendingChanges: 0 };
   if (hasLocalStorage()) {
     window.localStorage.removeItem(SAVED_PHRASES_STORAGE_KEY);
+    window.localStorage.removeItem(MASTERED_PHRASES_STORAGE_KEY);
+    window.localStorage.removeItem(CUSTOM_PHRASES_STORAGE_KEY);
     window.localStorage.removeItem(SAVED_EMAILS_STORAGE_KEY);
+    window.localStorage.removeItem(CUSTOM_EMAILS_STORAGE_KEY);
+    window.localStorage.removeItem(EMAIL_PROFILE_STORAGE_KEY);
     window.localStorage.removeItem(SAVED_POLISHED_STORAGE_KEY);
+    window.localStorage.removeItem(STUDY_STATS_STORAGE_KEY);
     window.localStorage.removeItem(SYNC_META_STORAGE_KEY);
     window.localStorage.removeItem(WORD_EXCLUSIONS_KEY);
   }
-  if (!hasIndexedDb()) {
+  const db = await tryGetDb();
+  if (!db) {
     memorySaved.clear();
     memoryCustom.clear();
     return;
   }
-  const db = await getDb();
   await Promise.all([db.clear(SAVED_STORE), db.clear(CUSTOM_ENTRIES_STORE)]);
 }
 
@@ -512,9 +792,14 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
     savedWords,
     customEntries,
     savedPhraseIds: getSavedPhraseIds(),
+    masteredPhraseIds: getMasteredPhraseIds(),
     savedEmailIds: getSavedEmailIds(),
     savedPolishedItems: getSavedPolishedItems(),
     wordExclusions: getWordExclusions(),
+    customPhrases: getCustomPhrases(),
+    customEmails: getCustomEmails(),
+    emailProfile: getEmailProfile(),
+    studyStats: getStudyStats(),
   };
 }
 
@@ -535,7 +820,11 @@ function isRichEntryCandidate(obj: Record<string, unknown>): boolean {
   );
 }
 
-function validateRichWordEntry(obj: Record<string, unknown>, index: number): WordEntry {
+function validateRichWordEntry(
+  obj: Record<string, unknown>,
+  index: number,
+  existingSentences?: Set<string>
+): WordEntry {
   const term = typeof obj.term === 'string' ? obj.term.trim() : '';
   const label = term ? `「${term}」` : `第 ${index + 1} 条`;
   const missing: string[] = [];
@@ -559,26 +848,34 @@ function validateRichWordEntry(obj: Record<string, unknown>, index: number): Wor
   const rawUsages = Array.isArray(obj.usages)
     ? obj.usages.map((u) => (typeof u === 'string' ? u.trim() : '')).filter(Boolean)
     : [];
-  if (rawUsages.length < 2) {
-    missing.push(`usages（至少 2 条高频工程搭配，当前 ${rawUsages.length} 条）`);
+  if (rawUsages.length < 3) {
+    missing.push(`usages（至少 3 条高频工程搭配，当前 ${rawUsages.length} 条）`);
+  }
+
+  const usageNote = typeof obj.usageNote === 'string' ? obj.usageNote.trim() : '';
+  if (!usageNote) {
+    missing.push('usageNote（语域/语气或工程使用提示）');
   }
 
   const rawExamples = Array.isArray(obj.examples) ? obj.examples : [];
-  const validExamples = rawExamples
-    .map((item) => {
-      if (!item || typeof item !== 'object') return null;
-      const ex = item as Record<string, unknown>;
-      const scenario = typeof ex.scenario === 'string' ? ex.scenario.trim() : '';
-      const en = typeof ex.en === 'string' ? ex.en.trim() : '';
-      const zh = typeof ex.zh === 'string' ? ex.zh.trim() : '';
-      if (!scenario || !en || !zh) return null;
-      return { scenario, en, zh };
-    })
-    .filter((x): x is { scenario: string; en: string; zh: string } => Boolean(x));
+  const validExamples: Array<{ scenario: string; en: string; zh: string }> = [];
+  for (const item of rawExamples) {
+    if (!item || typeof item !== 'object') continue;
+    const ex = item as Record<string, unknown>;
+    const scenario = typeof ex.scenario === 'string' ? ex.scenario.trim() : '';
+    const en = typeof ex.en === 'string' ? ex.en.trim() : '';
+    const zh = typeof ex.zh === 'string' ? ex.zh.trim() : '';
+    if (!scenario || en.length <= 10 || zh.length <= 2) continue;
+    if (existingSentences && existingSentences.has(en.toLowerCase())) {
+      missing.push(`examples 中存在重复英文例句 "${en.slice(0, 48)}..."`);
+      continue;
+    }
+    validExamples.push({ scenario, en, zh });
+  }
 
   if (validExamples.length < 3) {
     missing.push(
-      `examples（至少 3 条完整场景例句，均须含 scenario/en/zh，当前有效 ${validExamples.length} 条）`
+      `examples（至少 3 条完整场景例句，均须含 scenario、en > 10 字符且 zh > 2 字符，当前有效 ${validExamples.length} 条）`
     );
   }
 
@@ -600,6 +897,12 @@ function validateRichWordEntry(obj: Record<string, unknown>, index: number): Wor
     );
   }
 
+  if (existingSentences) {
+    for (const ex of validExamples) {
+      existingSentences.add(ex.en.toLowerCase());
+    }
+  }
+
   const normalizedTerm = (
     typeof obj.normalizedTerm === 'string' && obj.normalizedTerm.trim()
       ? obj.normalizedTerm.trim()
@@ -615,7 +918,7 @@ function validateRichWordEntry(obj: Record<string, unknown>, index: number): Wor
     generalMeaning,
     techMeaning,
     usages: rawUsages,
-    usageNote: typeof obj.usageNote === 'string' ? obj.usageNote.trim() : '',
+    usageNote,
     pronunciationAlert:
       typeof obj.pronunciationAlert === 'string' && obj.pronunciationAlert.trim()
         ? obj.pronunciationAlert.trim()
@@ -625,6 +928,45 @@ function validateRichWordEntry(obj: Record<string, unknown>, index: number): Wor
       typeof obj.audioUrl === 'string' && obj.audioUrl.trim() ? obj.audioUrl.trim() : undefined,
     source: 'custom',
     createdAt: typeof obj.createdAt === 'number' ? obj.createdAt : Date.now(),
+  };
+}
+
+function sanitizeSyncCustomEntry(raw: Partial<WordEntry>): WordEntry | null {
+  const term = typeof raw.term === 'string' ? raw.term.trim() : '';
+  if (!term) return null;
+  const candidateCat =
+    typeof raw.category === 'string' && VALID_CATEGORY_IDS.has(raw.category as EngineeringCategory)
+      ? (raw.category as EngineeringCategory)
+      : 'cross-team-comms';
+  const examples = Array.isArray(raw.examples)
+    ? raw.examples
+        .filter((e) => e && typeof e.en === 'string' && e.en.trim())
+        .map((e) => ({
+          scenario: String(e.scenario || '跨国异步沟通 (Slack & Email)').trim(),
+          en: String(e.en).trim(),
+          zh: String(e.zh || '').trim(),
+        }))
+    : [];
+  const usages = Array.isArray(raw.usages)
+    ? raw.usages.map((u) => String(u || '').trim()).filter(Boolean)
+    : [];
+  return {
+    term,
+    normalizedTerm: (raw.normalizedTerm || term).trim().toLowerCase(),
+    phonetic: String(raw.phonetic || '').trim(),
+    pos: String(raw.pos || 'n.').trim(),
+    category: candidateCat,
+    generalMeaning: String(raw.generalMeaning || '').trim(),
+    techMeaning: String(raw.techMeaning || raw.generalMeaning || '').trim(),
+    usages,
+    usageNote: String(raw.usageNote || '').trim(),
+    pronunciationAlert: raw.pronunciationAlert ? String(raw.pronunciationAlert).trim() : undefined,
+    examples,
+    audioUrl: raw.audioUrl ? String(raw.audioUrl).trim() : undefined,
+    source: raw.source === 'deepseek' ? 'deepseek' : 'custom',
+    createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
+    detailLevel: raw.detailLevel === 'reference' ? 'reference' : undefined,
+    lookupOnly: raw.lookupOnly === true ? true : undefined,
   };
 }
 
@@ -644,11 +986,26 @@ export async function importVocabularyData(
   let incomingSaved: SavedWordRecord[] = [];
   let incomingCustom: WordEntry[] = [];
   let incomingPhraseIds: string[] = [];
+  let incomingMasteredPhraseIds: string[] = [];
   let incomingEmailIds: string[] = [];
   let incomingPolished: PolishResult[] = [];
   let incomingWordExclusions: WordExclusion[] = [];
+  let incomingCustomPhrases: CommunicationPattern[] = [];
+  let incomingCustomEmails: EmailTemplate[] = [];
+  let incomingEmailProfile: UserEmailProfile | null = null;
+  let incomingStudyStats: StudyStats | null = null;
+  let recognizedSyncObject = false;
   let skippedDuplicates = 0;
   const now = Date.now();
+
+  const existingSentences = new Set<string>();
+  if (builtinLookup) {
+    for (const entry of builtinLookup.values()) {
+      for (const ex of entry.examples || []) {
+        if (ex.en) existingSentences.add(ex.en.trim().toLowerCase());
+      }
+    }
+  }
 
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
     let parsed: unknown;
@@ -659,6 +1016,9 @@ export async function importVocabularyData(
     }
 
     if (Array.isArray(parsed)) {
+      if (parsed.length === 0) {
+        throw new Error('导入的 JSON 数组为空，未执行任何修改。');
+      }
       const seenBatchKeys = new Set<string>();
       for (let i = 0; i < parsed.length; i++) {
         const item = parsed[i];
@@ -679,11 +1039,20 @@ export async function importVocabularyData(
         } else if (item && typeof item === 'object') {
           const obj = item as Record<string, unknown>;
           if (isRichEntryCandidate(obj)) {
-            const validated = validateRichWordEntry(obj, i);
-            if (seenBatchKeys.has(validated.normalizedTerm)) {
+            const rawTerm = typeof obj.term === 'string' ? obj.term.trim() : '';
+            const rawNorm = (
+              typeof obj.normalizedTerm === 'string' && obj.normalizedTerm.trim()
+                ? obj.normalizedTerm.trim()
+                : rawTerm
+            ).toLowerCase();
+            if (
+              rawNorm &&
+              (seenBatchKeys.has(rawNorm) || (skipExistingEntries && builtinLookup?.has(rawNorm)))
+            ) {
               skippedDuplicates++;
               continue;
             }
+            const validated = validateRichWordEntry(obj, i, existingSentences);
             seenBatchKeys.add(validated.normalizedTerm);
             incomingCustom.push(validated);
             if (autoBookmarkRichEntries) {
@@ -729,14 +1098,38 @@ export async function importVocabularyData(
       }
     } else if (parsed && typeof parsed === 'object') {
       const pkg = parsed as Partial<EnLearnSyncPackage>;
+      const knownKeys = [
+        'savedWords',
+        'customEntries',
+        'savedPhraseIds',
+        'masteredPhraseIds',
+        'savedEmailIds',
+        'savedPolishedItems',
+        'wordExclusions',
+        'customPhrases',
+        'customEmails',
+        'emailProfile',
+        'studyStats',
+      ];
+      recognizedSyncObject = knownKeys.some((k) => k in pkg);
+      if (!recognizedSyncObject) {
+        throw new Error('无法识别该 JSON 文件结构：既不是 EnLearn 同步包，也不是词条数组。');
+      }
       if (Array.isArray(pkg.savedWords)) {
         incomingSaved = pkg.savedWords.filter((w) => w && typeof w.term === 'string');
       }
       if (Array.isArray(pkg.customEntries)) {
-        incomingCustom = pkg.customEntries.filter((e) => e && typeof e.term === 'string');
+        incomingCustom = pkg.customEntries
+          .map((e) => (e && typeof e === 'object' ? sanitizeSyncCustomEntry(e) : null))
+          .filter((e): e is WordEntry => Boolean(e));
       }
       if (Array.isArray(pkg.savedPhraseIds)) {
         incomingPhraseIds = pkg.savedPhraseIds
+          .map((id) => String(id).trim())
+          .filter(Boolean);
+      }
+      if (Array.isArray(pkg.masteredPhraseIds)) {
+        incomingMasteredPhraseIds = pkg.masteredPhraseIds
           .map((id) => String(id).trim())
           .filter(Boolean);
       }
@@ -751,6 +1144,26 @@ export async function importVocabularyData(
         );
       }
       incomingWordExclusions = mergeWordExclusions([], pkg.wordExclusions);
+      if (Array.isArray(pkg.customPhrases)) {
+        incomingCustomPhrases = pkg.customPhrases.filter(
+          (p) => p && typeof p.id === 'string' && typeof p.pattern === 'string'
+        );
+      }
+      if (Array.isArray(pkg.customEmails)) {
+        incomingCustomEmails = pkg.customEmails.filter(
+          (e) => e && typeof e.id === 'string' && typeof e.bodyTemplate === 'string'
+        );
+      }
+      if (pkg.emailProfile && typeof pkg.emailProfile === 'object') {
+        incomingEmailProfile = {
+          senderName: String(pkg.emailProfile.senderName || ''),
+          defaultProject: String(pkg.emailProfile.defaultProject || ''),
+          defaultTeam: String(pkg.emailProfile.defaultTeam || ''),
+        };
+      }
+      if (pkg.studyStats && typeof pkg.studyStats === 'object') {
+        incomingStudyStats = pkg.studyStats;
+      }
     }
   } else {
     // Plain text newline / comma separated list of terms
@@ -775,6 +1188,19 @@ export async function importVocabularyData(
   }
 
   if (mode === 'replace') {
+    const hasAnyIncoming =
+      recognizedSyncObject ||
+      incomingSaved.length > 0 ||
+      incomingCustom.length > 0 ||
+      incomingPhraseIds.length > 0 ||
+      incomingEmailIds.length > 0 ||
+      incomingPolished.length > 0 ||
+      incomingWordExclusions.length > 0 ||
+      incomingCustomPhrases.length > 0 ||
+      incomingCustomEmails.length > 0;
+    if (!hasAnyIncoming) {
+      throw new Error('导入文件未包含可恢复的数据，已取消全量覆盖以保护本机数据。');
+    }
     await clearAllLocalData();
   }
 
@@ -847,6 +1273,14 @@ export async function importVocabularyData(
     setSavedPhraseIds(Array.from(existingPhraseSet));
   }
 
+  if (incomingMasteredPhraseIds.length > 0) {
+    const existingMastered = new Set(getMasteredPhraseIds());
+    for (const pid of incomingMasteredPhraseIds) {
+      existingMastered.add(pid);
+    }
+    setMasteredPhraseIds(Array.from(existingMastered));
+  }
+
   let addedEmails = 0;
   if (incomingEmailIds.length > 0) {
     const existingEmailSet = new Set(getSavedEmailIds());
@@ -874,12 +1308,70 @@ export async function importVocabularyData(
 
   const previousExclusions = getWordExclusions();
   const mergedExclusions = mergeWordExclusions(previousExclusions, incomingWordExclusions);
-  const previousByKey = new Map(previousExclusions.map(record => [record.normalizedTerm, record]));
-  const updatedWordExclusions = mergedExclusions.filter(record => {
+  const previousByKey = new Map(previousExclusions.map((record) => [record.normalizedTerm, record]));
+  const updatedWordExclusions = mergedExclusions.filter((record) => {
     const previous = previousByKey.get(record.normalizedTerm);
-    return !previous || previous.updatedAt !== record.updatedAt || previous.excluded !== record.excluded;
+    return (
+      !previous ||
+      previous.updatedAt !== record.updatedAt ||
+      previous.excluded !== record.excluded
+    );
   }).length;
   if (updatedWordExclusions) storeWordExclusions(mergedExclusions);
+
+  let addedCustomPhrases = 0;
+  if (incomingCustomPhrases.length > 0) {
+    const existingCP = getCustomPhrases();
+    const byId = new Map(existingCP.map((p) => [p.id, p]));
+    for (const p of incomingCustomPhrases) {
+      if (!byId.has(p.id)) addedCustomPhrases++;
+      byId.set(p.id, { ...p, source: 'custom' });
+    }
+    setCustomPhrases(Array.from(byId.values()));
+  }
+
+  let addedCustomEmails = 0;
+  if (incomingCustomEmails.length > 0) {
+    const existingCE = getCustomEmails();
+    const byId = new Map(existingCE.map((e) => [e.id, e]));
+    for (const e of incomingCustomEmails) {
+      if (!byId.has(e.id)) addedCustomEmails++;
+      byId.set(e.id, { ...e, source: 'custom' });
+    }
+    setCustomEmails(Array.from(byId.values()));
+  }
+
+  if (incomingEmailProfile) {
+    const currentProf = getEmailProfile();
+    saveEmailProfile(
+      {
+        senderName: incomingEmailProfile.senderName || currentProf.senderName,
+        defaultProject: incomingEmailProfile.defaultProject || currentProf.defaultProject,
+        defaultTeam: incomingEmailProfile.defaultTeam || currentProf.defaultTeam,
+      },
+      false
+    );
+  }
+
+  if (incomingStudyStats) {
+    const currentStats = getStudyStats();
+    const sameToday = incomingStudyStats.todayDate === currentStats.todayDate;
+    setStudyStats({
+      todayDate: currentStats.todayDate,
+      todayReviews: sameToday
+        ? Math.max(currentStats.todayReviews, Number(incomingStudyStats.todayReviews) || 0)
+        : currentStats.todayReviews,
+      streakDays: Math.max(currentStats.streakDays, Number(incomingStudyStats.streakDays) || 0),
+      lastStudyDate:
+        (incomingStudyStats.lastStudyDate || '') > currentStats.lastStudyDate
+          ? incomingStudyStats.lastStudyDate
+          : currentStats.lastStudyDate,
+      totalReviews: Math.max(
+        currentStats.totalReviews,
+        Number(incomingStudyStats.totalReviews) || 0
+      ),
+    });
+  }
 
   const prevMeta = getSyncMeta();
   setSyncMeta({
@@ -898,6 +1390,8 @@ export async function importVocabularyData(
     addedEmails,
     addedPolished,
     updatedWordExclusions,
+    addedCustomPhrases,
+    addedCustomEmails,
     totalSavedAfter: finalSaved.length,
   };
 }
@@ -1009,17 +1503,38 @@ export function getRichImportTemplateJson(): string {
   return JSON.stringify(template, null, 2);
 }
 
+export interface HandbookExportExtras {
+  savedPhrases?: CommunicationPattern[];
+  savedEmails?: EmailTemplate[];
+  savedPolished?: PolishResult[];
+}
+
 export function formatMarkdownHandbook(
   savedWords: SavedWordRecord[],
-  dictionaryMap: Map<string, WordEntry>
+  dictionaryMap: Map<string, WordEntry>,
+  extras?: HandbookExportExtras
 ): string {
   const dateStr = new Date().toISOString().slice(0, 10);
+  const savedPhrases = extras?.savedPhrases ?? [];
+  const savedEmails = extras?.savedEmails ?? [];
+  const savedPolished = extras?.savedPolished ?? [];
+
+  const summaryBits = [`**${savedWords.length}** 个收藏生词`];
+  if (savedPhrases.length > 0) summaryBits.push(`**${savedPhrases.length}** 条沟通句式`);
+  if (savedEmails.length > 0) summaryBits.push(`**${savedEmails.length}** 封邮件模板`);
+  if (savedPolished.length > 0) summaryBits.push(`**${savedPolished.length}** 条 AI 润色记录`);
+
   const lines: string[] = [
-    `# EnLearn 个人英语生词手册`,
+    `# EnLearn 个人英语实战手册`,
     ``,
-    `> 导出日期：${dateStr} · 共收藏 **${savedWords.length}** 个核心词汇/表达`,
+    `> 导出日期：${dateStr} · 共收录 ${summaryBits.join(' · ')}`,
     ``,
   ];
+
+  if (savedWords.length > 0) {
+    lines.push(`## 一、核心研发词汇收藏 (${savedWords.length})`);
+    lines.push(``);
+  }
 
   for (const saved of savedWords) {
     const entry = dictionaryMap.get(saved.normalizedTerm);
@@ -1029,7 +1544,7 @@ export function formatMarkdownHandbook(
         : saved.masteryStatus === 'learning'
           ? '强化中'
           : '待学习';
-    lines.push(`## ${saved.term} ${entry?.phonetic ? `\`${entry.phonetic}\`` : ''} (${statusLabel})`);
+    lines.push(`### ${saved.term} ${entry?.phonetic ? `\`${entry.phonetic}\`` : ''} (${statusLabel})`);
     if (saved.tags.length > 0) {
       lines.push(`- **场景标签**：${saved.tags.map((t) => `#${t}`).join(' ')}`);
     }
@@ -1055,6 +1570,55 @@ export function formatMarkdownHandbook(
       lines.push(`- **个人实战笔记**：${saved.personalNote}`);
     }
     lines.push(``);
+  }
+
+  if (savedPhrases.length > 0) {
+    lines.push(`## 二、常用沟通句式收藏 (${savedPhrases.length})`);
+    lines.push(``);
+    for (const p of savedPhrases) {
+      lines.push(`### ${p.intent}`);
+      lines.push(`- **核心句式**：${p.pattern}`);
+      lines.push(`- **中文大意**：${p.zhSummary}`);
+      lines.push(`- **尽量避免**：*${p.avoidSaying}*`);
+      lines.push(`- **为什么合理**：${p.whyItWorks}`);
+      if (p.examples[0]) {
+        lines.push(`- **场景示例 (${p.examples[0].context})**：${p.examples[0].en}`);
+        lines.push(`  - ${p.examples[0].zh}`);
+      }
+      lines.push(``);
+    }
+  }
+
+  if (savedEmails.length > 0) {
+    lines.push(`## 三、常用实战邮件模板 (${savedEmails.length})`);
+    lines.push(``);
+    for (const em of savedEmails) {
+      lines.push(`### ${em.title}`);
+      lines.push(`- **主题骨架**：\`${em.subjectTag} ${em.subjectTemplate}\``);
+      lines.push(`- **使用场景**：${em.scenarioSummary}`);
+      lines.push(`- **为什么得体**：${em.whyItWorks}`);
+      lines.push(``);
+      lines.push('```text');
+      lines.push(em.bodyTemplate);
+      lines.push('```');
+      lines.push(``);
+    }
+  }
+
+  if (savedPolished.length > 0) {
+    lines.push(`## 四、DeepSeek 表达润色收藏 (${savedPolished.length})`);
+    lines.push(``);
+    for (const item of savedPolished) {
+      lines.push(`### 原稿：${item.draft}`);
+      if (item.diagnosis) {
+        lines.push(`- **语气诊断**：${item.diagnosis}`);
+      }
+      for (const v of item.variants) {
+        lines.push(`- **${v.label}**：${v.en}`);
+        if (v.reason) lines.push(`  - 亮点：${v.reason}`);
+      }
+      lines.push(``);
+    }
   }
 
   return lines.join('\n');

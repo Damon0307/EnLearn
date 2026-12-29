@@ -13,6 +13,7 @@ import {
   type EngineeringCategory,
   type MasteryStatus,
   type SavedWordRecord,
+  type StudyStats,
   type WordEntry,
 } from '../types/vocabulary';
 import {
@@ -34,12 +35,16 @@ interface FlashcardReviewViewProps {
   dictionaryMap: Map<string, WordEntry>;
   patterns: CommunicationPattern[];
   savedPhraseIds: string[];
+  masteredPhraseIds: string[];
+  studyStats: StudyStats;
   speed: PlaybackSpeed;
+  isModalOpen?: boolean;
   defaultDeck?: ReviewDeckSource;
   onMarkSavedMastery: (normalizedTerm: string, status: MasteryStatus) => void;
   onEnsureBookmarkedAndMark: (entry: WordEntry, status: MasteryStatus) => void;
   onExcludeWord: (normalizedTerm: string, excluded: boolean) => boolean;
   onToggleSavePhrase: (id: string) => void;
+  onMarkPhraseMastered: (id: string, mastered: boolean) => void;
 }
 
 export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
@@ -48,12 +53,16 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
   dictionaryMap,
   patterns,
   savedPhraseIds,
+  masteredPhraseIds,
+  studyStats,
   speed,
+  isModalOpen = false,
   defaultDeck,
   onMarkSavedMastery,
   onEnsureBookmarkedAndMark,
   onExcludeWord,
   onToggleSavePhrase,
+  onMarkPhraseMastered,
 }) => {
   const dueWordsCount = useMemo(
     () => savedWords.filter((s) => isWordDueForReview(s)).length,
@@ -68,13 +77,25 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
   const initialSource: ReviewDeckSource =
     defaultDeck || (dueWordsCount > 0 ? 'due' : savedWords.length > 0 ? 'saved' : 'project-progress');
   const [deckSource, setDeckSource] = useState<ReviewDeckSource>(initialSource);
-  const [phraseDeck, setPhraseDeck] = useState<'all' | 'favorites' | PhraseScenarioCategory>('all');
+  const [phraseDeck, setPhraseDeck] = useState<
+    'unmastered' | 'all' | 'favorites' | PhraseScenarioCategory
+  >('all');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [scenarioIdx, setScenarioIdx] = useState(0);
   const [shuffleSeed, setShuffleSeed] = useState(0);
 
+  // Phrase round re-queue state: phrases marked "稍后再练" get re-drilled at the end of the round
+  const [requeuedPhraseIds, setRequeuedPhraseIds] = useState<string[]>([]);
+  const [phraseRoundDoneCount, setPhraseRoundDoneCount] = useState(0);
+
   const savedPhraseSet = useMemo(() => new Set(savedPhraseIds), [savedPhraseIds]);
+  const masteredPhraseSet = useMemo(() => new Set(masteredPhraseIds), [masteredPhraseIds]);
+
+  const nonMasteredSavedCount = useMemo(
+    () => savedWords.filter((s) => s.masteryStatus !== 'mastered').length,
+    [savedWords]
+  );
 
   const wordDeck = useMemo(() => {
     let list: WordEntry[] = [];
@@ -110,10 +131,14 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
     return list;
   }, [deckSource, savedWords, dictionaryMap, allEntries, shuffleSeed]);
 
-  const phraseList = useMemo(() => {
+  const patternById = useMemo(() => new Map(patterns.map((p) => [p.id, p])), [patterns]);
+
+  const basePhraseList = useMemo(() => {
     let list: CommunicationPattern[] = [];
     if (phraseDeck === 'all') {
       list = patterns;
+    } else if (phraseDeck === 'unmastered') {
+      list = patterns.filter((p) => !masteredPhraseSet.has(p.id));
     } else if (phraseDeck === 'favorites') {
       list = patterns.filter((p) => savedPhraseSet.has(p.id));
     } else {
@@ -129,21 +154,46 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
       return copy;
     }
     return list;
-  }, [phraseDeck, patterns, savedPhraseSet, shuffleSeed]);
+  }, [phraseDeck, patterns, savedPhraseSet, masteredPhraseSet, shuffleSeed]);
+
+  const phraseQueue = useMemo(() => {
+    const extras = requeuedPhraseIds
+      .map((id) => patternById.get(id))
+      .filter((p): p is CommunicationPattern => Boolean(p));
+    return [...basePhraseList, ...extras];
+  }, [basePhraseList, requeuedPhraseIds, patternById]);
 
   const safeWordIdx = wordDeck.length > 0 ? currentIndex % wordDeck.length : 0;
   const currentEntry = wordDeck[safeWordIdx];
 
-  const safePhraseIdx = phraseList.length > 0 ? currentIndex % phraseList.length : 0;
-  const currentPhrase = phraseList[safePhraseIdx];
+  const safePhraseIdx = phraseQueue.length > 0 ? currentIndex % phraseQueue.length : 0;
+  const currentPhrase = phraseQueue[safePhraseIdx];
 
-  const activeExample =
-    currentEntry?.examples[scenarioIdx % Math.max(1, currentEntry.examples.length)] ??
-    currentEntry?.examples[0];
-  const cloze =
-    currentEntry && activeExample
-      ? makeClozeSentence(activeExample.en, currentEntry.term)
-      : { masked: '', matched: false };
+  // Prefer an example where Cloze successfully blanks the target term so flashcards don't leak the answer
+  let activeExample = currentEntry?.examples[0];
+  let cloze = { masked: '', matched: false };
+  if (currentEntry && currentEntry.examples.length > 0) {
+    const len = currentEntry.examples.length;
+    const preferredIdx = scenarioIdx % len;
+    const preferred = currentEntry.examples[preferredIdx];
+    const prefCloze = makeClozeSentence(preferred.en, currentEntry.term);
+    if (prefCloze.matched) {
+      activeExample = preferred;
+      cloze = prefCloze;
+    } else {
+      activeExample = preferred;
+      cloze = prefCloze;
+      for (let offset = 1; offset < len; offset++) {
+        const alt = currentEntry.examples[(preferredIdx + offset) % len];
+        const altCloze = makeClozeSentence(alt.en, currentEntry.term);
+        if (altCloze.matched) {
+          activeExample = alt;
+          cloze = altCloze;
+          break;
+        }
+      }
+    }
+  }
 
   const speakCurrent = useCallback(() => {
     if (reviewMode === 'words' && currentEntry) {
@@ -155,7 +205,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
       );
     } else if (reviewMode === 'phrases' && currentPhrase) {
       void pronunciationEngine.playSentence(
-        currentPhrase.pattern.replace(/\[([^\]]+)\]/g, '$1'),
+        currentPhrase.pattern.replace(/\[([^\]]+)\]/g, '$1').replace(/`/g, ''),
         `fc-phrase:${currentPhrase.id}`,
         speed
       );
@@ -169,43 +219,102 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
 
   const advanceWordNext = useCallback(
     (nextStatus?: MasteryStatus) => {
+      let willBeRemovedFromDeck = false;
       if (currentEntry && nextStatus) {
         const isAlreadySaved = savedWords.some(
           (s) => s.normalizedTerm === currentEntry.normalizedTerm
         );
+        if (deckSource === 'due' && (nextStatus === 'learning' || nextStatus === 'mastered')) {
+          willBeRemovedFromDeck = true;
+        } else if (
+          deckSource === 'saved' &&
+          nextStatus === 'mastered' &&
+          nonMasteredSavedCount > 1
+        ) {
+          willBeRemovedFromDeck = true;
+        }
+
         if (isAlreadySaved) {
           onMarkSavedMastery(currentEntry.normalizedTerm, nextStatus);
         } else if (nextStatus === 'learning' || nextStatus === 'new') {
           onEnsureBookmarkedAndMark(currentEntry, nextStatus);
         }
       }
+
       setRevealed(false);
       setScenarioIdx((s) => (s + 1) % 3);
-      setCurrentIndex((idx) => idx + 1);
+      // When current card leaves a shrinking deck (due/saved), next card shifts into safeWordIdx — do NOT increment!
+      if (!willBeRemovedFromDeck) {
+        setCurrentIndex((idx) => idx + 1);
+      } else {
+        setCurrentIndex(safeWordIdx);
+      }
     },
-    [currentEntry, savedWords, onMarkSavedMastery, onEnsureBookmarkedAndMark]
+    [
+      currentEntry,
+      savedWords,
+      deckSource,
+      nonMasteredSavedCount,
+      safeWordIdx,
+      onMarkSavedMastery,
+      onEnsureBookmarkedAndMark,
+    ]
   );
 
-  const advancePhraseNext = useCallback(() => {
-    setRevealed(false);
-    setCurrentIndex((idx) => idx + 1);
-  }, []);
+  const advancePhraseNext = useCallback(
+    (outcome: 'again' | 'mastered') => {
+      if (!currentPhrase) return;
+      const leavesUnmasteredDeck = phraseDeck === 'unmastered' && outcome === 'mastered';
+      if (outcome === 'again') {
+        setRequeuedPhraseIds((prev) => [...prev, currentPhrase.id]);
+        onMarkPhraseMastered(currentPhrase.id, false);
+      } else {
+        setPhraseRoundDoneCount((c) => c + 1);
+        onMarkPhraseMastered(currentPhrase.id, true);
+      }
+      setRevealed(false);
+      if (leavesUnmasteredDeck) {
+        setCurrentIndex(safePhraseIdx);
+      } else {
+        setCurrentIndex((idx) => idx + 1);
+      }
+    },
+    [currentPhrase, phraseDeck, safePhraseIdx, onMarkPhraseMastered]
+  );
 
   const focus = useTrainingFocus(true, false);
-  useTrainingKeys(true, key => {
+  useTrainingKeys(!isModalOpen, (key) => {
     if (!(reviewMode === 'words' ? currentEntry : currentPhrase)) return false;
-    if (key === 'Enter' && !revealed) { handleReveal(); return true; }
-    if (revealed && (key === ' ' || key.toLowerCase() === 'r')) { speakCurrent(); return true; }
-    if (revealed && reviewMode === 'words' && ['1','2','3'].includes(key)) {
-      advanceWordNext(key === '1' ? 'new' : key === '2' ? 'learning' : 'mastered'); return true;
+    if (key === 'Enter' && !revealed) {
+      handleReveal();
+      return true;
     }
-    if (revealed && reviewMode === 'phrases' && key === 'Enter') { advancePhraseNext(); return true; }
+    if (revealed && (key === ' ' || key.toLowerCase() === 'r')) {
+      speakCurrent();
+      return true;
+    }
+    if (revealed && (key === '1' || key === '2' || key === '3')) {
+      if (reviewMode === 'words') {
+        advanceWordNext(key === '1' ? 'new' : key === '2' ? 'learning' : 'mastered');
+      } else {
+        advancePhraseNext(key === '3' ? 'mastered' : 'again');
+      }
+      return true;
+    }
+    if (revealed && reviewMode === 'phrases' && key === 'Enter') {
+      advancePhraseNext('mastered');
+      return true;
+    }
     return false;
   });
   useEffect(() => () => pronunciationEngine.stop(), []);
 
-  const deckCount = reviewMode === 'words' ? wordDeck.length : phraseList.length;
+  const deckCount = reviewMode === 'words' ? wordDeck.length : phraseQueue.length;
   const activePos = reviewMode === 'words' ? safeWordIdx : safePhraseIdx;
+  const unmasteredPhraseCount = useMemo(
+    () => patterns.filter((p) => !masteredPhraseSet.has(p.id)).length,
+    [patterns, masteredPhraseSet]
+  );
 
   return (
     <div className="review-stage" data-focus={focus.focus ? 'true' : 'false'}>
@@ -237,12 +346,21 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
               setRevealed(false);
             }}
           >
-            沟通句式情景开口练 ({patterns.length})
+            沟通句式情景开口练 ({masteredPhraseIds.length}/{patterns.length})
           </button>
         </div>
 
-        <FocusToggle focus={focus.focus} toggle={focus.toggle}/>
-        <TrainingKeyHint><kbd>Enter</kbd> 揭晓{reviewMode === 'phrases' ? ' / 下一题' : ''} · 揭晓后 <kbd>Space</kbd> / <kbd>R</kbd> 朗读{reviewMode === 'words' ? ' · 1/2/3 自评' : ''}</TrainingKeyHint>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <span className="review-shortcut-hint">
+            今日已练 <strong>{studyStats.todayReviews}</strong> 次 · 连续{' '}
+            <strong>{studyStats.streakDays}</strong> 天
+          </span>
+          <FocusToggle focus={focus.focus} toggle={focus.toggle} />
+          <TrainingKeyHint>
+            <kbd>Enter</kbd> 揭晓{reviewMode === 'phrases' ? ' / 已掌握' : ''} · 揭晓后{' '}
+            <kbd>Space</kbd> / <kbd>R</kbd> 朗读 · <kbd>1/2/3</kbd> 自评
+          </TrainingKeyHint>
+        </div>
       </div>
 
       <div className="review-Deck-bar">
@@ -282,12 +400,17 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                 className="form-input"
                 value={phraseDeck}
                 onChange={(e) => {
-                  setPhraseDeck(e.target.value as 'all' | 'favorites' | PhraseScenarioCategory);
+                  setPhraseDeck(
+                    e.target.value as 'unmastered' | 'all' | 'favorites' | PhraseScenarioCategory
+                  );
                   setCurrentIndex(0);
                   setRevealed(false);
+                  setRequeuedPhraseIds([]);
+                  setPhraseRoundDoneCount(0);
                 }}
               >
                 <option value="all">全部沟通句式 ({patterns.length})</option>
+                <option value="unmastered">待强化句式 ({unmasteredPhraseCount})</option>
                 <option value="favorites">我的常用句式收藏 ({savedPhraseIds.length})</option>
                 {(Object.keys(PHRASE_CATEGORY_META) as PhraseScenarioCategory[]).map((cat) => (
                   <option key={cat} value={cat}>
@@ -299,7 +422,13 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
           )}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          {reviewMode === 'phrases' && requeuedPhraseIds.length > 0 && (
+            <span className="badge badge-amber">本轮回炉 +{requeuedPhraseIds.length}</span>
+          )}
+          {reviewMode === 'phrases' && phraseRoundDoneCount > 0 && (
+            <span className="badge badge-sage">本轮脱口而出 {phraseRoundDoneCount}</span>
+          )}
           {deckCount > 0 && (
             <span className="badge">
               进度 {activePos + 1} / {deckCount}
@@ -312,6 +441,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
               setShuffleSeed((s) => s + 1);
               setCurrentIndex(0);
               setRevealed(false);
+              setRequeuedPhraseIds([]);
             }}
           >
             <Shuffle size={14} />
@@ -432,7 +562,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                   onClick={handleReveal}
                 >
                   <Eye size={16} />
-                  <span>揭晓答案并播放美式发音 (Space)</span>
+                  <span>揭晓答案并播放美式发音 (Enter)</span>
                 </button>
               ) : (
                 <>
@@ -471,11 +601,15 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
         )
       ) : !currentPhrase ? (
         <div className="flashcard-surface empty-state-box">
-          <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>当前句式库为空</p>
+          <p style={{ fontWeight: 600, marginBottom: '0.5rem' }}>
+            {phraseDeck === 'unmastered'
+              ? '太棒了！全部沟通句式都已标记为脱口而出'
+              : '当前句式库为空'}
+          </p>
           <p style={{ fontSize: '0.9rem' }}>
             {phraseDeck === 'favorites'
               ? '还没有收藏任何沟通句式，先切换至「全部沟通句式」开始开口练吧。'
-              : '正在加载沟通句式数据，请稍候。'}
+              : '可以切换到「全部沟通句式」做综合巩固。'}
           </p>
         </div>
       ) : (
@@ -486,6 +620,9 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                 {PHRASE_CATEGORY_META[currentPhrase.category].label}
               </span>
               <span className="badge">{currentPhrase.channel}</span>
+              {masteredPhraseSet.has(currentPhrase.id) && (
+                <span className="badge badge-sage">已掌握</span>
+              )}
             </div>
 
             <button
@@ -521,11 +658,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                   <p className="phrase-pattern-text" style={{ margin: 0 }}>
                     {currentPhrase.pattern}
                   </p>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={speakCurrent}
-                  >
+                  <button type="button" className="btn btn-sm" onClick={speakCurrent}>
                     <Volume2 size={14} />
                     <span>朗读</span>
                   </button>
@@ -543,15 +676,19 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                 <div className="phrase-example-item">
                   <div className="phrase-example-body">
                     <span className="scenario-tag">{currentPhrase.examples[0].context}</span>
-                    <p className="phrase-example-en">{currentPhrase.examples[0].en}</p>
-                    <p className="phrase-example-zh">{currentPhrase.examples[0].zh}</p>
+                    <p className="phrase-example-en">
+                      {currentPhrase.examples[0].en.replace(/`/g, '')}
+                    </p>
+                    <p className="phrase-example-zh">
+                      {currentPhrase.examples[0].zh.replace(/`/g, '')}
+                    </p>
                   </div>
                   <button
                     type="button"
                     className="btn btn-sm"
                     onClick={() =>
                       pronunciationEngine.playSentence(
-                        currentPhrase.examples[0].en,
+                        currentPhrase.examples[0].en.replace(/`/g, ''),
                         `fc-pex:${currentPhrase.id}`,
                         speed
                       )
@@ -574,7 +711,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                 onClick={handleReveal}
               >
                 <Eye size={16} />
-                <span>揭晓地道表达并播放美音 (Space)</span>
+                <span>揭晓地道表达并播放美音 (Enter)</span>
               </button>
             ) : (
               <>
@@ -582,16 +719,16 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
                   type="button"
                   id="btn-phrase-review-again"
                   className="btn btn-amber"
-                  onClick={advancePhraseNext}
+                  onClick={() => advancePhraseNext('again')}
                 >
                   <RotateCcw size={15} />
-                  <span>稍后再练 (1/2)</span>
+                  <span>稍后再练（本轮队尾重练 · 1/2）</span>
                 </button>
                 <button
                   type="button"
                   id="btn-phrase-review-next"
                   className="btn btn-primary"
-                  onClick={advancePhraseNext}
+                  onClick={() => advancePhraseNext('mastered')}
                 >
                   <CheckCircle2 size={15} />
                   <span>已能脱口而出 (3)</span>

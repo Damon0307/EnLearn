@@ -19,10 +19,12 @@ html[data-reading-width='wide'] { --reading-width: 960px; }
 .toolbar-actions .btn, .toolbar-actions .theme-selector { font-size:.82rem; }
 .toolbar-actions .btn { padding:.38rem .65rem; }
 .workspace-nav { grid-column:1/-1; justify-content:flex-start; gap:.45rem; border-radius:var(--radius-sm); background:transparent; padding:.1rem 0 .12rem; }
-[data-theme='ink'] .workspace-nav { background:transparent; }
+[data-theme='ink'] .workspace-nav,
+[data-theme='meadow'] .workspace-nav { background:transparent; }
 .workspace-nav .nav-tab { padding:.48rem .9rem; border-radius:var(--radius-sm); font-size:.95rem; gap:.45rem; }
 .workspace-nav .nav-tab.active { background:var(--accent-soft); color:var(--accent-text); box-shadow:none; }
 [data-theme='ink'] .workspace-nav .nav-tab.active { box-shadow:inset 0 -2px 0 var(--ink-seal); }
+[data-theme='meadow'] .workspace-nav .nav-tab.active { box-shadow:inset 0 -2px 0 var(--meadow-dawn); }
 .workspace-subnav { display:flex; flex-wrap:wrap; align-items:center; gap:.25rem .5rem; grid-column:1/-1; padding:.35rem 0 .05rem; border-top:1px solid var(--border-subtle); }
 .workspace-subtab { border:0; background:transparent; color:var(--text-secondary); padding:.26rem .65rem; border-radius:var(--radius-sm); font-size:.85rem; font-weight:600; display:inline-flex; align-items:center; gap:.4rem; white-space:nowrap; }
 .workspace-subtab.active { color:var(--accent-text); background:var(--accent-soft); }
@@ -37,7 +39,8 @@ html[data-reading-width='wide'] { --reading-width: 960px; }
 .learn-session[data-focus='true'] { margin-top:1rem; }
 .app-shell:has([data-focus='true']) > .topbar { display:none; }
 .app-shell:has([data-focus='true']) > .main-container { padding-top:1.5rem; }
-[data-theme='ink'] body:has([data-focus='true']) { background-image:none; }
+[data-theme='ink'] body:has([data-focus='true']),
+[data-theme='meadow'] body:has([data-focus='true']) { background-image:none; }
 .review-stage[data-focus='true'] { max-width:var(--reading-width); margin-inline:auto; }
 .training-key-hint { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem; color:var(--text-muted); font-size:.78rem; }
 .training-key-hint kbd { font-family:var(--font-mono); font-size:.76rem; border:1px solid var(--border-strong); border-radius:4px; background:var(--bg-subtle); color:var(--text-secondary); padding:0 .28rem; }

@@ -62,11 +62,12 @@ describe('contrast training progress', () => {
 });
 
 describe('theme compatibility', () => {
-  it('keeps two previous preferences and recognizes water-ink as a third theme', () => {
-    expect(APP_THEMES.map(t => t.value)).toEqual(['light','dark','ink']);
+  it('keeps previous preferences and recognizes water-ink and alpine meadow dawn themes', () => {
+    expect(APP_THEMES.map(t => t.value)).toEqual(['light','dark','ink','meadow']);
     expect(parseAppTheme('light')).toBe('light');
     expect(parseAppTheme('dark')).toBe('dark');
     expect(parseAppTheme('ink')).toBe('ink');
+    expect(parseAppTheme('meadow')).toBe('meadow');
     expect(parseAppTheme(null)).toBe('light');
     expect(parseAppTheme('unknown')).toBe('light');
   });

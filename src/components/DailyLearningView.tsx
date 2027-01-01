@@ -6,6 +6,7 @@ import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRe
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { makeClozeSentence } from '../utils/highlightTerm';
 import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, loadWordPracticeHistory, persistWordPracticeHistory, recordWordPractice, practicedDay, wordPracticeCoverage, type LearningTrack, type EverydayPriority } from '../utils/dailyLearning';
+import { OfficePractice, type OfficeData } from './OfficePractice';
 import { SkillPractice } from './SkillPractice';
 import { MeetingPracticeView } from './MeetingPracticeView';
 import { EverydayPracticeView } from './EverydayPracticeView';
@@ -17,9 +18,10 @@ import { FocusToggle, TrainingKeyHint } from './TrainingControls';
 import { ResumePanel } from './ResumePanel';
 import { type QuickEntry } from '../utils/workspacePreferences';
 
-type Mode = 'skills' | 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
+type Mode = 'office' | 'skills' | 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
 export type DailyQuickAction = 'lookup' | 'polish' | 'emails' | 'review' | 'contrast';
 interface Props {
+  office: OfficeData;
   initialMode?: Mode;
   resumeRequest?: Checkpoint | null;
   onResume: (checkpoint: Checkpoint) => void;
@@ -38,7 +40,7 @@ interface Props {
   onOpenSettings: () => void;
 }
 
-export function DailyLearningView({ initialMode = 'overview', resumeRequest, onResume, onReturnHome, entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onExcludeWord, onQuickAction, onOpenSettings }: Props) {
+export function DailyLearningView({ office, initialMode = 'overview', resumeRequest, onResume, onReturnHome, entries, savedWords, patterns, savedPhraseIds, speed, dueCount, ready, onMarkSavedMastery, onEnsureBookmarkedAndMark, onExcludeWord, onQuickAction, onOpenSettings }: Props) {
   const [progress, setProgress] = useState(loadDailyProgress);
   const [track, setTrack] = useState<LearningTrack>(() => {
     try {
@@ -112,7 +114,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
   const phraseCount = Math.min(progress.phrases.length, DAILY_PHRASE_GOAL);
   const meetingCount = progress.meetings.length > 0 ? 1 : 0;
   const sceneCount = progress.scenarios.length > 0 ? 1 : 0;
-  const practicalCount = track === 'professional' ? meetingCount : track === 'everyday' ? sceneCount : Math.max(meetingCount, sceneCount);
+  const practicalCount = progress.written?.length ? 1 : track === 'professional' ? meetingCount : track === 'everyday' ? sceneCount : Math.max(meetingCount, sceneCount);
   const doneTasks = Number(wordCount >= DAILY_WORD_GOAL) + Number(phraseCount >= DAILY_PHRASE_GOAL) + practicalCount;
 
   const reviewNumber = savedWords.find(record => record.normalizedTerm === currentWord?.normalizedTerm)?.reviewCount ?? 0;
@@ -133,7 +135,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
     return () => { current = false; };
   }, [mode, ready, currentWord?.normalizedTerm, currentPhrase?.id, progress.date]);
 
-  function record(kind: 'words' | 'phrases' | 'meetings' | 'scenarios', id: string) {
+  function record(kind: 'words' | 'phrases' | 'meetings' | 'scenarios' | 'written', id: string) {
     setProgress((prev) => recordDailyCompletion(prev.date === localDay() ? prev : loadDailyProgress(), kind, id));
   }
 
@@ -215,6 +217,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
     return false;
   });
 
+  if (mode === 'office') return <OfficePractice {...office} complete={id=>record('written',id)} back={()=>navigate('overview')} />;
   if (mode === 'skills') {
     const personal = new Set(savedWords.map(s => s.normalizedTerm));
     const rank = (word: WordEntry) => personal.has(word.normalizedTerm) ? 0 : practicedDay(history, word.normalizedTerm) ? 1 : 2;
@@ -254,7 +257,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
                 <span className="learn-muted">{example.scenario} · 例句 {exampleIndex + 1} / {currentWord.examples.length}</span>
                 <h3>{example.zh}</h3>
                 {!revealed && <>
-                  <label htmlFor="daily-word-draft" className="learn-answer-label">先用英语说出这句话，也可以输入英文（可选）</label>
+                  <label htmlFor="daily-word-draft" className="learn-answer-label">先写出你的英文，或默想后再对照</label>
                   <textarea id="daily-word-draft" rows={2} maxLength={500} value={wordDraft} onChange={event => setWordDraft(event.target.value)} placeholder="用自己的说法，不必逐字翻译。"/>
                   <button className="learn-text-button" type="button" aria-expanded={showHint} onClick={() => { setHintUsed(true); setShowHint(prev => !prev); }}>{showHint ? '隐藏提示' : '需要提示'}</button>
                   {showHint && <p className="learn-question-en">{cloze?.matched ? cloze.masked : '尝试使用：' + currentWord.term}</p>}
@@ -279,7 +282,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
                     setRevealed(false);
                   }}>换个情景再表达</button>}
                 </div>
-                {everydayWord && example && <p className="learn-muted">先跟读，再试着换人、物品、时间重新说。</p>}
+                {everydayWord && example && <p className="learn-muted">试着换人、物品或时间，重新写一遍。</p>}
                 <div className="learn-action-row">
                   <button type="button" className="btn" disabled={busy} onClick={() => void finishWord('new')}>不熟悉</button>
                   <button type="button" className="btn" disabled={busy} onClick={() => void finishWord('learning')}>还需强化</button>
@@ -327,7 +330,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
   const sceneWeakCount = orderedScenes(EVERYDAY_SCENARIOS, sceneReviews, localDay(), 'weak').length;
   const sceneDescription = sceneDueCount ? `有 ${sceneDueCount} 个场景到期复习，优先完整练习，再巩固薄弱轮。` : sceneWeakCount ? `有 ${sceneWeakCount} 个场景含薄弱轮，可单独复练；也可开展完整训练。` : `${EVERYDAY_SCENARIOS.length} 个日常对话场景，先听后说，再举一反三。`;
   const tasks = [
-    { id: 'words' as const, icon: Layers, title: '词汇主动表达', desc: dueCount ? '优先复习 ' + dueCount + ' 个到期生词，再按方向优先学习完整词卡。' : '看中文情景，先开口再对照，跟读后尝试换个条件表达。', count: wordCount, total: DAILY_WORD_GOAL, duration: '5–8 分钟' },
+    { id: 'words' as const, icon: Layers, title: '词汇主动表达', desc: dueCount ? '优先复习 ' + dueCount + ' 个到期生词，再按方向优先学习完整词卡。' : '读中文情景，写下英文，再换个条件表达。', count: wordCount, total: DAILY_WORD_GOAL, duration: '5–8 分钟' },
     { id: 'phrases' as const, icon: BookOpenCheck, title: track === 'everyday' ? '生活句式' : '沟通句式', desc: '先尝试英文表达，再对照自然句式与用法，替换条件举一反三。', count: phraseCount, total: DAILY_PHRASE_GOAL, duration: '3 分钟' },
     ...(track === 'professional'
       ? [{ id: 'meeting' as const, icon: MessagesSquare, title: '会议模拟', desc: '站会、HMI 技术讨论、需求变更或排障复盘。', count: practicalCount, total: 1, duration: '7 分钟' }]
@@ -338,8 +341,9 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
       <header className="learn-hero">
         <div className="learn-hero-copy">
           <span className="learn-date">{progress.date} · 今日学习</span>
-          <h2>{doneTasks === 3 ? '今天的学习计划已完成' : '把学过的英语，变成开口表达的能力'}</h2>
+          <h2>{doneTasks === 3 ? '今天的学习计划已完成' : '今天，试着用英语解决一件小事'}</h2>
           <p>约 15 分钟 · 主动回忆、自然句式、{track === 'professional' ? '工作会议' : track === 'mixed' ? '生活实战或工作会议' : '生活实战'}。</p>
+          <div className="learn-action-row"><button className="btn btn-primary" disabled={!ready} onClick={()=>navigate('office')}>办公静学 · 阅读与写作</button></div>
           <progress className="learn-progress" aria-label="今日任务整体进度" value={doneTasks} max={3} />
           <span className="learn-muted">{doneTasks} / 3 项任务完成 · 进度保存在当前浏览器</span>
         </div>
@@ -358,11 +362,12 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
           return (
             <article className="learn-task" key={task.id}>
               <div className="learn-task-top"><span className="learn-task-icon"><TaskIcon size={22} /></span><span className="learn-muted">{task.duration}</span></div>
-              <h3>{task.title}</h3><p>{task.desc}</p>
+              <h3>{progress.written?.length && (task.id==='meeting'||task.id==='scene') ? '书面实战' : task.title}</h3><p>{progress.written?.length && (task.id==='meeting'||task.id==='scene') ? '已用文字练习完成今日实战，还可以自由选练其他场景。' : task.desc}</p>
+              {(task.id==='meeting'||task.id==='scene') && <button className="btn btn-sm" disabled={!ready} onClick={()=>navigate('office')}>{progress.written?.length ? '已用书面练习完成 · 继续' : '改做书面练习'}</button>}
               <div className="learn-task-progress"><span>{task.count} / {task.total} {task.id === 'words' ? '个词' : task.id === 'phrases' ? '条句式' : '场实战'}</span>{finished && <span className="learn-done"><CheckCircle2 size={14} /> 已完成</span>}</div>
               <progress aria-label={task.title + '进度'} className="learn-progress" value={task.count} max={task.total} />
               <button type="button" className={'btn ' + (finished ? '' : 'btn-primary')} disabled={(!ready || finished) && (task.id === 'words' || task.id === 'phrases')} onClick={() => navigate(task.id)}>
-                {finished ? (task.id === 'meeting' || task.id === 'scene' ? '再练一场' : '今日已完成') : task.count > 0 ? '继续训练' : '开始训练'}
+                {finished ? (task.id === 'meeting' || task.id === 'scene' ? (progress.written?.length ? '选练' + task.title : '再练一场') : '今日已完成') : task.count > 0 ? '继续训练' : '开始训练'}
               </button>
             </article>
           );

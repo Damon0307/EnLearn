@@ -1,0 +1,25 @@
+.office { overflow-wrap: anywhere; }
+.office-grid { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr); gap:1rem; align-items:start; }
+.office .learn-task p { flex:none; line-height:1.7; }
+.office textarea,.office input {
+  display:block; box-sizing:border-box; width:100%; font:inherit; line-height:1.65;
+  border:1px solid var(--border-strong); background:var(--bg-canvas); color:var(--text-primary);
+  border-radius:var(--radius-sm); padding:.7rem .85rem; resize:vertical;
+}
+.office form { display:grid; gap:1rem; }
+.office-copy { white-space:pre-wrap; line-height:2; font-size:1.12rem; max-height:48vh; overflow:auto; padding:.35rem; }
+.office .office-token {
+  display:inline; color:inherit; font:inherit; border:0; background:none; padding:0;
+  cursor:pointer; user-select:text; -webkit-user-select:text;
+}
+.office-token[data-state] { text-decoration:underline; text-underline-offset:.28em; text-decoration-color:var(--accent-primary); }
+.office-token[data-state="mastered"] { text-decoration-style:dotted; }
+.office .office-token:hover,.office .office-token[aria-pressed="true"] {
+  color:var(--accent-primary); background:color-mix(in srgb,var(--accent-primary) 12%,transparent);
+}
+.office .learn-feedback { display:grid; gap:.45rem; }
+@media(max-width:760px) {
+  .office-grid {grid-template-columns:minmax(0,1fr);}
+  .office-copy {max-height:32vh;}
+  .office .learn-session-top {flex-wrap:wrap;}
+}

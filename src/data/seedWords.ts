@@ -1,4 +1,5 @@
 import type { WordEntry } from '../types/vocabulary';
+import { officeWords } from './officeWords';
 import { loadReferenceWords } from './referenceWords';
 
 export const BOOTSTRAP_ENTRY: WordEntry = {
@@ -43,7 +44,7 @@ export async function loadBuiltinSeedWords(): Promise<WordEntry[]> {
   const [professional, everyday, reference] = await Promise.all([
     import('./seedWords.json'), import('./everydayWords.json'), loadReferenceWords(),
   ]);
-  const rawList = [...professional.default, ...everyday.default] as WordEntry[];
+  const rawList = [...professional.default, ...everyday.default, ...officeWords] as WordEntry[];
   const detailed = rawList.map((entry): WordEntry => ({
     ...entry,
     normalizedTerm: (entry.normalizedTerm || entry.term).trim().toLowerCase(),

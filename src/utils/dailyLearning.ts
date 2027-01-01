@@ -62,6 +62,7 @@ export interface DailyProgress {
   phrases: string[];
   meetings: string[];
   scenarios: string[];
+  written?: string[];
 }
 
 export function localDay(date = new Date()): string {
@@ -81,7 +82,7 @@ export function parseDailyProgress(raw: string | null, date = localDay()): Daily
   try {
     const data = JSON.parse(raw) as Partial<DailyProgress>;
     if (data.date !== date) return emptyDailyProgress(date);
-    return { date, words: ids(data.words), phrases: ids(data.phrases), meetings: ids(data.meetings), scenarios: ids(data.scenarios) };
+    return { date, words: ids(data.words), phrases: ids(data.phrases), meetings: ids(data.meetings), scenarios: ids(data.scenarios), ...(data.written ? { written: ids(data.written) } : {}) };
   } catch {
     return emptyDailyProgress(date);
   }
@@ -104,8 +105,8 @@ export function persistDailyProgress(progress: DailyProgress): boolean {
   }
 }
 
-export function recordDailyCompletion(progress: DailyProgress, kind: 'words' | 'phrases' | 'meetings' | 'scenarios', id: string): DailyProgress {
-  return { ...progress, [kind]: [...new Set([...progress[kind], id])] };
+export function recordDailyCompletion(progress: DailyProgress, kind: 'words' | 'phrases' | 'meetings' | 'scenarios' | 'written', id: string): DailyProgress {
+  return { ...progress, [kind]: [...new Set([...(progress[kind] ?? []), id])] };
 }
 
 // A repeatable rotation avoids serving the same first ten new words every day.

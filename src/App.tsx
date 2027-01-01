@@ -1072,6 +1072,7 @@ export function App() {
                 </div>
               )}
               <DailyLearningView
+                office={{dictionary:allEntries, saved:activeLearning.saved, excluded:excludedKeys, enroll:handleEnrollWord}}
                 key={activeTab + ':' + viewSerial + ':' + syncRev}
                 initialMode={
                   activeTab === 'scene'

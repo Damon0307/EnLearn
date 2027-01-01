@@ -19,7 +19,7 @@ export function LearningRecordsView({ entries, excluded, dueCount, ready, onNavi
     <header className="learn-hero"><div className="learn-hero-copy"><span className="learn-date">{today}</span><h2>学习记录</h2><p>看清已完成的训练，以及接下来值得巩固的内容。</p></div><button className="btn" type="button" onClick={() => onNavigate('daily')}>回到今日学习 <ArrowRight size={15}/></button></header>
     <div className="records-grid">
       <article className="record-block"><h3><CalendarDays size={19}/> 今日完成</h3>
-        {([['词汇主动表达',daily.words.length,DAILY_WORD_GOAL],['句式表达',daily.phrases.length,DAILY_PHRASE_GOAL],['完整生活实战', daily.scenarios.length,1],['完整会议模拟', daily.meetings.length,1]] as const).map(([label,count,total]) => <div key={label}><div className="record-progress-heading"><span>{label}</span><strong>{count} / {total}</strong></div><progress aria-label={label} className="learn-progress" value={Math.min(count,total)} max={total}/></div>)}
+        {([['词汇主动表达',daily.words.length,DAILY_WORD_GOAL],['句式表达',daily.phrases.length,DAILY_PHRASE_GOAL],['书面实战',daily.written?.length ?? 0,1],['完整生活实战', daily.scenarios.length,1],['完整会议模拟', daily.meetings.length,1]] as const).map(([label,count,total]) => <div key={label}><div className="record-progress-heading"><span>{label}</span><strong>{count} / {total}</strong></div><progress aria-label={label} className="learn-progress" value={Math.min(count,total)} max={total}/></div>)}
       </article>
       <article className="record-block"><h3><BookOpen size={19}/> 日常词卡覆盖</h3>
         <div className="record-big">{ready ? coverage.practiced + ' / ' + coverage.total : '…'}</div>

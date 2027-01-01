@@ -1,3 +1,4 @@
+import { writingPrompt } from './src/utils/writingPrompt.ts';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -370,7 +371,7 @@ function deepseekProxyPlugin(env: Record<string, string>): Plugin {
               temperature: 0.4,
               response_format: { type: 'json_object' },
               messages: [
-                { role: 'system', content: POLISH_SYSTEM_PROMPT },
+                { role: 'system', content: body.writing === true ? writingPrompt : POLISH_SYSTEM_PROMPT },
                 {
                   role: 'user',
                   content: `Scenario: ${scenario}\nDraft to polish:\n"""${draft}"""`,

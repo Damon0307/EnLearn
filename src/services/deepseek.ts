@@ -1,3 +1,4 @@
+import { writingPrompt } from '../utils/writingPrompt';
 import { CATEGORY_META, type EngineeringCategory, type WordEntry } from '../types/vocabulary';
 import type { PolishResult, PolishScenario, PolishedVariant } from '../types/polish';
 
@@ -262,7 +263,8 @@ function normalizePolishResult(
 
 export async function polishExpressionWithDeepSeek(
   draft: string,
-  scenario: PolishScenario
+  scenario: PolishScenario,
+  writing = false
 ): Promise<PolishResult> {
   const config = loadDeepSeekConfig();
   const cleanDraft = draft.trim();
@@ -276,6 +278,7 @@ export async function polishExpressionWithDeepSeek(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         draft: cleanDraft,
+        writing,
         scenario,
         apiKey: config.apiKey,
         baseUrl: config.baseUrl,
@@ -318,7 +321,7 @@ export async function polishExpressionWithDeepSeek(
       messages: [
         {
           role: 'system',
-          content:
+          content: writing ? writingPrompt :
             'You are a senior US Staff Software Engineer and bilingual communication coach. Return ONLY a JSON object with fields: diagnosis (Chinese 1-2 sentences critiquing tone/clarity of the draft), variants (array of 3 objects in order: casual, diplomatic, formal; each with tier, label in Chinese, optional subject for formal, en in natural US engineering English, zhBackTranslation in Chinese, reason in Chinese).',
         },
         {

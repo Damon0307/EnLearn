@@ -175,6 +175,8 @@ export interface SavedWordRecord {
   tags: string[];
   personalNote: string;
   reviewCount: number;
+  recallStreak?: number;
+  lapses?: number;
   lastReviewedAt?: number;
   nextReviewAt?: number;
   favoritedAt: number;
@@ -199,6 +201,7 @@ export interface EnLearnSyncPackage {
   masteredPhraseIds?: string[];
   savedEmailIds?: string[];
   savedPolishedItems?: PolishResult[];
+  practice?: import('../utils/practiceSync').PracticeSnapshot;
   wordExclusions?: WordExclusion[];
   customPhrases?: CommunicationPattern[];
   customEmails?: EmailTemplate[];

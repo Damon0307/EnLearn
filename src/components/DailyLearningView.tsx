@@ -6,6 +6,7 @@ import { CATEGORY_META, isEverydayCategory, type MasteryStatus, type SavedWordRe
 import { pronunciationEngine, type PlaybackSpeed } from '../services/pronunciation';
 import { makeClozeSentence } from '../utils/highlightTerm';
 import { DAILY_PHRASE_GOAL, DAILY_WORD_GOAL, dailyPhraseQueue, dailyWordQueue, loadDailyProgress, localDay, persistDailyProgress, recordDailyCompletion, loadWordPracticeHistory, persistWordPracticeHistory, recordWordPractice, practicedDay, wordPracticeCoverage, type LearningTrack, type EverydayPriority } from '../utils/dailyLearning';
+import { SkillPractice } from './SkillPractice';
 import { MeetingPracticeView } from './MeetingPracticeView';
 import { EverydayPracticeView } from './EverydayPracticeView';
 import { EVERYDAY_PATTERNS, EVERYDAY_SCENARIOS, type EverydayPattern } from '../data/everydayScenarios';
@@ -16,7 +17,7 @@ import { FocusToggle, TrainingKeyHint } from './TrainingControls';
 import { ResumePanel } from './ResumePanel';
 import { type QuickEntry } from '../utils/workspacePreferences';
 
-type Mode = 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
+type Mode = 'skills' | 'overview' | 'words' | 'phrases' | 'meeting' | 'scene';
 export type DailyQuickAction = 'lookup' | 'polish' | 'emails' | 'review' | 'contrast';
 interface Props {
   initialMode?: Mode;
@@ -73,6 +74,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
   const [revealed, setRevealed] = useState(false);
   const [wordDraft, setWordDraft] = useState('');
   const [exampleIndex, setExampleIndex] = useState(0);
+  const [hintUsed, setHintUsed] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -113,12 +115,14 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
   const practicalCount = track === 'professional' ? meetingCount : track === 'everyday' ? sceneCount : Math.max(meetingCount, sceneCount);
   const doneTasks = Number(wordCount >= DAILY_WORD_GOAL) + Number(phraseCount >= DAILY_PHRASE_GOAL) + practicalCount;
 
+  const reviewNumber = savedWords.find(record => record.normalizedTerm === currentWord?.normalizedTerm)?.reviewCount ?? 0;
   useEffect(() => {
     setWordDraft('');
-    setExampleIndex(0);
+    setHintUsed(false);
+    setExampleIndex(reviewNumber % (currentWord?.examples.length || 1));
     setShowHint(false);
     if (mode === 'words') setRevealed(false);
-  }, [currentWord?.normalizedTerm, mode]);
+  }, [currentWord?.normalizedTerm, mode, reviewNumber, currentWord?.examples.length]);
 
   useEffect(() => {
     if (!ready || (mode !== 'words' && mode !== 'phrases')) return;
@@ -145,13 +149,14 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
 
   async function finishWord(status: MasteryStatus) {
     if (!currentWord || busy) return;
+    if (hintUsed && status === 'mastered') status = 'learning';
     const entry = currentWord;
     setBusy(true);
     setError('');
     try {
       if (savedWords.some((record) => record.normalizedTerm === entry.normalizedTerm)) {
         await onMarkSavedMastery(entry.normalizedTerm, status);
-      } else if (status !== 'mastered') {
+      } else {
         await onEnsureBookmarkedAndMark(entry, status);
       }
       const nextHistory = recordWordPractice(history, entry.normalizedTerm, localDay());
@@ -210,6 +215,13 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
     return false;
   });
 
+  if (mode === 'skills') {
+    const personal = new Set(savedWords.map(s => s.normalizedTerm));
+    const rank = (word: WordEntry) => personal.has(word.normalizedTerm) ? 0 : practicedDay(history, word.normalizedTerm) ? 1 : 2;
+    const pool = entries.filter(e => e.examples.length && (personal.has(e.normalizedTerm) ||
+      track === 'mixed' || isEverydayCategory(e.category) === (track === 'everyday')));
+    return <SkillPractice entries={pool.sort((a,b) => rank(a)-rank(b))} speed={speed} back={() => navigate('overview')} />;
+  }
   if (mode === 'meeting') return <MeetingPracticeView speed={speed} onComplete={(id) => record('meetings', id)} onBack={() => navigate('overview')} onOpenSettings={onOpenSettings} />;
   if (mode === 'scene') return <EverydayPracticeView resumeRequest={resumeRequest?.kind === 'scene' ? resumeRequest : null} speed={speed} completedIds={progress.scenarios} onComplete={(id) => record('scenarios', id)} onBack={() => navigate('overview')} />;
 
@@ -244,7 +256,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
                 {!revealed && <>
                   <label htmlFor="daily-word-draft" className="learn-answer-label">先用英语说出这句话，也可以输入英文（可选）</label>
                   <textarea id="daily-word-draft" rows={2} maxLength={500} value={wordDraft} onChange={event => setWordDraft(event.target.value)} placeholder="用自己的说法，不必逐字翻译。"/>
-                  <button className="learn-text-button" type="button" aria-expanded={showHint} onClick={() => setShowHint(prev => !prev)}>{showHint ? '隐藏提示' : '需要提示'}</button>
+                  <button className="learn-text-button" type="button" aria-expanded={showHint} onClick={() => { setHintUsed(true); setShowHint(prev => !prev); }}>{showHint ? '隐藏提示' : '需要提示'}</button>
                   {showHint && <p className="learn-question-en">{cloze?.matched ? cloze.masked : '尝试使用：' + currentWord.term}</p>}
                 </>}
                 {revealed && <><p className="learn-english">{example.en}</p>{wordDraft.trim() && <p className="learn-answer"><strong>你的表达</strong>{wordDraft}</p>}</>}
@@ -262,17 +274,18 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
                     pronunciationEngine.stop();
                     setExampleIndex(index => (index + 1) % currentWord.examples.length);
                     setWordDraft('');
+                    setHintUsed(false);
                     setShowHint(false);
                     setRevealed(false);
                   }}>换个情景再表达</button>}
                 </div>
-                {everydayWord && example && <p className="learn-muted">先跟读，再试着换人、物品、时间重新说。自评能否独立使用，而不是只认识词义。</p>}
+                {everydayWord && example && <p className="learn-muted">先跟读，再试着换人、物品、时间重新说。</p>}
                 <div className="learn-action-row">
                   <button type="button" className="btn" disabled={busy} onClick={() => void finishWord('new')}>不熟悉</button>
                   <button type="button" className="btn" disabled={busy} onClick={() => void finishWord('learning')}>还需强化</button>
-                  <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void finishWord('mastered')}>{everydayWord && example ? '能独立使用' : '已掌握'}</button>
+                  <button type="button" className="btn btn-primary" disabled={busy} onClick={() => void finishWord('mastered')}>{hintUsed ? '借助提示完成 · 明天复习' : everydayWord && example ? '能独立使用' : '已掌握'}</button>
                 </div>
-                <p className="learn-muted">复习已收藏词会更新 SRS；不熟悉的新词会进入生词本。</p>
+                <p className="learn-muted">自评后加入生词本。不熟悉的词 10 分钟后可在到期闪卡重练，还需强化的词明天复习。</p>
               </>
             ) : <button type="button" className="btn btn-primary learn-start" onClick={() => setRevealed(true)}>{everydayWord && example ? '我已尝试 · 对照表达' : '揭晓答案'}</button>}
             <button type="button" className="btn btn-ghost" disabled={busy}
@@ -337,7 +350,7 @@ export function DailyLearningView({ initialMode = 'overview', resumeRequest, onR
       </header>
       <ResumePanel checkpoints={listCheckpoints()} onResume={onResume} onDismiss={checkpoint => { setResumeWarning(!clearCheckpoint(checkpoint.kind)); refreshCheckpoints(v => v+1); }}/>
       {resumeWarning && <p role="alert" className="learn-error">无法更新续学断点。</p>}
-      <div className="learn-title-row"><h3>今日训练</h3><span className="learn-muted">建议按顺序进行，也可自由选择</span></div>
+      <div className="learn-title-row"><h3>今日训练</h3><button className="btn btn-sm" disabled={!ready} onClick={() => navigate('skills')}>听写与表达 · 错题复练</button></div>
       <div className="learn-task-grid">
         {tasks.map((task) => {
           const finished = task.count >= task.total;

@@ -1,3 +1,4 @@
+import { useReviewClock } from '../hooks/useReviewClock';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Bookmark,
@@ -64,9 +65,10 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
   onToggleSavePhrase,
   onMarkPhraseMastered,
 }) => {
+  const reviewNow = useReviewClock();
   const dueWordsCount = useMemo(
-    () => savedWords.filter((s) => isWordDueForReview(s)).length,
-    [savedWords]
+    () => savedWords.filter((s) => isWordDueForReview(s, reviewNow)).length,
+    [savedWords, reviewNow]
   );
   const pronunciationCount = useMemo(
     () => allEntries.filter((e) => Boolean(e.pronunciationAlert?.trim())).length,
@@ -101,7 +103,8 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
     let list: WordEntry[] = [];
     if (deckSource === 'due') {
       list = savedWords
-        .filter((s) => isWordDueForReview(s))
+        .filter((s) => isWordDueForReview(s, reviewNow))
+        .sort((a,b) => (a.nextReviewAt ?? a.favoritedAt) - (b.nextReviewAt ?? b.favoritedAt))
         .map((s) => dictionaryMap.get(s.normalizedTerm))
         .filter((e): e is WordEntry => Boolean(e));
     } else if (deckSource === 'saved') {
@@ -129,7 +132,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
       return copy;
     }
     return list;
-  }, [deckSource, savedWords, dictionaryMap, allEntries, shuffleSeed]);
+  }, [deckSource, savedWords, dictionaryMap, allEntries, shuffleSeed, reviewNow]);
 
   const patternById = useMemo(() => new Map(patterns.map((p) => [p.id, p])), [patterns]);
 
@@ -174,7 +177,8 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
   let cloze = { masked: '', matched: false };
   if (currentEntry && currentEntry.examples.length > 0) {
     const len = currentEntry.examples.length;
-    const preferredIdx = scenarioIdx % len;
+    const prior = savedWords.find(w => w.normalizedTerm === currentEntry.normalizedTerm);
+    const preferredIdx = (prior?.reviewCount ?? scenarioIdx) % len;
     const preferred = currentEntry.examples[preferredIdx];
     const prefCloze = makeClozeSentence(preferred.en, currentEntry.term);
     if (prefCloze.matched) {
@@ -224,7 +228,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
         const isAlreadySaved = savedWords.some(
           (s) => s.normalizedTerm === currentEntry.normalizedTerm
         );
-        if (deckSource === 'due' && (nextStatus === 'learning' || nextStatus === 'mastered')) {
+        if (deckSource === 'due') {
           willBeRemovedFromDeck = true;
         } else if (
           deckSource === 'saved' &&
@@ -236,7 +240,7 @@ export const FlashcardReviewView: React.FC<FlashcardReviewViewProps> = ({
 
         if (isAlreadySaved) {
           onMarkSavedMastery(currentEntry.normalizedTerm, nextStatus);
-        } else if (nextStatus === 'learning' || nextStatus === 'new') {
+        } else {
           onEnsureBookmarkedAndMark(currentEntry, nextStatus);
         }
       }

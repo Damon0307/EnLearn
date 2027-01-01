@@ -355,7 +355,7 @@ export function ContrastPracticeView({ speed, excluded, onBack, resumeRequest }:
               <button type="button" className="btn btn-primary" onClick={() => start(selected, 'full')}>开始完整训练 <ArrowRight size={15}/></button>
               {contrastWeakIndices(selected,state).length > 0 && <button type="button" className="btn" onClick={() => start(selected, 'weak')}><RotateCcw size={15}/> 只练薄弱项（{contrastWeakIndices(selected,state).length}）</button>}
             </div>
-            <p className="learn-muted">选词按情境判断，也接受预先标注的合理替代表达；自由表达由你自评。完成后按 1 / 3 / 7 / 14 / 30 天安排复习。记录仅保存在本浏览器。</p>
+            <p className="learn-muted">选词按情境判断，也接受预先标注的合理替代表达；自由表达由你自评。完成后按 1 / 3 / 7 / 14 / 30 天安排复习。可通过 JSON 同步记录。</p>
           </>}
         </> : <div className="learn-brief"><p>请搜索或选择一个词组，查看对比说明并开始训练。</p>{blockedCount > 0 && <p>包含全局停学词的组已隐藏；可在核心词库中恢复对应词。</p>}</div>}
       </article>

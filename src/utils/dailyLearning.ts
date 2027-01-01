@@ -32,10 +32,10 @@ export function recordWordPractice(history: WordPracticeHistory, term: string, d
   return { ...history, [term]: day };
 }
 
-export function persistWordPracticeHistory(history: WordPracticeHistory): boolean {
+export function persistWordPracticeHistory(history: WordPracticeHistory, replace = false): boolean {
   try {
     // Preserve newer dates or new words from another tab when possible.
-    const merged = loadWordPracticeHistory();
+    const merged = replace ? {} : loadWordPracticeHistory();
     for (const [term, day] of Object.entries(history)) {
       if (!validDay(day) || (practicedDay(merged, term) ?? '') >= day) continue;
       Object.defineProperty(merged, term, { value: day, enumerable: true, configurable: true, writable: true });

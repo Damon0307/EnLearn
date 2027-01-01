@@ -13,7 +13,8 @@ import {
   type WordEntry,
   type WordExclusion,
 } from '../types/vocabulary';
-import { computeNextReviewAt, getEffectiveNextReviewAt } from '../utils/srs';
+import { assessRecall, computeNextReviewAt, getEffectiveNextReviewAt } from '../utils/srs';
+import { importPractice, practiceSnapshot, validatePractice, type PracticeSnapshot } from '../utils/practiceSync';
 import { mergeWordExclusions } from '../utils/wordExclusions';
 
 const DB_NAME = 'enlearn_local_db';
@@ -163,7 +164,7 @@ export async function updateWordMastery(
     masteryStatus,
     reviewCount: nextReviewCount,
     lastReviewedAt: incrementReview ? now : existing.lastReviewedAt,
-    nextReviewAt: computeNextReviewAt(masteryStatus, nextReviewCount, now),
+    ...assessRecall(existing, masteryStatus, now),
     updatedAt: now,
   };
   if (incrementReview) {
@@ -766,18 +767,21 @@ function mergePersonalNotes(localNote: string, incomingNote: string, incomingIsN
 
 export function mergeSavedRecords(local: SavedWordRecord, incoming: SavedWordRecord): SavedWordRecord {
   const incomingIsNewer = (incoming.updatedAt || 0) >= (local.updatedAt || 0);
+  const review = (incoming.lastReviewedAt ?? 0) === (local.lastReviewedAt ?? 0)
+    ? (incomingIsNewer ? incoming : local)
+    : (incoming.lastReviewedAt ?? 0) > (local.lastReviewedAt ?? 0) ? incoming : local;
   const mergedTags = Array.from(new Set([...(local.tags || []), ...(incoming.tags || [])]));
   return {
     normalizedTerm: local.normalizedTerm,
     term: incomingIsNewer ? incoming.term || local.term : local.term,
-    masteryStatus: incomingIsNewer ? incoming.masteryStatus : local.masteryStatus,
+    masteryStatus: review.masteryStatus,
+    recallStreak: review.recallStreak,
+    lapses: Math.max(local.lapses || 0, incoming.lapses || 0),
     tags: mergedTags,
     personalNote: mergePersonalNotes(local.personalNote, incoming.personalNote, incomingIsNewer),
     reviewCount: Math.max(local.reviewCount || 0, incoming.reviewCount || 0),
     lastReviewedAt: Math.max(local.lastReviewedAt || 0, incoming.lastReviewedAt || 0) || undefined,
-    nextReviewAt: incomingIsNewer
-      ? getEffectiveNextReviewAt(incoming)
-      : getEffectiveNextReviewAt(local),
+    nextReviewAt: getEffectiveNextReviewAt(review),
     favoritedAt: Math.min(local.favoritedAt || Date.now(), incoming.favoritedAt || Date.now()),
     updatedAt: Math.max(local.updatedAt || Date.now(), incoming.updatedAt || Date.now()),
   };
@@ -795,6 +799,7 @@ export async function buildSyncPackage(deviceLabel = 'Local Computer'): Promise<
     masteredPhraseIds: getMasteredPhraseIds(),
     savedEmailIds: getSavedEmailIds(),
     savedPolishedItems: getSavedPolishedItems(),
+    practice: practiceSnapshot(),
     wordExclusions: getWordExclusions(),
     customPhrases: getCustomPhrases(),
     customEmails: getCustomEmails(),
@@ -989,6 +994,7 @@ export async function importVocabularyData(
   let incomingMasteredPhraseIds: string[] = [];
   let incomingEmailIds: string[] = [];
   let incomingPolished: PolishResult[] = [];
+  let practice: PracticeSnapshot | undefined;
   let incomingWordExclusions: WordExclusion[] = [];
   let incomingCustomPhrases: CommunicationPattern[] = [];
   let incomingCustomEmails: EmailTemplate[] = [];
@@ -1143,6 +1149,7 @@ export async function importVocabularyData(
           (item) => item && typeof item.id === 'string' && Array.isArray(item.variants)
         );
       }
+      if (pkg.practice !== undefined) practice = validatePractice(pkg.practice);
       incomingWordExclusions = mergeWordExclusions([], pkg.wordExclusions);
       if (Array.isArray(pkg.customPhrases)) {
         incomingCustomPhrases = pkg.customPhrases.filter(
@@ -1353,6 +1360,7 @@ export async function importVocabularyData(
     );
   }
 
+  if (practice && hasLocalStorage()) importPractice(practice, mode === 'replace');
   if (incomingStudyStats) {
     const currentStats = getStudyStats();
     const sameToday = incomingStudyStats.todayDate === currentStats.todayDate;

@@ -163,7 +163,7 @@ export function EverydayPracticeView({ speed, completedIds, onComplete, onBack, 
       </div>
       {visible.length > 0 && <>
         <div className="learn-brief"><strong>本场景：{scenario.title}</strong><p>{scenario.turns.length} 轮 · 对话方：{scenario.role} · 约 3–5 分钟</p>
-          {assessment && <p className="learn-muted">下次完整复习：{assessment.nextDay}。自评和复习日期仅保存在本浏览器。</p>}</div>
+          {assessment && <p className="learn-muted">下次完整复习：{assessment.nextDay}。自评和复习日期可通过 JSON 同步。</p>}</div>
         <div className="learn-action-row">
           <button type="button" className="btn btn-primary learn-start" onClick={() => start('full')}>开始完整实战</button>
           {!!weakIndices.length && <button type="button" className="btn" onClick={() => start('weak')}>只练 {weakIndices.length} 个薄弱轮</button>}

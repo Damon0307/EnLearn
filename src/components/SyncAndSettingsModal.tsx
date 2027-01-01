@@ -307,7 +307,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
             <div className="form-field">
               <span className="form-label">1. 导出当前电脑生词本与扩展词库</span>
               <p className="form-hint">
-                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏生词、SRS 复习进度、沟通句式/邮件模板/AI 润色收藏及 DeepSeek 扩展词卡。
+                在公司或家里电脑下班/学习完后，一键导出 JSON 同步包，包含所有收藏生词、复习进度、词卡练习历史、听写与表达错题、生活场景与近义辨析记录、沟通句式/邮件模板/AI 润色收藏及 DeepSeek 扩展词卡。
               </p>
               <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.25rem' }}>
                 <input
@@ -388,7 +388,7 @@ export const SyncAndSettingsModal: React.FC<SyncAndSettingsModalProps> = ({
             <div className="form-field">
               <span className="form-label">2. 导入同步包或完整词条包（含例句校验与防重）</span>
               <p className="form-hint">
-                导入完整新词条 JSON 数组时会与 CLI 保持一致，严格校验美式音标、双层释义、用法提示（usageNote）、至少 3 条常用搭配（usages）及至少 3 条场景例句（规范见 `docs/VOCAB_IMPORT_SPEC.md`）。双电脑同步包支持「智能增量合并」。
+                导入完整新词条 JSON 数组时会与 CLI 保持一致，严格校验美式音标、双层释义、用法提示（usageNote）、至少 3 条常用搭配（usages）及至少 3 条场景例句（规范见 `docs/VOCAB_IMPORT_SPEC.md`）。专项记录按最近练习日合并，同日保留练习次数较多的一方，停练列表取并集。旧包不含专项数据时保留本机专项进度。双电脑同步包支持「智能增量合并」。
               </p>
 
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap', marginTop: '0.25rem' }}>

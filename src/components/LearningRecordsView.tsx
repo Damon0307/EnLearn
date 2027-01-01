@@ -31,6 +31,6 @@ export function LearningRecordsView({ entries, excluded, dueCount, ready, onNavi
     <article className="record-block"><h3><RotateCcw size={19}/> 待巩固</h3>
       {([{title:'生词闪卡',detail:ready ? dueCount + ' 个到期词' : '加载中…',tab:'review'}, {title:'近义词辨析',detail:dueContrasts+' 组到期 · '+weakContrasts+' 组有薄弱项',tab:'contrast'}, {title:'生活实战',detail:dueScenes+' 场到期 · '+weakScenes+' 场有薄弱轮',tab:'scene'}] as const).map(item => <div className="record-review-row" key={item.tab}><div><strong>{item.title}</strong><p className="learn-muted">{item.detail}</p></div><button className="btn btn-sm" type="button" onClick={() => onNavigate(item.tab)}>进入 <ArrowRight size={14}/></button></div>)}
     </article>
-    <p className="learn-muted">主动练习和专项复习为当前浏览器记录。自由表达的薄弱项来自自评，不代表系统自动评分。</p>
+    <p className="learn-muted">词卡覆盖和专项复习可通过 JSON 同步。自由表达的薄弱项来自自评，不代表系统自动评分。</p>
   </section>;
 }

@@ -1,3 +1,4 @@
+import { useReviewClock } from './hooks/useReviewClock';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -69,7 +70,7 @@ import {
 } from './services/storage';
 import { lookupWithDeepSeek } from './services/deepseek';
 import type { PlaybackSpeed } from './services/pronunciation';
-import { isWordDueForReview } from './utils/srs';
+import { assessRecall, isWordDueForReview } from './utils/srs';
 import { filterLearningData, getExcludedKeys } from './utils/wordExclusions';
 import { cleanLookupQuery, lookupKey, prepareLookupEntry, wordLookupMatches } from './utils/wordLookup';
 import { WordStudySheet } from './components/WordStudySheet';
@@ -716,6 +717,7 @@ export function App() {
       tags: [CATEGORY_META[entry.category]?.label || '会前速刷'],
       personalNote: '',
       reviewCount: 1,
+      ...assessRecall(undefined, status, now),
       lastReviewedAt: now,
       favoritedAt: now,
       updatedAt: now,
@@ -798,9 +800,10 @@ export function App() {
     setSyncMeta(getSyncMeta());
   };
 
+  const reviewNow = useReviewClock();
   const dueCount = useMemo(
-    () => activeLearning.saved.filter((w) => isWordDueForReview(w)).length,
-    [activeLearning.saved]
+    () => activeLearning.saved.filter((w) => isWordDueForReview(w, reviewNow)).length,
+    [activeLearning.saved, reviewNow]
   );
 
   const totalUserItems =
@@ -1069,7 +1072,7 @@ export function App() {
                 </div>
               )}
               <DailyLearningView
-                key={activeTab + ':' + viewSerial}
+                key={activeTab + ':' + viewSerial + ':' + syncRev}
                 initialMode={
                   activeTab === 'scene'
                     ? 'scene'
@@ -1127,7 +1130,7 @@ export function App() {
               }
             >
               <ContrastPracticeView
-                key={viewSerial}
+                key={viewSerial + ':' + syncRev}
                 speed={speed}
                 excluded={excludedKeys}
                 resumeRequest={resumeRequest}
@@ -1144,7 +1147,7 @@ export function App() {
                 </div>
               }
             >
-              <LearningRecordsView
+              <LearningRecordsView key={syncRev}
                 entries={activeLearning.entries}
                 excluded={excludedKeys}
                 dueCount={dueCount}
